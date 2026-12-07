@@ -18,6 +18,7 @@ from .llm import LLMIndisponible
 
 M = TypeVar("M", bound=BaseModel)
 V = TypeVar("V")
+C = TypeVar("C", bound="Correction")
 
 Niveau = Literal["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
 Mode = Literal["roleplay", "speed"]
@@ -502,11 +503,40 @@ Pour chaque phrase fautive, donne :
 - "category" : "grammaire", "vocabulaire" ou "tournure" (une tournure qu'un Espagnol \
 ne dirait pas) ;
 - "tag" : le point précis, en quelques mots, toujours nommé de la même façon \
-(par exemple "ser/estar", "accord du verbe", "por/para", "gustar").
+(par exemple "ser/estar", "accord du verbe", "por/para", "gustar").{gravite}
 
 Si l'élève n'a fait aucune faute, renvoie une liste vide."""
 
-CONSIGNE_CORRECTION = CONSIGNE_CORRECTION_MODELE.format(niveau=NIVEAU_PAR_DEFAUT)
+# La gravité (chantier 1 de la revue du 2026-12-07) : l'app n'en montre que trois, les
+# plus graves. Un paragraphe après la liste des champs : mêlée à la liste, elle faisait
+# relever moins de fautes à Mistral (53 sur 72 au lieu de 59, essai du 2026-12-07). Pas de
+# gravité « objectif » demandée au juge : il la donnait mal, et elle aussi faisait relever
+# moins. Le serveur la tire des emplois de l'objectif jugés (`vraies_corrections`). La
+# récurrence n'est pas une gravité : l'historique des fautes est sur l'iPhone
+# (`ErrorPatterns`), l'app l'ajoute au tri.
+GRAVITE = """
+
+Une fois les fautes relevées, donne à chacune sa gravité, "severity" (celle de la plus \
+grave, si la phrase en a plusieurs) :
+- "comprehension" si un Espagnol comprendrait mal, ou pas du tout, ce que l'élève voulait \
+dire : un faux ami (un mot espagnol qui existe mais veut dire autre chose que ce que \
+l'élève voulait dire), un verbe méconnaissable, une phrase dont le sens se perd ;
+- "faute" pour une vraie faute de grammaire ou de vocabulaire, qui n'empêche pas de \
+comprendre ;
+- "detail" pour ce qu'un Espagnol remarquerait à peine : {details}.
+La gravité ne change rien à ce que tu relèves : relève toutes les fautes, même les \
+détails."""
+DETAILS_ORAL = "un article oublié, un petit accord, une préposition approximative"
+DETAILS_ECRIT = ("un accent écrit, un ¿ ou un ¡ oublié, une lettre de travers, un article "
+                 "oublié, un petit accord")
+
+
+def _gravite(ecrit: bool) -> str:
+    return GRAVITE.format(details=DETAILS_ECRIT if ecrit else DETAILS_ORAL)
+
+
+CONSIGNE_CORRECTION = CONSIGNE_CORRECTION_MODELE.format(niveau=NIVEAU_PAR_DEFAUT,
+                                                        gravite=_gravite(False))
 
 # Le français d'un débutant (étape 6b) : ni faute ni production, des mots cherchés.
 CONSIGNE_CHERCHES = """
@@ -543,7 +573,7 @@ Pour chaque phrase fautive, donne :
 - "explanation" : en français, une phrase courte qui dit la règle ;
 - "category" : "grammaire", "vocabulaire", "tournure" ou "orthographe" ;
 - "tag" : le point précis, en quelques mots, toujours nommé de la même façon \
-(par exemple "ser/estar", "accord du verbe", "por/para", "accent écrit").
+(par exemple "ser/estar", "accord du verbe", "por/para", "accent écrit").{gravite}
 
 Donne aussi "corrected_text" : le texte entier, corrigé en changeant le moins possible \
 (le texte tel quel s'il n'a pas de faute).
@@ -564,6 +594,13 @@ Une phrase juste qui contourne l'objectif n'y entre pas. Si l'élève ne l'a jam
 renvoie une liste vide. Les fautes de ces phrases vont aussi dans "corrections"."""
 
 
+# « objectif » : le juge ne la reçoit pas dans sa consigne, le serveur la donne (voir
+# `GRAVITE`). Elle reste dans le format : la réponse de l'app la porte.
+Gravite = Literal["comprehension", "objectif", "faute", "detail"]
+# L'ordre où l'app les montre.
+GRAVITES: tuple[str, ...] = ("comprehension", "objectif", "faute", "detail")
+
+
 class Correction(BaseModel):
     said: str
     corrected: str
@@ -572,6 +609,9 @@ class Correction(BaseModel):
     # point est du texte libre tant qu'on n'a pas vu ce que l'IA en fait.
     category: Literal["grammaire", "vocabulaire", "tournure"]
     tag: str
+    # Obligatoire pour le juge, qui sinon l'oublierait. L'app la lit comme optionnelle :
+    # celle d'avant l'ignore, et les corrections gardées avant n'en ont pas.
+    severity: Gravite
 
 
 class CorrectionEcrite(Correction):
@@ -700,7 +740,8 @@ def messages_correction(historique: list[Message], objectif: Objectif | None = N
     """La conversation en un seul texte : l'IA corrige un document, elle ne
     continue pas le dialogue."""
     lignes = [f"{_qui(m)} : {m.content}" for m in historique]
-    systeme = (CONSIGNE_CORRECTION_MODELE.format(niveau=niveau or NIVEAU_PAR_DEFAUT)
+    systeme = (CONSIGNE_CORRECTION_MODELE.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
+                                                 gravite=_gravite(False))
                + (CONSIGNE_CHERCHES if avec_cherches(historique, niveau) else "")
                + _consigne_objectif(objectif))
     return [{"role": "system", "content": systeme}, {"role": "user", "content": "\n".join(lignes)}]
@@ -708,7 +749,9 @@ def messages_correction(historique: list[Message], objectif: Objectif | None = N
 
 def messages_ecrit(texte: str, objectif: Objectif | None = None,
                    niveau: str | None = None) -> list[dict]:
-    systeme = CONSIGNE_ECRIT.format(niveau=niveau or NIVEAU_PAR_DEFAUT) + _consigne_objectif(objectif)
+    systeme = (CONSIGNE_ECRIT.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
+                                     gravite=_gravite(True))
+               + _consigne_objectif(objectif))
     return [{"role": "system", "content": systeme}, {"role": "user", "content": texte}]
 
 
@@ -720,10 +763,33 @@ def _a_l_oral(texte: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in sans_marques).split())
 
 
-def vraies_corrections(corrections: list[Correction], ecrit: bool = False) -> list[Correction]:
-    """Écarte une « correction » qui rend la phrase telle quelle : Qwen3 en renvoyait
-    (essai du 2026-11-18). À l'oral, la casse, la ponctuation et les accents ne
-    comptent pas ; à l'écrit, si : seule la phrase identique est écartée."""
+def vraies_corrections(corrections: list[C], ecrit: bool = False,
+                       usages: list[UsageObjectif] | None = None) -> list[C]:
+    """Écarte une « correction » vide, ou qui rend la phrase telle quelle : Qwen3 en
+    renvoyait (essai du 2026-11-18). À l'oral, la casse, la ponctuation et les accents ne
+    comptent pas ; à l'écrit, si : seule la phrase identique est écartée.
+
+    Puis la gravité. « objectif » vient du serveur seul : le juge la donnait mal (essai
+    du 2026-12-07), sa consigne ne la propose pas, et celle qu'il prend quand même
+    devient « faute ». `usages` : les emplois de l'objectif jugés, None sans objectif
+    demandé. Une correction qui contient une phrase jugée ratée sur l'objectif est une
+    faute d'objectif, sauf si le juge la dit gênante pour la compréhension. Pas
+    l'inverse : un bout de la phrase ratée peut porter une autre faute (« Gracias para
+    preguntar », dans « Llegué… Gracias para preguntar »).
+    Les corrections sont rangées de la plus grave à la moins grave, dans l'ordre du juge
+    à gravité égale : une app qui ignore la gravité montre quand même le plus grave."""
     meme = (lambda a, b: " ".join(a.split()) == " ".join(b.split())) if ecrit else (
         lambda a, b: _a_l_oral(a) == _a_l_oral(b))
-    return [c for c in corrections if not meme(c.said, c.corrected)]
+    ratees = [_a_l_oral(u.said) for u in usages or [] if not u.valide and _a_l_oral(u.said)]
+
+    def gravite(c: C) -> str:
+        if c.severity == "comprehension":
+            return c.severity
+        dite = _a_l_oral(c.said)
+        if dite and any(r in dite for r in ratees):
+            return "objectif"
+        return "faute" if c.severity == "objectif" else c.severity
+
+    gardees = [c.model_copy(update={"severity": gravite(c)}) for c in corrections
+               if c.corrected.strip() and not meme(c.said, c.corrected)]
+    return sorted(gardees, key=lambda c: GRAVITES.index(c.severity))

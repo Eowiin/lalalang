@@ -134,6 +134,21 @@ uv run python essais/cherches.py
 uv run python essais/cherches.py --fois 3   # la stabilité
 ```
 
+## `gravite.py` : la gravité des corrections (chantier 1, 2026-12-07)
+
+Charge l'IA seule. Les conversations du téléphone (si sa base est copiée dans
+`essais/sortie/telephone/`, la commande est en tête du script), puis six conversations et
+écrits aux fautes plantées, chacune avec sa gravité attendue (faux amis en
+`comprehension`, fautes d'objectif, accents en `detail`…). Chaque cas passe deux fois.
+Le script marque ce que l'app montrerait (▶) et ce qu'elle replierait, puis fait le
+bilan : fautes bien classées, non relevées, stabilité, corrections hors détail par cas.
+Premier relevé : 18 bien classées sur 19 relevées, 24 gravités sur 25 stables.
+
+```bash
+uv run python essais/gravite.py
+uv run python essais/gravite.py --une-fois
+```
+
 ## `voix.py` : Voxtral, Pocket TTS et XTTS côte à côte (étape 5c)
 
 Les mêmes phrases dites par chaque voix : des mots seuls (Pocket est connu pour couper

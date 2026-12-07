@@ -400,7 +400,8 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                               messages_correction(body.history, body.objective, body.level), modele)
             trouves = mots_cherches_propres(recap.searched, body.history) if cherches else None
             produits = lemmes(request, sans_francais(phrases, [c.fr for c in trouves or []]))
-        return Review(corrections=vraies_corrections(recap.corrections),
+        return Review(corrections=vraies_corrections(
+                          recap.corrections, usages=recap.objective_uses if body.objective else None),
                       objective_uses=recap.objective_uses if body.objective else None,
                       lemmas_produced=produits, searched=trouves)
 
@@ -416,7 +417,9 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         with verrou:
             recap, _ = penser(m.structurer, messages_ecrit(texte, body.objective, body.level), modele)
             produits = lemmes(request, [texte])
-        return WritingReview(corrections=vraies_corrections(recap.corrections, ecrit=True),
+        return WritingReview(corrections=vraies_corrections(
+                                 recap.corrections, ecrit=True,
+                                 usages=recap.objective_uses if body.objective else None),
                              corrected_text=recap.corrected_text,
                              objective_uses=recap.objective_uses if body.objective else None,
                              lemmas_produced=produits)

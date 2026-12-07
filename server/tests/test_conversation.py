@@ -72,7 +72,7 @@ class Faux:
         return Corrections(corrections=[Correction(
             said="Yo soy cansado", corrected="Estoy cansado",
             explanation="Un état passager se dit avec estar.",
-            category="grammaire", tag="ser/estar")])
+            category="grammaire", tag="ser/estar", severity="faute")])
 
     def dire(self, texte: str) -> bytes:
         return f"m4a:{texte}".encode()
@@ -271,7 +271,8 @@ def test_review_rend_les_corrections(client, faux):
     corps = client.post("/conversation/review", json={"history": historique}).json()
     assert corps["corrections"] == [{"said": "Yo soy cansado", "corrected": "Estoy cansado",
                                      "explanation": "Un état passager se dit avec estar.",
-                                     "category": "grammaire", "tag": "ser/estar"}]
+                                     "category": "grammaire", "tag": "ser/estar",
+                                     "severity": "faute"}]
     assert faux.messages[0] == {"role": "system", "content": CONSIGNE_CORRECTION}
     # La conversation passe en un seul texte, l'élève et son partenaire nommés.
     assert faux.messages[1]["content"] == ("Partenaire : Hola, ¿qué has comido hoy?\n"
@@ -284,6 +285,15 @@ def test_le_format_impose_a_l_ia_porte_la_categorie_et_le_point():
     assert {"category", "tag"} <= set(schema["required"])
     for mot in ('"category"', '"tag"', "ser/estar"):
         assert mot in CONSIGNE_CORRECTION
+
+
+def test_le_juge_donne_une_gravite():
+    schema = Corrections.model_json_schema()["$defs"]["Correction"]
+    assert schema["properties"]["severity"]["enum"] == ["comprehension", "objectif", "faute", "detail"]
+    assert "severity" in schema["required"]
+    assert '"severity"' in CONSIGNE_CORRECTION and '"comprehension"' in CONSIGNE_CORRECTION
+    # La gravité « objectif » vient du serveur, pas du juge.
+    assert '"objectif"' not in CONSIGNE_CORRECTION
 
 
 def test_la_consigne_previent_des_erreurs_de_transcription():

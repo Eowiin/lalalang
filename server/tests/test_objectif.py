@@ -13,7 +13,8 @@ from app import main
 from app.conversation import (CONSIGNE, OUVERTURE_ROLEPLAY, REECRITURES_AU_PLUS, SEUIL_REPLIQUE,
                               Correction, CorrectionEcrite, Corrections, CorrectionsEcrit,
                               CorrectionsEcritObjectif, CorrectionsObjectif, Objectif, Profil,
-                              UsageObjectif, connus_du_tour, consigne, messages_ouverture,
+                              UsageObjectif, connus_du_tour, consigne, messages_correction,
+                              messages_ecrit, messages_ouverture,
                               mesurer, note_du_tour, vraies_corrections)
 from app.langue import Langue, Mot
 from app.llm import LLMIndisponible
@@ -272,10 +273,10 @@ def test_review_avec_objectif(faux):
             Correction(said="Yo leí un libro cuando el tren se paró",
                        corrected="Yo leía un libro cuando el tren se paró",
                        explanation="Le décor se dit à l'imparfait.", category="grammaire",
-                       tag="imparfait/indefinido"),
+                       tag="imparfait/indefinido", severity="objectif"),
             # Une « correction » identique, à la casse, au point et aux accents près.
             Correction(said="Llamé a mi madre.", corrected="llame a mi madre", explanation="",
-                       category="grammaire", tag="none"),
+                       category="grammaire", tag="none", severity="detail"),
         ],
         objective_uses=[UsageObjectif(said="Yo leí un libro cuando el tren se paró", valide=False,
                                       analyse_courte="Le décor est à l'indefinido.")])
@@ -311,7 +312,8 @@ def test_review_objectif_sans_phrase_de_l_eleve(faux):
 
 def test_corrections_identiques_ecartees():
     def c(said, corrected):
-        return Correction(said=said, corrected=corrected, explanation="", category="grammaire", tag="x")
+        return Correction(said=said, corrected=corrected, explanation="", category="grammaire", tag="x",
+                          severity="faute")
 
     gardees = vraies_corrections([c("Yo soy cansado", "Estoy cansado"),
                                   c("¿Qué tal estás?", "que tal estas"),
@@ -323,6 +325,56 @@ def test_corrections_identiques_ecartees():
     assert [e.said for e in ecrites] == ["que tal estas"]
 
 
+def test_corrections_rangees_par_gravite():
+    def c(said, gravite):
+        return Correction(said=said, corrected=said + " bis", explanation="", category="grammaire",
+                          tag="x", severity=gravite)
+
+    rangees = vraies_corrections([c("a", "detail"), c("b", "faute"), c("c", "objectif"),
+                                  c("d", "comprehension"), c("e", "faute")],
+                                 usages=[UsageObjectif(said="c", valide=False, analyse_courte="")])
+    # De la plus grave à la moins grave ; à gravité égale, l'ordre du juge.
+    assert [r.said for r in rangees] == ["d", "c", "b", "e", "a"]
+    # « objectif » vient du serveur seul : celle que le juge prend de lui-même, avec ou
+    # sans objectif demandé, est une faute.
+    for usages in (None, []):
+        sans = vraies_corrections([c("a", "faute"), c("b", "objectif")], usages=usages)
+        assert [(r.said, r.severity) for r in sans] == [("a", "faute"), ("b", "faute")]
+
+
+def test_une_phrase_ratee_sur_l_objectif_est_une_faute_d_objectif():
+    def c(said, gravite):
+        return Correction(said=said, corrected="Estoy contento", explanation="",
+                          category="grammaire", tag="ser/estar", severity=gravite)
+
+    usages = [UsageObjectif(said="hoy soy muy contento.", valide=False, analyse_courte=""),
+              UsageObjectif(said="Mi casa es grande", valide=True, analyse_courte=""),
+              UsageObjectif(said="Llegué tarde. Gracias para todo", valide=False, analyse_courte="")]
+    rangees = vraies_corrections([c("Mi casa es grande y yo tengo frío", "faute"),
+                                  c("Hoy soy muy contento, ¿y tú?", "detail"),
+                                  # Un bout de la phrase ratée : une autre faute, peut-être.
+                                  c("Gracias para todo", "faute")], usages=usages)
+    assert [(r.said, r.severity) for r in rangees] == [("Hoy soy muy contento, ¿y tú?", "objectif"),
+                                                        ("Mi casa es grande y yo tengo frío", "faute"),
+                                                        ("Gracias para todo", "faute")]
+
+
+def test_correction_vide_ecartee():
+    vide = Correction(said="Je n'ai pas compris.", corrected=" ", explanation="",
+                      category="vocabulaire", tag="x", severity="comprehension")
+    assert vraies_corrections([vide]) == []
+
+
+def test_le_juge_ne_se_voit_pas_proposer_la_gravite_objectif():
+    obj = Objectif(**OBJ_031)
+    for systeme in (messages_correction([], obj)[0]["content"],
+                    messages_ecrit("Hola", obj)[0]["content"]):
+        assert '"severity"' in systeme and '"objectif"' not in systeme
+    # Les détails de l'écrit comptent les accents ; ceux de l'oral, non.
+    assert "accent écrit, un ¿" in messages_ecrit("Hola")[0]["content"]
+    assert "accent écrit, un ¿" not in messages_correction([])[0]["content"]
+
+
 # --- L'écrit -----------------------------------------------------------------------------
 
 TEXTE = "Ayer yo estaba en casa cuando mi hermano llegó. El tenia frio."
@@ -332,10 +384,11 @@ def test_writing_review(faux):
     faux.recap = CorrectionsEcritObjectif(
         corrections=[CorrectionEcrite(said="El tenia frio.", corrected="Él tenía frío.",
                                       explanation="Accents écrits.", category="orthographe",
-                                      tag="accent écrit"),
+                                      tag="accent écrit", severity="detail"),
                      CorrectionEcrite(said="Ayer yo estaba en casa cuando mi hermano llegó.",
                                       corrected="Ayer yo estaba en casa cuando mi hermano llegó.",
-                                      explanation="", category="grammaire", tag="none")],
+                                      explanation="", category="grammaire", tag="none",
+                                      severity="faute")],
         corrected_text="Ayer yo estaba en casa cuando mi hermano llegó. Él tenía frío.",
         objective_uses=[UsageObjectif(said="Ayer yo estaba en casa cuando mi hermano llegó.",
                                       valide=True, analyse_courte="Décor puis événement.")])
