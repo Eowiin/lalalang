@@ -1,5 +1,6 @@
 import base64
 import json
+import threading
 
 import pytest
 from fastapi.testclient import TestClient
@@ -37,6 +38,9 @@ class Faux:
         self.demandes_amorces: list[list[dict]] = []
         # Les mots cherchés que rend un récapitulatif de débutant (étape 6b).
         self.cherches: list[MotCherche] = []
+        # Chaque jugement demandé (`structurer`), dans l'ordre d'arrivée.
+        self.jugements: list[tuple[list[dict], type]] = []
+        self.verrou = threading.Lock()
 
     def ecouter(self, audio: bytes, contexte: str | None = None, langue: str = "es") -> str:
         assert audio == b"audio-du-tour"
@@ -62,8 +66,13 @@ class Faux:
             if isinstance(self.amorces, Exception):
                 raise self.amorces
             return self.amorces
-        self.messages = messages
-        self.modele = modele
+        with self.verrou:
+            self.jugements.append((messages, modele))
+            # Le récapitulatif juge d'un bloc et phrase par phrase, en même temps : `messages`
+            # et `modele` sont ceux du bloc, la plus longue demande (toute la conversation,
+            # l'objectif, les mots cherchés).
+            self.messages, self.modele = max(self.jugements,
+                                             key=lambda j: sum(len(m["content"]) for m in j[0]))
         if self.recap is not None:
             return self.recap
         if modele is CorrectionsCherches:
@@ -72,7 +81,7 @@ class Faux:
         return Corrections(corrections=[Correction(
             said="Yo soy cansado", corrected="Estoy cansado",
             explanation="Un état passager se dit avec estar.",
-            category="grammaire", tag="ser/estar")])
+            category="grammaire", tag="ser/estar", severity="faute")])
 
     def dire(self, texte: str) -> bytes:
         return f"m4a:{texte}".encode()
@@ -271,7 +280,8 @@ def test_review_rend_les_corrections(client, faux):
     corps = client.post("/conversation/review", json={"history": historique}).json()
     assert corps["corrections"] == [{"said": "Yo soy cansado", "corrected": "Estoy cansado",
                                      "explanation": "Un état passager se dit avec estar.",
-                                     "category": "grammaire", "tag": "ser/estar"}]
+                                     "category": "grammaire", "tag": "ser/estar",
+                                     "severity": "faute"}]
     assert faux.messages[0] == {"role": "system", "content": CONSIGNE_CORRECTION}
     # La conversation passe en un seul texte, l'élève et son partenaire nommés.
     assert faux.messages[1]["content"] == ("Partenaire : Hola, ¿qué has comido hoy?\n"
@@ -284,6 +294,31 @@ def test_le_format_impose_a_l_ia_porte_la_categorie_et_le_point():
     assert {"category", "tag"} <= set(schema["required"])
     for mot in ('"category"', '"tag"', "ser/estar"):
         assert mot in CONSIGNE_CORRECTION
+
+
+def test_review_juge_chaque_phrase_seule_et_le_bloc(client, faux):
+    historique = [*HISTORIQUE, {"role": "user", "content": "Yo soy cansado"},
+                  {"role": "assistant", "content": "¿Por qué?"},
+                  {"role": "user", "content": "Trabajo mucho", "ask": False},
+                  {"role": "user", "content": "¿Cómo se dit fatigué?", "ask": True}]
+    corps = client.post("/conversation/review", json={"history": historique}).json()
+    # Le bloc, puis une demande par réplique de l'apprenant (pas la demande en français),
+    # chacune avec la réplique qui la précède.
+    assert len(faux.jugements) == 3
+    phrases = sorted(j[0][1]["content"] for j in faux.jugements if j[0] != faux.messages)
+    assert phrases == ["Partenaire : Hola, ¿qué has comido hoy?\nÉlève : Yo soy cansado",
+                       "Partenaire : ¿Por qué?\nÉlève : Trabajo mucho"]
+    # Les deux phrases rendent la même correction (le faux) : elle n'est montrée qu'une fois.
+    assert [c["said"] for c in corps["corrections"]] == ["Yo soy cansado"]
+
+
+def test_le_juge_donne_une_gravite():
+    schema = Corrections.model_json_schema()["$defs"]["Correction"]
+    assert schema["properties"]["severity"]["enum"] == ["comprehension", "objectif", "faute", "detail"]
+    assert "severity" in schema["required"]
+    assert '"severity"' in CONSIGNE_CORRECTION and '"comprehension"' in CONSIGNE_CORRECTION
+    # La gravité « objectif » vient du serveur, pas du juge.
+    assert '"objectif"' not in CONSIGNE_CORRECTION
 
 
 def test_la_consigne_previent_des_erreurs_de_transcription():

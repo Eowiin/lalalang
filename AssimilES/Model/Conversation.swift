@@ -76,6 +76,18 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
         case spelling = "orthographe"
     }
 
+    /// La gravité donnée au récapitulatif (chantier 1 de la revue du 2026-12-07) :
+    /// l'app montre les plus graves et replie le reste (`CorrectionPriority`).
+    enum Severity: String, Codable, Sendable, CaseIterable {
+        /// Un Espagnol comprendrait mal.
+        case comprehension
+        /// Une phrase ratée sur l'objectif du jour.
+        case objective = "objectif"
+        case fault = "faute"
+        /// Ce qu'un Espagnol remarquerait à peine.
+        case detail
+    }
+
     let said: String
     let corrected: String
     let explanation: String
@@ -84,15 +96,19 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
     var category: Category? = nil
     /// Le point précis (« ser/estar »), en texte libre pour l'instant.
     var tag: String? = nil
+    /// Absente des corrections d'avant, et d'un serveur qui ne la donne pas encore.
+    var severity: Severity? = nil
 
-    private enum CodingKeys: String, CodingKey { case said, corrected, explanation, category, tag }
+    private enum CodingKeys: String, CodingKey { case said, corrected, explanation, category, tag, severity }
 
-    init(said: String, corrected: String, explanation: String, category: Category? = nil, tag: String? = nil) {
+    init(said: String, corrected: String, explanation: String, category: Category? = nil, tag: String? = nil,
+         severity: Severity? = nil) {
         self.said = said
         self.corrected = corrected
         self.explanation = explanation
         self.category = category
         self.tag = tag
+        self.severity = severity
     }
 
     init(from decoder: any Decoder) throws {
@@ -103,6 +119,7 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
         // Une catégorie inconnue ne doit pas faire perdre la correction entière.
         category = try? values.decodeIfPresent(Category.self, forKey: .category)
         tag = try? values.decodeIfPresent(String.self, forKey: .tag)
+        severity = try? values.decodeIfPresent(Severity.self, forKey: .severity)
     }
 
     /// La phrase corrigée dit les mêmes mots que la phrase dite, une fois la casse,
