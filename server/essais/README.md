@@ -149,6 +149,21 @@ uv run python essais/gravite.py
 uv run python essais/gravite.py --une-fois
 ```
 
+## `phrase.py` : corriger phrase par phrase (2026-12-08)
+
+Charge l'IA seule. Les cas de `gravite.py`, jugés de trois façons, plusieurs fois : d'un
+bloc (le serveur d'avant), phrase par phrase avec l'objectif, et « hybride » (le serveur
+d'aujourd'hui : les phrases sans l'objectif, plus l'appel d'un bloc pour l'objectif, les
+corrections d'une même phrase fusionnées). Pour chaque façon : fautes plantées relevées
+et bien classées, corrections par cas, fausses corrections de phrases justes, doublons,
+temps. Relevé du 2026-12-08 : d'un bloc 56/72, phrase par phrase 70/72 (3 fausses
+corrections, 15 doublons), hybride 71/72 (aucune, aucun), 2,3 s en médiane.
+
+```bash
+uv run python essais/phrase.py
+uv run python essais/phrase.py --fois 1 --paralleles 4
+```
+
 ## `voix.py` : Voxtral, Pocket TTS et XTTS côte à côte (étape 5c)
 
 Les mêmes phrases dites par chaque voix : des mots seuls (Pocket est connu pour couper

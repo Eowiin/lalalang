@@ -15,7 +15,8 @@ from app.conversation import (CONSIGNE, OUVERTURE_ROLEPLAY, REECRITURES_AU_PLUS,
                               CorrectionsEcritObjectif, CorrectionsObjectif, Objectif, Profil,
                               UsageObjectif, connus_du_tour, consigne, messages_correction,
                               messages_ecrit, messages_ouverture,
-                              mesurer, note_du_tour, vraies_corrections)
+                              juger_par_phrase, mesurer, note_du_tour, phrases_d_un_ecrit,
+                              texte_corrige, une_par_phrase, vraies_corrections)
 from app.langue import Langue, Mot
 from app.llm import LLMIndisponible
 
@@ -357,6 +358,66 @@ def test_une_phrase_ratee_sur_l_objectif_est_une_faute_d_objectif():
     assert [(r.said, r.severity) for r in rangees] == [("Hoy soy muy contento, ¿y tú?", "objectif"),
                                                         ("Mi casa es grande y yo tengo frío", "faute"),
                                                         ("Gracias para todo", "faute")]
+
+
+def _corr(said, corrected, gravite="faute", explication="", tag="x"):
+    return Correction(said=said, corrected=corrected, explanation=explication,
+                      category="grammaire", tag=tag, severity=gravite)
+
+
+def test_une_correction_par_phrase():
+    fusion = une_par_phrase([
+        _corr("Hacia mucho calor y el agua estaba fria.", "Hacía mucho calor y el agua estaba fria.",
+              "detail", "Accent de hacía."),
+        _corr("Yo soy cansado", "Yo estoy cansado"),
+        _corr("hacia mucho calor y el agua estaba fria", "Hacia mucho calor y el agua estaba fría.",
+              "faute", "Accent de fría."),
+    ])
+    # Les deux corrections de la même phrase n'en font qu'une : tous les changements, la
+    # gravité la plus haute, les deux explications.
+    assert [(c.said, c.corrected, c.severity, c.explanation) for c in fusion] == [
+        ("Hacia mucho calor y el agua estaba fria.", "Hacía mucho calor y el agua estaba fria.",
+         "faute", "Accent de hacía. Accent de fría."),
+        ("Yo soy cansado", "Yo estoy cansado", "faute", "")]
+    # Recopiée à l'identique, la phrase reçoit les changements des deux.
+    memes = une_par_phrase([_corr("El agua fria y el dia", "El agua fría y el dia"),
+                            _corr("El agua fria y el dia", "El agua fria y el día")])
+    assert [c.corrected for c in memes] == ["El agua fría y el día"]
+    # Deux changements au même endroit : le premier gagne.
+    meme_mot = une_par_phrase([_corr("Yo soy cansado", "Yo estoy cansado"),
+                               _corr("Yo soy cansado", "Yo era cansado")])
+    assert [c.corrected for c in meme_mot] == ["Yo estoy cansado"]
+
+
+def test_juger_par_phrase_et_son_secours():
+    bloc = CorrectionsObjectif(corrections=[_corr("du bloc", "du bloc !")])
+
+    def structurer(messages, modele):
+        if messages == "bloc":
+            return bloc
+        if messages == "panne":
+            raise LLMIndisponible("Mistral répond 429.")
+        return Corrections(corrections=[_corr(messages, messages + " bis")])
+
+    recap, corrections = juger_par_phrase(structurer, ("bloc", CorrectionsObjectif),
+                                          [("a", Corrections), ("b", Corrections), ("a", Corrections)])
+    assert recap is bloc
+    assert [c.said for c in corrections] == ["a", "b"]
+    # Une phrase en panne : None, les corrections du bloc serviront.
+    recap, corrections = juger_par_phrase(structurer, ("bloc", CorrectionsObjectif),
+                                          [("a", Corrections), ("panne", Corrections)])
+    assert recap is bloc and corrections is None
+    # Le bloc en panne : tout échoue.
+    with pytest.raises(LLMIndisponible):
+        juger_par_phrase(structurer, ("panne", CorrectionsObjectif), [("a", Corrections)])
+
+
+def test_phrases_et_texte_corrige():
+    assert phrases_d_un_ecrit(" Hola. ¿Qué tal?  Bien… Y tú! ") == ["Hola.", "¿Qué tal?", "Bien…", "Y tú!"]
+    texte = "El tenia frio. Ayer fui a casa."
+    assert texte_corrige(texte, [_corr("El tenia frio.", "Él tenía frío.")]) == "Él tenía frío. Ayer fui a casa."
+    # Une phrase recopiée autrement : pas de texte reconstruit.
+    assert texte_corrige(texte, [_corr("el tenia frio", "Él tenía frío.")]) is None
 
 
 def test_correction_vide_ecartee():

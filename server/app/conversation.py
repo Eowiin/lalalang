@@ -7,8 +7,11 @@ passe par une `Langue` (spaCy), que les tests remplacent aussi.
 
 from __future__ import annotations
 
+import difflib
+import re
 import unicodedata
 from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, Protocol, TypeVar
 
 from pydantic import BaseModel, Field
@@ -793,3 +796,98 @@ def vraies_corrections(corrections: list[C], ecrit: bool = False,
     gardees = [c.model_copy(update={"severity": gravite(c)}) for c in corrections
                if c.corrected.strip() and not meme(c.said, c.corrected)]
     return sorted(gardees, key=lambda c: GRAVITES.index(c.severity))
+
+
+def _fusionner_corrige(said: str, corriges: list[str]) -> str:
+    """Les changements de plusieurs corrections d'une même phrase, appliqués ensemble
+    quand ils ne se chevauchent pas ; en cas de chevauchement, le premier venu gagne."""
+    mots = said.split()
+    changements = []
+    for corrige in corriges:
+        autres = corrige.split()
+        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, mots, autres, autojunk=False).get_opcodes():
+            if op != "equal":
+                changements.append((i1, i2, autres[j1:j2]))
+    gardes: list[tuple[int, int, list[str]]] = []
+    for i1, i2, remplace in changements:
+        # Deux changements au même endroit, ou qui se recouvrent : le premier gagne.
+        if any((i1 < g2 and g1 < i2) or i1 == g1 for g1, g2, _ in gardes):
+            continue
+        gardes.append((i1, i2, remplace))
+    for i1, i2, remplace in sorted(gardes, reverse=True):
+        mots[i1:i2] = remplace
+    return " ".join(mots)
+
+
+def une_par_phrase(corrections: list[C]) -> list[C]:
+    """Une correction par phrase. Jugée seule, une phrase revient parfois en deux
+    corrections, une par faute (« Hacia… fria » : l'accent de « hacía », puis celui de
+    « fría ») : elles n'en font plus qu'une, avec tous les changements, la gravité la
+    plus haute et les explications à la suite (essai du 2026-12-08)."""
+    groupes: dict[str, list[C]] = {}
+    for c in corrections:
+        groupes.setdefault(_a_l_oral(c.said) or c.said, []).append(c)
+    uniques = []
+    for groupe in groupes.values():
+        premiere = groupe[0]
+        if len(groupe) == 1:
+            uniques.append(premiere)
+            continue
+        memes = [c for c in groupe if c.said.split() == premiere.said.split()]
+        explications = list(dict.fromkeys(c.explanation.strip() for c in groupe if c.explanation.strip()))
+        plus_grave = min(groupe, key=lambda c: GRAVITES.index(c.severity))
+        uniques.append(plus_grave.model_copy(update={
+            "said": premiere.said,
+            "corrected": _fusionner_corrige(premiere.said, [c.corrected for c in memes]),
+            "explanation": " ".join(explications)}))
+    return uniques
+
+
+# --- La correction phrase par phrase (essai du 2026-12-08) ---------------------------------
+#
+# D'un seul bloc, Mistral manquait des fautes (« se paraba », « carpeta » : 56 relevées sur
+# 72) ; jugée seule, chaque phrase les montre (71 sur 72), et plus vite, les appels partant
+# en même temps. L'objectif reste jugé d'un bloc : donné à une phrase isolée, il poussait
+# le juge à « corriger » des temps justes. L'appel d'un bloc part toujours, en même temps :
+# il juge l'objectif, relève les mots cherchés, et ses corrections servent si un appel
+# phrase par phrase échoue. Essai : `essais/phrase.py`.
+
+# Les appels qui partent en même temps : au-delà, ils attendent leur tour.
+PHRASES_EN_MEME_TEMPS = 8
+
+
+def morceaux_conversation(historique: list[Message]) -> list[list[Message]]:
+    """Chaque réplique de l'apprenant, avec celle du partenaire qui la précède, qui dit de
+    quoi on parle. Une demande « Je ne sais pas le dire » n'est pas une production."""
+    return [historique[max(0, i - 1):i + 1] for i, m in enumerate(historique)
+            if m.role == "user" and not m.ask]
+
+
+def phrases_d_un_ecrit(texte: str) -> list[str]:
+    return [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte.strip()) if p.strip()]
+
+
+def juger_par_phrase(structurer: Callable[[list[dict], type[M]], M], bloc: tuple[list[dict], type[M]],
+                     phrases: list[tuple[list[dict], type[Corrections]]]) -> tuple[M, list[Correction] | None]:
+    """L'appel d'un bloc et ceux des phrases, en même temps. Rend le jugement d'un bloc
+    (son échec fait échouer le tout) et les corrections des phrases, une par phrase ;
+    None si un appel de phrase a échoué : celles du bloc servent alors."""
+    with ThreadPoolExecutor(PHRASES_EN_MEME_TEMPS) as pool:
+        envoi = pool.submit(structurer, *bloc)
+        envois = [pool.submit(structurer, *phrase) for phrase in phrases]
+        recap = envoi.result()
+        try:
+            corrections = [c for e in envois for c in e.result().corrections]
+        except LLMIndisponible:
+            return recap, None
+    return recap, une_par_phrase(corrections)
+
+
+def texte_corrige(texte: str, corrections: list[Correction]) -> str | None:
+    """Le texte avec chaque phrase remplacée par sa correction ; None si une phrase
+    corrigée n'est pas dans le texte telle quelle (le juge l'a recopiée autrement)."""
+    for c in corrections:
+        if c.said not in texte:
+            return None
+        texte = texte.replace(c.said, c.corrected, 1)
+    return texte

@@ -390,8 +390,23 @@ verdict.
 ## La correction prioritisée (chantier 1 de la revue du 2026-12-07)
 
 Un apprenant qui reçoit dix corrections, dont huit détails, ne retient pas les deux qui
-comptent. Le juge donne une gravité à chaque correction, dans le même appel (champ
-`severity`), et l'app n'en montre que trois. Essai : `server/essais/gravite.py`.
+comptent. Le juge donne une gravité à chaque correction (champ `severity`), et l'app n'en
+montre que trois. Essais : `server/essais/gravite.py`, `server/essais/phrase.py`.
+
+- **Phrase par phrase** (2026-12-08). D'un seul bloc, Mistral manquait des fautes
+  (« se paraba », « carpeta » : 56 fautes plantées relevées sur 72). Chaque réplique de
+  l'apprenant (avec celle du partenaire qui la précède) ou chaque phrase de l'écrit est
+  maintenant jugée seule, sans l'objectif, et tous les appels partent en même temps
+  (`juger_par_phrase`, 8 à la fois) : 71 relevées sur 72, aucune fausse correction,
+  2 à 5 s. En même temps part l'appel d'un bloc d'avant : il juge l'objectif
+  (`objective_uses`), relève les mots cherchés, et ses corrections servent si un appel de
+  phrase échoue. L'objectif n'est pas donné aux phrases : isolée, « Mientras esperaba,
+  leí un libro… », juste, était « corrigée » à l'imparfait 3 fois sur 3. Donner toute la
+  conversation en contexte, la phrase à corriger marquée, était pire : le juge corrigeait
+  tout à chaque appel. Une phrase jugée seule revient parfois en deux corrections, une
+  par faute : elles sont fusionnées (`une_par_phrase`). Le texte corrigé de l'écrit est
+  le texte, chaque phrase remplacée par sa correction (celui du bloc si une phrase a été
+  recopiée autrement, ou si les phrases sont tombées en panne).
 
 - **Les gravités**, de la plus grave à la moins grave : `comprehension` (un Espagnol
   comprendrait mal : un faux ami, un verbe méconnaissable), `objectif` (une phrase ratée
