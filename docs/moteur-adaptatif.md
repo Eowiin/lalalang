@@ -434,3 +434,44 @@ montre que trois. Essais : `server/essais/gravite.py`, `server/essais/phrase.py`
   par cas en moyenne. Le relevé lui-même (combien de fautes Mistral voit) ne change pas au-delà
   du bruit : 22 contre 23 sur 32 sur les deux cas les plus sensibles. Mistral manque
   quelques fautes dans tous les cas (« carpeta », « fue un dia »), avec ou sans gravité.
+
+## « Le dire en français » (chantier 2 de la revue du 2026-12-07)
+
+En A0-A1, au jeu de rôle et à la rafale, l'apprenant peut dire en français un mot qui manque
+ou toute une réplique. Il reçoit la phrase espagnole (le recast), la répète, et la scène
+reprend. Le bouton de 6c-1 s'appelle désormais « Le dire en français ». L'écoute bilingue
+automatique reste écartée (retirée le 2026-12-03).
+
+- **L'essai** (`server/essais/recast.py`, 2026-12-08, 15 prises dans 4 scènes, deux
+  passages) : la phrase espagnole est juste et fidèle au sens sur les 30 prises, en 0,7 s
+  en médiane. Mais la réplique dans le rôle qui devait la donner l'oubliait dans 12 cas sur 30,
+  ou répondait à la place de traduire. Elle posait une question en trop dans 15 cas sur 30.
+  Le récapitulatif « corrigeait » les prises françaises et ne relevait aucun mot cherché.
+- **Le tour** (`/conversation/turn`, `ask=true`) : le serveur ne demande que la phrase
+  espagnole (`Recast`, `structurer`, avec la scène pour qu'elle y colle), sans guillemets
+  ni astérisques (`recast_propre`), et la dit. `Turn.recast` la porte, `reply` la reprend
+  et `audio` est sa voix : l'IA ne répond pas à ce tour. Pas de mesure (abaisser la phrase
+  trahirait le sens), pas d'amorces (elle est l'aide).
+- **L'historique** : la prise garde `ask` et `recast` (`Message`, `ConversationMessage`).
+  L'IA la lit « en francés… / en español se dice… ». Comme elle n'a pas répondu, la prise
+  et la suivante se suivent : elles n'en font qu'une pour l'IA (`_alterner`).
+- **L'app** : sous la prise française (« En français »), un encart « En espagnol » avec
+  la phrase, lue à voix haute et réécoutable, montré même quand le texte des répliques
+  est masqué. En bas : « Répète la phrase, ou réponds autrement ». La prise française ne
+  compte pas dans les 6 réponses. La suivante y compte, mais pas dans le réflexe :
+  répéter va plus vite que chercher.
+- **Le récapitulatif** :
+  - Le juge ne voit pas la prise rendue en espagnol. Une correction qui porte sur une
+    prise française est écartée (`sans_demandes`). La répétition est jugée avec la
+    dernière réplique du partenaire (`morceaux_conversation`).
+  - Les mots cherchés viennent du recast, sans l'IA (`mots_du_recast`) : chaque mot
+    plein (nom, verbe, adjectif, adverbe sauf les plus courants, `Mot.plein`). La carte
+    a la phrase espagnole au recto et la prise française au verso, qui en est la
+    traduction. Ceux que l'IA relève encore (le français glissé dans une phrase) suivent,
+    sans doublon de lemme.
+  - Dans la phrase qui suit un recast, les lemmes du recast ne comptent pas comme
+    produits (`phrases_produites`). Il n'y a pas de seuil de ressemblance : mesuré sans
+    l'IA, une répétition écorchée et une autre réponse qui reprend le mot obtiennent la
+    même note (0,50).
+  - L'app montre chaque phrase une fois, avec son français (« Ce que tu as dit en
+    français », `SearchedWord.shown`), quel que soit le nombre de cartes qu'on en tire.

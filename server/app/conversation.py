@@ -217,11 +217,14 @@ def note_du_tour(profil: Profil | None, rang: int, ouverture: bool = False) -> s
 
 
 class Message(BaseModel):
-    """Une réplique de la conversation, telle que l'app la garde. `ask` : une demande
-    « Je ne sais pas le dire », dite en français (étape 6b) ; ce n'est pas une réponse."""
+    """Une réplique de la conversation, telle que l'app la garde. `ask` : une prise « Le
+    dire en français » (étape 6b, chantier 2) ; ce n'est pas une réponse. `recast` : sur
+    cette prise, la phrase espagnole que le serveur en a rendue ; absent d'une demande
+    faite avant le chantier 2, quand l'IA donnait le mot dans sa réplique."""
     role: Literal["user", "assistant"]
     content: str
     ask: bool = False
+    recast: str | None = None
 
 
 # Les niveaux où l'on cherche ses mots : le récapitulatif relève les mots cherchés.
@@ -236,9 +239,27 @@ def langue_d_ecoute(demande: bool = False) -> str:
 
 def _pour_l_ia(message: Message) -> dict:
     """Une réplique de l'historique telle que l'IA la lit : une demande y est dite
-    comme telle, et le marqueur `ask` reste chez nous (l'API n'en veut pas)."""
-    contenu = DEMANDE_PASSEE.format(texte=message.content) if message.ask else message.content
+    comme telle, avec la phrase espagnole rendue, et les marqueurs `ask` et `recast`
+    restent chez nous (l'API n'en veut pas)."""
+    contenu = message.content
+    if message.ask:
+        contenu = DEMANDE_PASSEE.format(texte=message.content)
+        if message.recast:
+            contenu += " " + RECAST_PASSE.format(es=message.recast)
     return {"role": message.role, "content": contenu}
+
+
+def _alterner(messages: list[dict]) -> list[dict]:
+    """Deux répliques de suite du même côté n'en font qu'une. Après « Le dire en
+    français », l'IA ne répond pas : la prise française et la suivante se suivent, et
+    l'IA les lit comme une seule réplique de l'apprenant."""
+    alternes: list[dict] = []
+    for message in messages:
+        if alternes and alternes[-1]["role"] == message["role"] != "system":
+            alternes[-1] = {**alternes[-1], "content": alternes[-1]["content"] + "\n" + message["content"]}
+        else:
+            alternes.append(message)
+    return alternes
 
 
 class Moteurs(Protocol):
@@ -291,24 +312,89 @@ FIN_DE_SCENE = ("(Nota para ti, no la menciones: es tu última réplica. Respond
                 "No hagas ninguna pregunta.)")
 
 
-# Une demande « Je ne sais pas le dire » (étape 6b) : l'apprenant dit en français ce
-# qu'il cherche. Elle remplace la note du tour : rien d'autre à amener.
+# Une demande « Le dire en français » (étape 6b), telle que l'IA la lit ensuite.
 DEMANDE_PASSEE = "(En francés, porque no sabe decirlo en español: «{texte}»)"
-DEMANDE = ("(Nota para ti, no la menciones: el estudiante no sabe decir esto en español y te "
-           "lo pregunta en francés. Dale la palabra o la expresión en español, en una frase "
-           "corta y dentro de tu papel, y anímale a decir su frase. No hagas otra pregunta.)")
+# Chantier 2 : l'app lui a montré la phrase espagnole, qu'il va répéter.
+RECAST_PASSE = "(En español se dice: «{es}»)"
 
 
 def messages_tour(historique: list[Message], phrase: str, profil: Profil | None = None,
-                  fin: bool = False, demande: bool = False) -> list[dict]:
+                  fin: bool = False) -> list[dict]:
     rang = sum(m.role == "assistant" for m in historique)
-    if demande:
-        phrase, note = DEMANDE_PASSEE.format(texte=phrase), DEMANDE
-    else:
-        note = FIN_DE_SCENE if fin else note_du_tour(profil, rang)
-    return ([{"role": "system", "content": consigne(profil)}]
-            + [_pour_l_ia(m) for m in historique]
-            + [{"role": "user", "content": phrase + ("\n\n" + note if note else "")}])
+    note = FIN_DE_SCENE if fin else note_du_tour(profil, rang)
+    return _alterner([{"role": "system", "content": consigne(profil)}]
+                     + [_pour_l_ia(m) for m in historique]
+                     + [{"role": "user", "content": phrase + ("\n\n" + note if note else "")}])
+
+
+# --- « Le dire en français » (chantier 2, 2026-12-12) ---------------------------------
+#
+# L'apprenant dit en français un mot qui manque ou toute une réplique. Le serveur n'en
+# demande que la phrase espagnole (le recast) : l'app la montre et la fait entendre,
+# l'apprenant la répète, la scène reprend. Pas de réplique de l'IA à ce tour : dans
+# l'essai du 2026-12-08 (`essais/recast.py`), la phrase espagnole était juste sur les 30
+# prises, mais la réplique qui devait la donner l'oubliait 12 fois sur 30 et posait une
+# question en trop 15 fois sur 30.
+
+NOTE_RECAST = (
+    "(Nota para ti: el estudiante no sabe decir esto en español y lo ha dicho en francés. En "
+    "\"es\", escribe lo que él quería decir, en español de España, tal como lo diría él (en "
+    "primera persona si habla de sí mismo): una traducción fiel, sencilla y natural para el "
+    "nivel {niveau}, nunca una respuesta. Si solo pregunta cómo se dice una palabra o una "
+    "expresión, \"es\" es solo esa palabra o expresión, con su artículo si es un nombre. Sin "
+    "comillas ni asteriscos.)")
+
+
+class Recast(BaseModel):
+    """Ce que l'apprenant voulait dire, en espagnol."""
+    es: str
+
+
+def messages_recast(historique: list[Message], francais: str, profil: Profil | None) -> list[dict]:
+    """La scène, pour que la phrase y colle (« ¿Tienen…? » au restaurant), puis la prise
+    française et la demande de traduction."""
+    note = NOTE_RECAST.format(niveau=(profil.level if profil else None) or NIVEAU_PAR_DEFAUT)
+    return _alterner([{"role": "system", "content": consigne(profil)}]
+                     + [_pour_l_ia(m) for m in historique]
+                     + [{"role": "user", "content": DEMANDE_PASSEE.format(texte=francais) + "\n\n" + note}])
+
+
+def recast_propre(recast: Recast) -> str:
+    """Sans les guillemets ni les astérisques que l'IA met parfois : la voix les lirait."""
+    return " ".join(recast.es.replace("*", "").split()).strip("«»\"“”'").strip()
+
+
+def mots_du_recast(historique: list[Message], langue: Langue) -> list[MotTrouve]:
+    """Les mots cherchés des prises « Le dire en français », sans l'IA : chaque mot plein
+    de la phrase espagnole rendue. Sa carte : la phrase espagnole au recto, la prise
+    française au verso, qui en est la traduction. Une fois chacun (par lemme)."""
+    vus, mots = set(), []
+    for message in historique:
+        if not (message.ask and message.recast):
+            continue
+        for mot in langue.pleins(message.recast):
+            if mot.lemme in vus:
+                continue
+            vus.add(mot.lemme)
+            mots.append(MotTrouve(fr=message.content, es=mot.forme, lemma=mot.lemme,
+                                  sentence=message.recast, sentence_fr=message.content))
+    return mots
+
+
+def phrases_produites(historique: list[Message]) -> list[tuple[str, str | None]]:
+    """Les phrases de l'apprenant, chacune avec le recast qui la précède (None sinon) :
+    les mots qu'il vient de lire et d'entendre ne sont pas des mots qu'il a trouvés
+    seul. Ni les demandes, ni leurs phrases rendues, n'en sont."""
+    phrases, recast = [], None
+    for message in historique:
+        if message.role != "user":
+            recast = None
+        elif message.ask:
+            recast = message.recast
+        else:
+            phrases.append((message.content, recast))
+            recast = None
+    return phrases
 
 
 # --- Les amorces (étape 5b) ------------------------------------------------------------
@@ -473,13 +559,17 @@ def mesurer(premiere: str, repondre: Callable[[list[dict]], str], langue: Langue
     return Mesure(texte=texte, couverture=round(couverture.taux, 3), essais=essais)
 
 
-def lemmes_produits(phrases: Iterable[str], langue: Langue) -> list[str]:
+def lemmes_produits(phrases: Iterable[str | tuple[str, str | None]], langue: Langue) -> list[str]:
     """Les lemmes des phrases de l'apprenant, une fois chacun, dans l'ordre. Chaque
-    phrase est analysée en entier : le contexte décide du lemme."""
+    phrase est analysée en entier : le contexte décide du lemme. Une phrase peut venir
+    avec le recast qui la précède (`phrases_produites`) : ses lemmes n'en sont pas."""
     vus: dict[str, None] = {}
     for phrase in phrases:
+        phrase, recast = phrase if isinstance(phrase, tuple) else (phrase, None)
+        repris = set(langue.lemmatiser(recast)) if recast else set()
         for lemme in langue.lemmatiser(phrase):
-            vus.setdefault(lemme)
+            if lemme not in repris:
+                vus.setdefault(lemme)
     return list(vus)
 
 
@@ -741,8 +831,10 @@ def _qui(message: Message) -> str:
 def messages_correction(historique: list[Message], objectif: Objectif | None = None,
                         niveau: str | None = None) -> list[dict]:
     """La conversation en un seul texte : l'IA corrige un document, elle ne
-    continue pas le dialogue."""
-    lignes = [f"{_qui(m)} : {m.content}" for m in historique]
+    continue pas le dialogue. Une prise « Le dire en français » rendue en espagnol n'y
+    est pas : le juge la « corrigeait » en la traduisant (essai du 2026-12-08), et ses
+    mots cherchés viennent du recast (`mots_du_recast`)."""
+    lignes = [f"{_qui(m)} : {m.content}" for m in historique if not (m.ask and m.recast)]
     systeme = (CONSIGNE_CORRECTION_MODELE.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
                                                  gravite=_gravite(False))
                + (CONSIGNE_CHERCHES if avec_cherches(historique, niveau) else "")
@@ -857,10 +949,28 @@ PHRASES_EN_MEME_TEMPS = 8
 
 
 def morceaux_conversation(historique: list[Message]) -> list[list[Message]]:
-    """Chaque réplique de l'apprenant, avec celle du partenaire qui la précède, qui dit de
-    quoi on parle. Une demande « Je ne sais pas le dire » n'est pas une production."""
-    return [historique[max(0, i - 1):i + 1] for i, m in enumerate(historique)
-            if m.role == "user" and not m.ask]
+    """Chaque réplique de l'apprenant, avec la dernière du partenaire avant elle, qui dit
+    de quoi on parle (une prise en français peut s'intercaler). Une demande n'est pas une
+    production."""
+    morceaux = []
+    for i, m in enumerate(historique):
+        if m.role != "user" or m.ask:
+            continue
+        avant = next((h for h in reversed(historique[:i]) if h.role == "assistant"), None)
+        morceaux.append(([avant] if avant else []) + [m])
+    return morceaux
+
+
+def sans_demandes(corrections: list[C], historique: list[Message]) -> list[C]:
+    """Écarte toute correction qui porte sur une prise en français : ce n'est pas une
+    faute, et le juge en « corrigeait » en les traduisant (essai du 2026-12-08)."""
+    demandes = [_a_l_oral(m.content) for m in historique if m.ask and _a_l_oral(m.content)]
+    if not demandes:
+        return corrections
+    def touche(dite: str) -> bool:
+        return bool(dite) and any(f" {d} " in f" {dite} " or f" {dite} " in f" {d} " for d in demandes)
+
+    return [c for c in corrections if not touche(_a_l_oral(c.said))]
 
 
 def phrases_d_un_ecrit(texte: str) -> list[str]:
