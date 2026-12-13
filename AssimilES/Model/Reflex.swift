@@ -92,3 +92,46 @@ struct ReflexMeter: Equatable {
         }
     }
 }
+
+/// Le réflexe d'un jour à l'autre, pour l'onglet Progrès : les temps des rafales gardés
+/// dans `ConversationRecord.reactionTimes`, sur les 14 derniers jours, comparés aux 14
+/// d'avant.
+struct ReflexHistory: Equatable {
+    static let windowDays = 14
+
+    /// Les temps des 14 derniers jours.
+    let recent: [Double]
+    /// Ceux des 14 jours d'avant.
+    let earlier: [Double]
+
+    init(records: [(date: Date, latencies: [Double])], today: Date, calendar: Calendar = .current) {
+        let start = calendar.startOfDay(for: today)
+        let recentStart = calendar.date(byAdding: .day, value: -(Self.windowDays - 1), to: start) ?? start
+        let earlierStart = calendar.date(byAdding: .day, value: -Self.windowDays, to: recentStart) ?? recentStart
+        recent = records.filter { $0.date >= recentStart }.flatMap(\.latencies)
+        earlier = records.filter { $0.date >= earlierStart && $0.date < recentStart }.flatMap(\.latencies)
+    }
+
+    @MainActor
+    init(records: [ConversationRecord], today: Date, calendar: Calendar = .current) {
+        self.init(records: records.compactMap { record in record.latencies.map { (record.startedAt, $0) } },
+                  today: today, calendar: calendar)
+    }
+
+    /// La part des réponses commencées sous le seuil du réflexe, nil sans mesure.
+    var reflexShare: Double? {
+        recent.isEmpty ? nil : Double(recent.filter { $0 < ReflexMeter.threshold }.count) / Double(recent.count)
+    }
+
+    static func average(_ values: [Double]) -> Double? {
+        values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
+    }
+
+    /// « Prise de parole en 2,9 s en moyenne · 3,4 s les 14 jours d'avant ».
+    var detail: String? {
+        guard let now = Self.average(recent) else { return nil }
+        var text = "Prise de parole en \(ReflexMeter.seconds(now)) en moyenne"
+        if let before = Self.average(earlier) { text += " · \(ReflexMeter.seconds(before)) les \(Self.windowDays) jours d'avant" }
+        return text
+    }
+}

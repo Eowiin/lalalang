@@ -14,6 +14,7 @@ struct ProgressTabView: View {
     @Query private var lexemes: [LexemeState]
     @Query private var objectives: [ObjectiveProgress]
     @Query private var pronunciations: [PronunciationRecord]
+    @Query private var conversations: [ConversationRecord]
     @Query(sort: \PlacementResult.takenAt, order: .reverse) private var placements: [PlacementResult]
     @State private var selectedDay: Date?
 
@@ -58,13 +59,14 @@ struct ProgressTabView: View {
     private var metrics: some View {
         let streak = Streak.current(validatedOn: validatedDates, today: clock.today)
         let seconds = events.reduce(0) { $0 + $1.seconds }
-        let active = lexemes.filter { $0.status == LexemeState.Status.active }.count
+        // La maîtrise : les mots produits, pas seulement rappelés en révision.
+        let produced = lexemes.filter { $0.status == LexemeState.Status.produced }.count
         return VStack(spacing: 0) {
             Hairline()
             HStack(alignment: .top, spacing: 8) {
                 metric("\(streak) j", "Série")
                 metric(Self.duration(seconds), "Temps total")
-                metric(active.formatted(), "Mots actifs")
+                metric(produced.formatted(), "Mots produits")
             }
             .padding(.vertical, 20)
             Hairline()
@@ -170,8 +172,11 @@ struct ProgressTabView: View {
             let frontier = LexicalFrontier.measure(
                 pack: pack, known: KnownVocabulary.lemmas(pack: pack, estimate: placement.lexiconEstimate,
                                                           states: lexemes))
+            let recalled = lexemes.filter { $0.language == pack.language && $0.recalledAt != nil }.count
+            let produced = lexemes.filter { $0.language == pack.language && $0.status == LexemeState.Status.produced }.count
             items.append(Pillar(label: "Vocabulaire", value: Double(frontier.known) / Double(max(1, frontier.size)),
-                                detail: frontier.coverageLabel ?? frontier.wordsLabel))
+                                detail: (frontier.coverageLabel ?? frontier.wordsLabel)
+                                    + " · dont \(recalled) rappelé\(recalled > 1 ? "s" : ""), \(produced) produit\(produced > 1 ? "s" : "")"))
         }
         // Grammaire : les objectifs acquis du niveau en cours.
         if let level = ObjectiveLevels.current(objectives: objectives) {
@@ -188,6 +193,11 @@ struct ProgressTabView: View {
             let faults = judged.reduce(0) { $0 + $1.faults }
             items.append(Pillar(label: "Prononciation", value: 1 - Double(faults) / Double(expected),
                                 detail: "θ, jota, r et v justes au premier essai, sur 30 jours"))
+        }
+        // Réflexe : la part des réponses de rafale lancées sous 4,5 s, sur 14 jours.
+        let reflex = ReflexHistory(records: conversations, today: clock.today)
+        if let share = reflex.reflexShare, let detail = reflex.detail {
+            items.append(Pillar(label: "Réflexe", value: share, detail: detail))
         }
         // Régularité : les jours d'étude sur les 14 derniers.
         let calendar = Calendar.current

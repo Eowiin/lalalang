@@ -62,7 +62,7 @@ l'accueil à côté, tant que la nouvelle n'a pas fait ses preuves.
 |---|---|
 | `ObjectiveProgress` | Un objectif : `locked`, `active`, `acquired`, `to_reinject` ; réussites spontanées. Acquis à 3 ; déblocage souple après 2 jours actif |
 | `ObjectiveEvidence` | Journal jamais modifié : une production jugée (conversation, écrit, placement) |
-| `LexemeState` | Un lemme : `seen`, `recognized`, `active`. Le statut ne fait que monter |
+| `LexemeState` | Un lemme : `seen`, `recognized`, `recalled`, `produced` ; `recalledAt` et `producedAt` à part. Le statut ne fait que monter |
 | `PlacementResult` | Un passage du placement : vocabulaire estimé, niveau, objectif de départ, détail en JSON ; `completedAt` nil tant qu'il n'est pas validé (on reprend où on s'était arrêté) |
 | `StudySession` | Un cycle de la séance (plusieurs par jour depuis l'étape 5a, `cycle`) : objectif, thème, avancement des 4 blocs, texte du bloc 2 gardé |
 | `WritingRecord` | Un écrit du bloc 4 et sa correction |
@@ -72,8 +72,9 @@ restent dans `Card`. La sauvegarde copie le fichier SQLite : elle emporte ces ta
 d'office.
 
 Un mot devient **reconnu** quand sa carte `recognize` est connue (ou que le placement
-l'a dit) ; **actif** quand sa carte `recall` est connue, ou qu'il a été produit en
-conversation ou à l'écrit deux jours différents.
+l'a dit) ; **rappelé** quand sa carte à trou (`recall` du lexique) est connue ;
+**produit** quand il a été dit ou écrit en conversation ou à l'écrit deux jours
+différents. Seul le produit compte pour la maîtrise (voir le chantier 3 plus bas).
 
 ## Les contrats du serveur (API 2)
 
@@ -130,7 +131,7 @@ verdict.
      5 réponses, l'IA au niveau des défis, avec l'objectif de départ et les lemmes connus
      (frontière + mots reconnus, `KnownVocabulary`). Sur 3 phrases au moins, plus de la
      moitié corrigées propose un cran plus bas ; Ethan tranche. Les lemmes produits
-     comptent tout de suite (reconnus, actifs au deuxième jour de production) ; l'objectif
+     comptent tout de suite (reconnus, produits au deuxième jour de production) ; l'objectif
      jugé est gardé dans le passage, sans preuve (une seule tentative ne dit rien).
      Passable, et sautée sans le module conversation.
    - **3d, les sons** (`SoundCheck`, `placement_sounds.json`) : 6 phrases lues à froid,
@@ -170,7 +171,7 @@ verdict.
      `recognize` du paquet `lexique-es`, dans la même file que les révisions (avant les
      nouvelles d'Assimil, sous le même plafond de 20) : recto la phrase, le mot en gras ;
      verso la traduction de la phrase. Une carte connue fait monter son mot
-     (`recognize` : reconnu ; `recall` : actif), pour Assimil comme pour le lexique.
+     (`recognize` : reconnu ; `recall` : rappelé ; depuis le chantier 3, seulement les cartes du lexique).
    - **4d, Conversation** (`SessionConversation`, `ConversationBlockContent`,
      `ConversationSetup`) : le jeu de rôle de l'objectif (`mode = roleplay`), au niveau de
      l'objectif, sans faute à surveiller. `allowed_lemmas` : les lemmes connus, plus les
@@ -283,7 +284,7 @@ verdict.
      - **5c-2, la frontière lexicale** (`LexicalFrontier`) : sur l'accueil, sous la
        séance adaptative, une fois le placement validé, « 1 240 mots sur 5 000 », une
        barre, et « Environ 84 % de l'espagnol courant ». Les mots connus sont ceux de
-       `KnownVocabulary` (la frontière du placement, plus les mots reconnus ou actifs),
+       `KnownVocabulary` (la frontière du placement, plus les mots reconnus, rappelés ou produits),
        limités au lexique. La couverture est la somme de leurs occurrences dans les
        sous-titres (`count`), rapportée à tous les mots du corpus (`total_count` de
        `lexicon.json`, 413 millions : les 50 000 formes de FrequencyWords, noms propres
@@ -302,7 +303,7 @@ verdict.
        repérée ne compte ni pour ni contre. Le récapitulatif dit la moyenne (« tu prends
        la parole en 3,2 s ») et la meilleure série. Les temps sont gardés dans le
        `ConversationRecord` de la rafale (`reactionTimes`), pour suivre le réflexe d'un
-       jour à l'autre ; rien ne les affiche encore.
+       jour à l'autre : le pilier « Réflexe » de l'onglet Progrès (chantier 3).
 6. **Le crosstalk** (2026-11-25) : répondre en français en A0-A1 sans que la prise
    soit jugée comme de l'espagnol.
    - **6a, l'essai** (`essais/crosstalk.py`, 20 prises d'Ethan : 6 en espagnol, 3 en
@@ -475,3 +476,30 @@ automatique reste écartée (retirée le 2026-12-03).
     même note (0,50).
   - L'app montre chaque phrase une fois, avec son français (« Ce que tu as dit en
     français », `SearchedWord.shown`), quel que soit le nombre de cartes qu'on en tire.
+
+## Rappelé et produit (chantier 3 de la revue du 2026-12-07)
+
+L'ancien statut « actif » confondait deux choses : retrouver un mot quand la révision le
+demande, et l'employer de soi-même. Seul le second dit qu'on le possède.
+
+- **Les statuts** : `seen` < `recognized` < `recalled` < `produced`. Le statut dit le plus
+  haut atteint et ne descend jamais ; `recalledAt` et `producedAt` sont notés chacun pour
+  lui. Un mot produit dont la carte à trou devient connue ensuite reste produit, avec
+  `recalledAt` en plus (`recordRecall`).
+- **Rappelé** : la carte à trou du lexique (`recall`, paquet `lexique-es`) est connue.
+  Elle vient une fois la carte `recognize` connue, si la forme du mot se retrouve dans sa
+  phrase (`LexiconWords.Word.cloze`) : au recto la traduction et la phrase, le mot
+  remplacé par un blanc ; au verso la phrase entière, le mot en gras, et sa voix (au
+  recto, elle donnerait le mot). Les cartes d'Assimil ne font plus monter le lexique.
+- **Produit** : dit ou écrit deux jours différents (conversation, rafale, écrit,
+  calibrage du placement), comme l'ancien « actif » par la production.
+- **La migration** (`LexemeStatusMigration`, une fois) : un ancien « actif » produit deux
+  jours devient produit, les autres deviennent rappelés ; la date reprise est `activeAt`,
+  qui n'est plus écrit. La date du deuxième jour de production n'avait pas été gardée :
+  pour un mot à la fois rappelé et produit, `producedAt` est approximative.
+- **L'onglet Progrès** : « Mots produits » remplace « Mots actifs » ; le pilier
+  Vocabulaire dit « dont N rappelés, M produits ». `KnownVocabulary` (ce que mesure le
+  serveur) ne change pas : tout mot au-delà de `seen`.
+- **Le réflexe** (`ReflexHistory`) : un pilier « Réflexe », montré dès qu'une rafale a été
+  mesurée sur les 14 derniers jours. La barre est la part des réponses lancées sous 4,5 s ;
+  le détail dit la moyenne, comparée à celle des 14 jours d'avant.

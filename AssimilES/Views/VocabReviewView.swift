@@ -106,21 +106,42 @@ struct VocabReviewView: View {
 
     /// Un mot du texte du bloc 2 : sa phrase au recto, le mot en gras ; au verso, la
     /// traduction de la phrase et le mot sous sa forme de dictionnaire.
+    /// Une carte du lexique. `recognize` : la phrase espagnole au recto, sa traduction au
+    /// verso. `recall`, la carte à trou : la traduction et la phrase au mot masqué ; le
+    /// verso rend la phrase entière, et sa voix (au recto, elle donnerait le mot).
     private func lexiconCard(_ entry: VocabSession.Entry, word: LexiconWords.Word) -> some View {
-        VStack(spacing: 0) {
+        let recall = entry.angle == Card.Angle.recall
+        let forms = [word.form ?? word.lemma]
+        return VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 22) {
-                    Text("Que veut dire… ?")
+                    Text(recall ? "Quel mot manque ?" : "Que veut dire… ?")
                         .font(.sans(.subheadline))
                         .foregroundStyle(.secondary)
                         .padding(.top, 28)
-                    Text(AbsorptionBlockContent.highlighted(word.sentence, forms: [word.form ?? word.lemma]))
-                        .font(.serif())
-                        .multilineTextAlignment(.center)
-                        .accessibilityIdentifier("vocab-front")
-                    VoiceButton(text: word.sentence, player: voicePlayer) { player.pause() }
+                    if recall {
+                        Text(word.translation)
+                            .font(.sans(.callout))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                        Text(showAnswer ? AbsorptionBlockContent.highlighted(word.sentence, forms: forms)
+                             : AttributedString(word.cloze ?? word.translation))
+                            .font(.serif())
+                            .multilineTextAlignment(.center)
+                            .accessibilityIdentifier("vocab-front")
+                        if showAnswer {
+                            VoiceButton(text: word.sentence, player: voicePlayer) { player.pause() }
+                        }
+                    } else {
+                        Text(AbsorptionBlockContent.highlighted(word.sentence, forms: forms))
+                            .font(.serif())
+                            .multilineTextAlignment(.center)
+                            .accessibilityIdentifier("vocab-front")
+                        VoiceButton(text: word.sentence, player: voicePlayer) { player.pause() }
+                    }
                     if case .new = entry {
-                        Text(word.searched ? "Nouveau · mot cherché" : "Nouveau · texte du jour")
+                        Text(recall ? "Nouveau · à retrouver"
+                             : word.searched ? "Nouveau · mot cherché" : "Nouveau · texte du jour")
                             .font(.sans(.caption, .semibold))
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(StudyStyle.surface, in: Capsule())
@@ -128,8 +149,8 @@ struct VocabReviewView: View {
                     if showAnswer {
                         Divider().padding(.horizontal, 40)
                         VStack(spacing: 10) {
-                            Text(word.translation)
-                                .font(.serif(.title3))
+                            Text(recall ? (word.form ?? word.lemma) : word.translation)
+                                .font(recall ? .serif(.title, .medium) : .serif(.title3))
                                 .multilineTextAlignment(.center)
                                 .accessibilityIdentifier("vocab-back")
                             if let form = word.form, form != word.lemma {

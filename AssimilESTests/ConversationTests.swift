@@ -897,4 +897,22 @@ struct AskReflexTests {
         await session.toggleMic()
         #expect(session.reflex.latencies == [3])
     }
+
+    @Test("Le réflexe sur 14 jours : la part sous 4,5 s, la moyenne, comparée aux 14 jours d'avant")
+    func reflexHistory() {
+        let today = Fixture.date(day: 30)
+        let history = ReflexHistory(records: [
+            (Fixture.date(day: 29), [2.0, 3.0]),
+            (Fixture.date(day: 17), [5.0, 2.0]),     // le premier des 14 derniers jours
+            (Fixture.date(day: 10), [4.0, 5.0]),     // les 14 d'avant
+            (Fixture.date(day: 1), [9.0]),           // trop ancien
+        ], today: today, calendar: Fixture.calendar)
+        #expect(history.recent == [2.0, 3.0, 5.0, 2.0])
+        #expect(history.earlier == [4.0, 5.0])
+        #expect(history.reflexShare == 0.75)
+        #expect(history.detail == "Prise de parole en 3,0 s en moyenne · 4,5 s les 14 jours d'avant")
+
+        let none = ReflexHistory(records: [(Fixture.date(day: 1), [3.0])], today: today, calendar: Fixture.calendar)
+        #expect(none.reflexShare == nil && none.detail == nil)
+    }
 }
