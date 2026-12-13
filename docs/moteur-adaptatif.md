@@ -83,8 +83,8 @@ conversation ou à l'écrit deux jours différents.
 | `POST /session/generate-input` | `level`, `theme`, `objective`, `known_lemmas[]`, `new_lemmas[6-8]`, `target_words` | `text`, `sentences[{es, fr}]`, `coverage`, `unknown_lemmas[]`, `new_used[]`, `objective_hits[]` (places des phrases, ou null), `attempts`, `new_occurrences[{lemma, sentence, form}]` (étape 4c) |
 | `POST /tts` | `sentences[]` (40 au plus) | `audios[{text, audio}]` : un m4a par phrase, en base64 ; `seconds` |
 | `POST /conversation/start`, `/turn` | `profile` étendu : `level`, `objective`, `mode` (`roleplay`, `speed`), `allowed_lemmas[]`, `hints` (5b) ; `/turn` : `closing` (5b), `ask` (6b) ; `history[]` : `ask` par message (6b) | + `coverage`, `attempts` (null sans `allowed_lemmas`), `hints[{es, fr}]` (null sans demande) |
-| `POST /conversation/review` | + `objective` | + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA) |
-| `POST /writing/review` | `text`, `level`, `objective` | `corrections[]` (catégorie `orthographe` en plus), `corrected_text`, `objective_uses[]`, `lemmas_produced[]` |
+| `POST /conversation/review` | + `objective` | `corrections[]` : + `severity` (correction prioritisée), + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA) |
+| `POST /writing/review` | `text`, `level`, `objective` | `corrections[]` (catégorie `orthographe` en plus, `severity`), `corrected_text`, `objective_uses[]`, `lemmas_produced[]` |
 
 Tout champ nouveau est optionnel. Le serveur annonce l'API 2 depuis l'étape 3b, avec
 l'app qui juge les défis : l'app exige l'égalité, et une app plus ancienne voit le
@@ -386,3 +386,51 @@ verdict.
          déjà muni d'une phrase, il garde sa carte. Recto la phrase de l'IA, la forme
          donnée en gras ; verso sa traduction. Sans phrase gardée : l'espagnol seul au
          recto, le français dit au verso. La carte s'annonce « Nouveau · mot cherché ».
+
+## La correction prioritisée (chantier 1 de la revue du 2026-12-07)
+
+Un apprenant qui reçoit dix corrections, dont huit détails, ne retient pas les deux qui
+comptent. Le juge donne une gravité à chaque correction (champ `severity`), et l'app n'en
+montre que trois. Essais : `server/essais/gravite.py`, `server/essais/phrase.py`.
+
+- **Phrase par phrase** (2026-12-08). D'un seul bloc, Mistral manquait des fautes
+  (« se paraba », « carpeta » : 56 fautes plantées relevées sur 72). Chaque réplique de
+  l'apprenant (avec celle du partenaire qui la précède) ou chaque phrase de l'écrit est
+  maintenant jugée seule, sans l'objectif, et tous les appels partent en même temps
+  (`juger_par_phrase`, 8 à la fois) : 71 relevées sur 72, aucune fausse correction,
+  2 à 5 s. En même temps part l'appel d'un bloc d'avant : il juge l'objectif
+  (`objective_uses`), relève les mots cherchés, et ses corrections servent si un appel de
+  phrase échoue. L'objectif n'est pas donné aux phrases : isolée, « Mientras esperaba,
+  leí un libro… », juste, était « corrigée » à l'imparfait 3 fois sur 3. Donner toute la
+  conversation en contexte, la phrase à corriger marquée, était pire : le juge corrigeait
+  tout à chaque appel. Une phrase jugée seule revient parfois en deux corrections, une
+  par faute : elles sont fusionnées (`une_par_phrase`). Le texte corrigé de l'écrit est
+  le texte, chaque phrase remplacée par sa correction (celui du bloc si une phrase a été
+  recopiée autrement, ou si les phrases sont tombées en panne).
+
+- **Les gravités**, de la plus grave à la moins grave : `comprehension` (un Espagnol
+  comprendrait mal : un faux ami, un verbe méconnaissable), `objectif` (une phrase ratée
+  sur l'objectif du jour), `faute` (une vraie faute, qui se comprend), `detail` (ce
+  qu'un Espagnol remarquerait à peine : un article, un petit accord ; à l'écrit, un
+  accent ou un ¿ ¡). Si la phrase a plusieurs fautes, la plus grave.
+- **`objectif` vient du serveur**, pas du juge : demandée au juge, elle était mal donnée
+  et faisait relever moins de fautes. Le serveur la tire de `objective_uses` : une
+  correction qui contient une phrase jugée ratée sur l'objectif devient `objectif`, sauf
+  si elle gêne la compréhension. Celle que le juge prend de lui-même devient `faute`.
+- **Le serveur range** les corrections de la plus grave à la moins grave, dans l'ordre du
+  juge à gravité égale : une app qui ignore le champ montre quand même le plus grave
+  d'abord. L'API reste à 2 : le champ est en plus, l'app d'avant l'ignore.
+- **L'app** (`CorrectionPriority`) range par gravité, puis, à gravité égale, la faute qui
+  revient (`ErrorPatterns`, deux productions ou plus) devant les autres. Elle montre
+  trois corrections au plus, une seule par point (`tag`), et les détails seulement
+  quand il n'y a rien d'autre. Le reste est replié : « 2 détails », « 3 autres
+  corrections ». `ErrorPatterns` compte toujours toutes les corrections, détails compris :
+  un détail qui revient remonte par la récurrence.
+- **Les corrections d'avant** n'ont pas de gravité : toutes se montrent, comme avant, sans
+  repli. Une gravité inconnue est lue comme absente.
+- **Mesure** (2026-12-07, mistral-small, 6 cas aux fautes plantées et 2 conversations du
+  téléphone, deux passages chacun) : 18 fautes plantées bien classées sur les 19
+  relevées, 24 gravités sur 25 identiques au second passage, 2,1 corrections hors détail
+  par cas en moyenne. Le relevé lui-même (combien de fautes Mistral voit) ne change pas au-delà
+  du bruit : 22 contre 23 sur 32 sur les deux cas les plus sensibles. Mistral manque
+  quelques fautes dans tous les cas (« carpeta », « fue un dia »), avec ou sans gravité.

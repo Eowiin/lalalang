@@ -25,8 +25,9 @@ from .conversation import (Amorce, Amorces, Correction, CorrectionEcrite, Correc
                            Niveau, Objectif, Profil, UsageObjectif, amorces_propres, avec_cherches,
                            connus_du_tour, derniere_replique, langue_d_ecoute, lemmes_produits,
                            messages_amorces, messages_correction, messages_ecrit, messages_ouverture,
-                           messages_tour, mesurer, modele_correction, mots_cherches_propres,
-                           sans_francais, vraies_corrections)
+                           messages_tour, mesurer, modele_correction, morceaux_conversation,
+                           mots_cherches_propres, juger_par_phrase, phrases_d_un_ecrit,
+                           sans_francais, texte_corrige, vraies_corrections)
 from .langue import Langue
 from .llm import LLMIndisponible
 from .placement import JugementDefi, PlacementRequest, evaluer
@@ -394,13 +395,22 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
             return Review(corrections=[], objective_uses=[] if body.objective else None,
                           lemmas_produced=[] if request.app.state.langue is not None else None,
                           searched=[] if cherches else None)
-        modele = modele_correction(bool(body.objective), cherches)
+        bloc = (messages_correction(body.history, body.objective, body.level),
+                modele_correction(bool(body.objective), cherches))
+        # Chaque phrase sans l'objectif : il est jugé d'un bloc (`juger_par_phrase`).
+        par_phrase = [(messages_correction(morceau, None, body.level),
+                       modele_correction(False, avec_cherches(morceau, body.level)))
+                      for morceau in morceaux_conversation(body.history)]
         with verrou:
-            recap, _ = penser(m.structurer,
-                              messages_correction(body.history, body.objective, body.level), modele)
+            (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
+            if corrections is None:
+                journal.warning("Récapitulatif : une phrase n'a pas pu être jugée seule, "
+                                "les corrections d'un bloc servent.")
             trouves = mots_cherches_propres(recap.searched, body.history) if cherches else None
             produits = lemmes(request, sans_francais(phrases, [c.fr for c in trouves or []]))
-        return Review(corrections=vraies_corrections(recap.corrections),
+        return Review(corrections=vraies_corrections(
+                          recap.corrections if corrections is None else corrections,
+                          usages=recap.objective_uses if body.objective else None),
                       objective_uses=recap.objective_uses if body.objective else None,
                       lemmas_produced=produits, searched=trouves)
 
@@ -412,12 +422,22 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         texte = body.text.strip()
         if not texte:
             raise HTTPException(422, "Il faut un texte.")
-        modele = CorrectionsEcritObjectif if body.objective else CorrectionsEcrit
+        bloc = (messages_ecrit(texte, body.objective, body.level),
+                CorrectionsEcritObjectif if body.objective else CorrectionsEcrit)
+        par_phrase = [(messages_ecrit(phrase, None, body.level), CorrectionsEcrit)
+                      for phrase in phrases_d_un_ecrit(texte)]
         with verrou:
-            recap, _ = penser(m.structurer, messages_ecrit(texte, body.objective, body.level), modele)
+            (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
+            if corrections is None:
+                journal.warning("Écrit : une phrase n'a pas pu être jugée seule, "
+                                "les corrections d'un bloc servent.")
             produits = lemmes(request, [texte])
-        return WritingReview(corrections=vraies_corrections(recap.corrections, ecrit=True),
-                             corrected_text=recap.corrected_text,
+        gardees = vraies_corrections(recap.corrections if corrections is None else corrections,
+                                     ecrit=True, usages=recap.objective_uses if body.objective else None)
+        # Le texte corrigé suit les corrections montrées ; celui du bloc, sinon.
+        corrige = texte_corrige(texte, gardees) if corrections is not None else None
+        return WritingReview(corrections=gardees,
+                             corrected_text=corrige or recap.corrected_text,
                              objective_uses=recap.objective_uses if body.objective else None,
                              lemmas_produced=produits)
 
