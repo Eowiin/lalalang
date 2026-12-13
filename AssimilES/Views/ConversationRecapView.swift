@@ -174,12 +174,13 @@ struct ConversationRecapView: View {
         .studySection()
     }
 
-    /// Ce qu'on a dit en français ou demandé, et comment ça se dit.
+    /// Ce qu'on a dit en français ou demandé, et comment ça se dit : une phrase rendue en
+    /// espagnol une fois, quel que soit le nombre de mots qu'on en tire.
     private func searchedWords(_ words: [SearchedWord]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Les mots que tu as cherchés")
+            Text("Ce que tu as dit en français")
                 .font(.serif(.title3))
-            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+            ForEach(Array(SearchedWord.shown(words).enumerated()), id: \.offset) { _, word in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(word.es)
                         .font(.serif(.body))

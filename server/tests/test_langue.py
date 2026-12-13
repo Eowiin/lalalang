@@ -179,3 +179,12 @@ def test_couverture_reelle(spacy_es):
     c = spacy_es.couverture("Mi madre compró pan en Madrid.", {"mi", "madre", "comprar", "en"})
     assert c.inconnus == ["pan"]
     assert c.taux == pytest.approx(4 / 5)
+
+
+def test_les_mots_pleins_d_un_recast(spacy_es):
+    """Chantier 2 : les mots cherchés d'une phrase rendue en espagnol, sans mots-outils ni
+    adverbes que tout débutant a."""
+    pleins = lambda texte: [m.lemme for m in spacy_es.pleins(texte)]  # noqa: E731
+    assert pleins("Quiero una ensalada y después el pescado") == ["querer", "ensalada", "pescado"]
+    assert pleins("No lo sé, no soy de aquí.") == ["saber"]
+    assert pleins("Sí, y también una botella de agua con gas") == ["botella", "agua", "gas"]

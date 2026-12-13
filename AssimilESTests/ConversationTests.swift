@@ -169,6 +169,8 @@ private final class ScriptedService: ConversationService, @unchecked Sendable {
 
     var closings: [Bool] = []
     var asks: [Bool] = []
+    /// Le serveur du chantier 2 : une demande rend la phrase espagnole, sans réplique.
+    var recasts = false
     /// Les débuts de réponse que le serveur joint à chaque réplique.
     var hints: [ConversationHint] = []
 
@@ -179,6 +181,12 @@ private final class ScriptedService: ConversationService, @unchecked Sendable {
         closings.append(closing)
         asks.append(ask)
         if let error = failNext { failNext = nil; throw error }
+        if ask, recasts {
+            return TurnReply(heard: "Je voudrais des tomates",
+                             reply: PartnerReply(text: "Quiero tomates", audio: Data("voix-recast".utf8),
+                                                 timings: ConversationTimings(listen: 0, think: 0, speak: 0)),
+                             recast: "Quiero tomates")
+        }
         if ask {
             return TurnReply(heard: "Comment on dit tomate ?",
                              reply: PartnerReply(text: "Se dice «tomate». ¿Qué más?", audio: Data("voix-ask".utf8),
@@ -715,6 +723,50 @@ struct AskTests {
         #expect(try JSONDecoder().decode(ConversationMessage.self, from: encoder.encode(ask)) == ask)
         let old = try JSONDecoder().decode(ConversationMessage.self, from: Data(#"{"role":"user","content":"Hola"}"#.utf8))
         #expect(old == plain)
+        let recast = ConversationMessage(role: .user, content: "Je veux des tomates", ask: true, recast: "Quiero tomates")
+        #expect(String(decoding: try encoder.encode(recast), as: UTF8.self).contains(#""recast":"Quiero tomates""#))
+        #expect(try JSONDecoder().decode(ConversationMessage.self, from: encoder.encode(recast)) == recast)
+        #expect(!String(decoding: try encoder.encode(ask), as: UTF8.self).contains("recast"))
+    }
+
+    @Test("Le dire en français : la phrase espagnole sous la prise, sans réplique de l'IA, puis la répétition compte")
+    func recastTurn() async {
+        let service = ScriptedService()
+        service.recasts = true
+        let sound = FakeSound()
+        let session = ConversationSession(service: service, sound: sound)
+        session.allowsAsk = true
+        session.turnLimit = 6
+        await session.open()
+        sound.finish?()
+        await session.ask(); await session.toggleMic()
+        #expect(session.lines.count == 2)
+        #expect(session.lines[1].ask && session.lines[1].recast == "Quiero tomates")
+        #expect(sound.played.last == Data("voix-recast".utf8))
+        #expect(session.awaitsRepeat)
+        // On peut encore le dire en français, et les débuts de réponse ne s'affichent pas.
+        #expect(session.canAsk && session.currentHints.isEmpty)
+        #expect(session.learnerTurns == 0)
+        await session.toggleMic(); await session.toggleMic()
+        #expect(!session.awaitsRepeat)
+        #expect(session.learnerTurns == 1)
+        // Le serveur relit la prise française et sa phrase espagnole.
+        #expect(service.histories[1].last == ConversationMessage(role: .user, content: "Je voudrais des tomates",
+                                                                 ask: true, recast: "Quiero tomates"))
+    }
+
+    @Test("Le récapitulatif montre une phrase rendue en espagnol une fois, pas un mot par ligne")
+    func shownSearched() {
+        let card = { (es: String, lemma: String) in
+            SearchedWord(fr: "Je veux des tomates", es: es, lemma: lemma, sentence: "Quiero tomates",
+                         sentenceFR: "Je veux des tomates")
+        }
+        let words = [card("quiero", "querer"), card("tomates", "tomate"),
+                     SearchedWord(fr: "couteau", es: "cuchillo", lemma: "cuchillo",
+                                  sentence: "Aquí tiene el cuchillo.", sentenceFR: "Voici le couteau.")]
+        let shown = SearchedWord.shown(words)
+        #expect(shown.map(\.es) == ["Quiero tomates", "cuchillo"])
+        #expect(shown.map(\.fr) == ["Je veux des tomates", "couteau"])
     }
 
     @Test("Le tour porte ask=true pour une demande, rien sinon")
@@ -817,5 +869,32 @@ struct AskReflexTests {
         sound.voice?(clock.time)
         await session.toggleMic()
         #expect(session.reflex.latencies == [2])
+    }
+
+    @Test("Répéter la phrase espagnole ne compte pas pour le réflexe ; la réponse suivante, si")
+    func repeatIgnored() async {
+        let sound = FakeSound(), clock = Clock()
+        let service = ScriptedService()
+        service.recasts = true
+        let session = ConversationSession(service: service, sound: sound, now: { clock.time })
+        session.measuresReflex = true
+        session.allowsAsk = true
+        await session.open()
+        sound.finish?()
+        await session.ask()
+        await session.toggleMic()
+        // La phrase espagnole est lue, puis on la répète tout de suite.
+        sound.finish?()
+        clock.advance(1)
+        await session.toggleMic()
+        sound.voice?(clock.time)
+        await session.toggleMic()
+        #expect(session.reflex.latencies.isEmpty)
+        sound.finish?()
+        clock.advance(3)
+        await session.toggleMic()
+        sound.voice?(clock.time)
+        await session.toggleMic()
+        #expect(session.reflex.latencies == [3])
     }
 }

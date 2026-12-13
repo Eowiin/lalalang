@@ -1,4 +1,5 @@
 import base64
+import itertools
 import json
 import threading
 
@@ -6,10 +7,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main
-from app.conversation import (CONSIGNE, CONSIGNE_CHERCHES, CONSIGNE_CORRECTION, DEMANDE, FIN_DE_SCENE,
+from app.conversation import (CONSIGNE, CONSIGNE_CHERCHES, CONSIGNE_CORRECTION, FIN_DE_SCENE, RECAST_PASSE,
                               Amorce, Amorces, Correction, Corrections, CorrectionsCherches,
-                              Message, MotCherche, MotTrouve, Profil, amorces_propres, consigne, langue_d_ecoute,
-                              mots_cherches_propres, note_du_tour, sans_francais)
+                              Message, MotCherche, MotTrouve, Profil, Recast, amorces_propres, consigne,
+                              langue_d_ecoute, morceaux_conversation, mots_cherches_propres, note_du_tour,
+                              phrases_produites, recast_propre, sans_demandes, sans_francais)
+from app.langue import Langue, Mot
 from app.llm import LLMIndisponible
 from app.moteurs import Reglages
 from app.prises import Carnet
@@ -38,6 +41,10 @@ class Faux:
         self.demandes_amorces: list[list[dict]] = []
         # Les mots cherchés que rend un récapitulatif de débutant (étape 6b).
         self.cherches: list[MotCherche] = []
+        # La phrase espagnole d'une prise « Le dire en français » (chantier 2), et les
+        # demandes reçues.
+        self.recast = Recast(es="Quiero un cuchillo")
+        self.demandes_recast: list[list[dict]] = []
         # Chaque jugement demandé (`structurer`), dans l'ordre d'arrivée.
         self.jugements: list[tuple[list[dict], type]] = []
         self.verrou = threading.Lock()
@@ -66,6 +73,11 @@ class Faux:
             if isinstance(self.amorces, Exception):
                 raise self.amorces
             return self.amorces
+        if modele is Recast:
+            if self.ia_eteinte:
+                raise LLMIndisponible("Mistral ne répond pas")
+            self.demandes_recast.append(messages)
+            return self.recast
         with self.verrou:
             self.jugements.append((messages, modele))
             # Le récapitulatif juge d'un bloc et phrase par phrase, en même temps : `messages`
@@ -453,17 +465,56 @@ def test_le_carnet_se_lit_dans_l_environnement(tmp_path):
     assert Carnet.depuis_environnement({"ASSIMIL_GARDER_PRISES": str(tmp_path)}).dossier == tmp_path
 
 
-def test_une_demande_s_ecoute_en_francais_et_l_ia_donne_le_mot(client, faux):
-    faux.entendu = "couteau"
-    profil = {"level": "A0", "words": ["aprovechar"]}
+def test_le_dire_en_francais_rend_la_phrase_espagnole_sans_replique(client, faux):
+    """Chantier 2 : l'IA ne répond pas à ce tour, le serveur rend le recast et sa voix."""
+    faux.entendu = "Je voudrais un couteau"
+    profil = {"level": "A0", "words": ["aprovechar"], "hints": True}
     corps = client.post("/conversation/turn", files=AUDIO,
-                        data={"profile": json.dumps(profil), "ask": "true", "closing": "true"}).json()
+                        data={"history": json.dumps(HISTORIQUE), "profile": json.dumps(profil),
+                              "ask": "true", "closing": "true"}).json()
     assert faux.langue == "fr"
-    assert corps["heard"] == "couteau"
-    derniere = faux.messages[-1]["content"]
-    assert "«couteau»" in derniere and DEMANDE in derniere
-    # Une demande n'est pas une réponse : ni fin de scène, ni la note habituelle du tour.
+    assert corps["heard"] == "Je voudrais un couteau"
+    assert corps["recast"] == corps["reply"] == "Quiero un cuchillo"
+    assert audio_de(corps) == "m4a:Quiero un cuchillo"
+    # Ni réplique de l'IA, ni amorces, ni fin de scène, ni la note habituelle du tour.
+    assert faux.appels == [] and faux.demandes_amorces == [] and corps["hints"] is None
+    demande = faux.demandes_recast[0]
+    derniere = demande[-1]["content"]
+    assert "«Je voudrais un couteau»" in derniere and "nivel A0" in derniere
     assert FIN_DE_SCENE not in derniere and "aprovechar" not in derniere
+    # La scène vient avec : la phrase doit y coller.
+    assert demande[1]["content"] == HISTORIQUE[0]["content"]
+
+
+def test_le_recast_sans_guillemets_ni_asterisques():
+    assert recast_propre(Recast(es=" «*Quiero  un cuchillo*» ")) == "Quiero un cuchillo"
+    assert recast_propre(Recast(es='"la cuenta"')) == "la cuenta"
+
+
+def test_un_recast_vide_fait_echouer_le_tour(client, faux):
+    faux.recast = Recast(es=" ** ")
+    reponse = client.post("/conversation/turn", files=AUDIO, data={"ask": "true"})
+    assert reponse.status_code == 503
+
+
+def test_l_ia_eteinte_pendant_le_recast(client, faux):
+    faux.ia_eteinte = True
+    reponse = client.post("/conversation/turn", files=AUDIO, data={"ask": "true"})
+    assert reponse.status_code == 503
+
+
+def test_apres_un_recast_la_prise_francaise_et_la_repetition_font_une_replique(client, faux):
+    historique = [*HISTORIQUE, {"role": "user", "content": "Je voudrais un couteau", "ask": True,
+                                "recast": "Quiero un cuchillo"}]
+    client.post("/conversation/turn", data={"history": json.dumps(historique), "text": "Quiero un cuchillo"})
+    roles = [m["role"] for m in faux.messages]
+    # Jamais deux répliques de suite du même côté.
+    assert all(a != b for a, b in itertools.pairwise(roles))
+    derniere = faux.messages[-1]["content"]
+    assert "«Je voudrais un couteau»" in derniere
+    assert RECAST_PASSE.format(es="Quiero un cuchillo") in derniere
+    assert "\nQuiero un cuchillo" in derniere
+    assert set(faux.messages[-1]) == {"role", "content"}
 
 
 def test_une_demande_passee_reste_une_demande_pour_l_ia(client, faux):
@@ -541,3 +592,85 @@ def test_sans_francais():
     assert sans_francais(phrases, ["comment on dit", "un couteau"]) == [
         "Quiero un… … , por favor.", "Hola"]
     assert sans_francais(["Hola"], []) == ["Hola"]
+
+
+# --- Le récapitulatif après « Le dire en français » (chantier 2) ---------------------------
+
+class LangueOutils(Langue):
+    """Un mot par espace, sans ponctuation ; les mots de `OUTILS` ne sont pas pleins."""
+    nom = "faux"
+    OUTILS = frozenset({"un", "una", "el", "la", "y", "de"})
+
+    def mots(self, texte):
+        formes = ("".join(c for c in f if c.isalpha()) for f in texte.lower().split())
+        return [Mot(forme=f, lemme={"quiero": "querer"}.get(f, f), plein=f not in self.OUTILS)
+                for f in formes if f]
+
+
+RECAST = [{"role": "assistant", "content": "¿Qué va a tomar?"},
+          {"role": "user", "content": "Je voudrais une salade et le poisson", "ask": True,
+           "recast": "Quiero una ensalada y el pescado"},
+          {"role": "user", "content": "Quiero una ensalada y el pescado, y agua"}]
+
+
+def client_langue(faux):
+    return TestClient(main.create_app(moteurs=faux, charger=False, langue=LangueOutils()))
+
+
+def test_review_les_mots_cherches_viennent_du_recast(faux):
+    faux.cherches = [MotCherche(fr="poisson", es="pescado", lemma="pescado"),
+                     MotCherche(fr="pain", es="pan", lemma="pan")]
+    corps = client_langue(faux).post("/conversation/review", json={"history": RECAST, "level": "A1"}).json()
+    carte = {"fr": "Je voudrais une salade et le poisson", "sentence": "Quiero una ensalada y el pescado",
+             "sentence_fr": "Je voudrais une salade et le poisson"}
+    # Les mots pleins du recast, puis ceux de l'IA qui n'y sont pas déjà.
+    assert corps["searched"] == [
+        {**carte, "es": "quiero", "lemma": "querer"},
+        {**carte, "es": "ensalada", "lemma": "ensalada"},
+        {**carte, "es": "pescado", "lemma": "pescado"},
+        {"fr": "pain", "es": "pan", "lemma": "pan", "sentence": None, "sentence_fr": None}]
+
+
+def test_review_le_juge_ne_voit_pas_la_prise_rendue_en_espagnol(faux):
+    client_langue(faux).post("/conversation/review", json={"history": RECAST, "level": "A1"})
+    for messages, _ in faux.jugements:
+        assert "Je voudrais" not in messages[1]["content"]
+    # La répétition est jugée avec la réplique du partenaire, pas avec la prise française.
+    phrases = [m[1]["content"] for m, _ in faux.jugements if "Quiero" in m[1]["content"]]
+    assert "Partenaire : ¿Qué va a tomar?\nÉlève : Quiero una ensalada y el pescado, y agua" in phrases
+
+
+def test_review_les_mots_du_recast_ne_sont_pas_produits(faux):
+    corps = client_langue(faux).post("/conversation/review", json={"history": RECAST, "level": "A1"}).json()
+    # « agua » a été trouvé seul ; « querer », « ensalada »… viennent du recast.
+    assert corps["lemmas_produced"] == ["agua"]
+
+
+def test_review_une_correction_sur_le_francais_est_ecartee(faux):
+    faux.recap = CorrectionsCherches(corrections=[
+        Correction(said="Je voudrais une salade et le poisson", corrected="Quiero una ensalada y el pescado",
+                   explanation="En espagnol.", category="vocabulaire", tag="français", severity="comprehension"),
+        Correction(said="Quiero una ensalada y el pescado, y agua", corrected="Quiero una ensalada, el pescado y agua",
+                   explanation="Un seul y.", category="tournure", tag="coordination", severity="detail")])
+    corps = client_langue(faux).post("/conversation/review", json={"history": RECAST, "level": "A1"}).json()
+    assert [c["said"] for c in corps["corrections"]] == ["Quiero una ensalada y el pescado, y agua"]
+
+
+def test_sans_demandes_par_mots_entiers():
+    historique = [Message(role="user", content="si", ask=True)]
+    c = Correction(said="Así es", corrected="Así es.", explanation="", category="grammaire", tag="", severity="detail")
+    assert sans_demandes([c], historique) == [c]
+    assert sans_demandes([c], []) == [c]
+
+
+def test_phrases_produites():
+    historique = [Message(**m) for m in RECAST] + [
+        Message(role="assistant", content="¿Algo más?"), Message(role="user", content="No, gracias")]
+    assert phrases_produites(historique) == [("Quiero una ensalada y el pescado, y agua",
+                                              "Quiero una ensalada y el pescado"),
+                                             ("No, gracias", None)]
+
+
+def test_morceaux_sautent_la_prise_francaise():
+    historique = [Message(**m) for m in RECAST]
+    assert morceaux_conversation(historique) == [[historique[0], historique[2]]]

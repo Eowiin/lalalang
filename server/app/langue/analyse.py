@@ -154,6 +154,22 @@ def colle(forme: str, coupe: re.Match) -> bool:
     return verbe in MONOSYLLABES and not coupe["pronoms"].startswith("os")
 
 
+# Les mots pleins (`Mot.plein`) : ce qu'on apprend, sans les mots-outils.
+PLEINS = {"NOUN", "VERB", "ADJ", "ADV"}
+# Des adverbes que tout débutant a déjà : en faire des mots cherchés n'apprendrait rien.
+ADVERBES_OUTILS = {"no", "sí", "si", "muy", "ya", "también", "tampoco", "más", "menos", "así",
+                   "bien", "mal", "aquí", "ahí", "allí", "luego", "después", "antes", "ahora",
+                   "siempre", "nunca", "tan", "solo", "sólo"}
+
+
+def plein(token, lemme: str, repare: bool) -> bool:
+    if repare:
+        return True
+    if token.pos_ == "ADV":
+        return lemme not in ADVERBES_OUTILS
+    return token.pos_ in PLEINS
+
+
 def compte(token) -> bool:
     if token.pos_ in NON_MOTS or token.like_num:
         return False
@@ -213,11 +229,12 @@ class Spacy(Langue):
                 continue
             forme = t.text.lower()
             lemme = self.reparer(forme) if rate(t, self.connu) else None
+            repare = lemme is not None
             if lemme is None:
                 if t.pos_ == "PROPN":
                     continue
                 lemme = lemme_utile(t.lemma_.lower(), t.pos_)
-            mots.append(Mot(forme=forme, lemme=lemme))
+            mots.append(Mot(forme=forme, lemme=lemme, plein=plein(t, lemme, repare)))
         return mots
 
 

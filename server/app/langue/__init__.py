@@ -13,15 +13,18 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
 class Mot:
     """Un mot qui compte : ni nom propre, ni nombre, ni ponctuation, ni symbole.
-    `forme` : tel qu'écrit, en minuscules. `lemme` : sa forme de dictionnaire."""
+    `forme` : tel qu'écrit, en minuscules. `lemme` : sa forme de dictionnaire. `plein` :
+    un nom, un verbe, un adjectif ou un adverbe qui a du sens, pas un mot-outil (article,
+    pronom, préposition, auxiliaire) ; il ne compte pas dans l'égalité."""
     forme: str
     lemme: str
+    plein: bool = field(default=True, compare=False)
 
 
 @dataclass(frozen=True)
@@ -63,6 +66,11 @@ class Langue(ABC):
     def mots(self, texte: str) -> list[Mot]:
         """Les mots qui comptent, dans l'ordre du texte. Le texte est toujours analysé
         en entier : un mot seul ne dit pas son lemme (« vino » : le vin, ou venir ?)."""
+
+    def pleins(self, texte: str) -> list[Mot]:
+        """Les mots pleins, dans l'ordre du texte : ceux qu'on apprend (les mots
+        cherchés d'une phrase rendue en espagnol, chantier 2)."""
+        return [m for m in self.mots(texte) if m.plein]
 
     def lemmatiser(self, texte: str) -> list[str]:
         return [m.lemme for m in self.mots(texte)]
