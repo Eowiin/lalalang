@@ -43,7 +43,7 @@ struct CalibrationTests {
         #expect(skipped.skipped && skipped.proposedLevel == "B2" && !skipped.lowered)
     }
 
-    @Test("Un mot produit est reconnu, et actif au deuxième jour où on le produit")
+    @Test("Un mot produit est reconnu, et produit au deuxième jour où on le produit")
     func production() throws {
         let container = try Fixture.container()
         let context = container.mainContext
@@ -60,7 +60,9 @@ struct CalibrationTests {
         try KnownVocabulary.recordProduction(["estar"], language: "es", ranks: ranks, source: "conversation",
                                              at: Fixture.date(day: 3), in: context)
         state = try #require(try context.fetch(FetchDescriptor<LexemeState>()).first)
-        #expect(state.status == LexemeState.Status.active)
+        #expect(state.status == LexemeState.Status.produced)
+        #expect(state.producedAt == Fixture.date(day: 3))
+        #expect(state.recalledAt == nil)
         #expect(state.productionDays == 2)
         #expect(try context.fetchCount(FetchDescriptor<LexemeState>()) == 1)
     }
@@ -75,7 +77,7 @@ struct CalibrationTests {
         let recognized = LexemeState(language: "es", lemma: rare, rank: 5000, source: "assimil", at: .now)
         recognized.raise(to: LexemeState.Status.recognized, at: .now)
         let first = LexemeState(language: "es", lemma: pack.lexicon[0].lemma, rank: 1, source: "assimil", at: .now)
-        first.raise(to: LexemeState.Status.active, at: .now)
+        first.raise(to: LexemeState.Status.produced, at: .now)
         let lemmas = KnownVocabulary.lemmas(pack: pack, estimate: 100, states: [seen, recognized, first])
         #expect(lemmas.count == 101)
         #expect(lemmas.prefix(100) == pack.lexicon.prefix(100).map(\.lemma)[...])

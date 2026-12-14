@@ -134,10 +134,10 @@ struct AdaptiveStateTests {
         let states = Dictionary(uniqueKeysWithValues: try context.fetch(FetchDescriptor<LexemeState>()).map { ($0.key, $0) })
         #expect(states.count == 4)
         let hablar = try #require(states["es:hablar"])
-        #expect(hablar.status == LexemeState.Status.active)
+        #expect(hablar.status == LexemeState.Status.recalled)
         #expect(hablar.rank == 60)
         #expect(hablar.firstSeenAt == Fixture.date(day: 1))
-        #expect(hablar.activeAt == Fixture.date(day: 6))
+        #expect(hablar.recalledAt == Fixture.date(day: 6))
         #expect(hablar.recognizedAt == Fixture.date(day: 6))
         #expect(states["es:casa"]?.status == LexemeState.Status.recognized)
         #expect(states["es:aprovechar"]?.status == LexemeState.Status.seen)
@@ -153,7 +153,7 @@ struct AdaptiveStateTests {
         let container = try Fixture.container()
         let context = container.mainContext
         let active = LexemeState(language: "es", lemma: "casa", rank: 90, source: "conversation", at: Fixture.date(day: 1))
-        active.raise(to: LexemeState.Status.active, at: Fixture.date(day: 2))
+        active.raise(to: LexemeState.Status.produced, at: Fixture.date(day: 2))
         context.insert(active)
         try vocabCard("casa", Card.Angle.recognize, created: 3, known: false, in: context)
         try vocabCard("perro", Card.Angle.recognize, created: 3, known: false, in: context)
@@ -162,7 +162,7 @@ struct AdaptiveStateTests {
         let first = try LexiconMigration.absorbAssimilCards(ranks: [:], in: context, now: Fixture.date(day: 9),
                                                             calendar: Fixture.calendar)
         #expect(first == .init(created: 1, raised: 0))
-        #expect(active.status == LexemeState.Status.active)
+        #expect(active.status == LexemeState.Status.produced)
         #expect(active.source == "conversation")
 
         let card = try #require(try context.fetch(FetchDescriptor<Card>()).first { $0.key.contains("perro") })
@@ -217,5 +217,34 @@ struct AdaptiveStateTests {
         try context.save()
         #expect(try context.fetch(FetchDescriptor<WritingRecord>()).first?.wordCount == 7)
         #expect(try context.fetch(FetchDescriptor<LexemeState>()).first?.status == LexemeState.Status.recognized)
+    }
+
+    @Test("L'ancien statut actif devient produit (deux jours de production) ou rappelé, une seule fois")
+    func splitLegacyActive() throws {
+        let container = try Fixture.container()
+        let context = container.mainContext
+        func legacy(_ lemma: String, productionDays: Int) -> LexemeState {
+            let state = LexemeState(language: "es", lemma: lemma, rank: nil, source: "test", at: Fixture.date(day: 1))
+            state.status = LexemeState.Status.legacyActive
+            state.activeAt = Fixture.date(day: 3)
+            state.productionDays = productionDays
+            context.insert(state)
+            return state
+        }
+        let spoken = legacy("hablar", productionDays: 2)
+        let reviewed = legacy("casa", productionDays: 1)
+        let recognized = LexemeState(language: "es", lemma: "perro", rank: nil, source: "test", at: Fixture.date(day: 1))
+        recognized.raise(to: LexemeState.Status.recognized, at: Fixture.date(day: 2))
+        context.insert(recognized)
+        try context.save()
+
+        #expect(LexemeStatusMigration.finishIfNeeded(in: context, now: Fixture.date(day: 9))
+            == .finished(produced: 1, recalled: 1))
+        #expect(spoken.status == LexemeState.Status.produced && spoken.producedAt == Fixture.date(day: 3))
+        #expect(spoken.recalledAt == nil)
+        #expect(reviewed.status == LexemeState.Status.recalled && reviewed.recalledAt == Fixture.date(day: 3))
+        #expect(reviewed.producedAt == nil)
+        #expect(recognized.status == LexemeState.Status.recognized)
+        #expect(LexemeStatusMigration.finishIfNeeded(in: context) == .alreadyDone)
     }
 }

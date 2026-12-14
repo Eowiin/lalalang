@@ -158,15 +158,15 @@ struct AbsorptionTests {
         #expect(session.remaining == 1)
     }
 
-    @Test("Une carte recognize connue rend le mot reconnu ; une carte recall connue, actif")
+    @Test("Une carte recognize connue rend le mot reconnu ; sa carte à trou connue, rappelé")
     func knowledgeRaisesLexeme() throws {
         let container = try Fixture.container()
         let context = container.mainContext
         let state = LexemeState(language: "es", lemma: "cumbre", rank: 3000, source: LexiconWords.source,
                                 at: Fixture.date(day: 1))
         context.insert(state)
-        let card = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: "cumbre")),
-                                              angle: Card.Angle.recognize, pack: VocabStudy.lexiconPack),
+        let item = try #require(VocabItem(lemma: "cumbre"))
+        let card = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recognize, pack: VocabStudy.lexiconPack),
                                         at: Fixture.date(day: 1), in: context)
         CardReview.grade(card, .good, at: Fixture.date(day: 1), in: context)
         VocabStudy.noteKnowledge(of: card, ranks: [:], at: Fixture.date(day: 1), calendar: Fixture.calendar, in: context)
@@ -178,7 +178,20 @@ struct AbsorptionTests {
         VocabStudy.noteKnowledge(of: card, ranks: [:], at: Fixture.date(day: 4), calendar: Fixture.calendar, in: context)
         #expect(state.status == LexemeState.Status.recognized)
 
-        // Un mot d'Assimil absent de l'état y entre.
+        let recall = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recall, pack: VocabStudy.lexiconPack),
+                                          at: Fixture.date(day: 5), in: context)
+        CardReview.grade(recall, .good, at: Fixture.date(day: 5), in: context)
+        CardReview.grade(recall, .good, at: Fixture.date(day: 5, hour: 10), in: context)
+        CardReview.grade(recall, .good, at: Fixture.date(day: 8), in: context)
+        VocabStudy.noteKnowledge(of: recall, ranks: [:], at: Fixture.date(day: 8), calendar: Fixture.calendar, in: context)
+        #expect(state.status == LexemeState.Status.recalled)
+        #expect(state.recalledAt == Fixture.date(day: 8))
+    }
+
+    @Test("Les cartes d'Assimil ne font plus monter le lexique")
+    func assimilCardsIgnored() throws {
+        let container = try Fixture.container()
+        let context = container.mainContext
         let recall = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: "hablar")), angle: Card.Angle.recall),
                                           at: Fixture.date(day: 1), in: context)
         CardReview.grade(recall, .good, at: Fixture.date(day: 1), in: context)
@@ -186,9 +199,49 @@ struct AbsorptionTests {
         CardReview.grade(recall, .good, at: Fixture.date(day: 4), in: context)
         VocabStudy.noteKnowledge(of: recall, ranks: ["hablar": 40], at: Fixture.date(day: 4),
                                  calendar: Fixture.calendar, in: context)
-        let hablar = try #require(try context.fetch(FetchDescriptor<LexemeState>()).first { $0.lemma == "hablar" })
-        #expect(hablar.status == LexemeState.Status.active && hablar.rank == 40)
-        #expect(hablar.source == LexiconMigration.source)
+        #expect(try context.fetchCount(FetchDescriptor<LexemeState>()) == 0)
+    }
+
+    @Test("Un mot produit dont la carte à trou devient connue reste produit, et la date du rappel est notée")
+    func recallAfterProduction() {
+        let state = LexemeState(language: "es", lemma: "cumbre", rank: nil, source: "input", at: Fixture.date(day: 1))
+        state.recordProduction(at: Fixture.date(day: 1), calendar: Fixture.calendar)
+        state.recordProduction(at: Fixture.date(day: 2), calendar: Fixture.calendar)
+        #expect(state.status == LexemeState.Status.produced)
+        state.recordRecall(at: Fixture.date(day: 5))
+        #expect(state.status == LexemeState.Status.produced)
+        #expect(state.recalledAt == Fixture.date(day: 5))
+        #expect(state.producedAt == Fixture.date(day: 2))
+    }
+
+    @Test("La carte à trou vient une fois la carte recognize connue, et seulement si le mot est dans sa phrase")
+    func clozeCards() throws {
+        let container = try Fixture.container()
+        let context = container.mainContext
+        let lexicon = LexiconWords(words: [
+            .init(lemma: "madrugar", sentence: "Madrugué otra vez.", form: "madrugué", translation: "Je me suis levé tôt."),
+            .init(lemma: "cumbre", sentence: "Una montaña.", form: "cumbre", translation: "Une montagne."),
+        ])
+        #expect(lexicon.word("madrugar")?.cloze == "\(LexiconWords.Word.blank) otra vez.")
+        #expect(lexicon.word("cumbre")?.cloze == nil)
+
+        for lemma in ["madrugar", "cumbre"] {
+            let card = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: lemma)), angle: Card.Angle.recognize,
+                                                  pack: VocabStudy.lexiconPack), at: Fixture.date(day: 1), in: context)
+            CardReview.grade(card, .good, at: Fixture.date(day: 1), in: context)
+        }
+        var cards = try context.fetch(FetchDescriptor<Card>())
+        // Pas encore connues : rien de neuf.
+        #expect(VocabStudy.newCards(vocabulary: try VocabStudyTests().vocabulary(lessons: 1), lessons: [], cards: cards,
+                                    limit: 5, lexicon: lexicon, calendar: Fixture.calendar).isEmpty)
+        for card in cards {
+            CardReview.grade(card, .good, at: Fixture.date(day: 1, hour: 10), in: context)
+            CardReview.grade(card, .good, at: Fixture.date(day: 4), in: context)
+        }
+        cards = try context.fetch(FetchDescriptor<Card>())
+        let new = VocabStudy.newCards(vocabulary: try VocabStudyTests().vocabulary(lessons: 1), lessons: [], cards: cards,
+                                      limit: 5, lexicon: lexicon, calendar: Fixture.calendar)
+        #expect(new.map(\.key) == ["lexique-es:V:madrugar#recall"])
     }
 
     // MARK: - La préparation

@@ -99,11 +99,12 @@ enum VocabStudy {
         return max(0, newPerDay - introduced)
     }
 
-    /// Les prochaines nouvelles cartes. D'abord les mots du texte du bloc 2, dans
-    /// l'ordre où ils ont été vus : une seule carte chacun, `recognize` (la phrase au
-    /// recto). Puis ceux d'Assimil, dans l'ordre du livre (première leçon, puis
-    /// fréquence) : sa carte `recognize` s'il n'en a pas ; sa carte `recall` une fois
-    /// la première connue. Un mot retiré a ses cartes inactives : il ne revient pas.
+    /// Les prochaines nouvelles cartes. D'abord les mots du lexique (texte du bloc 2,
+    /// mots cherchés), dans l'ordre où ils ont été vus : leur carte `recognize` (la
+    /// phrase au recto) ; une fois connue, leur carte à trou `recall`, si le mot se
+    /// retrouve dans sa phrase. Puis ceux d'Assimil, dans l'ordre du livre (première
+    /// leçon, puis fréquence) : sa carte `recognize` s'il n'en a pas ; sa carte `recall`
+    /// une fois la première connue. Un mot retiré a ses cartes inactives : il ne revient pas.
     static func newCards(vocabulary: Vocabulary, lessons: Set<Int>, cards: [Card], limit: Int,
                          lexicon: LexiconWords = .empty, calendar: Calendar = .current) -> [NewCard] {
         guard limit > 0 else { return [] }
@@ -111,8 +112,16 @@ enum VocabStudy {
         var result: [NewCard] = []
         for word in lexicon.words {
             guard let item = VocabItem(lemma: word.lemma) else { continue }
-            let new = NewCard(item: item, angle: Card.Angle.recognize, pack: lexiconPack)
-            if byKey[new.key] == nil { result.append(new) }
+            let recognize = NewCard(item: item, angle: Card.Angle.recognize, pack: lexiconPack)
+            let recall = NewCard(item: item, angle: Card.Angle.recall, pack: lexiconPack)
+            if let known = byKey[recognize.key] {
+                if known.isActive, known.isKnown(calendar: calendar), byKey[recall.key] == nil,
+                   word.cloze != nil {
+                    result.append(recall)
+                }
+            } else {
+                result.append(recognize)
+            }
             if result.count == limit { return result }
         }
         for word in vocabulary.words where lessons.contains(word.firstLesson) {
@@ -154,30 +163,29 @@ enum VocabStudy {
         }
     }
 
-    /// Une carte notée qui devient connue fait monter son mot dans le lexique
-    /// adaptatif (`docs/moteur-adaptatif.md`) : `recognize` connue, reconnu ;
-    /// `recall` connue, actif. Le mot entre dans l'état s'il n'y était pas.
+    /// Une carte du lexique notée qui devient connue fait monter son mot dans le lexique
+    /// adaptatif (`docs/moteur-adaptatif.md`) : `recognize` connue, reconnu ; carte à
+    /// trou `recall` connue, rappelé. Le mot entre dans l'état s'il n'y était pas. Les
+    /// cartes d'Assimil ne comptent plus.
     static func noteKnowledge(of card: Card, ranks: [String: Int], at date: Date,
                               calendar: Calendar = .current, in context: ModelContext) {
         guard card.isActive, card.isKnown(calendar: calendar),
-              let id = ItemID(card.itemID), let item = VocabItem(id) else { return }
-        let status: String
-        switch card.angle {
-        case Card.Angle.recognize: status = LexemeState.Status.recognized
-        case Card.Angle.recall: status = LexemeState.Status.active
-        default: return
-        }
+              let id = ItemID(card.itemID), id.pack == lexiconPack, let item = VocabItem(id),
+              card.angle == Card.Angle.recognize || card.angle == Card.Angle.recall else { return }
         let language = card.language
         let key = AdaptiveKey.make(language: language, item.lemma)
         let state = (try? context.fetch(FetchDescriptor<LexemeState>(predicate: #Predicate { $0.key == key })))?.first
             ?? {
-                let source = id.pack == lexiconPack ? LexiconWords.source : LexiconMigration.source
                 let created = LexemeState(language: language, lemma: item.lemma, rank: ranks[item.lemma],
-                                          source: source, at: date)
+                                          source: LexiconWords.source, at: date)
                 context.insert(created)
                 return created
             }()
-        state.raise(to: status, at: date)
+        if card.angle == Card.Angle.recall {
+            state.recordRecall(at: date)
+        } else {
+            state.raise(to: LexemeState.Status.recognized, at: date)
+        }
     }
 
     /// Une forme de base corrigée dans le paquet (`Vocabulary.renamed`) : les cartes
@@ -315,6 +323,15 @@ struct LexiconWords {
         let translation: String
         /// Cherché en conversation (étape 6c), plutôt que lu dans le texte du jour.
         var searched = false
+
+        /// Le recto de la carte à trou : la phrase, le mot remplacé par un blanc. Nil si
+        /// la forme ne s'y retrouve pas : pas de carte à trou pour ce mot.
+        var cloze: String? {
+            guard let range = AbsorptionText.ranges(of: [form ?? lemma], in: sentence).first else { return nil }
+            return sentence.replacingCharacters(in: range, with: Self.blank)
+        }
+
+        static let blank = "＿＿＿"
     }
 
     /// La source d'un mot entré dans l'état par le texte du bloc 2.
