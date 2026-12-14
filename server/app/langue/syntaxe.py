@@ -71,3 +71,47 @@ def mesurer_phrase(phrase) -> PhraseMesuree:
 def mesurer(doc) -> list[PhraseMesuree]:
     """Chaque phrase du `Doc` (découpé par le parseur)."""
     return [mesurer_phrase(p) for p in doc.sents if any(mot(t) for t in p)]
+
+
+# --- Les plafonds par niveau -------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Plafond:
+    """Ce qu'une phrase écrite pour l'apprenant ne dépasse pas : `mots`, et `subordonnees`
+    conjuguées. La profondeur n'est pas plafonnée : à l'essai, ses seuls écarts venaient de
+    rattachements ambigus (« porque » rattaché à la subordonnée ou au verbe principal)."""
+    mots: int
+    subordonnees: int
+
+
+# Les plafonds de départ (2026-12-14), d'après les usages des lectures graduées, à confronter
+# à ce qu'écrit Mistral (`essais/syntaxe.py ia`). Rien en C1-C2.
+PLAFONDS: dict[str, Plafond] = {
+    "A0": Plafond(mots=8, subordonnees=0),
+    "A1": Plafond(mots=12, subordonnees=1),
+    "A2": Plafond(mots=16, subordonnees=1),
+    "B1": Plafond(mots=22, subordonnees=2),
+    "B2": Plafond(mots=28, subordonnees=2),
+}
+
+
+def hors_plafond(mesures: list[PhraseMesuree], niveau: str | None) -> list[PhraseMesuree]:
+    """Les phrases trop longues ou trop complexes pour le niveau ; aucune sans plafond."""
+    plafond = PLAFONDS.get(niveau or "")
+    if plafond is None:
+        return []
+    return [m for m in mesures if m.mots > plafond.mots or m.subordonnees > plafond.subordonnees]
+
+
+def regle(niveau: str | None) -> str | None:
+    """Le plafond dit à l'IA, en espagnol, ou None sans plafond."""
+    plafond = PLAFONDS.get(niveau or "")
+    if plafond is None:
+        return None
+    if plafond.subordonnees == 0:
+        complexite = "sin oraciones subordinadas: solo frases simples"
+    elif plafond.subordonnees == 1:
+        complexite = "con una oración subordinada como mucho (con porque, cuando, que…)"
+    else:
+        complexite = f"con {plafond.subordonnees} oraciones subordinadas como mucho"
+    return f"Cada frase tiene {plafond.mots} palabras como máximo, {complexite}."

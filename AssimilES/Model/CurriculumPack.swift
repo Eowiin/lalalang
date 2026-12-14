@@ -9,7 +9,8 @@ import Foundation
 ///   une fois et relue ;
 /// - `placement_challenges.json` : un défi de placement par objectif ;
 /// - `lexicon.json` : les 5 000 lemmes les plus fréquents, avec l'API castillane et leur
-///   nombre d'occurrences, plus le nombre de mots du corpus (`total_count`)
+///   nombre d'occurrences, plus le nombre de mots du corpus (`total_count`), et les
+///   expressions de plusieurs mots (`expressions`, chantier 4)
 ///   (`server/scripts/build_lexicon.py`) ;
 /// - `pseudowords.json` : des non-mots pour le test de vocabulaire ;
 /// - `phonemes.json` : les sons et règles de prosodie, avec leur priorité pour un francophone ;
@@ -33,6 +34,21 @@ struct CurriculumPack: Equatable {
     /// Le nombre de mots du corpus d'où vient le lexique (`total_count`), pour la
     /// couverture de la frontière lexicale (étape 5c). 0 s'il manque.
     var lexiconTotal: Int = 0
+    /// Les expressions de plusieurs mots (chantier 4), rangées par rang. Vide dans un
+    /// paquet plus ancien.
+    var expressions: [Expression] = []
+
+    /// Une expression de plusieurs mots : « echar de menos ». Sa clé est celle de son état
+    /// (`LexemeState.lemma`) et ce que le serveur reconnaît. Son rang la place parmi les
+    /// lemmes : celui du lemme aussi fréquent qu'elle.
+    struct Expression: Decodable, Equatable {
+        let key: String
+        /// Telle que la liste l'écrit (« volver a + inf »).
+        let es: String
+        let fr: String
+        let rank: Int
+        let level: String
+    }
 
     /// Un thème du texte du bloc 2 : `es` part dans la consigne du serveur, `fr` s'affiche.
     struct Theme: Decodable, Equatable, Identifiable {
@@ -136,9 +152,10 @@ struct CurriculumPack: Equatable {
 
     func objective(_ id: String) -> Objective? { objectives.first { $0.id == id } }
 
-    /// Le rang de chaque lemme, pour la reprise du vocabulaire d'Assimil.
+    /// Le rang de chaque lemme, et de chaque expression (chantier 4).
     var ranks: [String: Int] {
-        Dictionary(lexicon.map { ($0.lemma, $0.rank) }, uniquingKeysWith: min)
+        Dictionary(lexicon.map { ($0.lemma, $0.rank) } + expressions.map { ($0.key, $0.rank) },
+                   uniquingKeysWith: min)
     }
 }
 
@@ -175,15 +192,17 @@ extension CurriculumPack {
         // Ajouté à l'étape 4a, facultatif lui aussi.
         let themes: [Theme] = try readIfPresent("themes.json", key: "themes", in: directory, language: language)
 
-        // Ajouté à l'étape 5c : le total du corpus, à côté des lemmes.
-        let total = (try? Data(contentsOf: directory.appendingPathComponent("lexicon.json")))
-            .flatMap { try? JSONDecoder().decode(LexiconHeader.self, from: $0) }?.totalCount ?? 0
+        // Ajoutés à l'étape 5c (le total du corpus) et au chantier 4 (les expressions), à
+        // côté des lemmes.
+        let header = (try? Data(contentsOf: directory.appendingPathComponent("lexicon.json")))
+            .flatMap { try? JSONDecoder().decode(LexiconHeader.self, from: $0) }
 
         let pack = CurriculumPack(
             language: language, objectives: objectives,
             microlessons: Dictionary(lessons.map { ($0.objective, $0) }, uniquingKeysWith: { first, _ in first }),
             challenges: challenges, lexicon: lexicon, pseudowords: pseudowords, phonemes: phonemes,
-            soundSentences: sounds, themes: themes, lexiconTotal: total)
+            soundSentences: sounds, themes: themes, lexiconTotal: header?.totalCount ?? 0,
+            expressions: (header?.expressions ?? []).sorted { $0.rank < $1.rank })
         try pack.validate()
         return pack
     }
@@ -206,7 +225,8 @@ extension CurriculumPack {
 
     private struct LexiconHeader: Decodable {
         let totalCount: Int?
-        private enum CodingKeys: String, CodingKey { case totalCount = "total_count" }
+        let expressions: [Expression]?
+        private enum CodingKeys: String, CodingKey { case totalCount = "total_count", expressions }
     }
 
     private struct Envelope<Item: Decodable>: Decodable {

@@ -56,7 +56,10 @@ struct VocabReviewView: View {
         // les serrerait.
         .sessionChrome("Vocabulaire")
         .toolbar { toolbar }
-        .onAppear(perform: start)
+        .onAppear {
+            voicePlayer.rate = LearnerLevel.voiceRate(in: context)
+            start()
+        }
         .onDisappear {
             player.pause()
             voicePlayer.stop()

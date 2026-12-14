@@ -79,8 +79,12 @@ struct CalibrationTests {
         let first = LexemeState(language: "es", lemma: pack.lexicon[0].lemma, rank: 1, source: "assimil", at: .now)
         first.raise(to: LexemeState.Status.produced, at: .now)
         let lemmas = KnownVocabulary.lemmas(pack: pack, estimate: 100, states: [seen, recognized, first])
-        #expect(lemmas.count == 101)
+        // Les expressions sous la frontière (chantier 4) suivent les lemmes.
+        let expressions = pack.expressions.filter { $0.rank <= 100 }.map(\.key)
+        #expect(!expressions.isEmpty)
+        #expect(lemmas.count == 101 + expressions.count)
         #expect(lemmas.prefix(100) == pack.lexicon.prefix(100).map(\.lemma)[...])
+        #expect(Array(lemmas.dropFirst(100).prefix(expressions.count)) == expressions)
         #expect(lemmas.last == rare)
         #expect(!lemmas.contains("vu"))
     }

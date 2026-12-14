@@ -9,12 +9,16 @@ final class VoicePlayer: NSObject, AVAudioPlayerDelegate {
     /// Le fichier qu'on entend.
     private(set) var playing: URL?
     @ObservationIgnored private var player: AVAudioPlayer?
+    /// La vitesse de la voix (`LearnerLevel.voiceRate`), hauteur gardée.
+    @ObservationIgnored var rate: Float = 1
 
     func play(_ url: URL) {
         player?.stop()
         guard let next = try? AVAudioPlayer(contentsOf: url) else { return stop() }
         try? AVAudioSession.sharedInstance().setActive(true)
         next.delegate = self
+        next.enableRate = rate != 1
+        next.rate = rate
         player = next
         playing = url
         next.play()

@@ -39,11 +39,14 @@ struct DailyPlannerTests {
         #expect(session.theme == Self.pack.themes.first?.id)
         #expect(session.key == "es:2026-09-01")
 
-        // Les mots nouveaux : 7 mots pleins, au-delà de la frontière (500 ici), inconnus.
+        // Les mots nouveaux : 6 mots pleins et une expression (chantier 4), au-delà de la
+        // frontière (500 ici), inconnus.
         #expect(session.newLemmas.count == DailyPlanner.newLemmaCount)
         let ranks = Self.pack.ranks
         let frontier = try #require(PlacementStore.latestCompleted(in: context)).lexiconEstimate
-        for lemma in session.newLemmas {
+        let expression = try #require(session.newLemmas.last)
+        #expect(Self.pack.expressions.first { $0.rank > frontier }?.key == expression)
+        for lemma in session.newLemmas.dropLast() {
             #expect((ranks[lemma] ?? 0) > frontier, "\(lemma)")
             #expect(Self.pack.lexicon.first { $0.lemma == lemma }.map { DailyPlanner.newLemmaPOS.contains($0.pos) } == true)
         }
@@ -62,7 +65,12 @@ struct DailyPlannerTests {
         context.insert(LexemeState(language: "es", lemma: first[0], rank: nil, source: "input", at: .now))
         let second = try DailyPlanner.newLemmas(pack: Self.pack, frontier: 500, in: context)
         #expect(!second.contains(first[0]))
-        #expect(Array(second.prefix(6)) == Array(first.dropFirst()))
+        #expect(Array(second.prefix(5)) == Array(first.dropFirst().prefix(5)))
+        // Une expression vue n'est plus proposée non plus : la suivante prend sa place.
+        let expression = try #require(first.last)
+        context.insert(LexemeState(language: "es", lemma: expression, rank: nil, source: "input", at: .now))
+        let third = try DailyPlanner.newLemmas(pack: Self.pack, frontier: 500, in: context)
+        #expect(third.last != expression && third.last?.contains(" ") == true)
     }
 
     @Test("Deux jours actif sans être acquis : il passe à réinjecter, le suivant s'ouvre ; le thème tourne")

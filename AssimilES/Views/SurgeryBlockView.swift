@@ -178,6 +178,7 @@ struct MicroLessonView: View {
     let lesson: CurriculumPack.MicroLesson
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
     @State private var revealed: Set<Int> = []
     /// La voix des exemples (`VoiceCache`, étape 5c).
     @State private var voicePlayer = VoicePlayer()
@@ -238,6 +239,7 @@ struct MicroLessonView: View {
             .frame(maxWidth: .infinity)
         }
         .background(StudyStyle.paper)
+        .onAppear { voicePlayer.rate = LearnerLevel.voiceRate(in: context) }
         .onDisappear { voicePlayer.stop() }
         .sessionChrome("Micro-leçon")
     }
