@@ -232,6 +232,38 @@ sur tes vraies prises :
 
 Rien ne sort du PC. Sans la variable, le serveur ne garde rien.
 
+## `syntaxe.py` : la longueur des phrases et leurs subordonnées (chantier 4, 2026-12-14)
+
+Le parseur de spaCy compte, phrase par phrase, les mots et les subordonnées conjuguées
+(`app/langue/syntaxe.py`). Trois mesures :
+
+```bash
+uv run python essais/syntaxe.py                 # fiabilité : 60 phrases comptées à la main (sans l'IA)
+uv run python essais/syntaxe.py ia              # ce que Mistral écrit, de A0 à B2
+uv run python essais/syntaxe.py textes corpus.json   # un corpus gradué {"A1": [textes], …}
+```
+
+`ia` écrit, par niveau, 3 textes du bloc 2 (comme `/session/generate-input`) et 3 scènes de
+jeu de rôle (l'ouverture et deux tours), avec les lemmes connus d'un apprenant du niveau.
+Chaque niveau est confronté aux plafonds proposés ; textes et répliques sont gardés dans
+`essais/sortie/syntaxe-ia.json`.
+
+Fiabilité (2026-12-14, sur le Mac) : 59 phrases sur 60 ont le bon nombre de subordonnées ;
+la profondeur est juste 57 fois, les 3 écarts étant des « porque » rattachés à la
+subordonnée plutôt qu'au verbe principal (ambigus). Le parseur ne coûte rien de plus : 3 ms
+pour 73 mots, avec ou sans lui.
+
+## `debit.py` : le débit de la voix (chantier 4, 2026-12-14)
+
+Voxtral (Elena) lit les 60 phrases de `syntaxe_phrases.json` à sa vitesse propre : syllabes
+par seconde, silences du début et de la fin retirés. Puis le débit qu'entendrait
+l'apprenant à chaque niveau (vitesse propre × 0,9 du serveur × le facteur de l'app), et
+une même phrase écrite à chaque niveau dans `essais/sortie/debit/`, pour l'oreille.
+
+```bash
+uv run python essais/debit.py
+```
+
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 
 Le prototype du 10 novembre (README principal, « L'accent au phonème »), repris
