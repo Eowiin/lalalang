@@ -104,14 +104,44 @@ struct ConversationRecapView: View {
         .frame(maxWidth: .infinity, minHeight: 240)
     }
 
+    /// Les plus graves d'abord, trois au plus ; le reste replié (`CorrectionPriority`).
     @ViewBuilder
     private func list(_ corrections: [ConversationCorrection]) -> some View {
-        Text(corrections.count == 1 ? "Une phrase à reprendre" : "\(corrections.count) phrases à reprendre")
+        let priority = CorrectionPriority(corrections, earlier: earlier)
+        Text(Self.title(priority))
             .font(.serif(.title3))
             .accessibilityIdentifier("recap-count")
-        ForEach(Array(corrections.enumerated()), id: \.offset) { _, correction in
+        ForEach(Array(priority.shown.enumerated()), id: \.offset) { _, correction in
             card(correction)
         }
+        if let label = Self.foldedLabel(priority) {
+            DisclosureGroup {
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(Array(priority.folded.enumerated()), id: \.offset) { _, correction in
+                        card(correction)
+                    }
+                }
+                .padding(.top, 12)
+            } label: {
+                Text(label)
+                    .font(.sans(.subheadline, .medium))
+            }
+            .tint(StudyStyle.accent)
+            .accessibilityIdentifier("recap-folded")
+        }
+    }
+
+    static func title(_ priority: CorrectionPriority) -> String {
+        let count = priority.shown.count
+        let phrases = count == 1 ? "Une phrase à reprendre" : "\(count) phrases à reprendre"
+        return priority.folded.isEmpty ? phrases : phrases + " en priorité"
+    }
+
+    static func foldedLabel(_ priority: CorrectionPriority) -> String? {
+        let count = priority.folded.count
+        guard count > 0 else { return nil }
+        if priority.foldedAreDetails { return count == 1 ? "Un détail" : "\(count) détails" }
+        return count == 1 ? "Une autre correction" : "\(count) autres corrections"
     }
 
     /// L'objectif du jour : chaque phrase où il a été tenté, réussie ou non, et le mot
@@ -144,12 +174,13 @@ struct ConversationRecapView: View {
         .studySection()
     }
 
-    /// Ce qu'on a dit en français ou demandé, et comment ça se dit.
+    /// Ce qu'on a dit en français ou demandé, et comment ça se dit : une phrase rendue en
+    /// espagnol une fois, quel que soit le nombre de mots qu'on en tire.
     private func searchedWords(_ words: [SearchedWord]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Les mots que tu as cherchés")
+            Text("Ce que tu as dit en français")
                 .font(.serif(.title3))
-            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+            ForEach(Array(SearchedWord.shown(words).enumerated()), id: \.offset) { _, word in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(word.es)
                         .font(.serif(.body))

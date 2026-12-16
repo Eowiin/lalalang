@@ -9,24 +9,29 @@ struct ConversationMessage: Codable, Equatable, Sendable {
     enum Role: String, Codable, Sendable { case user, assistant }
     let role: Role
     let content: String
-    /// Une demande « Je ne sais pas le dire » (étape 6c), dite en français. Écrit
-    /// seulement quand il est vrai : l'historique d'une conversation sans demande part
-    /// tel qu'avant, et les conversations gardées avant se lisent toujours.
+    /// Une prise « Le dire en français » (étape 6c, chantier 2). Écrit seulement quand
+    /// il est vrai : l'historique d'une conversation sans demande part tel qu'avant, et
+    /// les conversations gardées avant se lisent toujours.
     var ask = false
+    /// Sur cette prise, la phrase espagnole que le serveur en a rendue (chantier 2). Nil
+    /// pour une demande d'avant, quand l'IA donnait le mot dans sa réplique.
+    var recast: String?
 
-    init(role: Role, content: String, ask: Bool = false) {
+    init(role: Role, content: String, ask: Bool = false, recast: String? = nil) {
         self.role = role
         self.content = content
         self.ask = ask
+        self.recast = recast
     }
 
-    private enum CodingKeys: String, CodingKey { case role, content, ask }
+    private enum CodingKeys: String, CodingKey { case role, content, ask, recast }
 
     init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         role = try values.decode(Role.self, forKey: .role)
         content = try values.decode(String.self, forKey: .content)
         ask = try values.decodeIfPresent(Bool.self, forKey: .ask) ?? false
+        recast = try values.decodeIfPresent(String.self, forKey: .recast)
     }
 
     func encode(to encoder: any Encoder) throws {
@@ -34,6 +39,7 @@ struct ConversationMessage: Codable, Equatable, Sendable {
         try values.encode(role, forKey: .role)
         try values.encode(content, forKey: .content)
         if ask { try values.encode(true, forKey: .ask) }
+        try values.encodeIfPresent(recast, forKey: .recast)
     }
 }
 
@@ -59,10 +65,13 @@ struct PartnerReply: Equatable, Sendable {
     var hints: [ConversationHint] = []
 }
 
-/// Un tour : ce que le serveur a compris, et la réponse.
+/// Un tour : ce que le serveur a compris, et la réponse. `recast` (chantier 2) : sur
+/// une prise « Le dire en français », la phrase espagnole à répéter, dont `reply` porte
+/// la voix ; l'IA ne répond pas à ce tour.
 struct TurnReply: Equatable, Sendable {
     let heard: String
     let reply: PartnerReply
+    var recast: String? = nil
 }
 
 /// Une phrase fautive du récapitulatif.
@@ -76,6 +85,18 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
         case spelling = "orthographe"
     }
 
+    /// La gravité donnée au récapitulatif (chantier 1 de la revue du 2026-12-07) :
+    /// l'app montre les plus graves et replie le reste (`CorrectionPriority`).
+    enum Severity: String, Codable, Sendable, CaseIterable {
+        /// Un Espagnol comprendrait mal.
+        case comprehension
+        /// Une phrase ratée sur l'objectif du jour.
+        case objective = "objectif"
+        case fault = "faute"
+        /// Ce qu'un Espagnol remarquerait à peine.
+        case detail
+    }
+
     let said: String
     let corrected: String
     let explanation: String
@@ -84,15 +105,19 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
     var category: Category? = nil
     /// Le point précis (« ser/estar »), en texte libre pour l'instant.
     var tag: String? = nil
+    /// Absente des corrections d'avant, et d'un serveur qui ne la donne pas encore.
+    var severity: Severity? = nil
 
-    private enum CodingKeys: String, CodingKey { case said, corrected, explanation, category, tag }
+    private enum CodingKeys: String, CodingKey { case said, corrected, explanation, category, tag, severity }
 
-    init(said: String, corrected: String, explanation: String, category: Category? = nil, tag: String? = nil) {
+    init(said: String, corrected: String, explanation: String, category: Category? = nil, tag: String? = nil,
+         severity: Severity? = nil) {
         self.said = said
         self.corrected = corrected
         self.explanation = explanation
         self.category = category
         self.tag = tag
+        self.severity = severity
     }
 
     init(from decoder: any Decoder) throws {
@@ -103,6 +128,7 @@ struct ConversationCorrection: Codable, Equatable, Sendable {
         // Une catégorie inconnue ne doit pas faire perdre la correction entière.
         category = try? values.decodeIfPresent(Category.self, forKey: .category)
         tag = try? values.decodeIfPresent(String.self, forKey: .tag)
+        severity = try? values.decodeIfPresent(Severity.self, forKey: .severity)
     }
 
     /// La phrase corrigée dit les mêmes mots que la phrase dite, une fois la casse,
@@ -158,6 +184,22 @@ struct SearchedWord: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case fr, es, lemma, sentence, sentenceFR = "sentence_fr"
+    }
+
+    /// Tiré d'une phrase rendue en espagnol (chantier 2) : sa phrase traduit mot pour mot
+    /// ce que l'apprenant a dit en français.
+    var fromRecast: Bool {
+        sentence != nil && sentenceFR == fr
+    }
+
+    /// Ce que le récapitulatif montre : chaque phrase rendue en espagnol une fois, avec
+    /// le français dit ; un mot cherché autrement, tel quel.
+    static func shown(_ words: [SearchedWord]) -> [(es: String, fr: String)] {
+        var seen = Set<String>()
+        return words.compactMap { word in
+            let entry = word.fromRecast ? (es: word.sentence ?? word.es, fr: word.fr) : (es: word.es, fr: word.fr)
+            return seen.insert(entry.es + "\u{1}" + entry.fr).inserted ? entry : nil
+        }
     }
 }
 
@@ -225,6 +267,7 @@ struct ConversationClient: ConversationService {
         let timings: ConversationTimings
         let heard: String?
         let hints: [ConversationHint]?
+        let recast: String?
 
         func partner() throws -> PartnerReply {
             guard let data = Data(base64Encoded: audio) else {
@@ -256,7 +299,7 @@ struct ConversationClient: ConversationService {
         let form = Self.form(audio: audio, text: text, history: history, profile: profile, closing: closing, ask: ask)
         let body = try await post("conversation/turn", body: form.body, contentType: form.contentType,
                                   as: ReplyBody.self)
-        return TurnReply(heard: body.heard ?? "", reply: try body.partner())
+        return TurnReply(heard: body.heard ?? "", reply: try body.partner(), recast: body.recast)
     }
 
     func review(history: [ConversationMessage], objective: ConversationObjective?,
@@ -304,8 +347,10 @@ struct ConversationLine: Identifiable, Equatable {
     var audio: Data?
     /// Les débuts de réponse proposés sous cette réplique (A0, A1).
     var hints: [ConversationHint] = []
-    /// Une demande « Je ne sais pas le dire » de l'apprenant (étape 6c).
+    /// Une prise « Le dire en français » de l'apprenant (étape 6c).
     var ask = false
+    /// Sur cette prise, la phrase espagnole à répéter (chantier 2) ; `audio` est sa voix.
+    var recast: String?
 }
 
 /// Ce que l'écran demande à l'audio : enregistrer un tour, jouer une réplique.
@@ -401,7 +446,7 @@ final class ConversationSession {
     /// L'historique envoyé au serveur, qui ne garde rien.
     var history: [ConversationMessage] {
         lines.map { ConversationMessage(role: $0.speaker == .learner ? .user : .assistant, content: $0.text,
-                                        ask: $0.ask) }
+                                        ask: $0.ask, recast: $0.recast) }
     }
 
     var learnerSpoke: Bool { lines.contains { $0.speaker == .learner } }
@@ -417,7 +462,14 @@ final class ConversationSession {
         return last.hints
     }
 
-    /// « Je ne sais pas le dire » peut se toucher : c'est à l'apprenant, et la scène
+    /// La phrase espagnole vient d'être donnée : à l'apprenant de la répéter, ou de
+    /// répondre autrement.
+    var awaitsRepeat: Bool {
+        guard phase == .ready || phase == .micDenied, !reachedLimit, let last = lines.last else { return false }
+        return last.ask && last.recast != nil
+    }
+
+    /// « Le dire en français » peut se toucher : c'est à l'apprenant, et la scène
     /// n'est pas finie.
     var canAsk: Bool {
         allowsAsk && !reachedLimit && (phase == .ready || phase == .micDenied)
@@ -470,15 +522,18 @@ final class ConversationSession {
             await startRecording(asking: false)
         case .recording:
             let ask = asking
+            // Répéter la phrase qu'on vient d'entendre va forcément plus vite que
+            // chercher : la prise qui suit un recast ne compte pas dans le réflexe.
+            let repeating = lines.last.map { $0.ask && $0.recast != nil } ?? false
             asking = false
             guard let audio = sound.stopRecording(), !audio.isEmpty else {
                 onset = nil
                 phase = .ready
                 return
             }
-            if ask {
+            if ask || repeating {
                 // Une demande n'est pas une réponse : pas de temps compté, et le temps
-                // repart à la fin de la réplique qui donne le mot.
+                // repart à la fin de la réplique suivante.
                 cue = nil
                 onset = nil
             } else {
@@ -490,8 +545,8 @@ final class ConversationSession {
         }
     }
 
-    /// « Je ne sais pas le dire » : une prise en français, envoyée par le même bouton
-    /// micro. Le serveur l'écoute en français et l'IA donne le mot dans son rôle.
+    /// « Le dire en français » : une prise en français, envoyée par le même bouton
+    /// micro. Le serveur l'écoute en français et rend la phrase espagnole, à répéter.
     func ask() async {
         guard canAsk else { return }
         await startRecording(asking: true)
@@ -558,9 +613,15 @@ final class ConversationSession {
                 // Une demande ne conclut jamais la scène (le serveur l'ignorerait).
                 let turn = try await service.turn(audio: audio, text: nil, history: history, profile: profile,
                                                   closing: !ask && isLastTurn, ask: ask)
-                lines.append(ConversationLine(speaker: .learner, text: turn.heard, ask: ask))
-                partner = ConversationLine(speaker: .partner, text: turn.reply.text, audio: turn.reply.audio,
-                                           hints: turn.reply.hints)
+                if ask, let recast = turn.recast {
+                    // Pas de réplique de l'IA : la phrase espagnole, sous la prise française.
+                    partner = ConversationLine(speaker: .learner, text: turn.heard, audio: turn.reply.audio,
+                                               ask: true, recast: recast)
+                } else {
+                    lines.append(ConversationLine(speaker: .learner, text: turn.heard, ask: ask))
+                    partner = ConversationLine(speaker: .partner, text: turn.reply.text, audio: turn.reply.audio,
+                                               hints: turn.reply.hints)
+                }
             }
             lines.append(partner)
             pending = nil
@@ -581,7 +642,9 @@ final class ConversationSession {
             guard let self, self.playingLine == line.id else { return }
             self.playingLine = nil
             // La réplique qui attend la réponse a fini : le temps de l'apprenant commence.
-            if self.measuresReflex, self.phase == .ready, self.lines.last?.id == line.id, self.cue == nil {
+            // Pas après un recast : la répétition ne compte pas.
+            if self.measuresReflex, self.phase == .ready, self.lines.last?.id == line.id, line.recast == nil,
+               self.cue == nil {
                 self.cue = self.now()
             }
         }
@@ -600,10 +663,10 @@ struct FakeConversationService: ConversationService {
     func turn(audio: Data?, text: String?, history: [ConversationMessage],
               profile: ConversationProfile?, closing: Bool, ask: Bool) async throws -> TurnReply {
         if ask {
-            return TurnReply(heard: "Comment on dit fatigué ?",
-                             reply: PartnerReply(text: "Se dice «cansado». ¿Estás cansado?", audio: Data(),
-                                                 timings: ConversationTimings(listen: 0, think: 0, speak: 0),
-                                                 hints: Self.hints(profile)))
+            return TurnReply(heard: "Je suis fatigué",
+                             reply: PartnerReply(text: "Estoy cansado", audio: Data(),
+                                                 timings: ConversationTimings(listen: 0, think: 0, speak: 0)),
+                             recast: "Estoy cansado")
         }
         return TurnReply(heard: text ?? "Hoy yo soy cansado.",
                   reply: PartnerReply(text: closing ? "¡Que descanses! Hasta pronto." : "¡Vaya! ¿Has dormido mal?",
@@ -632,8 +695,8 @@ struct FakeConversationService: ConversationService {
             lemmasProduced: ["hoy", "cansado"],
             // Un débutant, ou une demande : le mot cherché, avec la phrase qui le donne.
             searched: history.contains(where: \.ask) || LearnerLevel.isBeginner(level) ? [
-                SearchedWord(fr: "fatigué", es: "cansado", lemma: "cansado",
-                             sentence: "Se dice «cansado».", sentenceFR: "On dit « fatigué »."),
+                SearchedWord(fr: "Je suis fatigué", es: "cansado", lemma: "cansado",
+                             sentence: "Estoy cansado", sentenceFR: "Je suis fatigué"),
             ] : nil)
     }
 }

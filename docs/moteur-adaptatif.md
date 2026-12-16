@@ -62,7 +62,7 @@ l'accueil à côté, tant que la nouvelle n'a pas fait ses preuves.
 |---|---|
 | `ObjectiveProgress` | Un objectif : `locked`, `active`, `acquired`, `to_reinject` ; réussites spontanées. Acquis à 3 ; déblocage souple après 2 jours actif |
 | `ObjectiveEvidence` | Journal jamais modifié : une production jugée (conversation, écrit, placement) |
-| `LexemeState` | Un lemme : `seen`, `recognized`, `active`. Le statut ne fait que monter |
+| `LexemeState` | Un lemme : `seen`, `recognized`, `recalled`, `produced` ; `recalledAt` et `producedAt` à part. Le statut ne fait que monter |
 | `PlacementResult` | Un passage du placement : vocabulaire estimé, niveau, objectif de départ, détail en JSON ; `completedAt` nil tant qu'il n'est pas validé (on reprend où on s'était arrêté) |
 | `StudySession` | Un cycle de la séance (plusieurs par jour depuis l'étape 5a, `cycle`) : objectif, thème, avancement des 4 blocs, texte du bloc 2 gardé |
 | `WritingRecord` | Un écrit du bloc 4 et sa correction |
@@ -72,8 +72,9 @@ restent dans `Card`. La sauvegarde copie le fichier SQLite : elle emporte ces ta
 d'office.
 
 Un mot devient **reconnu** quand sa carte `recognize` est connue (ou que le placement
-l'a dit) ; **actif** quand sa carte `recall` est connue, ou qu'il a été produit en
-conversation ou à l'écrit deux jours différents.
+l'a dit) ; **rappelé** quand sa carte à trou (`recall` du lexique) est connue ;
+**produit** quand il a été dit ou écrit en conversation ou à l'écrit deux jours
+différents. Seul le produit compte pour la maîtrise (voir le chantier 3 plus bas).
 
 ## Les contrats du serveur (API 2)
 
@@ -83,8 +84,8 @@ conversation ou à l'écrit deux jours différents.
 | `POST /session/generate-input` | `level`, `theme`, `objective`, `known_lemmas[]`, `new_lemmas[6-8]`, `target_words` | `text`, `sentences[{es, fr}]`, `coverage`, `unknown_lemmas[]`, `new_used[]`, `objective_hits[]` (places des phrases, ou null), `attempts`, `new_occurrences[{lemma, sentence, form}]` (étape 4c) |
 | `POST /tts` | `sentences[]` (40 au plus) | `audios[{text, audio}]` : un m4a par phrase, en base64 ; `seconds` |
 | `POST /conversation/start`, `/turn` | `profile` étendu : `level`, `objective`, `mode` (`roleplay`, `speed`), `allowed_lemmas[]`, `hints` (5b) ; `/turn` : `closing` (5b), `ask` (6b) ; `history[]` : `ask` par message (6b) | + `coverage`, `attempts` (null sans `allowed_lemmas`), `hints[{es, fr}]` (null sans demande) |
-| `POST /conversation/review` | + `objective` | + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA) |
-| `POST /writing/review` | `text`, `level`, `objective` | `corrections[]` (catégorie `orthographe` en plus), `corrected_text`, `objective_uses[]`, `lemmas_produced[]` |
+| `POST /conversation/review` | + `objective` | `corrections[]` : + `severity` (correction prioritisée), + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA) |
+| `POST /writing/review` | `text`, `level`, `objective` | `corrections[]` (catégorie `orthographe` en plus, `severity`), `corrected_text`, `objective_uses[]`, `lemmas_produced[]` |
 
 Tout champ nouveau est optionnel. Le serveur annonce l'API 2 depuis l'étape 3b, avec
 l'app qui juge les défis : l'app exige l'égalité, et une app plus ancienne voit le
@@ -130,7 +131,7 @@ verdict.
      5 réponses, l'IA au niveau des défis, avec l'objectif de départ et les lemmes connus
      (frontière + mots reconnus, `KnownVocabulary`). Sur 3 phrases au moins, plus de la
      moitié corrigées propose un cran plus bas ; Ethan tranche. Les lemmes produits
-     comptent tout de suite (reconnus, actifs au deuxième jour de production) ; l'objectif
+     comptent tout de suite (reconnus, produits au deuxième jour de production) ; l'objectif
      jugé est gardé dans le passage, sans preuve (une seule tentative ne dit rien).
      Passable, et sautée sans le module conversation.
    - **3d, les sons** (`SoundCheck`, `placement_sounds.json`) : 6 phrases lues à froid,
@@ -170,7 +171,7 @@ verdict.
      `recognize` du paquet `lexique-es`, dans la même file que les révisions (avant les
      nouvelles d'Assimil, sous le même plafond de 20) : recto la phrase, le mot en gras ;
      verso la traduction de la phrase. Une carte connue fait monter son mot
-     (`recognize` : reconnu ; `recall` : actif), pour Assimil comme pour le lexique.
+     (`recognize` : reconnu ; `recall` : rappelé ; depuis le chantier 3, seulement les cartes du lexique).
    - **4d, Conversation** (`SessionConversation`, `ConversationBlockContent`,
      `ConversationSetup`) : le jeu de rôle de l'objectif (`mode = roleplay`), au niveau de
      l'objectif, sans faute à surveiller. `allowed_lemmas` : les lemmes connus, plus les
@@ -283,7 +284,7 @@ verdict.
      - **5c-2, la frontière lexicale** (`LexicalFrontier`) : sur l'accueil, sous la
        séance adaptative, une fois le placement validé, « 1 240 mots sur 5 000 », une
        barre, et « Environ 84 % de l'espagnol courant ». Les mots connus sont ceux de
-       `KnownVocabulary` (la frontière du placement, plus les mots reconnus ou actifs),
+       `KnownVocabulary` (la frontière du placement, plus les mots reconnus, rappelés ou produits),
        limités au lexique. La couverture est la somme de leurs occurrences dans les
        sous-titres (`count`), rapportée à tous les mots du corpus (`total_count` de
        `lexicon.json`, 413 millions : les 50 000 formes de FrequencyWords, noms propres
@@ -302,7 +303,7 @@ verdict.
        repérée ne compte ni pour ni contre. Le récapitulatif dit la moyenne (« tu prends
        la parole en 3,2 s ») et la meilleure série. Les temps sont gardés dans le
        `ConversationRecord` de la rafale (`reactionTimes`), pour suivre le réflexe d'un
-       jour à l'autre ; rien ne les affiche encore.
+       jour à l'autre : le pilier « Réflexe » de l'onglet Progrès (chantier 3).
 6. **Le crosstalk** (2026-11-25) : répondre en français en A0-A1 sans que la prise
    soit jugée comme de l'espagnol.
    - **6a, l'essai** (`essais/crosstalk.py`, 20 prises d'Ethan : 6 en espagnol, 3 en
@@ -386,3 +387,178 @@ verdict.
          déjà muni d'une phrase, il garde sa carte. Recto la phrase de l'IA, la forme
          donnée en gras ; verso sa traduction. Sans phrase gardée : l'espagnol seul au
          recto, le français dit au verso. La carte s'annonce « Nouveau · mot cherché ».
+
+## La correction prioritisée (chantier 1 de la revue du 2026-12-07)
+
+Un apprenant qui reçoit dix corrections, dont huit détails, ne retient pas les deux qui
+comptent. Le juge donne une gravité à chaque correction (champ `severity`), et l'app n'en
+montre que trois. Essais : `server/essais/gravite.py`, `server/essais/phrase.py`.
+
+- **Phrase par phrase** (2026-12-08). D'un seul bloc, Mistral manquait des fautes
+  (« se paraba », « carpeta » : 56 fautes plantées relevées sur 72). Chaque réplique de
+  l'apprenant (avec celle du partenaire qui la précède) ou chaque phrase de l'écrit est
+  maintenant jugée seule, sans l'objectif, et tous les appels partent en même temps
+  (`juger_par_phrase`, 8 à la fois) : 71 relevées sur 72, aucune fausse correction,
+  2 à 5 s. En même temps part l'appel d'un bloc d'avant : il juge l'objectif
+  (`objective_uses`), relève les mots cherchés, et ses corrections servent si un appel de
+  phrase échoue. L'objectif n'est pas donné aux phrases : isolée, « Mientras esperaba,
+  leí un libro… », juste, était « corrigée » à l'imparfait 3 fois sur 3. Donner toute la
+  conversation en contexte, la phrase à corriger marquée, était pire : le juge corrigeait
+  tout à chaque appel. Une phrase jugée seule revient parfois en deux corrections, une
+  par faute : elles sont fusionnées (`une_par_phrase`). Le texte corrigé de l'écrit est
+  le texte, chaque phrase remplacée par sa correction (celui du bloc si une phrase a été
+  recopiée autrement, ou si les phrases sont tombées en panne).
+
+- **Les gravités**, de la plus grave à la moins grave : `comprehension` (un Espagnol
+  comprendrait mal : un faux ami, un verbe méconnaissable), `objectif` (une phrase ratée
+  sur l'objectif du jour), `faute` (une vraie faute, qui se comprend), `detail` (ce
+  qu'un Espagnol remarquerait à peine : un article, un petit accord ; à l'écrit, un
+  accent ou un ¿ ¡). Si la phrase a plusieurs fautes, la plus grave.
+- **`objectif` vient du serveur**, pas du juge : demandée au juge, elle était mal donnée
+  et faisait relever moins de fautes. Le serveur la tire de `objective_uses` : une
+  correction qui contient une phrase jugée ratée sur l'objectif devient `objectif`, sauf
+  si elle gêne la compréhension. Celle que le juge prend de lui-même devient `faute`.
+- **Le serveur range** les corrections de la plus grave à la moins grave, dans l'ordre du
+  juge à gravité égale : une app qui ignore le champ montre quand même le plus grave
+  d'abord. L'API reste à 2 : le champ est en plus, l'app d'avant l'ignore.
+- **L'app** (`CorrectionPriority`) range par gravité, puis, à gravité égale, la faute qui
+  revient (`ErrorPatterns`, deux productions ou plus) devant les autres. Elle montre
+  trois corrections au plus, une seule par point (`tag`), et les détails seulement
+  quand il n'y a rien d'autre. Le reste est replié : « 2 détails », « 3 autres
+  corrections ». `ErrorPatterns` compte toujours toutes les corrections, détails compris :
+  un détail qui revient remonte par la récurrence.
+- **Les corrections d'avant** n'ont pas de gravité : toutes se montrent, comme avant, sans
+  repli. Une gravité inconnue est lue comme absente.
+- **Mesure** (2026-12-07, mistral-small, 6 cas aux fautes plantées et 2 conversations du
+  téléphone, deux passages chacun) : 18 fautes plantées bien classées sur les 19
+  relevées, 24 gravités sur 25 identiques au second passage, 2,1 corrections hors détail
+  par cas en moyenne. Le relevé lui-même (combien de fautes Mistral voit) ne change pas au-delà
+  du bruit : 22 contre 23 sur 32 sur les deux cas les plus sensibles. Mistral manque
+  quelques fautes dans tous les cas (« carpeta », « fue un dia »), avec ou sans gravité.
+
+## « Le dire en français » (chantier 2 de la revue du 2026-12-07)
+
+En A0-A1, au jeu de rôle et à la rafale, l'apprenant peut dire en français un mot qui manque
+ou toute une réplique. Il reçoit la phrase espagnole (le recast), la répète, et la scène
+reprend. Le bouton de 6c-1 s'appelle désormais « Le dire en français ». L'écoute bilingue
+automatique reste écartée (retirée le 2026-12-03).
+
+- **L'essai** (`server/essais/recast.py`, 2026-12-08, 15 prises dans 4 scènes, deux
+  passages) : la phrase espagnole est juste et fidèle au sens sur les 30 prises, en 0,7 s
+  en médiane. Mais la réplique dans le rôle qui devait la donner l'oubliait dans 12 cas sur 30,
+  ou répondait à la place de traduire. Elle posait une question en trop dans 15 cas sur 30.
+  Le récapitulatif « corrigeait » les prises françaises et ne relevait aucun mot cherché.
+- **Le tour** (`/conversation/turn`, `ask=true`) : le serveur ne demande que la phrase
+  espagnole (`Recast`, `structurer`, avec la scène pour qu'elle y colle), sans guillemets
+  ni astérisques (`recast_propre`), et la dit. `Turn.recast` la porte, `reply` la reprend
+  et `audio` est sa voix : l'IA ne répond pas à ce tour. Pas de mesure (abaisser la phrase
+  trahirait le sens), pas d'amorces (elle est l'aide).
+- **L'historique** : la prise garde `ask` et `recast` (`Message`, `ConversationMessage`).
+  L'IA la lit « en francés… / en español se dice… ». Comme elle n'a pas répondu, la prise
+  et la suivante se suivent : elles n'en font qu'une pour l'IA (`_alterner`).
+- **L'app** : sous la prise française (« En français »), un encart « En espagnol » avec
+  la phrase, lue à voix haute et réécoutable, montré même quand le texte des répliques
+  est masqué. En bas : « Répète la phrase, ou réponds autrement ». La prise française ne
+  compte pas dans les 6 réponses. La suivante y compte, mais pas dans le réflexe :
+  répéter va plus vite que chercher.
+- **Le récapitulatif** :
+  - Le juge ne voit pas la prise rendue en espagnol. Une correction qui porte sur une
+    prise française est écartée (`sans_demandes`). La répétition est jugée avec la
+    dernière réplique du partenaire (`morceaux_conversation`).
+  - Les mots cherchés viennent du recast, sans l'IA (`mots_du_recast`) : chaque mot
+    plein (nom, verbe, adjectif, adverbe sauf les plus courants, `Mot.plein`). La carte
+    a la phrase espagnole au recto et la prise française au verso, qui en est la
+    traduction. Ceux que l'IA relève encore (le français glissé dans une phrase) suivent,
+    sans doublon de lemme.
+  - Dans la phrase qui suit un recast, les lemmes du recast ne comptent pas comme
+    produits (`phrases_produites`). Il n'y a pas de seuil de ressemblance : mesuré sans
+    l'IA, une répétition écorchée et une autre réponse qui reprend le mot obtiennent la
+    même note (0,50).
+  - L'app montre chaque phrase une fois, avec son français (« Ce que tu as dit en
+    français », `SearchedWord.shown`), quel que soit le nombre de cartes qu'on en tire.
+
+## Rappelé et produit (chantier 3 de la revue du 2026-12-07)
+
+L'ancien statut « actif » confondait deux choses : retrouver un mot quand la révision le
+demande, et l'employer de soi-même. Seul le second dit qu'on le possède.
+
+- **Les statuts** : `seen` < `recognized` < `recalled` < `produced`. Le statut dit le plus
+  haut atteint et ne descend jamais ; `recalledAt` et `producedAt` sont notés chacun pour
+  lui. Un mot produit dont la carte à trou devient connue ensuite reste produit, avec
+  `recalledAt` en plus (`recordRecall`).
+- **Rappelé** : la carte à trou du lexique (`recall`, paquet `lexique-es`) est connue.
+  Elle vient une fois la carte `recognize` connue, si la forme du mot se retrouve dans sa
+  phrase (`LexiconWords.Word.cloze`) : au recto la traduction et la phrase, le mot
+  remplacé par un blanc ; au verso la phrase entière, le mot en gras, et sa voix (au
+  recto, elle donnerait le mot). Les cartes d'Assimil ne font plus monter le lexique.
+- **Produit** : dit ou écrit deux jours différents (conversation, rafale, écrit,
+  calibrage du placement), comme l'ancien « actif » par la production.
+- **La migration** (`LexemeStatusMigration`, une fois) : un ancien « actif » produit deux
+  jours devient produit, les autres deviennent rappelés ; la date reprise est `activeAt`,
+  qui n'est plus écrit. La date du deuxième jour de production n'avait pas été gardée :
+  pour un mot à la fois rappelé et produit, `producedAt` est approximative.
+- **L'onglet Progrès** : « Mots produits » remplace « Mots actifs » ; le pilier
+  Vocabulaire dit « dont N rappelés, M produits ». `KnownVocabulary` (ce que mesure le
+  serveur) ne change pas : tout mot au-delà de `seen`.
+- **Le réflexe** (`ReflexHistory`) : un pilier « Réflexe », montré dès qu'une rafale a été
+  mesurée sur les 14 derniers jours. La barre est la part des réponses lancées sous 4,5 s ;
+  le détail dit la moyenne, comparée à celle des 14 jours d'avant.
+
+## Le bloc 2 au-delà des lemmes (chantier 4 de la revue du 2026-12-07)
+
+Les lemmes connus ne suffisent pas à garder un texte à la portée de l'apprenant : une phrase
+de 30 mots à trois subordonnées reste difficile avec des mots simples, « te echo de menos »
+reste opaque à qui connaît « echar », « de » et « menos », et une voix trop rapide perd un
+débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
+
+- **Les plafonds de syntaxe** (`app/langue/syntaxe.py`). Le parseur de spaCy compte, phrase
+  par phrase, les mots et les subordonnées conjuguées (complément, sujet, circonstancielle,
+  relative ; pas un infinitif ni un gérondif). Sur 60 phrases comptées à la main : 59 justes ;
+  la profondeur, juste 57 fois, n'est pas plafonnée (ses écarts sont des rattachements
+  ambigus). Le parseur ne passe que pour cette mesure, en 3 ms pour un texte du bloc 2.
+  Le texte est d'abord coupé à chaque « . ! ? … » et retour à la ligne (`decouper`) : seul,
+  le parseur ne coupait pas toujours après « ? » ou « ! », et une réplique à trois
+  questions comptait pour une phrase à trois subordonnées.
+
+  | Niveau | A0 | A1 | A2 | B1 | B2 | C1-C2 |
+  |---|---|---|---|---|---|---|
+  | Mots par phrase, au plus | 8 | 12 | 16 | 22 | 28 | — |
+  | Subordonnées par phrase, au plus | 0 | 1 | 1 | 2 | 3 | — |
+
+  Le plafond est dit à l'IA dans la consigne (le texte, la conversation) ; une phrase qui le
+  dépasse fait réécrire, comme un mot inconnu, et la réécriture la nomme (« Divídelas en
+  frases más cortas y simples »). Entre deux versions, la moins chargée en phrases trop
+  complexes l'emporte, puis la mieux couverte (`ameliorer`).
+
+  À l'essai (`essais/syntaxe.py ia`, 2026-12-16, 3 textes et 3 scènes par niveau), Mistral
+  tient déjà ces plafonds : presque aucune phrase ne les dépasse (les 8 phrases B1 que
+  l'essai comptait en trop l'étaient par la profondeur, que le serveur ne plafonne pas ;
+  l'essai juge désormais comme lui, `hors_plafond`). B2 est passé de 2 à 3 subordonnées :
+  à 2, des phrases naturelles étaient refusées (« Claro, si pensabas que sería más corto,
+  es normal que te molestara »).
+- **Les expressions de plusieurs mots** (`app/langue/expressions.py`). 302 expressions,
+  écrites par Claude, à relire par Ethan (`expressions_es.json`) : formules, locutions,
+  périphrases (« volver a + inf »), verbes à complément figé (« echar de menos »). Le verbe se
+  reconnaît à toutes ses formes, un intensif peut le suivre (« te echo *mucho* de menos »),
+  l'adjectif s'accorde ; le pronom d'un verbe pronominal n'est pas exigé (« me di cuenta »).
+  - **La mesure** : une expression vue compte pour un seul mot, connue seulement sous sa clé
+    (« echar de menos »). Les lemmes produits gardent ses mots et l'expression.
+  - **Le lexique** : `build_lexicon.py --expressions` les compte dans les phrases de Tatoeba
+    et leur donne le rang du lemme qui y est aussi fréquent (« ir a » 40, « echar de menos »
+    1 280, « meter la pata » 3 970), d'où leur niveau ; les lemmes ne bougent pas. Elles
+    vont dans `lexicon.json` (`expressions` : `key`, `es`, `fr`, `rank`, `level`, `count`).
+  - **L'app** : `KnownVocabulary` envoie celles sous la frontière du placement et celles de
+    l'état, sous leur clé ; le premier cycle propose 6 mots et une expression nouvelle. Leur
+    état est un `LexemeState` comme un autre ; la carte met toute l'expression en gras, la
+    carte à trou la remplace par un blanc. La barre « N mots sur 5 000 » reste en lemmes.
+- **Le débit de la voix** : le serveur garde Voxtral à 0,9 (le cache de voix ne change pas) ;
+  l'app y applique un facteur selon le niveau, partout (conversation, rafale, texte du
+  bloc 2, phrases du bloc 1), hauteur gardée (`LearnerLevel.playbackRate`). À l'essai
+  (`essais/debit.py`, 2026-12-16), Elena dit 6,8 syllabes par seconde à sa vitesse propre ;
+  un natif parle à 7,5-8. C1 et C2 montent donc plus vite, pour finir au débit natif :
+
+  | Niveau | A0 | A1 | A2 | B1 | B2 | C1 | C2 |
+  |---|---|---|---|---|---|---|---|
+  | Facteur de l'app | 0,80 | 0,85 | 0,90 | 0,95 | 1 | 1,15 | 1,25 |
+  | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
+  | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |

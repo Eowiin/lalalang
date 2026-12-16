@@ -164,8 +164,11 @@ enum ObjectiveTracker {
 
 // MARK: - Lexique
 
-/// Ce que l'apprenant sait d'un lemme : vu, reconnu, actif. Le statut ne fait que
-/// monter ; les dates disent quand.
+/// Ce que l'apprenant sait d'un lemme : vu, reconnu, rappelé (sa carte à trou connue en
+/// révision), produit (dit ou écrit spontanément, deux jours différents). Le statut dit
+/// le plus haut atteint et ne fait que monter ; les dates disent quand, chacune pour
+/// elle : un mot produit dont la carte à trou devient connue ensuite reçoit aussi
+/// `recalledAt`. Seul le produit compte pour la maîtrise.
 @Model
 final class LexemeState {
     #Unique<LexemeState>([\.key])
@@ -185,6 +188,12 @@ final class LexemeState {
     var lastProducedAt: Date?
     var firstSeenAt: Date = Date.now
     var recognizedAt: Date?
+    /// Sa carte à trou connue en révision (FSRS).
+    var recalledAt: Date?
+    /// Son deuxième jour de production.
+    var producedAt: Date?
+    /// L'ancien « actif », qui confondait rappel et production. Plus écrit : lu une fois
+    /// par `LexemeStatusMigration`.
     var activeAt: Date?
     /// D'où vient la connaissance : « assimil », « placement », « input »…
     var source: String = ""
@@ -207,19 +216,23 @@ final class LexemeState {
     enum Status {
         static let seen = "seen"
         static let recognized = "recognized"
-        static let active = "active"
+        static let recalled = "recalled"
+        static let produced = "produced"
+        /// L'ancien statut, avant la séparation du rappel et de la production.
+        static let legacyActive = "active"
 
         static func order(_ status: String) -> Int {
             switch status {
-            case active: 2
+            case produced: 3
+            case recalled: 2
             case recognized: 1
             default: 0
             }
         }
     }
 
-    /// Les jours de production distincts qu'il faut pour qu'un mot devienne actif.
-    static let productionDaysToActivate = 2
+    /// Les jours de production distincts qu'il faut pour qu'un mot soit produit.
+    static let productionDaysToProduce = 2
 
     /// Un mot dit ou écrit par l'apprenant : il le reconnaît, et le deuxième jour où il
     /// le produit, il le possède.
@@ -227,7 +240,13 @@ final class LexemeState {
         if lastProducedAt.map({ !calendar.isDate($0, inSameDayAs: date) }) ?? true { productionDays += 1 }
         productions += 1
         lastProducedAt = date
-        raise(to: productionDays >= Self.productionDaysToActivate ? Status.active : Status.recognized, at: date)
+        raise(to: productionDays >= Self.productionDaysToProduce ? Status.produced : Status.recognized, at: date)
+    }
+
+    /// Sa carte à trou est connue : la date est notée même si le mot est déjà produit.
+    func recordRecall(at date: Date) {
+        raise(to: Status.recalled, at: date)
+        if recalledAt == nil { recalledAt = date }
     }
 
     /// Monte le statut, jamais ne le descend. Rend vrai s'il a changé.
@@ -235,7 +254,8 @@ final class LexemeState {
     func raise(to newStatus: String, at date: Date) -> Bool {
         guard Status.order(newStatus) > Status.order(status) else { return false }
         if Status.order(newStatus) >= Status.order(Status.recognized), recognizedAt == nil { recognizedAt = date }
-        if newStatus == Status.active, activeAt == nil { activeAt = date }
+        if newStatus == Status.recalled, recalledAt == nil { recalledAt = date }
+        if newStatus == Status.produced, producedAt == nil { producedAt = date }
         status = newStatus
         return true
     }
@@ -520,11 +540,14 @@ final class WritingRecord {
 @MainActor
 enum KnownVocabulary {
     /// Les lemmes que l'apprenant connaît : ceux sous la frontière du placement
-    /// (`lexiconEstimate`, en rang), plus ceux que l'état dit reconnus ou actifs. C'est
-    /// ce que mesure le serveur (`allowed_lemmas`, `known_lemmas`).
+    /// (`lexiconEstimate`, en rang), plus ceux que l'état dit reconnus, rappelés ou produits. C'est
+    /// ce que mesure le serveur (`allowed_lemmas`, `known_lemmas`). Les expressions de plusieurs
+    /// mots (chantier 4) y sont aussi, sous leur clé (« echar de menos ») : celles dont le rang
+    /// est sous la frontière, et celles de l'état.
     static func lemmas(pack: CurriculumPack, estimate: Int, states: [LexemeState]) -> [String] {
         var seen = Set<String>()
         let frontier = pack.lexicon.prefix(max(0, estimate)).map(\.lemma)
+            + pack.expressions.filter { $0.rank <= estimate }.map(\.key)
         let known = states.filter { $0.language == pack.language && $0.status != LexemeState.Status.seen }.map(\.lemma)
         return (frontier + known).filter { seen.insert($0).inserted }
     }

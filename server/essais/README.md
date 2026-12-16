@@ -134,6 +134,36 @@ uv run python essais/cherches.py
 uv run python essais/cherches.py --fois 3   # la stabilité
 ```
 
+## `gravite.py` : la gravité des corrections (chantier 1, 2026-12-07)
+
+Charge l'IA seule. Les conversations du téléphone (si sa base est copiée dans
+`essais/sortie/telephone/`, la commande est en tête du script), puis six conversations et
+écrits aux fautes plantées, chacune avec sa gravité attendue (faux amis en
+`comprehension`, fautes d'objectif, accents en `detail`…). Chaque cas passe deux fois.
+Le script marque ce que l'app montrerait (▶) et ce qu'elle replierait, puis fait le
+bilan : fautes bien classées, non relevées, stabilité, corrections hors détail par cas.
+Premier relevé : 18 bien classées sur 19 relevées, 24 gravités sur 25 stables.
+
+```bash
+uv run python essais/gravite.py
+uv run python essais/gravite.py --une-fois
+```
+
+## `phrase.py` : corriger phrase par phrase (2026-12-08)
+
+Charge l'IA seule. Les cas de `gravite.py`, jugés de trois façons, plusieurs fois : d'un
+bloc (le serveur d'avant), phrase par phrase avec l'objectif, et « hybride » (le serveur
+d'aujourd'hui : les phrases sans l'objectif, plus l'appel d'un bloc pour l'objectif, les
+corrections d'une même phrase fusionnées). Pour chaque façon : fautes plantées relevées
+et bien classées, corrections par cas, fausses corrections de phrases justes, doublons,
+temps. Relevé du 2026-12-08 : d'un bloc 56/72, phrase par phrase 70/72 (3 fausses
+corrections, 15 doublons), hybride 71/72 (aucune, aucun), 2,3 s en médiane.
+
+```bash
+uv run python essais/phrase.py
+uv run python essais/phrase.py --fois 1 --paralleles 4
+```
+
 ## `voix.py` : Voxtral, Pocket TTS et XTTS côte à côte (étape 5c)
 
 Les mêmes phrases dites par chaque voix : des mots seuls (Pocket est connu pour couper
@@ -201,6 +231,51 @@ sur tes vraies prises :
    ```
 
 Rien ne sort du PC. Sans la variable, le serveur ne garde rien.
+
+## `syntaxe.py` : la longueur des phrases et leurs subordonnées (chantier 4, 2026-12-14)
+
+Le parseur de spaCy compte, phrase par phrase, les mots et les subordonnées conjuguées
+(`app/langue/syntaxe.py`). Trois mesures :
+
+```bash
+uv run python essais/syntaxe.py                 # fiabilité : 60 phrases comptées à la main (sans l'IA)
+uv run python essais/syntaxe.py ia              # ce que Mistral écrit, de A0 à B2
+uv run python essais/syntaxe.py textes corpus.json   # un corpus gradué {"A1": [textes], …}
+```
+
+`ia` écrit, par niveau, 3 textes du bloc 2 (comme `/session/generate-input`) et 3 scènes de
+jeu de rôle (l'ouverture et deux tours), avec les lemmes connus d'un apprenant du niveau.
+Chaque niveau est confronté aux plafonds du serveur (`hors_plafond` : mots et
+subordonnées, pas la profondeur), le texte coupé en phrases comme au serveur ; textes et
+répliques sont gardés dans `essais/sortie/syntaxe-ia.json`.
+
+Fiabilité (2026-12-14, sur le Mac) : 59 phrases sur 60 ont le bon nombre de subordonnées ;
+la profondeur est juste 57 fois, les 3 écarts étant des « porque » rattachés à la
+subordonnée plutôt qu'au verbe principal (ambigus). Le parseur ne coûte rien de plus : 3 ms
+pour 73 mots, avec ou sans lui.
+
+`ia` (2026-12-16, sur le PC) : Mistral tient déjà les plafonds. Les 8 phrases B1 « hors
+plafond » ne l'étaient que par la profondeur, que l'essai plafonnait en plus du serveur :
+il juge désormais comme lui. L'essai a montré deux choses, corrigées : le parseur ne
+coupait pas toujours après « ? » ou « ! » (« ¡Qué bien que estés bien!\n¿Qué tal el día
+hasta ahora? », une phrase de 11 mots), d'où le découpage avant lui (`decouper`) ; et B2
+refusait des phrases naturelles à 3 subordonnées, il en admet 3.
+
+## `debit.py` : le débit de la voix (chantier 4, 2026-12-14)
+
+Voxtral (Elena) lit les 60 phrases de `syntaxe_phrases.json` à sa vitesse propre : syllabes
+par seconde, silences du début et de la fin retirés. Puis le débit qu'entendrait
+l'apprenant à chaque niveau (vitesse propre × 0,9 du serveur × le facteur de l'app), et
+une même phrase écrite à chaque niveau dans `essais/sortie/debit/`, pour l'oreille.
+
+```bash
+uv run python essais/debit.py
+```
+
+Résultat (2026-12-16, sur le PC) : Elena dit 6,8 syllabes par seconde à sa vitesse propre.
+Avec les premiers facteurs (0,80 → 1,10), l'apprenant entendait 4,9 (A0), 6,1 (B2) et 6,7
+(C2) syllabes par seconde, sous le débit natif (7,5-8). C1 et C2 passent à 1,15 et 1,25 :
+7,0 et 7,7 syllabes par seconde ; A0 à B2 ne changent pas.
 
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 

@@ -53,7 +53,9 @@ struct LearnerLevelTests {
     func beginner() {
         #expect(LearnerLevel.isBeginner("A0") && LearnerLevel.isBeginner("A1"))
         #expect(!LearnerLevel.isBeginner("A2") && !LearnerLevel.isBeginner(nil))
-        #expect(LearnerLevel.playbackRate("A1") == 0.85)
-        #expect(LearnerLevel.playbackRate("B2") == 1)
+        // La voix accélère avec le niveau (chantier 4) ; sans niveau, celle d'un B2.
+        let rates = CurriculumPack.levels.map(LearnerLevel.playbackRate)
+        #expect(rates == [0.80, 0.85, 0.90, 0.95, 1.00, 1.15, 1.25])
+        #expect(LearnerLevel.playbackRate(nil) == 1)
     }
 }

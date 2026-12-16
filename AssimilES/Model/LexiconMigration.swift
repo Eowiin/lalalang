@@ -4,7 +4,7 @@ import SwiftData
 
 /// Reprend dans le lexique adaptatif (`LexemeState`) les mots déjà travaillés en
 /// révision Assimil : une carte de vocabulaire existe, le mot a donc été **vu** ; sa
-/// carte `recognize` connue le fait **reconnu** ; sa carte `recall` connue, **actif**.
+/// carte `recognize` connue le fait **reconnu** ; sa carte `recall` connue, **rappelé**.
 ///
 /// Le statut ne fait que monter : la passe est sans effet sur un mot déjà plus avancé,
 /// et la repasser ne change rien. Au démarrage, elle ne passe qu'une fois
@@ -71,7 +71,7 @@ enum LexiconMigration {
 
             let (status, since): (String, Date?) =
                 if let recallCard, recallCard.isKnown(calendar: calendar) {
-                    (LexemeState.Status.active, recallCard.lastReviewedAt)
+                    (LexemeState.Status.recalled, recallCard.lastReviewedAt)
                 } else if let recognizeCard, recognizeCard.isKnown(calendar: calendar) {
                     (LexemeState.Status.recognized, recognizeCard.lastReviewedAt)
                 } else {

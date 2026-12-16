@@ -26,8 +26,8 @@ struct ConversationSetup {
     var topic: String? = nil
     /// Mesurer le temps avant chaque réponse, montrer le combo réflexe (la rafale).
     var measuresReflex = false
-    /// Le bouton « Je ne sais pas le dire » (étape 6c) : un débutant (A0-A1), au jeu de
-    /// rôle et à la rafale.
+    /// Le bouton « Le dire en français » (étape 6c, chantier 2) : un débutant (A0-A1), au
+    /// jeu de rôle et à la rafale.
     var allowsAsk = false
     /// Le récapitulatif reçu, une fois par conversation (même après « Réessayer »).
     var onReview: ((ConversationReview) -> Void)? = nil
@@ -206,23 +206,29 @@ struct ConversationView: View {
     private func bubble(_ line: ConversationLine) -> some View {
         switch line.speaker {
         case .learner where line.ask:
-            // Une demande, en français : elle se distingue d'une réponse.
-            HStack {
-                Spacer(minLength: 48)
-                VStack(alignment: .trailing, spacing: 4) {
-                    Label("Je ne sais pas le dire", systemImage: "questionmark.bubble")
-                        .font(.sans(.caption, .semibold))
-                        .foregroundStyle(StudyStyle.secondary)
-                    Text(line.text)
-                        .font(.sans(.subheadline))
+            // Une prise en français : elle se distingue d'une réponse. Dessous, la phrase
+            // espagnole à répéter (chantier 2).
+            VStack(alignment: .trailing, spacing: 10) {
+                HStack {
+                    Spacer(minLength: 48)
+                    VStack(alignment: .trailing, spacing: 4) {
+                        Label("En français", systemImage: "text.bubble")
+                            .font(.sans(.caption, .semibold))
+                            .foregroundStyle(StudyStyle.secondary)
+                        Text(line.text)
+                            .font(.sans(.subheadline))
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .overlay(UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 18,
+                                                    bottomTrailingRadius: 5, topTrailingRadius: 18)
+                        .strokeBorder(StudyStyle.ochre, lineWidth: 1.5))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("En français : \(line.text)")
+                    .accessibilityIdentifier("learner-ask")
                 }
-                .padding(.horizontal, 16).padding(.vertical, 12)
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 18,
-                                                bottomTrailingRadius: 5, topTrailingRadius: 18)
-                    .strokeBorder(StudyStyle.ochre, lineWidth: 1.5))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Ta demande : \(line.text)")
-                .accessibilityIdentifier("learner-ask")
+                if let recast = line.recast {
+                    recastCard(recast, line: line)
+                }
             }
         case .learner:
             HStack {
@@ -258,6 +264,36 @@ struct ConversationView: View {
                 }
                 Spacer(minLength: 40)
             }
+        }
+    }
+
+    /// La phrase espagnole d'une prise en français : à lire, à réécouter, à répéter. Elle
+    /// se montre même quand le texte des répliques est masqué : c'est une aide.
+    private func recastCard(_ recast: String, line: ConversationLine) -> some View {
+        HStack {
+            Spacer(minLength: 32)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("En espagnol")
+                    .font(.sans(.caption, .semibold))
+                    .foregroundStyle(StudyStyle.ochre)
+                Text(recast)
+                    .font(.serif(.body))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("recast-text")
+                if line.audio?.isEmpty == false {
+                    Button(session.playingLine == line.id ? "Arrêter" : "Écouter") {
+                        session.replay(line)
+                    }
+                    .buttonStyle(.plain)
+                    .font(.sans(.caption, .medium))
+                    .foregroundStyle(StudyStyle.secondary)
+                }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(StudyStyle.ochre.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("recast")
         }
     }
 
@@ -405,15 +441,15 @@ struct ConversationView: View {
         .accessibilityIdentifier("conversation-mic")
     }
 
-    /// « Je ne sais pas le dire » : on dit en français ce qui manque, l'IA donne le mot.
+    /// « Le dire en français » : un mot qui manque ou toute la réplique, l'app rend l'espagnol.
     private var askButton: some View {
         Button {
             Task { await session.ask() }
         } label: {
-            Label("Je ne sais pas le dire", systemImage: "questionmark.bubble")
+            Label("Le dire en français", systemImage: "text.bubble")
         }
         .buttonStyle(StudySecondaryButtonStyle())
-        .accessibilityHint("Dis en français ce que tu veux dire : l'IA te donne l'espagnol")
+        .accessibilityHint("Dis en français ce que tu veux dire : tu reçois la phrase en espagnol, à répéter")
         .accessibilityIdentifier("conversation-ask")
     }
 
@@ -427,6 +463,12 @@ struct ConversationView: View {
         switch session.phase {
         case .ready where session.reachedLimit:
             hint(setup?.limitHint ?? "C'est assez pour situer ton niveau : touche Terminer")
+        case .ready where session.awaitsRepeat:
+            if let limit = session.turnLimit {
+                hint("Répète la phrase, ou réponds autrement (\(session.learnerTurns + 1) sur \(limit))")
+            } else {
+                hint("Répète la phrase, ou réponds autrement")
+            }
         case .ready:
             if let limit = session.turnLimit {
                 hint("Touche le micro pour répondre (\(session.learnerTurns + 1) sur \(limit))")

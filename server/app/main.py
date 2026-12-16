@@ -22,11 +22,13 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 from .conversation import (Amorce, Amorces, Correction, CorrectionEcrite, Corrections, CorrectionsEcrit,
                            CorrectionsEcritObjectif, CorrectionsObjectif, Message, MotTrouve, Moteurs,
-                           Niveau, Objectif, Profil, UsageObjectif, amorces_propres, avec_cherches,
+                           Niveau, Objectif, Profil, Recast, UsageObjectif, amorces_propres, avec_cherches,
                            connus_du_tour, derniere_replique, langue_d_ecoute, lemmes_produits,
                            messages_amorces, messages_correction, messages_ecrit, messages_ouverture,
-                           messages_tour, mesurer, modele_correction, mots_cherches_propres,
-                           sans_francais, vraies_corrections)
+                           messages_recast, messages_tour, mesurer, modele_correction,
+                           morceaux_conversation, mots_cherches_propres, mots_du_recast,
+                           juger_par_phrase, phrases_d_un_ecrit, phrases_produites, recast_propre,
+                           sans_demandes, sans_francais, texte_corrige, vraies_corrections)
 from .langue import Langue
 from .llm import LLMIndisponible
 from .placement import JugementDefi, PlacementRequest, evaluer
@@ -77,7 +79,11 @@ class Reply(BaseModel):
 
 
 class Turn(Reply):
+    """`recast` (chantier 2) : sur une prise « Le dire en français », la phrase espagnole
+    que l'apprenant voulait dire, à répéter. `reply` la reprend et `audio` est sa voix :
+    l'IA ne répond pas à ce tour. Null sur un tour normal."""
     heard: str
+    recast: str | None = None
 
 
 class StartRequest(BaseModel):
@@ -306,6 +312,18 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                      timings=Timings(listen=ecoute, think=ia, speak=voix),
                      coverage=couverture, attempts=essais, hints=amorces)
 
+    def rendre_en_espagnol(m: Moteurs, historique: list[Message], francais: str,
+                           profil: Profil | None, ecoute: float | None) -> Turn:
+        """La phrase espagnole d'une prise en français, et sa voix. Ni mesurée (l'abaisser
+        trahirait le sens), ni amorcée : elle est elle-même l'aide."""
+        recast, ia = penser(m.structurer, messages_recast(historique, francais, profil), Recast)
+        es = recast_propre(recast)
+        if not es:
+            raise HTTPException(503, "L'IA n'a pas rendu la phrase en espagnol : réessaie.")
+        audio, voix = chrono(m.dire, es)
+        return Turn(heard=francais, recast=es, reply=es, audio=base64.b64encode(audio).decode(),
+                    timings=Timings(listen=ecoute, think=ia, speak=voix))
+
     def amorcer(m: Moteurs, historique: list[Message], reponse: str, profil: Profil) -> list[Amorce] | None:
         """Les amorces, ou rien : elles aident, la réplique ne les attend pas."""
         try:
@@ -314,7 +332,7 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
             journal.warning("Amorces impossibles : %s", erreur)
             return None
 
-    def lemmes(request: Request, phrases: list[str]) -> list[str] | None:
+    def lemmes(request: Request, phrases: list[str] | list[tuple[str, str | None]]) -> list[str] | None:
         langue: Langue | None = request.app.state.langue
         return lemmes_produits(phrases, langue) if langue is not None else None
 
@@ -353,7 +371,7 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
              ask: bool = Form(False, description="une demande « Je ne sais pas le dire », en français")) -> Turn:
         """Un tour : ce que l'apprenant a dit (audio, ou texte), et la réponse. Une
         demande s'écoute en français et ne compte pas comme une réponse : `closing` n'y
-        joue pas."""
+        joue pas, et l'IA n'y répond pas : le serveur rend la phrase espagnole (`recast`)."""
         m = prets(request)
         try:
             historique = TypeAdapter(list[Message]).validate_json(history)
@@ -376,31 +394,50 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                 compris, ecoute = text.strip(), None
             if not compris:
                 raise HTTPException(422, "Je n'ai rien entendu.")
-            fin = closing and not ask
-            replique = repliquer(request, messages_tour(historique, compris, profil, fin=fin, demande=ask),
-                                 profil, None if ask else compris, ecoute,
-                                 historique=historique + [Message(role="user", content=compris, ask=ask)],
-                                 fin=fin)
+            if ask:
+                return rendre_en_espagnol(m, historique, compris, profil, ecoute)
+            replique = repliquer(request, messages_tour(historique, compris, profil, fin=closing),
+                                 profil, compris, ecoute,
+                                 historique=historique + [Message(role="user", content=compris)],
+                                 fin=closing)
         return Turn(heard=compris, **replique.model_dump())
 
     @app.post("/conversation/review")
     def review(request: Request, body: ReviewRequest) -> Review:
         """Le récapitulatif : les phrases fautives de l'apprenant, corrigées."""
         m = prets(request)
-        # Une demande n'est pas une production : ni corrigée comme telle, ni lemmatisée.
-        phrases = [msg.content for msg in body.history if msg.role == "user" and not msg.ask]
+        # Une demande n'est pas une production : ni corrigée comme telle, ni lemmatisée ;
+        # la phrase qui suit un recast ne compte pas les mots du recast.
+        phrases = phrases_produites(body.history)
         cherches = avec_cherches(body.history, body.level)
         if not any(msg.role == "user" for msg in body.history):
             return Review(corrections=[], objective_uses=[] if body.objective else None,
                           lemmas_produced=[] if request.app.state.langue is not None else None,
                           searched=[] if cherches else None)
-        modele = modele_correction(bool(body.objective), cherches)
+        bloc = (messages_correction(body.history, body.objective, body.level),
+                modele_correction(bool(body.objective), cherches))
+        # Chaque phrase sans l'objectif : il est jugé d'un bloc (`juger_par_phrase`).
+        par_phrase = [(messages_correction(morceau, None, body.level),
+                       modele_correction(False, avec_cherches(morceau, body.level)))
+                      for morceau in morceaux_conversation(body.history)]
         with verrou:
-            recap, _ = penser(m.structurer,
-                              messages_correction(body.history, body.objective, body.level), modele)
+            (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
+            if corrections is None:
+                journal.warning("Récapitulatif : une phrase n'a pas pu être jugée seule, "
+                                "les corrections d'un bloc servent.")
             trouves = mots_cherches_propres(recap.searched, body.history) if cherches else None
-            produits = lemmes(request, sans_francais(phrases, [c.fr for c in trouves or []]))
-        return Review(corrections=vraies_corrections(recap.corrections),
+            francais = [c.fr for c in trouves or []]
+            if cherches and (langue := request.app.state.langue) is not None:
+                # Ceux des recasts d'abord : leur carte a une vraie traduction.
+                du_recast = mots_du_recast(body.history, langue)
+                deja = {mot.lemma for mot in du_recast}
+                trouves = du_recast + [mot for mot in trouves or [] if mot.lemma not in deja]
+            produits = lemmes(request, [(propre, recast) for phrase, recast in phrases
+                                        for propre in sans_francais([phrase], francais)])
+        return Review(corrections=vraies_corrections(
+                          sans_demandes(recap.corrections if corrections is None else corrections,
+                                        body.history),
+                          usages=recap.objective_uses if body.objective else None),
                       objective_uses=recap.objective_uses if body.objective else None,
                       lemmas_produced=produits, searched=trouves)
 
@@ -412,12 +449,22 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         texte = body.text.strip()
         if not texte:
             raise HTTPException(422, "Il faut un texte.")
-        modele = CorrectionsEcritObjectif if body.objective else CorrectionsEcrit
+        bloc = (messages_ecrit(texte, body.objective, body.level),
+                CorrectionsEcritObjectif if body.objective else CorrectionsEcrit)
+        par_phrase = [(messages_ecrit(phrase, None, body.level), CorrectionsEcrit)
+                      for phrase in phrases_d_un_ecrit(texte)]
         with verrou:
-            recap, _ = penser(m.structurer, messages_ecrit(texte, body.objective, body.level), modele)
+            (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
+            if corrections is None:
+                journal.warning("Écrit : une phrase n'a pas pu être jugée seule, "
+                                "les corrections d'un bloc servent.")
             produits = lemmes(request, [texte])
-        return WritingReview(corrections=vraies_corrections(recap.corrections, ecrit=True),
-                             corrected_text=recap.corrected_text,
+        gardees = vraies_corrections(recap.corrections if corrections is None else corrections,
+                                     ecrit=True, usages=recap.objective_uses if body.objective else None)
+        # Le texte corrigé suit les corrections montrées ; celui du bloc, sinon.
+        corrige = texte_corrige(texte, gardees) if corrections is not None else None
+        return WritingReview(corrections=gardees,
+                             corrected_text=corrige or recap.corrected_text,
                              objective_uses=recap.objective_uses if body.objective else None,
                              lemmas_produced=produits)
 

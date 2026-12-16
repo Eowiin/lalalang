@@ -283,7 +283,7 @@ class FauxLLM:
     def structured(self, messages, modele, temperature=0):
         self.appels.append(("structured", temperature))
         return modele(corrections=[Correction(said="a", corrected="b", explanation="c",
-                                              category="grammaire", tag="d")])
+                                              category="grammaire", tag="d", severity="faute")])
 
     def prechauffer(self):
         self.appels.append(("prechauffer", None))

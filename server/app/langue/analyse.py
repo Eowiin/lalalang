@@ -23,6 +23,8 @@ import re
 import unicodedata
 
 from . import Langue, Mot
+from .expressions import Expression, charger, regrouper, trouver
+from .syntaxe import PhraseMesuree, decouper, mesurer
 
 MODELE = "es_core_news_lg"
 
@@ -154,6 +156,22 @@ def colle(forme: str, coupe: re.Match) -> bool:
     return verbe in MONOSYLLABES and not coupe["pronoms"].startswith("os")
 
 
+# Les mots pleins (`Mot.plein`) : ce qu'on apprend, sans les mots-outils.
+PLEINS = {"NOUN", "VERB", "ADJ", "ADV"}
+# Des adverbes que tout débutant a déjà : en faire des mots cherchés n'apprendrait rien.
+ADVERBES_OUTILS = {"no", "sí", "si", "muy", "ya", "también", "tampoco", "más", "menos", "así",
+                   "bien", "mal", "aquí", "ahí", "allí", "luego", "después", "antes", "ahora",
+                   "siempre", "nunca", "tan", "solo", "sólo"}
+
+
+def plein(token, lemme: str, repare: bool) -> bool:
+    if repare:
+        return True
+    if token.pos_ == "ADV":
+        return lemme not in ADVERBES_OUTILS
+    return token.pos_ in PLEINS
+
+
 def compte(token) -> bool:
     if token.pos_ in NON_MOTS or token.like_num:
         return False
@@ -162,15 +180,17 @@ def compte(token) -> bool:
 
 
 class Spacy(Langue):
-    def __init__(self, modele: str = MODELE):
+    def __init__(self, modele: str = MODELE, expressions: list[Expression] | None = None):
         import spacy
 
-        # Le parseur et les entités nommées ne servent pas : l'étiquette de chaque mot
-        # (et donc PROPN) et son lemme viennent du tagger, du morphologiseur et du
-        # lemmatiseur. Le découpage en phrases (`is_sent_start`) vient du senter.
+        # Le parseur ne sert pas aux lemmes, ni les entités nommées : l'étiquette de chaque
+        # mot (et donc PROPN) et son lemme viennent du tagger, du morphologiseur et du
+        # lemmatiseur. Le découpage en phrases (`is_sent_start`) vient du senter. Le
+        # parseur ne passe que pour la syntaxe (`syntaxe`).
         self.nlp = spacy.load(modele, disable=["parser", "ner"])
         self.nlp.enable_pipe("senter")
         self.nom = modele
+        self.expressions = charger() if expressions is None else expressions
 
     def reparer(self, forme: str) -> str | None:
         """Le verbe d'un impératif raté, ou None si ce n'en est pas un. Les pronoms
@@ -207,18 +227,46 @@ class Spacy(Langue):
         return None
 
     def mots(self, texte: str) -> list[Mot]:
+        """Les mots, chaque expression réunie en un seul (`regrouper`) : c'est ce que mesure
+        la couverture."""
+        return regrouper(self.mots_seuls(texte), self.expressions)
+
+    def lemmatiser(self, texte: str) -> list[str]:
+        """Les lemmes de chaque mot, et la clé de chaque expression juste après les siens :
+        dire « te echo de menos », c'est employer « echar » et « echar de menos »."""
+        mots = self.mots_seuls(texte)
+        lemmes = [m.lemme for m in mots]
+        for debut, fin, expression in reversed(trouver(mots, self.expressions)):
+            lemmes.insert(fin, expression.cle)
+        return lemmes
+
+    def mots_seuls(self, texte: str) -> list[Mot]:
         mots = []
         for t in self.nlp(texte):
             if not compte(t):
                 continue
             forme = t.text.lower()
             lemme = self.reparer(forme) if rate(t, self.connu) else None
+            repare = lemme is not None
             if lemme is None:
                 if t.pos_ == "PROPN":
                     continue
                 lemme = lemme_utile(t.lemma_.lower(), t.pos_)
-            mots.append(Mot(forme=forme, lemme=lemme))
+            mots.append(Mot(forme=forme, lemme=lemme, plein=plein(t, lemme, repare)))
         return mots
+
+    def syntaxe(self, texte: str) -> list[PhraseMesuree]:
+        """Le parseur, désactivé pour les lemmes, passe ici seul sur le texte : 3 ms pour
+        un texte du bloc 2 (`essais/syntaxe.py`). Le texte est d'abord coupé à chaque
+        « . ! ? … » et retour à la ligne (`decouper`) ; le parseur coupe encore où il veut."""
+        mesures: list[PhraseMesuree] = []
+        for phrase in decouper(texte):
+            doc = self.nlp.make_doc(phrase)
+            for nom, etape in self.nlp.pipeline:
+                if nom != "senter":
+                    doc = etape(doc)
+            mesures += mesurer(self.nlp.get_pipe("parser")(doc))
+        return mesures
 
 
 def installe(modele: str = MODELE) -> bool:

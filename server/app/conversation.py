@@ -7,17 +7,22 @@ passe par une `Langue` (spaCy), que les tests remplacent aussi.
 
 from __future__ import annotations
 
+import difflib
+import re
 import unicodedata
 from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, Protocol, TypeVar
 
 from pydantic import BaseModel, Field
 
 from .langue import Couverture, Langue
+from .langue.syntaxe import regle as regle_syntaxe
 from .llm import LLMIndisponible
 
 M = TypeVar("M", bound=BaseModel)
 V = TypeVar("V")
+C = TypeVar("C", bound="Correction")
 
 Niveau = Literal["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
 Mode = Literal["roleplay", "speed"]
@@ -108,6 +113,13 @@ MOTS_AU_PLUS = 5
 POINT_TOUS_LES = 3
 
 
+def style(niveau: str | None) -> str:
+    """Le ton du niveau, et son plafond de syntaxe (chantier 4) s'il en a un."""
+    ton = STYLES.get(niveau or "", STYLE)
+    plafond = regle_syntaxe(niveau)
+    return f"{ton} {plafond}" if plafond else ton
+
+
 def consigne(profil: Profil | None = None) -> str:
     """La consigne de conversation, avec le profil quand l'app en envoie un."""
     if profil is None:
@@ -115,7 +127,7 @@ def consigne(profil: Profil | None = None) -> str:
     rapide = profil.mode == "speed"
     texte = CONSIGNE_MODELE.format(niveau=profil.level or NIVEAU_PAR_DEFAUT,
                                    longueur=LONGUEUR_RAPIDE if rapide else LONGUEUR,
-                                   style=STYLES.get(profil.level or "", STYLE))
+                                   style=style(profil.level))
     lignes = []
     objectif = profil.objective
     if _scenario(profil):
@@ -213,11 +225,14 @@ def note_du_tour(profil: Profil | None, rang: int, ouverture: bool = False) -> s
 
 
 class Message(BaseModel):
-    """Une réplique de la conversation, telle que l'app la garde. `ask` : une demande
-    « Je ne sais pas le dire », dite en français (étape 6b) ; ce n'est pas une réponse."""
+    """Une réplique de la conversation, telle que l'app la garde. `ask` : une prise « Le
+    dire en français » (étape 6b, chantier 2) ; ce n'est pas une réponse. `recast` : sur
+    cette prise, la phrase espagnole que le serveur en a rendue ; absent d'une demande
+    faite avant le chantier 2, quand l'IA donnait le mot dans sa réplique."""
     role: Literal["user", "assistant"]
     content: str
     ask: bool = False
+    recast: str | None = None
 
 
 # Les niveaux où l'on cherche ses mots : le récapitulatif relève les mots cherchés.
@@ -232,9 +247,27 @@ def langue_d_ecoute(demande: bool = False) -> str:
 
 def _pour_l_ia(message: Message) -> dict:
     """Une réplique de l'historique telle que l'IA la lit : une demande y est dite
-    comme telle, et le marqueur `ask` reste chez nous (l'API n'en veut pas)."""
-    contenu = DEMANDE_PASSEE.format(texte=message.content) if message.ask else message.content
+    comme telle, avec la phrase espagnole rendue, et les marqueurs `ask` et `recast`
+    restent chez nous (l'API n'en veut pas)."""
+    contenu = message.content
+    if message.ask:
+        contenu = DEMANDE_PASSEE.format(texte=message.content)
+        if message.recast:
+            contenu += " " + RECAST_PASSE.format(es=message.recast)
     return {"role": message.role, "content": contenu}
+
+
+def _alterner(messages: list[dict]) -> list[dict]:
+    """Deux répliques de suite du même côté n'en font qu'une. Après « Le dire en
+    français », l'IA ne répond pas : la prise française et la suivante se suivent, et
+    l'IA les lit comme une seule réplique de l'apprenant."""
+    alternes: list[dict] = []
+    for message in messages:
+        if alternes and alternes[-1]["role"] == message["role"] != "system":
+            alternes[-1] = {**alternes[-1], "content": alternes[-1]["content"] + "\n" + message["content"]}
+        else:
+            alternes.append(message)
+    return alternes
 
 
 class Moteurs(Protocol):
@@ -287,24 +320,89 @@ FIN_DE_SCENE = ("(Nota para ti, no la menciones: es tu última réplica. Respond
                 "No hagas ninguna pregunta.)")
 
 
-# Une demande « Je ne sais pas le dire » (étape 6b) : l'apprenant dit en français ce
-# qu'il cherche. Elle remplace la note du tour : rien d'autre à amener.
+# Une demande « Le dire en français » (étape 6b), telle que l'IA la lit ensuite.
 DEMANDE_PASSEE = "(En francés, porque no sabe decirlo en español: «{texte}»)"
-DEMANDE = ("(Nota para ti, no la menciones: el estudiante no sabe decir esto en español y te "
-           "lo pregunta en francés. Dale la palabra o la expresión en español, en una frase "
-           "corta y dentro de tu papel, y anímale a decir su frase. No hagas otra pregunta.)")
+# Chantier 2 : l'app lui a montré la phrase espagnole, qu'il va répéter.
+RECAST_PASSE = "(En español se dice: «{es}»)"
 
 
 def messages_tour(historique: list[Message], phrase: str, profil: Profil | None = None,
-                  fin: bool = False, demande: bool = False) -> list[dict]:
+                  fin: bool = False) -> list[dict]:
     rang = sum(m.role == "assistant" for m in historique)
-    if demande:
-        phrase, note = DEMANDE_PASSEE.format(texte=phrase), DEMANDE
-    else:
-        note = FIN_DE_SCENE if fin else note_du_tour(profil, rang)
-    return ([{"role": "system", "content": consigne(profil)}]
-            + [_pour_l_ia(m) for m in historique]
-            + [{"role": "user", "content": phrase + ("\n\n" + note if note else "")}])
+    note = FIN_DE_SCENE if fin else note_du_tour(profil, rang)
+    return _alterner([{"role": "system", "content": consigne(profil)}]
+                     + [_pour_l_ia(m) for m in historique]
+                     + [{"role": "user", "content": phrase + ("\n\n" + note if note else "")}])
+
+
+# --- « Le dire en français » (chantier 2, 2026-12-12) ---------------------------------
+#
+# L'apprenant dit en français un mot qui manque ou toute une réplique. Le serveur n'en
+# demande que la phrase espagnole (le recast) : l'app la montre et la fait entendre,
+# l'apprenant la répète, la scène reprend. Pas de réplique de l'IA à ce tour : dans
+# l'essai du 2026-12-08 (`essais/recast.py`), la phrase espagnole était juste sur les 30
+# prises, mais la réplique qui devait la donner l'oubliait 12 fois sur 30 et posait une
+# question en trop 15 fois sur 30.
+
+NOTE_RECAST = (
+    "(Nota para ti: el estudiante no sabe decir esto en español y lo ha dicho en francés. En "
+    "\"es\", escribe lo que él quería decir, en español de España, tal como lo diría él (en "
+    "primera persona si habla de sí mismo): una traducción fiel, sencilla y natural para el "
+    "nivel {niveau}, nunca una respuesta. Si solo pregunta cómo se dice una palabra o una "
+    "expresión, \"es\" es solo esa palabra o expresión, con su artículo si es un nombre. Sin "
+    "comillas ni asteriscos.)")
+
+
+class Recast(BaseModel):
+    """Ce que l'apprenant voulait dire, en espagnol."""
+    es: str
+
+
+def messages_recast(historique: list[Message], francais: str, profil: Profil | None) -> list[dict]:
+    """La scène, pour que la phrase y colle (« ¿Tienen…? » au restaurant), puis la prise
+    française et la demande de traduction."""
+    note = NOTE_RECAST.format(niveau=(profil.level if profil else None) or NIVEAU_PAR_DEFAUT)
+    return _alterner([{"role": "system", "content": consigne(profil)}]
+                     + [_pour_l_ia(m) for m in historique]
+                     + [{"role": "user", "content": DEMANDE_PASSEE.format(texte=francais) + "\n\n" + note}])
+
+
+def recast_propre(recast: Recast) -> str:
+    """Sans les guillemets ni les astérisques que l'IA met parfois : la voix les lirait."""
+    return " ".join(recast.es.replace("*", "").split()).strip("«»\"“”'").strip()
+
+
+def mots_du_recast(historique: list[Message], langue: Langue) -> list[MotTrouve]:
+    """Les mots cherchés des prises « Le dire en français », sans l'IA : chaque mot plein
+    de la phrase espagnole rendue. Sa carte : la phrase espagnole au recto, la prise
+    française au verso, qui en est la traduction. Une fois chacun (par lemme)."""
+    vus, mots = set(), []
+    for message in historique:
+        if not (message.ask and message.recast):
+            continue
+        for mot in langue.pleins(message.recast):
+            if mot.lemme in vus:
+                continue
+            vus.add(mot.lemme)
+            mots.append(MotTrouve(fr=message.content, es=mot.forme, lemma=mot.lemme,
+                                  sentence=message.recast, sentence_fr=message.content))
+    return mots
+
+
+def phrases_produites(historique: list[Message]) -> list[tuple[str, str | None]]:
+    """Les phrases de l'apprenant, chacune avec le recast qui la précède (None sinon) :
+    les mots qu'il vient de lire et d'entendre ne sont pas des mots qu'il a trouvés
+    seul. Ni les demandes, ni leurs phrases rendues, n'en sont."""
+    phrases, recast = [], None
+    for message in historique:
+        if message.role != "user":
+            recast = None
+        elif message.ask:
+            recast = message.recast
+        else:
+            phrases.append((message.content, recast))
+            recast = None
+    return phrases
 
 
 # --- Les amorces (étape 5b) ------------------------------------------------------------
@@ -369,14 +467,35 @@ REECRITURES_AU_PLUS = 2
 INCONNUS_AU_PLUS = 10
 
 CONSIGNE_SIMPLIFIER = """Reescribe esta réplica de una conversación para un estudiante \
-francés de español (nivel {niveau}), con palabras más corrientes.
+francés de español (nivel {niveau}), más fácil de entender.
 
 Reglas:
-- Estas palabras son demasiado difíciles para él: {inconnus}. Cámbialas por palabras más \
-corrientes, o dilo de otra manera.
+{a_cambiar}
 - Mantén el sentido, el tono y la pregunta final.
 - No añadas nada: la misma longitud o más corta.
 - Responde solo con la nueva réplica: sin comillas, sin asteriscos, sin explicaciones ni varias versiones."""
+
+# Ce que la réécriture doit changer : les mots inconnus, les phrases trop complexes.
+TROP_DIFFICILES = ("- Estas palabras son demasiado difíciles para él: {inconnus}. Cámbialas por "
+                   "palabras más corrientes, o dilo de otra manera.")
+TROP_COMPLEXES = ("- Estas frases son demasiado largas o complejas para su nivel: {phrases}. "
+                  "Divídelas en frases más cortas y simples. {regle}")
+# Les phrases nommées à l'IA, au plus.
+PHRASES_AU_PLUS = 4
+
+
+def a_changer(inconnus: list[str], trop_complexes: Iterable[str], niveau: str | None,
+              inconnus_au_plus: int = INCONNUS_AU_PLUS) -> str:
+    """Les règles de la réécriture qui disent quoi changer, en espagnol : les mots
+    inconnus, et les phrases au-delà du plafond de syntaxe (chantier 4)."""
+    lignes = []
+    if inconnus:
+        lignes.append(TROP_DIFFICILES.format(inconnus=", ".join(inconnus[:inconnus_au_plus])))
+    phrases = list(trop_complexes)[:PHRASES_AU_PLUS]
+    if phrases:
+        lignes.append(TROP_COMPLEXES.format(phrases=" / ".join(f"«{p}»" for p in phrases),
+                                            regle=regle_syntaxe(niveau) or "").rstrip())
+    return "\n".join(lignes)
 
 
 class Mesure(BaseModel):
@@ -402,10 +521,11 @@ def _mots_appris(profil: Profil) -> list[str]:
     return [m.strip() for m in profil.words if m.strip()]
 
 
-def messages_simplifier(texte: str, inconnus: list[str], niveau: str | None) -> list[dict]:
+def messages_simplifier(texte: str, inconnus: list[str], niveau: str | None,
+                        trop_complexes: Iterable[str] = ()) -> list[dict]:
     return [{"role": "system",
              "content": CONSIGNE_SIMPLIFIER.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
-                                                   inconnus=", ".join(inconnus[:INCONNUS_AU_PLUS]))},
+                                                   a_cambiar=a_changer(inconnus, trop_complexes, niveau))},
             {"role": "user", "content": texte}]
 
 
@@ -432,7 +552,8 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
               cible: float | None = None,
               au_plus: int = REECRITURES_AU_PLUS) -> tuple[V, Couverture, int]:
     """La mécanique commune à la réplique et au texte du bloc 2. La première version
-    est gardée si sa couverture atteint `seuil` ; sinon l'IA la réécrit (`reecrire`
+    est gardée si sa couverture atteint `seuil` et qu'aucune phrase ne dépasse le plafond
+    de syntaxe (`Couverture.trop_complexes`) ; sinon l'IA la réécrit (`reecrire`
     reçoit la meilleure version et sa couverture, et rend None pour une version à
     écarter), `au_plus` fois, jusqu'à `cible` (par défaut, `seuil`). La meilleure
     version est gardée. Si l'IA tombe pendant une réécriture, la meilleure version déjà
@@ -440,7 +561,8 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
     cible = seuil if cible is None else cible
     meilleure, couverture = premiere, mesure(premiere)
     essais = 1
-    while couverture.taux < (seuil if essais == 1 else cible) and essais <= au_plus:
+    while ((couverture.taux < (seuil if essais == 1 else cible) or couverture.trop_complexes)
+           and essais <= au_plus):
         essais += 1
         try:
             version = reecrire(meilleure, couverture)
@@ -449,33 +571,44 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
         if version is None:
             continue
         nouvelle = mesure(version)
-        if nouvelle.mots and nouvelle.taux > couverture.taux:
+        if nouvelle.mots and _rang(nouvelle) > _rang(couverture):
             meilleure, couverture = version, nouvelle
     return meilleure, couverture, essais
 
 
+def _rang(couverture: Couverture) -> tuple[int, float]:
+    """Moins de phrases trop complexes d'abord (chantier 4), puis plus de mots connus."""
+    return -len(couverture.trop_complexes), couverture.taux
+
+
 def mesurer(premiere: str, repondre: Callable[[list[dict]], str], langue: Langue,
             connus: Iterable[str], niveau: str | None = None) -> Mesure:
-    """La réplique telle quelle si l'apprenant en connaît assez de mots ; sinon, l'IA la
-    réécrit en recevant les mots inconnus, deux fois au plus (`ameliorer`)."""
+    """La réplique telle quelle si l'apprenant en connaît assez de mots et qu'aucune phrase
+    ne dépasse le plafond de syntaxe du niveau ; sinon, l'IA la réécrit en recevant les mots
+    inconnus et les phrases trop complexes, deux fois au plus (`ameliorer`)."""
     connus = set(connus)
 
     def reecrire(avant: str, couverture: Couverture) -> str | None:
-        texte = _nettoyer(repondre(messages_simplifier(avant, couverture.inconnus, niveau)))
+        texte = _nettoyer(repondre(messages_simplifier(avant, couverture.inconnus, niveau,
+                                                       couverture.trop_complexes)))
         return texte if texte and _replique_seule(texte, avant) else None
 
-    texte, couverture, essais = ameliorer(premiere, lambda t: langue.couverture(t, connus),
+    texte, couverture, essais = ameliorer(premiere, lambda t: langue.jauger(t, connus, niveau),
                                           reecrire, SEUIL_REPLIQUE)
     return Mesure(texte=texte, couverture=round(couverture.taux, 3), essais=essais)
 
 
-def lemmes_produits(phrases: Iterable[str], langue: Langue) -> list[str]:
+def lemmes_produits(phrases: Iterable[str | tuple[str, str | None]], langue: Langue) -> list[str]:
     """Les lemmes des phrases de l'apprenant, une fois chacun, dans l'ordre. Chaque
-    phrase est analysée en entier : le contexte décide du lemme."""
+    phrase est analysée en entier : le contexte décide du lemme. Une phrase peut venir
+    avec le recast qui la précède (`phrases_produites`) : ses lemmes n'en sont pas."""
     vus: dict[str, None] = {}
     for phrase in phrases:
+        phrase, recast = phrase if isinstance(phrase, tuple) else (phrase, None)
+        repris = set(langue.lemmatiser(recast)) if recast else set()
         for lemme in langue.lemmatiser(phrase):
-            vus.setdefault(lemme)
+            if lemme not in repris:
+                vus.setdefault(lemme)
     return list(vus)
 
 
@@ -502,11 +635,40 @@ Pour chaque phrase fautive, donne :
 - "category" : "grammaire", "vocabulaire" ou "tournure" (une tournure qu'un Espagnol \
 ne dirait pas) ;
 - "tag" : le point précis, en quelques mots, toujours nommé de la même façon \
-(par exemple "ser/estar", "accord du verbe", "por/para", "gustar").
+(par exemple "ser/estar", "accord du verbe", "por/para", "gustar").{gravite}
 
 Si l'élève n'a fait aucune faute, renvoie une liste vide."""
 
-CONSIGNE_CORRECTION = CONSIGNE_CORRECTION_MODELE.format(niveau=NIVEAU_PAR_DEFAUT)
+# La gravité (chantier 1 de la revue du 2026-12-07) : l'app n'en montre que trois, les
+# plus graves. Un paragraphe après la liste des champs : mêlée à la liste, elle faisait
+# relever moins de fautes à Mistral (53 sur 72 au lieu de 59, essai du 2026-12-07). Pas de
+# gravité « objectif » demandée au juge : il la donnait mal, et elle aussi faisait relever
+# moins. Le serveur la tire des emplois de l'objectif jugés (`vraies_corrections`). La
+# récurrence n'est pas une gravité : l'historique des fautes est sur l'iPhone
+# (`ErrorPatterns`), l'app l'ajoute au tri.
+GRAVITE = """
+
+Une fois les fautes relevées, donne à chacune sa gravité, "severity" (celle de la plus \
+grave, si la phrase en a plusieurs) :
+- "comprehension" si un Espagnol comprendrait mal, ou pas du tout, ce que l'élève voulait \
+dire : un faux ami (un mot espagnol qui existe mais veut dire autre chose que ce que \
+l'élève voulait dire), un verbe méconnaissable, une phrase dont le sens se perd ;
+- "faute" pour une vraie faute de grammaire ou de vocabulaire, qui n'empêche pas de \
+comprendre ;
+- "detail" pour ce qu'un Espagnol remarquerait à peine : {details}.
+La gravité ne change rien à ce que tu relèves : relève toutes les fautes, même les \
+détails."""
+DETAILS_ORAL = "un article oublié, un petit accord, une préposition approximative"
+DETAILS_ECRIT = ("un accent écrit, un ¿ ou un ¡ oublié, une lettre de travers, un article "
+                 "oublié, un petit accord")
+
+
+def _gravite(ecrit: bool) -> str:
+    return GRAVITE.format(details=DETAILS_ECRIT if ecrit else DETAILS_ORAL)
+
+
+CONSIGNE_CORRECTION = CONSIGNE_CORRECTION_MODELE.format(niveau=NIVEAU_PAR_DEFAUT,
+                                                        gravite=_gravite(False))
 
 # Le français d'un débutant (étape 6b) : ni faute ni production, des mots cherchés.
 CONSIGNE_CHERCHES = """
@@ -543,7 +705,7 @@ Pour chaque phrase fautive, donne :
 - "explanation" : en français, une phrase courte qui dit la règle ;
 - "category" : "grammaire", "vocabulaire", "tournure" ou "orthographe" ;
 - "tag" : le point précis, en quelques mots, toujours nommé de la même façon \
-(par exemple "ser/estar", "accord du verbe", "por/para", "accent écrit").
+(par exemple "ser/estar", "accord du verbe", "por/para", "accent écrit").{gravite}
 
 Donne aussi "corrected_text" : le texte entier, corrigé en changeant le moins possible \
 (le texte tel quel s'il n'a pas de faute).
@@ -564,6 +726,13 @@ Une phrase juste qui contourne l'objectif n'y entre pas. Si l'élève ne l'a jam
 renvoie une liste vide. Les fautes de ces phrases vont aussi dans "corrections"."""
 
 
+# « objectif » : le juge ne la reçoit pas dans sa consigne, le serveur la donne (voir
+# `GRAVITE`). Elle reste dans le format : la réponse de l'app la porte.
+Gravite = Literal["comprehension", "objectif", "faute", "detail"]
+# L'ordre où l'app les montre.
+GRAVITES: tuple[str, ...] = ("comprehension", "objectif", "faute", "detail")
+
+
 class Correction(BaseModel):
     said: str
     corrected: str
@@ -572,6 +741,9 @@ class Correction(BaseModel):
     # point est du texte libre tant qu'on n'a pas vu ce que l'IA en fait.
     category: Literal["grammaire", "vocabulaire", "tournure"]
     tag: str
+    # Obligatoire pour le juge, qui sinon l'oublierait. L'app la lit comme optionnelle :
+    # celle d'avant l'ignore, et les corrections gardées avant n'en ont pas.
+    severity: Gravite
 
 
 class CorrectionEcrite(Correction):
@@ -698,9 +870,12 @@ def _qui(message: Message) -> str:
 def messages_correction(historique: list[Message], objectif: Objectif | None = None,
                         niveau: str | None = None) -> list[dict]:
     """La conversation en un seul texte : l'IA corrige un document, elle ne
-    continue pas le dialogue."""
-    lignes = [f"{_qui(m)} : {m.content}" for m in historique]
-    systeme = (CONSIGNE_CORRECTION_MODELE.format(niveau=niveau or NIVEAU_PAR_DEFAUT)
+    continue pas le dialogue. Une prise « Le dire en français » rendue en espagnol n'y
+    est pas : le juge la « corrigeait » en la traduisant (essai du 2026-12-08), et ses
+    mots cherchés viennent du recast (`mots_du_recast`)."""
+    lignes = [f"{_qui(m)} : {m.content}" for m in historique if not (m.ask and m.recast)]
+    systeme = (CONSIGNE_CORRECTION_MODELE.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
+                                                 gravite=_gravite(False))
                + (CONSIGNE_CHERCHES if avec_cherches(historique, niveau) else "")
                + _consigne_objectif(objectif))
     return [{"role": "system", "content": systeme}, {"role": "user", "content": "\n".join(lignes)}]
@@ -708,7 +883,9 @@ def messages_correction(historique: list[Message], objectif: Objectif | None = N
 
 def messages_ecrit(texte: str, objectif: Objectif | None = None,
                    niveau: str | None = None) -> list[dict]:
-    systeme = CONSIGNE_ECRIT.format(niveau=niveau or NIVEAU_PAR_DEFAUT) + _consigne_objectif(objectif)
+    systeme = (CONSIGNE_ECRIT.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
+                                     gravite=_gravite(True))
+               + _consigne_objectif(objectif))
     return [{"role": "system", "content": systeme}, {"role": "user", "content": texte}]
 
 
@@ -720,10 +897,146 @@ def _a_l_oral(texte: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in sans_marques).split())
 
 
-def vraies_corrections(corrections: list[Correction], ecrit: bool = False) -> list[Correction]:
-    """Écarte une « correction » qui rend la phrase telle quelle : Qwen3 en renvoyait
-    (essai du 2026-11-18). À l'oral, la casse, la ponctuation et les accents ne
-    comptent pas ; à l'écrit, si : seule la phrase identique est écartée."""
+def vraies_corrections(corrections: list[C], ecrit: bool = False,
+                       usages: list[UsageObjectif] | None = None) -> list[C]:
+    """Écarte une « correction » vide, ou qui rend la phrase telle quelle : Qwen3 en
+    renvoyait (essai du 2026-11-18). À l'oral, la casse, la ponctuation et les accents ne
+    comptent pas ; à l'écrit, si : seule la phrase identique est écartée.
+
+    Puis la gravité. « objectif » vient du serveur seul : le juge la donnait mal (essai
+    du 2026-12-07), sa consigne ne la propose pas, et celle qu'il prend quand même
+    devient « faute ». `usages` : les emplois de l'objectif jugés, None sans objectif
+    demandé. Une correction qui contient une phrase jugée ratée sur l'objectif est une
+    faute d'objectif, sauf si le juge la dit gênante pour la compréhension. Pas
+    l'inverse : un bout de la phrase ratée peut porter une autre faute (« Gracias para
+    preguntar », dans « Llegué… Gracias para preguntar »).
+    Les corrections sont rangées de la plus grave à la moins grave, dans l'ordre du juge
+    à gravité égale : une app qui ignore la gravité montre quand même le plus grave."""
     meme = (lambda a, b: " ".join(a.split()) == " ".join(b.split())) if ecrit else (
         lambda a, b: _a_l_oral(a) == _a_l_oral(b))
-    return [c for c in corrections if not meme(c.said, c.corrected)]
+    ratees = [_a_l_oral(u.said) for u in usages or [] if not u.valide and _a_l_oral(u.said)]
+
+    def gravite(c: C) -> str:
+        if c.severity == "comprehension":
+            return c.severity
+        dite = _a_l_oral(c.said)
+        if dite and any(r in dite for r in ratees):
+            return "objectif"
+        return "faute" if c.severity == "objectif" else c.severity
+
+    gardees = [c.model_copy(update={"severity": gravite(c)}) for c in corrections
+               if c.corrected.strip() and not meme(c.said, c.corrected)]
+    return sorted(gardees, key=lambda c: GRAVITES.index(c.severity))
+
+
+def _fusionner_corrige(said: str, corriges: list[str]) -> str:
+    """Les changements de plusieurs corrections d'une même phrase, appliqués ensemble
+    quand ils ne se chevauchent pas ; en cas de chevauchement, le premier venu gagne."""
+    mots = said.split()
+    changements = []
+    for corrige in corriges:
+        autres = corrige.split()
+        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, mots, autres, autojunk=False).get_opcodes():
+            if op != "equal":
+                changements.append((i1, i2, autres[j1:j2]))
+    gardes: list[tuple[int, int, list[str]]] = []
+    for i1, i2, remplace in changements:
+        # Deux changements au même endroit, ou qui se recouvrent : le premier gagne.
+        if any((i1 < g2 and g1 < i2) or i1 == g1 for g1, g2, _ in gardes):
+            continue
+        gardes.append((i1, i2, remplace))
+    for i1, i2, remplace in sorted(gardes, reverse=True):
+        mots[i1:i2] = remplace
+    return " ".join(mots)
+
+
+def une_par_phrase(corrections: list[C]) -> list[C]:
+    """Une correction par phrase. Jugée seule, une phrase revient parfois en deux
+    corrections, une par faute (« Hacia… fria » : l'accent de « hacía », puis celui de
+    « fría ») : elles n'en font plus qu'une, avec tous les changements, la gravité la
+    plus haute et les explications à la suite (essai du 2026-12-08)."""
+    groupes: dict[str, list[C]] = {}
+    for c in corrections:
+        groupes.setdefault(_a_l_oral(c.said) or c.said, []).append(c)
+    uniques = []
+    for groupe in groupes.values():
+        premiere = groupe[0]
+        if len(groupe) == 1:
+            uniques.append(premiere)
+            continue
+        memes = [c for c in groupe if c.said.split() == premiere.said.split()]
+        explications = list(dict.fromkeys(c.explanation.strip() for c in groupe if c.explanation.strip()))
+        plus_grave = min(groupe, key=lambda c: GRAVITES.index(c.severity))
+        uniques.append(plus_grave.model_copy(update={
+            "said": premiere.said,
+            "corrected": _fusionner_corrige(premiere.said, [c.corrected for c in memes]),
+            "explanation": " ".join(explications)}))
+    return uniques
+
+
+# --- La correction phrase par phrase (essai du 2026-12-08) ---------------------------------
+#
+# D'un seul bloc, Mistral manquait des fautes (« se paraba », « carpeta » : 56 relevées sur
+# 72) ; jugée seule, chaque phrase les montre (71 sur 72), et plus vite, les appels partant
+# en même temps. L'objectif reste jugé d'un bloc : donné à une phrase isolée, il poussait
+# le juge à « corriger » des temps justes. L'appel d'un bloc part toujours, en même temps :
+# il juge l'objectif, relève les mots cherchés, et ses corrections servent si un appel
+# phrase par phrase échoue. Essai : `essais/phrase.py`.
+
+# Les appels qui partent en même temps : au-delà, ils attendent leur tour.
+PHRASES_EN_MEME_TEMPS = 8
+
+
+def morceaux_conversation(historique: list[Message]) -> list[list[Message]]:
+    """Chaque réplique de l'apprenant, avec la dernière du partenaire avant elle, qui dit
+    de quoi on parle (une prise en français peut s'intercaler). Une demande n'est pas une
+    production."""
+    morceaux = []
+    for i, m in enumerate(historique):
+        if m.role != "user" or m.ask:
+            continue
+        avant = next((h for h in reversed(historique[:i]) if h.role == "assistant"), None)
+        morceaux.append(([avant] if avant else []) + [m])
+    return morceaux
+
+
+def sans_demandes(corrections: list[C], historique: list[Message]) -> list[C]:
+    """Écarte toute correction qui porte sur une prise en français : ce n'est pas une
+    faute, et le juge en « corrigeait » en les traduisant (essai du 2026-12-08)."""
+    demandes = [_a_l_oral(m.content) for m in historique if m.ask and _a_l_oral(m.content)]
+    if not demandes:
+        return corrections
+    def touche(dite: str) -> bool:
+        return bool(dite) and any(f" {d} " in f" {dite} " or f" {dite} " in f" {d} " for d in demandes)
+
+    return [c for c in corrections if not touche(_a_l_oral(c.said))]
+
+
+def phrases_d_un_ecrit(texte: str) -> list[str]:
+    return [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte.strip()) if p.strip()]
+
+
+def juger_par_phrase(structurer: Callable[[list[dict], type[M]], M], bloc: tuple[list[dict], type[M]],
+                     phrases: list[tuple[list[dict], type[Corrections]]]) -> tuple[M, list[Correction] | None]:
+    """L'appel d'un bloc et ceux des phrases, en même temps. Rend le jugement d'un bloc
+    (son échec fait échouer le tout) et les corrections des phrases, une par phrase ;
+    None si un appel de phrase a échoué : celles du bloc servent alors."""
+    with ThreadPoolExecutor(PHRASES_EN_MEME_TEMPS) as pool:
+        envoi = pool.submit(structurer, *bloc)
+        envois = [pool.submit(structurer, *phrase) for phrase in phrases]
+        recap = envoi.result()
+        try:
+            corrections = [c for e in envois for c in e.result().corrections]
+        except LLMIndisponible:
+            return recap, None
+    return recap, une_par_phrase(corrections)
+
+
+def texte_corrige(texte: str, corrections: list[Correction]) -> str | None:
+    """Le texte avec chaque phrase remplacée par sa correction ; None si une phrase
+    corrigée n'est pas dans le texte telle quelle (le juge l'a recopiée autrement)."""
+    for c in corrections:
+        if c.said not in texte:
+            return None
+        texte = texte.replace(c.said, c.corrected, 1)
+    return texte

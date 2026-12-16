@@ -133,16 +133,20 @@ enum DailyPlanner {
 
     /// Les premiers mots pleins du lexique au-delà de la frontière du placement, que
     /// l'état ne connaît pas encore (pas même vus). Un mot vu au bloc 2 n'est plus
-    /// proposé : la frontière avance d'elle-même.
+    /// proposé : la frontière avance d'elle-même. Le dernier est une expression de plusieurs
+    /// mots (chantier 4), la première au-delà de la frontière que l'état ne connaît pas ; sans
+    /// elle, un mot de plus.
     static func newLemmas(pack: CurriculumPack, frontier: Int, count: Int = newLemmaCount,
                           in context: ModelContext) throws -> [String] {
         let language = pack.language
         let known = Set(try context.fetch(FetchDescriptor<LexemeState>()).filter { $0.language == language }.map(\.lemma))
-        return Array(pack.lexicon.dropFirst(max(0, frontier))
+        let expression = pack.expressions.first { $0.rank > frontier && !known.contains($0.key) }?.key
+        let words = Array(pack.lexicon.dropFirst(max(0, frontier))
             .lazy
             .filter { newLemmaPOS.contains($0.pos) && !known.contains($0.lemma) }
-            .prefix(count)
+            .prefix(expression == nil ? count : count - 1)
             .map(\.lemma))
+        return words + (expression.map { [$0] } ?? [])
     }
 
     /// Le thème qui suit celui du dernier cycle, en boucle.

@@ -42,7 +42,7 @@ struct SessionAutomationTests {
         Absorption.store(try AbsorptionTests.text(), in: session)
         for lemma in ["viejo", "activo"] {
             let state = LexemeState(language: "es", lemma: lemma, rank: nil, source: "test", at: Fixture.date(day: 1))
-            state.raise(to: lemma == "activo" ? LexemeState.Status.active : LexemeState.Status.recognized,
+            state.raise(to: lemma == "activo" ? LexemeState.Status.produced : LexemeState.Status.recognized,
                         at: Fixture.date(day: 1, hour: 8))
             context.insert(state)
         }
