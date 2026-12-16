@@ -184,50 +184,9 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["start-session"].label.contains("Leçon 2 ·"), app.buttons["start-session"].label)
         snapshot(app, "10-lendemain")
 
-        // Les mots de la leçon validée la veille arrivent : trois nouveaux.
+        // Les mots d'Assimil ne passent plus en révision (2026-12-16) : seulement ceux du
+        // lexique adaptatif, testés dans VocabStudyTests.
         XCTAssertFalse(app.buttons["Marquer à revoir"].exists, "le drapeau est retiré")
-        app.tabBars.buttons["Révision"].tap()
-        let vocab = app.buttons["start-vocab"]
-        XCTAssertTrue(vocab.waitForExistence(timeout: 5))
-        XCTAssertTrue(vocab.label.contains("3 nouveaux"), vocab.label)
-        tap(vocab)
-
-        // Recto, verso, note : « Facile » l'envoie à plusieurs jours.
-        XCTAssertEqual(app.staticTexts["vocab-front"].label, "frase")
-        snapshot(app, "18-vocabulaire-recto")
-        tap(app.buttons["vocab-show"])
-        XCTAssertEqual(app.staticTexts["vocab-back"].label, "phrase")
-        XCTAssertTrue(app.staticTexts["Frase de prueba uno."].exists, "la phrase de la leçon manque")
-        XCTAssertTrue(app.buttons["vocab-rate-4"].label.contains("j"), app.buttons["vocab-rate-4"].label)
-        snapshot(app, "19-vocabulaire-verso")
-        tap(app.buttons["vocab-rate-4"])
-        XCTAssertEqual(app.staticTexts["vocab-front"].label, "prueba")
-
-        // Un arrêt brutal ne perd pas la note : deux nouveaux au retour.
-        app.terminate()
-        app = launch(store: store, lesson: 1, dayOffset: 1)
-        app.tabBars.buttons["Révision"].tap()
-        XCTAssertTrue(app.buttons["start-vocab"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["start-vocab"].label.contains("2 nouveaux"), app.buttons["start-vocab"].label)
-        tap(app.buttons["start-vocab"])
-
-        // « À revoir » : la carte revient dans la séance, après l'autre.
-        XCTAssertEqual(app.staticTexts["vocab-front"].label, "prueba")
-        tap(app.buttons["vocab-show"])
-        tap(app.buttons["vocab-rate-1"])
-        XCTAssertEqual(app.staticTexts["vocab-front"].label, "ejercicio")
-        // Retirer ce mot : il ne reviendra pas.
-        tap(app.buttons["vocab-menu"])
-        tap(app.buttons["Retirer ce mot"])
-        XCTAssertEqual(app.staticTexts["vocab-front"].label, "prueba")
-        tap(app.buttons["vocab-show"])
-        tap(app.buttons["vocab-rate-4"])
-        XCTAssertTrue(app.otherElements["vocab-done"].waitForExistence(timeout: 5)
-                      || app.staticTexts["C'est tout pour aujourd'hui"].exists)
-        snapshot(app, "20-vocabulaire-fini")
-
-        tap(app.buttons["session-quit"])
-        XCTAssertTrue(app.descendants(matching: .any)["vocab-up-to-date"].firstMatch.waitForExistence(timeout: 5))
     }
 
     /// La conversation n'apparaît que si le serveur l'offre. Le micro n'est pas

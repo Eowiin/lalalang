@@ -106,6 +106,17 @@ struct Vocabulary: Decodable, Equatable {
         index = Dictionary(words.enumerated().map { ($1.lemma, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
+    private init(version: Int, words: [Word]) {
+        self.version = version
+        self.words = words
+        renamed = [:]
+        sentences = [:]
+        index = Dictionary(words.enumerated().map { ($1.lemma, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// Sans contenus Assimil dans l'app : la révision ne garde que les mots du lexique.
+    static let empty = Vocabulary(version: 0, words: [])
+
     func word(_ item: VocabItem) -> Word? { index[item.lemma].map { words[$0] } }
 
     /// La traduction automatique d'une phrase, quand le livre n'en donne pas.
@@ -119,23 +130,5 @@ struct Vocabulary: Decodable, Equatable {
               let data = try? Data(contentsOf: url)
         else { return nil }
         return try? JSONDecoder().decode(Vocabulary.self, from: data)
-    }
-}
-
-/// Le vocabulaire en cours, lu une fois. Il vient du même dossier que le texte des
-/// leçons (`LessonTextStore.directory`) : le paquet trouvé au lancement, ou les
-/// textes fictifs des tests d'interface (`ASSIMIL_TEXT_DIR`). 500 Ko de JSON ne se
-/// relisent pas à chaque affichage de l'accueil.
-@MainActor
-enum VocabularyStore {
-    private static var cache: (directory: URL?, vocabulary: Vocabulary?)?
-
-    static var current: Vocabulary? {
-        let directory = LessonTextStore.directory
-            ?? Bundle.main.resourceURL?.appendingPathComponent("text", isDirectory: true)
-        if let cache, cache.directory == directory { return cache.vocabulary }
-        let vocabulary = Vocabulary.load(from: directory)
-        cache = (directory, vocabulary)
-        return vocabulary
     }
 }

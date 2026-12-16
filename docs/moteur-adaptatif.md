@@ -169,7 +169,9 @@ verdict.
      (`contextES`, `contextForm`, `contextFR`, donnés par `new_occurrences`) ; un mot que
      l'IA n'a pas employé reste inconnu, et revient. Chacun devient une carte
      `recognize` du paquet `lexique-es`, dans la même file que les révisions (avant les
-     nouvelles d'Assimil, sous le même plafond de 20) : recto la phrase, le mot en gras ;
+     nouvelles d'Assimil, sous le même plafond de 20 ; depuis le 2026-12-16, les mots
+     d'Assimil ne sont plus proposés et leurs cartes, journal compris, sont supprimées
+     une fois au démarrage, `AssimilCardsRemoval`) : recto la phrase, le mot en gras ;
      verso la traduction de la phrase. Une carte connue fait monter son mot
      (`recognize` : reconnu ; `recall` : rappelé ; depuis le chantier 3, seulement les cartes du lexique).
    - **4d, Conversation** (`SessionConversation`, `ConversationBlockContent`,

@@ -37,6 +37,9 @@ struct AssimilESApp: App {
         // L'ancien statut « actif » du lexique devient rappelé ou produit, une fois.
         // Après la reprise d'Assimil, qui pouvait encore l'écrire.
         LexemeStatusMigration.finishIfNeeded(in: container.mainContext)
+        // Les cartes d'Assimil et leur journal quittent la révision, une fois. Après la
+        // reprise d'Assimil dans le lexique, qui les lit.
+        AssimilCardsRemoval.finishIfNeeded(in: container.mainContext)
         // La voix des phrases du bloc 1 d'une voix d'avant ne se rejoue plus (étape 5c).
         VoiceCache.purgeOtherVersions()
         Self.styleNavigationTitles()

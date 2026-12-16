@@ -51,7 +51,9 @@ struct SurgeryBlockContent: View {
     @State private var openedPart: SurgeryPart?
 
     private var objective: CurriculumPack.Objective? { session.objectiveID.flatMap(pack.objective) }
-    private var vocabulary: Vocabulary? { VocabularyStore.current }
+    /// La révision ne propose plus les mots d'Assimil (2026-12-16) : seulement ceux du
+    /// lexique adaptatif. Leurs cartes ont été supprimées (`AssimilCardsRemoval`).
+    private let vocabulary = Vocabulary.empty
 
     /// Les sons faibles ne reviennent pas à chaque cycle : une série par jour suffit.
     static func parts(cycle: Int) -> [SurgeryPart] {
@@ -65,7 +67,6 @@ struct SurgeryBlockContent: View {
     }
 
     private var reviewCounts: (due: Int, new: Int) {
-        guard let vocabulary else { return (0, 0) }
         let now = DayClock.systemNow()
         let lexicon = LexiconWords(states: lexemes)
         let new = VocabStudy.newCards(vocabulary: vocabulary, lessons: vocabLessons, cards: cards,
@@ -152,10 +153,8 @@ struct SurgeryBlockContent: View {
     private func destination(_ part: SurgeryPart) -> some View {
         switch part {
         case .reviews:
-            if let vocabulary {
-                VocabReviewView(vocabulary: vocabulary, lessons: vocabLessons, limit: VocabStudy.perCycle) {
-                    mark(.reviews)
-                }
+            VocabReviewView(vocabulary: vocabulary, lessons: vocabLessons, limit: VocabStudy.perCycle) {
+                mark(.reviews)
             }
         case .microlesson:
             if let objective, let lesson = pack.microlessons[objective.id] {
