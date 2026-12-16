@@ -24,7 +24,7 @@ import unicodedata
 
 from . import Langue, Mot
 from .expressions import Expression, charger, regrouper, trouver
-from .syntaxe import PhraseMesuree, mesurer
+from .syntaxe import PhraseMesuree, decouper, mesurer
 
 MODELE = "es_core_news_lg"
 
@@ -257,12 +257,16 @@ class Spacy(Langue):
 
     def syntaxe(self, texte: str) -> list[PhraseMesuree]:
         """Le parseur, désactivé pour les lemmes, passe ici seul sur le texte : 3 ms pour
-        un texte du bloc 2 (`essais/syntaxe.py`). Il découpe les phrases lui-même."""
-        doc = self.nlp.make_doc(texte)
-        for nom, etape in self.nlp.pipeline:
-            if nom != "senter":
-                doc = etape(doc)
-        return mesurer(self.nlp.get_pipe("parser")(doc))
+        un texte du bloc 2 (`essais/syntaxe.py`). Le texte est d'abord coupé à chaque
+        « . ! ? … » et retour à la ligne (`decouper`) ; le parseur coupe encore où il veut."""
+        mesures: list[PhraseMesuree] = []
+        for phrase in decouper(texte):
+            doc = self.nlp.make_doc(phrase)
+            for nom, etape in self.nlp.pipeline:
+                if nom != "senter":
+                    doc = etape(doc)
+            mesures += mesurer(self.nlp.get_pipe("parser")(doc))
+        return mesures
 
 
 def installe(modele: str = MODELE) -> bool:

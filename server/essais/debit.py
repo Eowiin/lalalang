@@ -34,8 +34,9 @@ from app.voix import VoxtralTTS, en_m4a, ralentir
 ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "sortie" / "debit"
 SERVEUR = 0.9
-# Le facteur proposé pour l'app, par niveau.
-FACTEURS = {"A0": 0.80, "A1": 0.85, "A2": 0.90, "B1": 0.95, "B2": 1.00, "C1": 1.05, "C2": 1.10}
+# Le facteur de l'app, par niveau (`LearnerLevel.rates`). C1 et C2 montent vers le débit
+# natif (7,5 à 8 syll./s) : Elena dit 6,8 syll./s à sa vitesse propre (essai du 2026-12-16).
+FACTEURS = {"A0": 0.80, "A1": 0.85, "A2": 0.90, "B1": 0.95, "B2": 1.00, "C1": 1.15, "C2": 1.25}
 SEUIL_DB = -40
 FREQUENCE = 16000
 

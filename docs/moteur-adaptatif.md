@@ -516,17 +516,26 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
   relative ; pas un infinitif ni un gérondif). Sur 60 phrases comptées à la main : 59 justes ;
   la profondeur, juste 57 fois, n'est pas plafonnée (ses écarts sont des rattachements
   ambigus). Le parseur ne passe que pour cette mesure, en 3 ms pour un texte du bloc 2.
+  Le texte est d'abord coupé à chaque « . ! ? … » et retour à la ligne (`decouper`) : seul,
+  le parseur ne coupait pas toujours après « ? » ou « ! », et une réplique à trois
+  questions comptait pour une phrase à trois subordonnées.
 
   | Niveau | A0 | A1 | A2 | B1 | B2 | C1-C2 |
   |---|---|---|---|---|---|---|
   | Mots par phrase, au plus | 8 | 12 | 16 | 22 | 28 | — |
-  | Subordonnées par phrase, au plus | 0 | 1 | 1 | 2 | 2 | — |
+  | Subordonnées par phrase, au plus | 0 | 1 | 1 | 2 | 3 | — |
 
   Le plafond est dit à l'IA dans la consigne (le texte, la conversation) ; une phrase qui le
   dépasse fait réécrire, comme un mot inconnu, et la réécriture la nomme (« Divídelas en
   frases más cortas y simples »). Entre deux versions, la moins chargée en phrases trop
-  complexes l'emporte, puis la mieux couverte (`ameliorer`). Seuils de départ, à confronter
-  à ce qu'écrit Mistral (`essais/syntaxe.py ia`).
+  complexes l'emporte, puis la mieux couverte (`ameliorer`).
+
+  À l'essai (`essais/syntaxe.py ia`, 2026-12-16, 3 textes et 3 scènes par niveau), Mistral
+  tient déjà ces plafonds : presque aucune phrase ne les dépasse (les 8 phrases B1 que
+  l'essai comptait en trop l'étaient par la profondeur, que le serveur ne plafonne pas ;
+  l'essai juge désormais comme lui, `hors_plafond`). B2 est passé de 2 à 3 subordonnées :
+  à 2, des phrases naturelles étaient refusées (« Claro, si pensabas que sería más corto,
+  es normal que te molestara »).
 - **Les expressions de plusieurs mots** (`app/langue/expressions.py`). 302 expressions,
   écrites par Claude, à relire par Ethan (`expressions_es.json`) : formules, locutions,
   périphrases (« volver a + inf »), verbes à complément figé (« echar de menos »). Le verbe se
@@ -544,6 +553,12 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
     carte à trou la remplace par un blanc. La barre « N mots sur 5 000 » reste en lemmes.
 - **Le débit de la voix** : le serveur garde Voxtral à 0,9 (le cache de voix ne change pas) ;
   l'app y applique un facteur selon le niveau, partout (conversation, rafale, texte du
-  bloc 2, phrases du bloc 1), hauteur gardée : 0,80 en A0, 0,85 en A1, 0,90 en A2, 0,95 en
-  B1, 1 en B2, 1,05 en C1, 1,10 en C2 (`LearnerLevel.playbackRate`), soit de 0,72 à 1 de la
-  vitesse d'Elena.
+  bloc 2, phrases du bloc 1), hauteur gardée (`LearnerLevel.playbackRate`). À l'essai
+  (`essais/debit.py`, 2026-12-16), Elena dit 6,8 syllabes par seconde à sa vitesse propre ;
+  un natif parle à 7,5-8. C1 et C2 montent donc plus vite, pour finir au débit natif :
+
+  | Niveau | A0 | A1 | A2 | B1 | B2 | C1 | C2 |
+  |---|---|---|---|---|---|---|---|
+  | Facteur de l'app | 0,80 | 0,85 | 0,90 | 0,95 | 1 | 1,15 | 1,25 |
+  | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
+  | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |

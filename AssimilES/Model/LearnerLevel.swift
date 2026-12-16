@@ -28,13 +28,15 @@ enum LearnerLevel {
 
     /// La vitesse de la voix selon le niveau (chantier 4), sans changer la hauteur : en
     /// conversation, à la rafale, au texte du bloc 2 et aux phrases du bloc 1. Elle s'ajoute
-    /// au ralenti du serveur (0,9) : de 0,72 en A0 à 1 en C2. Sans niveau, celle d'un B2.
+    /// au ralenti du serveur (0,9) : de 0,72 de la vitesse d'Elena en A0 à 1,125 en C2, soit
+    /// de 4,9 à 7,7 syllabes par seconde (un natif : 7,5 à 8 ; `essais/debit.py`). C1 et C2
+    /// sautent plus haut pour rejoindre le débit natif. Sans niveau, celle d'un B2.
     nonisolated static func playbackRate(_ level: String?) -> Float {
         rates[level ?? ""] ?? 1
     }
 
     nonisolated static let rates: [String: Float] = [
-        "A0": 0.80, "A1": 0.85, "A2": 0.90, "B1": 0.95, "B2": 1.00, "C1": 1.05, "C2": 1.10,
+        "A0": 0.80, "A1": 0.85, "A2": 0.90, "B1": 0.95, "B2": 1.00, "C1": 1.15, "C2": 1.25,
     ]
 
     /// La vitesse de la voix pour l'apprenant d'aujourd'hui.

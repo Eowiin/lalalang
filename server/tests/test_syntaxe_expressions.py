@@ -6,7 +6,7 @@ from app.conversation import a_changer, ameliorer, mesurer, style
 from app.langue import Couverture, Langue, Mot
 from app.langue.analyse import installe
 from app.langue.expressions import charger, lire, regrouper, trouver
-from app.langue.syntaxe import PLAFONDS, PhraseMesuree, hors_plafond, regle
+from app.langue.syntaxe import PLAFONDS, PhraseMesuree, decouper, hors_plafond, regle
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +38,25 @@ def test_une_mesure_par_phrase_et_les_mots_comptes(spacy_es):
     assert [m.mots for m in mesures] == [4, 2, 4]
 
 
+def test_decouper():
+    assert decouper("¡Qué bien que estés bien!\n¿Qué tal el día hasta ahora?") == [
+        "¡Qué bien que estés bien!", "¿Qué tal el día hasta ahora?"]
+    assert decouper("Me dijo: «¡Vamos!» Y se fue. Bueno… ya está\n\nVale") == [
+        "Me dijo: «¡Vamos!»", "Y se fue.", "Bueno…", "ya está", "Vale"]
+    assert decouper("Cuesta 3.50 euros.") == ["Cuesta 3.50 euros."]
+    assert decouper("  \n ") == []
+
+
+def test_le_parseur_ne_colle_plus_les_questions(spacy_es):
+    # Deux répliques de Mistral qu'il mesurait en une seule phrase (essai du 2026-12-16).
+    mesures = spacy_es.syntaxe("¡Qué bien que estés bien!\n¿Qué tal el día hasta ahora?")
+    assert [m.mots for m in mesures] == [5, 6]
+    mesures = spacy_es.syntaxe("¿Y qué tal la oficina? ¿Es moderna o antigua?\n\n"
+                               "¿Qué haces exactamente cuando trabajas?")
+    assert len(mesures) == 3 and max(m.subordonnees for m in mesures) <= 1
+    assert hors_plafond(mesures, "A1") == []
+
+
 def plafond(mots, subordonnees):
     return PhraseMesuree(texte=f"{mots}/{subordonnees}", mots=mots, subordonnees=subordonnees,
                          profondeur=min(subordonnees, 1))
@@ -48,6 +67,9 @@ def test_hors_plafond():
     assert [m.texte for m in hors_plafond(mesures, "A0")] == ["9/0", "5/1"]
     assert hors_plafond(mesures, "A2") == []
     assert hors_plafond([plafond(60, 5)], "C1") == [] and hors_plafond([plafond(60, 5)], None) == []
+    # B2 laisse passer 3 subordonnées (« Claro, si pensabas que sería más corto, es normal
+    # que te molestara »), pas 4.
+    assert [m.texte for m in hors_plafond([plafond(14, 3), plafond(14, 4)], "B2")] == ["14/4"]
 
 
 def test_les_plafonds_montent_avec_le_niveau():

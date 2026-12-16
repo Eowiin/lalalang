@@ -11,8 +11,8 @@ Trois mesures :
   Demande `MISTRAL_API_KEY` ; écrit `essais/sortie/syntaxe-ia.json` ;
 - `textes FICHIER` : un corpus déjà gradué, `{"A1": ["texte", …], …}`.
 
-Chaque niveau est confronté aux plafonds proposés (`PLAFONDS`) : combien de phrases les
-dépassent.
+Chaque niveau est confronté aux plafonds du serveur (`app.langue.syntaxe.PLAFONDS`) :
+combien de phrases les dépassent.
 
     uv run python essais/syntaxe.py
     uv run python essais/syntaxe.py ia
@@ -33,22 +33,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.conversation import Message, Profil, messages_ouverture, messages_tour, mesurer
 from app.langue.analyse import MODELE, Spacy, installe
-from app.langue.syntaxe import PhraseMesuree
-from app.langue.syntaxe import mesurer as mesurer_syntaxe
+from app.langue.syntaxe import PhraseMesuree, hors_plafond
 
 ICI = Path(__file__).resolve().parent
 PAQUET = ICI.parents[1] / "Resources/curriculum/es"
 SORTIE = ICI / "sortie"
 NIVEAUX = ["A0", "A1", "A2", "B1", "B2"]
 
-# Les plafonds proposés : (mots par phrase en moyenne, au plus, subordonnées par phrase,
-# profondeur, part des phrases qui ont une subordonnée).
-PLAFONDS = {
-    "A0": (6, 8, 0, 0, 0.0),
-    "A1": (8, 12, 1, 1, 0.2),
-    "A2": (11, 16, 1, 1, 1.0),
-    "B1": (14, 22, 2, 1, 1.0),
-    "B2": (18, 28, 2, 2, 1.0),
+# « Hors plafond » veut dire ce qu'il veut dire au serveur (`hors_plafond`, `PLAFONDS` :
+# mots et subordonnées, pas la profondeur). En plus, des repères qui ne font rien réécrire :
+# (mots par phrase en moyenne, part des phrases qui ont une subordonnée).
+REPERES = {
+    "A0": (6, 0.0),
+    "A1": (8, 0.2),
+    "A2": (11, 1.0),
+    "B1": (14, 1.0),
+    "B2": (18, 1.0),
 }
 # Les lemmes connus d'un apprenant du niveau : les premiers du lexique.
 CONNUS = {"A0": 300, "A1": 600, "A2": 1500, "B1": 2800, "B2": 4200}
@@ -72,10 +72,7 @@ def charger(nom: str) -> dict:
 def analyseur() -> Spacy:
     if not installe():
         sys.exit(f"{MODELE} n'est pas installé (`uv sync`).")
-    langue = Spacy()
-    langue.nlp.enable_pipe("parser")
-    langue.nlp.disable_pipe("senter")   # le parseur découpe les phrases lui-même
-    return langue
+    return Spacy()   # `syntaxe` découpe et parse comme au serveur
 
 
 # --- Fiabilité -------------------------------------------------------------------------
@@ -86,7 +83,7 @@ def fiabilite(langue: Spacy) -> None:
     ecarts = []
     trop = peu = 0
     for p in phrases:
-        mesures = mesurer_syntaxe(langue.nlp(p["es"]))
+        mesures = langue.syntaxe(p["es"])
         sub = sum(m.subordonnees for m in mesures)
         prof = max((m.profondeur for m in mesures), default=0)
         justes += sub == p["sub"]
@@ -117,6 +114,8 @@ def fiabilite(langue: Spacy) -> None:
             nlp(texte)
         ms = (time.perf_counter() - debut) / 20 * 1000
         print(f"   {mots} mots, {'avec' if avec else 'sans'} parseur : {ms:.0f} ms")
+    langue.nlp.disable_pipe("parser")
+    langue.nlp.enable_pipe("senter")
 
 
 # --- Bilan d'un niveau -----------------------------------------------------------------
@@ -134,10 +133,9 @@ def bilan(niveau: str, quoi: str, mesures: list[PhraseMesuree]) -> dict:
     ligne = (f"   {niveau} {quoi:<8} {len(mesures):>3} phrases ; mots {resume['mots_moyenne']:>4} en "
              f"moyenne, p90 {resume['mots_p90']:>2}, max {resume['mots_max']:>2} ; "
              f"{avec_sub:>4.0%} avec subordonnée, au plus {max(subs)} (profondeur {max(profs)})")
-    if niveau in PLAFONDS:
-        moyenne, au_plus, sub_max, prof_max, part = PLAFONDS[niveau]
-        hors = [m for m in mesures if m.mots > au_plus or m.subordonnees > sub_max
-                or m.profondeur > prof_max]
+    if niveau in REPERES:
+        moyenne, part = REPERES[niveau]
+        hors = hors_plafond(mesures, niveau)
         resume["hors_plafond"] = len(hors)
         ligne += f"\n        hors plafond : {len(hors)}/{len(mesures)}"
         if resume["mots_moyenne"] > moyenne:
@@ -154,7 +152,7 @@ def textes(langue: Spacy, chemin: Path) -> None:
     corpus = json.loads(chemin.read_text(encoding="utf-8"))
     print(f"\n== Corpus {chemin.name}")
     for niveau, liste in corpus.items():
-        mesures = [m for t in liste for m in mesurer_syntaxe(langue.nlp(t))]
+        mesures = [m for t in liste for m in langue.syntaxe(t)]
         bilan(niveau, "textes", mesures)
 
 
@@ -211,8 +209,8 @@ def ia(langue: Spacy, niveaux: list[str], n: int) -> None:
                     repliques.append(replique)
             except LLMIndisponible as erreur:
                 print(f"   {niveau} scène : indisponible ({erreur})")
-        mesures_t = [m for t in ecrits for m in mesurer_syntaxe(langue.nlp(t))]
-        mesures_r = [m for r in repliques for m in mesurer_syntaxe(langue.nlp(r))]
+        mesures_t = [m for t in ecrits for m in langue.syntaxe(t)]
+        mesures_r = [m for r in repliques for m in langue.syntaxe(r)]
         sortie[niveau] = {"textes": ecrits, "repliques": repliques,
                           "bilan_textes": bilan(niveau, "bloc 2", mesures_t),
                           "bilan_repliques": bilan(niveau, "répliques", mesures_r)}

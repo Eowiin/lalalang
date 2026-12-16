@@ -17,7 +17,20 @@ Il faut le parseur de spaCy, que `Spacy` n'active pas pour les lemmes : la mesur
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+
+# La fin d'une phrase : « . ! ? … », un guillemet ou une parenthèse fermante possible, puis
+# un blanc ; ou un retour à la ligne. Le parseur de spaCy, seul, ne coupe pas toujours après
+# « ? » ou « ! » : « ¡Qué bien!\n¿Qué tal el día? » lui faisait une seule phrase, et une
+# réplique à trois questions, une phrase à trois subordonnées.
+FIN = re.compile(r"(?:(?<=[.!?…])|(?<=[.!?…][\"'»”’)]))[ \t]+|\s*\n\s*")
+
+
+def decouper(texte: str) -> list[str]:
+    """Les phrases du texte, avant le parseur (qui peut encore couper dans chacune)."""
+    return [p for p in (m.strip() for m in FIN.split(texte)) if p]
+
 
 # Les rattachements d'une proposition (UD, tels que les rend `es_core_news_lg`). Une relative
 # arrive en `acl`. `xcomp` est d'ordinaire un infinitif (« quiero comer »), qui ne compte pas
@@ -84,14 +97,16 @@ class Plafond:
     subordonnees: int
 
 
-# Les plafonds de départ (2026-12-14), d'après les usages des lectures graduées, à confronter
-# à ce qu'écrit Mistral (`essais/syntaxe.py ia`). Rien en C1-C2.
+# D'après les usages des lectures graduées (2026-12-14), confrontés à ce qu'écrit Mistral
+# (`essais/syntaxe.py ia`, 2026-12-16) : il les tient déjà ; B2 passe à 3 subordonnées, qui
+# refusait des phrases naturelles (« Claro, si pensabas que sería más corto, es normal que
+# te molestara »). Rien en C1-C2.
 PLAFONDS: dict[str, Plafond] = {
     "A0": Plafond(mots=8, subordonnees=0),
     "A1": Plafond(mots=12, subordonnees=1),
     "A2": Plafond(mots=16, subordonnees=1),
     "B1": Plafond(mots=22, subordonnees=2),
-    "B2": Plafond(mots=28, subordonnees=2),
+    "B2": Plafond(mots=28, subordonnees=3),
 }
 
 
