@@ -16,7 +16,7 @@ from collections.abc import Callable, Iterable
 
 from pydantic import BaseModel, Field
 
-from .conversation import STYLE, STYLES, Niveau, Objectif, ameliorer
+from .conversation import Niveau, Objectif, a_changer, ameliorer, style
 from .langue import Couverture, Langue
 from .llm import LLMIndisponible
 
@@ -105,11 +105,10 @@ Da el texto frase por frase: "es", la frase en español; "fr", su traducción al
 fiel y natural."""
 
 CONSIGNE_REECRIRE = """Reescribe este texto para un estudiante francés de español (nivel \
-{niveau}), con palabras más corrientes.
+{niveau}), más fácil de entender.
 
 Reglas:
-- Estas palabras son demasiado difíciles para él: {inconnus}. Cámbialas por palabras más \
-corrientes, o dilo de otra manera.
+{a_cambiar}
 - Conserva estas palabras nuevas, que está aprendiendo: {nouveaux}.
 - Conserva la historia y el punto trabajado («{point}») en las mismas frases.
 - La misma longitud: unas {mots} palabras, en unas {frases} frases.
@@ -146,16 +145,17 @@ def _nouveaux(demande: InputRequest) -> list[str]:
 def messages_texte(demande: InputRequest) -> list[dict]:
     consigne = CONSIGNE_TEXTE.format(
         niveau=demande.level, theme=demande.theme.strip(),
-        mots=demande.target_words, style=STYLES.get(demande.level, STYLE),
+        mots=demande.target_words, style=style(demande.level),
         nouveaux=", ".join(_nouveaux(demande)), point=_point(demande.objective),
         n=PHRASES_OBJECTIF, critere=_critere(demande.objective), frases=_frases(demande))
     return [{"role": "system", "content": consigne},
             {"role": "user", "content": "(Escribe el texto.)"}]
 
 
-def messages_reecrire(demande: InputRequest, avant: Redaction, inconnus: list[str]) -> list[dict]:
+def messages_reecrire(demande: InputRequest, avant: Redaction, inconnus: list[str],
+                      trop_complexes: Iterable[str] = ()) -> list[dict]:
     consigne = CONSIGNE_REECRIRE.format(
-        niveau=demande.level, inconnus=", ".join(inconnus[:INCONNUS_AU_PLUS]),
+        niveau=demande.level, a_cambiar=a_changer(inconnus, trop_complexes, demande.level, INCONNUS_AU_PLUS),
         nouveaux=", ".join(_nouveaux(demande)), point=_point(demande.objective),
         mots=demande.target_words, frases=_frases(demande))
     return [{"role": "system", "content": consigne},
@@ -207,10 +207,11 @@ def generer(demande: InputRequest, rediger: Rediger, langue: Langue, juger: Juge
     connus = {l.strip().lower() for l in [*demande.known_lemmas, *nouveaux] if l.strip()}
 
     def mesure(r: Redaction) -> Couverture:
-        return langue.couverture(texte_de(r), connus)
+        return langue.jauger(texte_de(r), connus, demande.level)
 
     def reecrire(avant: Redaction, couverture: Couverture) -> Redaction | None:
-        version = _propre(rediger(messages_reecrire(demande, avant, couverture.inconnus), Redaction))
+        version = _propre(rediger(messages_reecrire(demande, avant, couverture.inconnus,
+                                                    couverture.trop_complexes), Redaction))
         return version if version.sentences and _bonne_longueur(version, demande.target_words) else None
 
     premiere = _propre(rediger(messages_texte(demande), Redaction))
@@ -231,9 +232,10 @@ def generer(demande: InputRequest, rediger: Rediger, langue: Langue, juger: Juge
 
 def presents(lemmes: Iterable[str], langue: Langue, texte: str) -> list[str]:
     """Les lemmes de la liste qui apparaissent dans le texte (par lemme ou par forme),
-    dans l'ordre de la liste."""
+    dans l'ordre de la liste. Une expression (« echar de menos ») compte, comme chacun de
+    ses mots."""
     vus = set()
-    for mot in langue.mots(texte):
+    for mot in [*langue.mots(texte), *langue.mots_seuls(texte)]:
         vus.update((mot.lemme, mot.forme))
     return [l for l in lemmes if l.lower() in vus]
 
@@ -244,7 +246,7 @@ def occurrences(lemmes: Iterable[str], langue: Langue, phrases: list[str]) -> li
     trouves: dict[str, Occurrence] = {}
     voulus = {l.lower(): l for l in lemmes}
     for place, phrase in enumerate(phrases):
-        for mot in langue.mots(phrase):
+        for mot in [*langue.mots(phrase), *langue.mots_seuls(phrase)]:
             for cle in (mot.lemme, mot.forme):
                 lemme = voulus.get(cle)
                 if lemme and lemme not in trouves:

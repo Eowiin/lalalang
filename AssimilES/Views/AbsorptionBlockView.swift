@@ -28,7 +28,10 @@ struct AbsorptionBlockContent: View {
                 waiting
             }
         }
-        .onAppear { prepareIfIdle() }
+        .onAppear {
+            player.rate = LearnerLevel.voiceRate(in: context)
+            prepareIfIdle()
+        }
         .onDisappear { player.stop() }
         .task(id: text != nil) {
             guard let text else { return }

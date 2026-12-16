@@ -11,6 +11,7 @@ fréquents de l'espagnol parlé, avec leur transcription castillane.
 
     uv run server/scripts/build_lexicon.py
     uv run server/scripts/build_lexicon.py --pseudomots   # renouvelle aussi les non-mots
+    uv run server/scripts/build_lexicon.py --expressions  # les expressions seules, lemmes gardés
 
 Trois sources, téléchargées une fois dans `server/scripts/.cache/` :
 
@@ -31,6 +32,13 @@ distinción, /x/, /ʎ/, /r/ et /ɾ/), la même que juge la prononciation.
 Produit `Resources/curriculum/es/lexicon.json` et, sur demande, `pseudowords.json` (des
 non-mots plausibles pour le test de vocabulaire du placement, façon LexTALE). Affiche ce
 qui a été écarté, et les verbes à relire (`LEMMES_FAUX`).
+
+Les expressions de plusieurs mots (chantier 4) viennent de la liste relue du serveur
+(`app/langue/expressions_es.json`), repérées comme le fait le serveur
+(`app/langue/expressions.py`). Les sous-titres ne comptent que des mots seuls : chaque
+expression est comptée dans les phrases de Tatoeba, et prend le rang du lemme qui y est
+aussi fréquent qu'elle. `--expressions` ne refait qu'elles : les rangs des lemmes ne
+bougent pas.
 """
 
 from __future__ import annotations
@@ -49,6 +57,10 @@ SERVEUR = ICI.parent
 DEPOT = SERVEUR.parent
 sys.path.insert(0, str(SERVEUR))
 
+from app.langue import Mot  # noqa: E402
+from app.langue.expressions import FICHIER as EXPRESSIONS  # noqa: E402
+from app.langue.expressions import charger as charger_expressions  # noqa: E402
+from app.langue.expressions import trouver  # noqa: E402
 from app.prononciation.coach.g2p import transcribe_word  # noqa: E402
 
 CACHE = ICI / ".cache"
@@ -158,7 +170,7 @@ PAS_DES_PLURIELS = {"gracias", "lunes", "martes", "miércoles", "jueves", "viern
                     "través", "menos", "más", "tras", "lejos", "entonces", "pues", "apenas", "mientras"}
 
 
-def reparer(lemme: str, pos: str, comptes: Counter, dictionnaire: "Dictionnaire") -> str | None:
+def reparer(lemme: str, pos: str, comptes: Counter, dictionnaire: Dictionnaire) -> str | None:
     """Ce que spaCy rend parfois comme lemme est une forme : un verbe conjugué
     (« quieres », « dame ») ou un pluriel (« años »). Rend le vrai lemme, le même s'il
     est bon, ou None quand on ne sait pas le retrouver (la forme est alors écartée).
@@ -223,6 +235,53 @@ def lemmes_en_contexte(nlp, formes: dict[str, int]) -> dict[str, Counter]:
     return vus
 
 
+def mots_tatoeba(doc) -> list[Mot]:
+    """Les mots d'une phrase comme les voit le serveur (`Spacy.mots_seuls`), sans ses
+    réparations d'impératifs : rares dans Tatoeba, et lentes sur 400 000 phrases."""
+    mots = []
+    for t in doc:
+        if t.is_punct or t.is_space or not any(c.isalpha() for c in t.text):
+            continue
+        mots.append(Mot(forme=t.text.lower(), lemme=lemme_utile(t.lemma_.lower(), t.pos_)))
+    return mots
+
+
+def expressions(nlp, lexique: list[dict]) -> list[dict]:
+    """Chaque expression de la liste, avec son compte dans Tatoeba et un rang : celui du
+    lemme du lexique qu'on y rencontre aussi souvent (Tatoeba ne sert qu'à comparer, ses
+    comptes ne valent rien dans l'absolu). Une expression jamais vue prend le dernier rang."""
+    liste = charger_expressions()
+    sources = {e["es"].strip().lower().removesuffix("+ inf").strip(): e
+               for e in json.loads(EXPRESSIONS.read_text(encoding="utf-8"))["expressions"]}
+    lemmes = {e["lemma"] for e in lexique}
+    vues: Counter = Counter()
+    lemmes_vus: Counter = Counter()
+    print("Expressions : analyse des phrases de Tatoeba…")
+    for n, doc in enumerate(nlp.pipe(phrases(), batch_size=2000), start=1):
+        mots = mots_tatoeba(doc)
+        for m in mots:
+            if m.lemme in lemmes:
+                lemmes_vus[m.lemme] += 1
+        for _, _, e in trouver(mots, liste):
+            vues[e.cle] += 1
+        if n % 100_000 == 0:
+            print(f"  {n} phrases lues")
+    # Le rang d'un lemme parmi ceux de Tatoeba, du plus vu au moins vu.
+    comptes = sorted((lemmes_vus[e["lemma"]] for e in lexique), reverse=True)
+    sortie = []
+    for e in liste:
+        compte = vues[e.cle]
+        rang = sum(1 for c in comptes if c > compte) + 1 if compte else TAILLE
+        rang = min(rang, TAILLE)
+        source = sources[e.cle]
+        sortie.append({"key": e.cle, "es": source["es"], "fr": source["fr"], "rank": rang,
+                       "level": next(n for borne, n in NIVEAUX if rang <= borne), "count": compte})
+    sortie.sort(key=lambda x: (x["rank"], x["key"]))
+    jamais = [x["key"] for x in sortie if not x["count"]]
+    print(f"\n{len(sortie)} expressions ; jamais vues dans Tatoeba ({len(jamais)}) : {', '.join(jamais)}")
+    return sortie
+
+
 def ipa(lemme: str) -> str:
     return transcribe_word(lemme).format()
 
@@ -231,6 +290,14 @@ def main() -> None:
     import spacy
 
     telecharger()
+    if "--expressions" in sys.argv:
+        cible = SORTIE / "lexicon.json"
+        donnees = json.loads(cible.read_text(encoding="utf-8"))
+        nlp = spacy.load("es_core_news_lg", disable=["parser", "ner"])
+        donnees["expressions"] = expressions(nlp, donnees["lemmas"])
+        ecrire(cible, donnees)
+        print(f"Écrit dans {cible}")
+        return
     formes = formes_frequentes()
     dictionnaire = Dictionnaire()
     print(f"{len(formes)} formes")
@@ -291,6 +358,7 @@ def main() -> None:
                   "filtrés par Hunspell es_ES ; API castillane (server/app/prononciation/coach/g2p.py)",
         "total_count": total_du_corpus(),
         "lemmas": lexique,
+        "expressions": expressions(nlp, lexique),
     })
     # Les non-mots ont été relus : ils ne changent que sur demande. Leur tirage dépend
     # des rangs, et corriger un lemme les renouvellerait tous.
@@ -370,12 +438,14 @@ def pseudomots(lexique: list[dict], formes: set[str], dictionnaire: Dictionnaire
 
 
 def ecrire(chemin: Path, donnees: dict) -> None:
-    """Un lemme par ligne : lisible, et un diff qui montre ce qui change."""
-    cle_liste = next(k for k, v in donnees.items() if isinstance(v, list))
-    tete = {k: v for k, v in donnees.items() if k != cle_liste}
-    lignes = [json.dumps(e, ensure_ascii=False) for e in donnees[cle_liste]]
+    """Un élément de liste par ligne : lisible, et un diff qui montre ce qui change."""
+    tete = {k: v for k, v in donnees.items() if not isinstance(v, list)}
     texte = json.dumps(tete, ensure_ascii=False, indent=2)[:-2]
-    texte += f',\n  "{cle_liste}": [\n    ' + ",\n    ".join(lignes) + "\n  ]\n}\n"
+    for cle, liste in donnees.items():
+        if isinstance(liste, list):
+            lignes = [json.dumps(e, ensure_ascii=False) for e in liste]
+            texte += f',\n  "{cle}": [\n    ' + ",\n    ".join(lignes) + "\n  ]"
+    texte += "\n}\n"
     json.loads(texte)
     chemin.write_text(texte, encoding="utf-8")
 

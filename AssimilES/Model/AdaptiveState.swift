@@ -541,10 +541,13 @@ final class WritingRecord {
 enum KnownVocabulary {
     /// Les lemmes que l'apprenant connaît : ceux sous la frontière du placement
     /// (`lexiconEstimate`, en rang), plus ceux que l'état dit reconnus, rappelés ou produits. C'est
-    /// ce que mesure le serveur (`allowed_lemmas`, `known_lemmas`).
+    /// ce que mesure le serveur (`allowed_lemmas`, `known_lemmas`). Les expressions de plusieurs
+    /// mots (chantier 4) y sont aussi, sous leur clé (« echar de menos ») : celles dont le rang
+    /// est sous la frontière, et celles de l'état.
     static func lemmas(pack: CurriculumPack, estimate: Int, states: [LexemeState]) -> [String] {
         var seen = Set<String>()
         let frontier = pack.lexicon.prefix(max(0, estimate)).map(\.lemma)
+            + pack.expressions.filter { $0.rank <= estimate }.map(\.key)
         let known = states.filter { $0.language == pack.language && $0.status != LexemeState.Status.seen }.map(\.lemma)
         return (frontier + known).filter { seen.insert($0).inserted }
     }

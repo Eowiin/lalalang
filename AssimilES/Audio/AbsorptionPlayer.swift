@@ -13,6 +13,8 @@ final class AbsorptionPlayer: NSObject, AVAudioPlayerDelegate {
     private(set) var continuous = false
 
     @ObservationIgnored private var player: AVAudioPlayer?
+    /// La vitesse de la voix (`LearnerLevel.voiceRate`), hauteur gardée.
+    @ObservationIgnored var rate: Float = 1
     @ObservationIgnored private var url: (Int) -> URL? = { _ in nil }
     @ObservationIgnored private var count = 0
 
@@ -40,6 +42,8 @@ final class AbsorptionPlayer: NSObject, AVAudioPlayerDelegate {
         }
         try? AVAudioSession.sharedInstance().setActive(true)
         next.delegate = self
+        next.enableRate = rate != 1
+        next.rate = rate
         player = next
         playing = index
         next.play()

@@ -17,6 +17,7 @@ from typing import Literal, Protocol, TypeVar
 from pydantic import BaseModel, Field
 
 from .langue import Couverture, Langue
+from .langue.syntaxe import regle as regle_syntaxe
 from .llm import LLMIndisponible
 
 M = TypeVar("M", bound=BaseModel)
@@ -112,6 +113,13 @@ MOTS_AU_PLUS = 5
 POINT_TOUS_LES = 3
 
 
+def style(niveau: str | None) -> str:
+    """Le ton du niveau, et son plafond de syntaxe (chantier 4) s'il en a un."""
+    ton = STYLES.get(niveau or "", STYLE)
+    plafond = regle_syntaxe(niveau)
+    return f"{ton} {plafond}" if plafond else ton
+
+
 def consigne(profil: Profil | None = None) -> str:
     """La consigne de conversation, avec le profil quand l'app en envoie un."""
     if profil is None:
@@ -119,7 +127,7 @@ def consigne(profil: Profil | None = None) -> str:
     rapide = profil.mode == "speed"
     texte = CONSIGNE_MODELE.format(niveau=profil.level or NIVEAU_PAR_DEFAUT,
                                    longueur=LONGUEUR_RAPIDE if rapide else LONGUEUR,
-                                   style=STYLES.get(profil.level or "", STYLE))
+                                   style=style(profil.level))
     lignes = []
     objectif = profil.objective
     if _scenario(profil):
@@ -459,14 +467,35 @@ REECRITURES_AU_PLUS = 2
 INCONNUS_AU_PLUS = 10
 
 CONSIGNE_SIMPLIFIER = """Reescribe esta réplica de una conversación para un estudiante \
-francés de español (nivel {niveau}), con palabras más corrientes.
+francés de español (nivel {niveau}), más fácil de entender.
 
 Reglas:
-- Estas palabras son demasiado difíciles para él: {inconnus}. Cámbialas por palabras más \
-corrientes, o dilo de otra manera.
+{a_cambiar}
 - Mantén el sentido, el tono y la pregunta final.
 - No añadas nada: la misma longitud o más corta.
 - Responde solo con la nueva réplica: sin comillas, sin asteriscos, sin explicaciones ni varias versiones."""
+
+# Ce que la réécriture doit changer : les mots inconnus, les phrases trop complexes.
+TROP_DIFFICILES = ("- Estas palabras son demasiado difíciles para él: {inconnus}. Cámbialas por "
+                   "palabras más corrientes, o dilo de otra manera.")
+TROP_COMPLEXES = ("- Estas frases son demasiado largas o complejas para su nivel: {phrases}. "
+                  "Divídelas en frases más cortas y simples. {regle}")
+# Les phrases nommées à l'IA, au plus.
+PHRASES_AU_PLUS = 4
+
+
+def a_changer(inconnus: list[str], trop_complexes: Iterable[str], niveau: str | None,
+              inconnus_au_plus: int = INCONNUS_AU_PLUS) -> str:
+    """Les règles de la réécriture qui disent quoi changer, en espagnol : les mots
+    inconnus, et les phrases au-delà du plafond de syntaxe (chantier 4)."""
+    lignes = []
+    if inconnus:
+        lignes.append(TROP_DIFFICILES.format(inconnus=", ".join(inconnus[:inconnus_au_plus])))
+    phrases = list(trop_complexes)[:PHRASES_AU_PLUS]
+    if phrases:
+        lignes.append(TROP_COMPLEXES.format(phrases=" / ".join(f"«{p}»" for p in phrases),
+                                            regle=regle_syntaxe(niveau) or "").rstrip())
+    return "\n".join(lignes)
 
 
 class Mesure(BaseModel):
@@ -492,10 +521,11 @@ def _mots_appris(profil: Profil) -> list[str]:
     return [m.strip() for m in profil.words if m.strip()]
 
 
-def messages_simplifier(texte: str, inconnus: list[str], niveau: str | None) -> list[dict]:
+def messages_simplifier(texte: str, inconnus: list[str], niveau: str | None,
+                        trop_complexes: Iterable[str] = ()) -> list[dict]:
     return [{"role": "system",
              "content": CONSIGNE_SIMPLIFIER.format(niveau=niveau or NIVEAU_PAR_DEFAUT,
-                                                   inconnus=", ".join(inconnus[:INCONNUS_AU_PLUS]))},
+                                                   a_cambiar=a_changer(inconnus, trop_complexes, niveau))},
             {"role": "user", "content": texte}]
 
 
@@ -522,7 +552,8 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
               cible: float | None = None,
               au_plus: int = REECRITURES_AU_PLUS) -> tuple[V, Couverture, int]:
     """La mécanique commune à la réplique et au texte du bloc 2. La première version
-    est gardée si sa couverture atteint `seuil` ; sinon l'IA la réécrit (`reecrire`
+    est gardée si sa couverture atteint `seuil` et qu'aucune phrase ne dépasse le plafond
+    de syntaxe (`Couverture.trop_complexes`) ; sinon l'IA la réécrit (`reecrire`
     reçoit la meilleure version et sa couverture, et rend None pour une version à
     écarter), `au_plus` fois, jusqu'à `cible` (par défaut, `seuil`). La meilleure
     version est gardée. Si l'IA tombe pendant une réécriture, la meilleure version déjà
@@ -530,7 +561,8 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
     cible = seuil if cible is None else cible
     meilleure, couverture = premiere, mesure(premiere)
     essais = 1
-    while couverture.taux < (seuil if essais == 1 else cible) and essais <= au_plus:
+    while ((couverture.taux < (seuil if essais == 1 else cible) or couverture.trop_complexes)
+           and essais <= au_plus):
         essais += 1
         try:
             version = reecrire(meilleure, couverture)
@@ -539,22 +571,29 @@ def ameliorer(premiere: V, mesure: Callable[[V], Couverture],
         if version is None:
             continue
         nouvelle = mesure(version)
-        if nouvelle.mots and nouvelle.taux > couverture.taux:
+        if nouvelle.mots and _rang(nouvelle) > _rang(couverture):
             meilleure, couverture = version, nouvelle
     return meilleure, couverture, essais
 
 
+def _rang(couverture: Couverture) -> tuple[int, float]:
+    """Moins de phrases trop complexes d'abord (chantier 4), puis plus de mots connus."""
+    return -len(couverture.trop_complexes), couverture.taux
+
+
 def mesurer(premiere: str, repondre: Callable[[list[dict]], str], langue: Langue,
             connus: Iterable[str], niveau: str | None = None) -> Mesure:
-    """La réplique telle quelle si l'apprenant en connaît assez de mots ; sinon, l'IA la
-    réécrit en recevant les mots inconnus, deux fois au plus (`ameliorer`)."""
+    """La réplique telle quelle si l'apprenant en connaît assez de mots et qu'aucune phrase
+    ne dépasse le plafond de syntaxe du niveau ; sinon, l'IA la réécrit en recevant les mots
+    inconnus et les phrases trop complexes, deux fois au plus (`ameliorer`)."""
     connus = set(connus)
 
     def reecrire(avant: str, couverture: Couverture) -> str | None:
-        texte = _nettoyer(repondre(messages_simplifier(avant, couverture.inconnus, niveau)))
+        texte = _nettoyer(repondre(messages_simplifier(avant, couverture.inconnus, niveau,
+                                                       couverture.trop_complexes)))
         return texte if texte and _replique_seule(texte, avant) else None
 
-    texte, couverture, essais = ameliorer(premiere, lambda t: langue.couverture(t, connus),
+    texte, couverture, essais = ameliorer(premiere, lambda t: langue.jauger(t, connus, niveau),
                                           reecrire, SEUIL_REPLIQUE)
     return Mesure(texte=texte, couverture=round(couverture.taux, 3), essais=essais)
 

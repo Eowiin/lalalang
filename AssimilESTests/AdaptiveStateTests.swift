@@ -17,6 +17,9 @@ struct AdaptiveStateTests {
     @Test("Le paquet espagnol se lit en entier, chaque objectif a sa micro-leçon et son défi")
     func packLoads() throws {
         let pack = try CurriculumPack.load(from: Self.packDirectory, language: "es")
+        #expect(pack.expressions.count >= 250)
+        #expect(pack.expressions.map(\.rank) == pack.expressions.map(\.rank).sorted())
+        #expect(pack.ranks["echar de menos"] != nil)
         #expect(pack.objectives.count == 125)
         #expect(pack.objectives.first?.id == "obj_001" && pack.objectives.last?.id == "obj_125")
         #expect(Set(pack.objectives.map(\.level)).isSubset(of: CurriculumPack.levels))
