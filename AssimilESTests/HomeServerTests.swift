@@ -22,6 +22,17 @@ struct HomeServerAddressTests {
         #expect(HomeServer.baseURL(from: "   ") == nil)
         #expect(HomeServer.baseURL(from: "ftp://pc.ts.net") == nil)
     }
+
+    @Test("L'app β : sans port, celui du serveur dev ; un port donné est gardé")
+    func betaDefaultPort() {
+        #expect(HomeServer.baseURL(from: "pc.ts.net", defaultPort: 8443)?.absoluteString == "https://pc.ts.net:8443")
+        #expect(HomeServer.baseURL(from: "pc.ts.net:443", defaultPort: 8443)?.absoluteString == "https://pc.ts.net:443")
+        #expect(HomeServer.baseURL(from: "http://100.64.0.1", defaultPort: 8443)?.absoluteString == "http://100.64.0.1")
+        #expect(HomeServer.healthURL(base: HomeServer.baseURL(from: "pc.ts.net", defaultPort: 8443)!).absoluteString
+                == "https://pc.ts.net:8443/health")
+        // La prod (ces tests tournent en Debug) : le port HTTPS ordinaire.
+        #expect(!AppVariant.isBeta && AppVariant.defaultServerPort == nil && AppVariant.controlsServerPower)
+    }
 }
 
 @Suite("Serveur de la maison : le voyant", .serialized)

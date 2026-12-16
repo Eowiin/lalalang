@@ -694,7 +694,7 @@ enum ServerLine: Equatable {
     var title: String {
         switch self {
         case .noAddress: "Pas de PC réglé"
-        case .off: "PC éteint"
+        case .off: AppVariant.isBeta ? "Serveur dev éteint" : "PC éteint"
         case .starting(let label): label
         case .failed: "Le serveur ne s'allume pas"
         }
@@ -702,6 +702,7 @@ enum ServerLine: Equatable {
 
     var detail: String {
         switch self {
+        case .off where AppVariant.isBeta: AppVariant.manualServerHint
         case .noAddress, .off: "La conversation, la voix et la correction attendent le serveur."
         case .starting: "Le PC peut mettre deux ou trois minutes à démarrer."
         case .failed(let reason): reason
@@ -711,7 +712,7 @@ enum ServerLine: Equatable {
     var action: String? {
         switch self {
         case .noAddress: "Régler"
-        case .off: "Allumer"
+        case .off: AppVariant.controlsServerPower ? "Allumer" : "Vérifier"
         case .starting: nil
         case .failed: "Réessayer"
         }

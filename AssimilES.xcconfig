@@ -1,7 +1,11 @@
-// Réglages de l'app communs à Debug et Release.
+// Réglages de l'app communs à Debug et Release : l'app « lalalang » (prod), celle de
+// l'apprentissage, compilée depuis `main` seulement (scripts/installer.sh prod).
+// AssimilES-beta.xcconfig en dérive pour l'app « lalalang β » (configuration Beta).
 //
 // L'icône : « AppIcon », celle de lalalang. Local.xcconfig, hors dépôt, peut en
 // désigner une autre, gardée elle aussi hors dépôt (voir README, « L'icône »).
+PRODUCT_BUNDLE_IDENTIFIER = com.ethansaux.AssimilES
+INFOPLIST_KEY_CFBundleDisplayName = lalalang
 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 
 #include? "Local.xcconfig"

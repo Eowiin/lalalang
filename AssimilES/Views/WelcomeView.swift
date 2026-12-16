@@ -200,7 +200,8 @@ private struct WelcomeServerPage: View {
                     .buttonStyle(StudyPrimaryButtonStyle())
                     .accessibilityIdentifier("welcome-server-next")
             } else {
-                Button("Allumer le serveur", systemImage: "power") { connect() }
+                Button(AppVariant.controlsServerPower ? "Allumer le serveur" : "Vérifier le serveur dev",
+                       systemImage: "power") { connect() }
                     .buttonStyle(StudyPrimaryButtonStyle())
                     .disabled(noAddress || starter.isBusy || server.state == .checking)
                     .accessibilityIdentifier("welcome-server-start")

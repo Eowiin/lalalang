@@ -103,13 +103,21 @@ struct SettingsView: View {
                     LabeledContent("État") { serverState }
                     Button("Tester la connexion", systemImage: "arrow.clockwise") { checkServer() }
                         .disabled(noServerAddress || server.state == .checking || starter.isBusy)
-                    powerButton
+                    if AppVariant.controlsServerPower {
+                        powerButton
+                    }
                 } header: {
-                    Text("Serveur")
+                    Text(AppVariant.isBeta ? "Serveur dev" : "Serveur")
                 } footer: {
-                    Text("Le PC de la maison, joint par Tailscale, à la maison comme dehors. "
-                         + "Sans lui, l'app marche comme avant : seuls les modules qui en ont besoin "
-                         + "disparaissent de l'accueil.")
+                    if AppVariant.isBeta {
+                        Text("lalalang β parle au serveur dev du PC : le même nom Tailscale, "
+                             + "port 8443 si l'adresse n'en donne pas. "
+                             + AppVariant.manualServerHint)
+                    } else {
+                        Text("Le PC de la maison, joint par Tailscale, à la maison comme dehors. "
+                             + "Sans lui, l'app marche comme avant : seuls les modules qui en ont besoin "
+                             + "disparaissent de l'accueil.")
+                    }
                 }
 
                 Section {

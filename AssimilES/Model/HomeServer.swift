@@ -29,8 +29,9 @@ enum HomeServer {
 
     /// La saisie des Réglages devient l'adresse de base du serveur.
     /// `nom-du-pc.reseau.ts.net` devient `https://nom-du-pc.reseau.ts.net` : Tailscale
-    /// sert en HTTPS, et iOS refuse le HTTP simple hors du réseau local.
-    static func baseURL(from input: String) -> URL? {
+    /// sert en HTTPS, et iOS refuse le HTTP simple hors du réseau local. Une adresse HTTPS
+    /// sans port prend `defaultPort` : 8443, le serveur dev, dans l'app β (`AppVariant`).
+    static func baseURL(from input: String, defaultPort: Int? = AppVariant.defaultServerPort) -> URL? {
         var text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         if !text.contains("://") { text = "https://" + text }
@@ -39,6 +40,11 @@ enum HomeServer {
               let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
               let host = url.host(), !host.isEmpty
         else { return nil }
+        if let defaultPort, scheme == "https", url.port == nil,
+           var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            parts.port = defaultPort
+            return parts.url
+        }
         return url
     }
 
