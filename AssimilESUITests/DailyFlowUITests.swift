@@ -423,13 +423,16 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["absorption-play-all"].exists)
         snapshot(app, "seance-absorption")
         tap(app.buttons["block-continue"])
-        // Le bloc 3 : le jeu de rôle, une réponse, puis le récapitulatif et l'objectif jugé.
-        // Rien n'y est fait encore : le bouton passe le bloc.
+        // Le bloc 3 : la tâche « je peux… » du cycle (chantier 5), une réponse, puis le
+        // récapitulatif : la tâche et l'objectif jugés. Rien n'y est fait encore : le bouton
+        // passe le bloc.
         XCTAssertTrue(app.buttons["roleplay-start"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["task-can-do"].label.hasPrefix("Je peux"))
+        XCTAssertTrue(app.staticTexts["task-brief"].exists)
         XCTAssertEqual(app.buttons["block-continue"].label, "Passer · Automatisation")
         tap(app.buttons["roleplay-start"])
         XCTAssertTrue(app.staticTexts["conversation-intro"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["conversation-intro"].label.hasPrefix("Jeu de rôle"))
+        XCTAssertTrue(app.staticTexts["conversation-intro"].label.hasPrefix("Tâche"))
         tap(app.buttons["conversation-mic"])
         tap(app.buttons["conversation-mic"])
         XCTAssertTrue(app.staticTexts["¡Vaya! ¿Has dormido mal?"].waitForExistence(timeout: 5))
@@ -443,8 +446,12 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Répète la phrase, ou réponds autrement (2 sur 6)"].exists,
                       "une prise en français n'est pas une réponse")
         snapshot(app, "seance-conversation-demande")
-        tap(app.buttons["conversation-end"])
-        XCTAssertTrue(app.descendants(matching: .any)["recap-objective-use"].firstMatch.waitForExistence(timeout: 5))
+        // « C'est réglé » termine la scène dès l'accord, sans attendre la sixième réponse.
+        tap(app.buttons["conversation-settled"])
+        let task = app.descendants(matching: .any)["recap-task"].firstMatch
+        XCTAssertTrue(task.waitForExistence(timeout: 5))
+        XCTAssertTrue(task.label.hasPrefix("Réussie"), task.label)
+        XCTAssertTrue(app.descendants(matching: .any)["recap-objective-use"].firstMatch.exists)
         // La phrase dite en français revient au récapitulatif, avec son espagnol.
         let searched = app.descendants(matching: .any)["recap-searched-word"].firstMatch
         XCTAssertTrue(searched.exists)
@@ -453,7 +460,7 @@ final class DailyFlowUITests: XCTestCase {
         tap(app.buttons["recap-close"])
         let tally = app.descendants(matching: .any)["roleplay-tally"]
         XCTAssertTrue(tally.waitForExistence(timeout: 5))
-        XCTAssertTrue(tally.label.contains("1 emploi réussi sur 2"), tally.label)
+        XCTAssertTrue(tally.label.contains("tâche réussie"), tally.label)
         snapshot(app, "seance-conversation")
         XCTAssertEqual(app.buttons["block-continue"].label, "Continuer · Automatisation")
         tap(app.buttons["block-continue"])

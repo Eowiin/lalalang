@@ -15,7 +15,9 @@ import Foundation
 /// - `pseudowords.json` : des non-mots pour le test de vocabulaire ;
 /// - `phonemes.json` : les sons et règles de prosodie, avec leur priorité pour un francophone ;
 /// - `placement_sounds.json` : les phrases lues à froid au placement (facultatif) ;
-/// - `themes.json` : les thèmes du texte du bloc 2, qui tournent (facultatif).
+/// - `themes.json` : les thèmes du texte du bloc 2, qui tournent (facultatif) ;
+/// - `tasks.json` : les tâches « je peux… » du bloc 3, six par niveau de A1 à B2
+///   (chantier 5, facultatif).
 ///
 /// Les noms de champs suivent les fichiers, écrits en français pour une part : le serveur
 /// les lit aussi, tels quels.
@@ -37,6 +39,31 @@ struct CurriculumPack: Equatable {
     /// Les expressions de plusieurs mots (chantier 4), rangées par rang. Vide dans un
     /// paquet plus ancien.
     var expressions: [Expression] = []
+    /// Les tâches « je peux… » (chantier 5). Vide dans un paquet plus ancien.
+    var tasks: [CanDoTask] = []
+
+    /// Une tâche « je peux… » (chantier 5) : un but concret, joué au bloc 3 contre un
+    /// obstacle tenu par l'IA. L'apprenant ne voit que `canDo` et `brief` ; la scène,
+    /// l'obstacle et la réussite sont pour l'IA et le juge. Deux `obstacles` : une tâche
+    /// n'est acquise qu'en réussissant les deux (`TaskProgress`).
+    struct CanDoTask: Decodable, Equatable, Identifiable {
+        let id: String
+        let level: String
+        let canDo: String
+        /// La situation de l'apprenant, en une ou deux phrases, sans l'obstacle.
+        let brief: String
+        let scene: String
+        let obstacles: [String]
+        let success: String
+        /// Le rôle de l'IA vouvoie (*usted*).
+        let formal: Bool
+        /// Les objectifs que la scène fait venir : le choix préfère celle de l'objectif du jour.
+        let objectives: [String]
+
+        private enum CodingKeys: String, CodingKey {
+            case id, level, canDo = "can_do", brief, scene, obstacles, success, formal, objectives
+        }
+    }
 
     /// Une expression de plusieurs mots : « echar de menos ». Sa clé est celle de son état
     /// (`LexemeState.lemma`) et ce que le serveur reconnaît. Son rang la place parmi les
@@ -152,6 +179,8 @@ struct CurriculumPack: Equatable {
 
     func objective(_ id: String) -> Objective? { objectives.first { $0.id == id } }
 
+    func task(_ id: String) -> CanDoTask? { tasks.first { $0.id == id } }
+
     /// Le rang de chaque lemme, et de chaque expression (chantier 4).
     var ranks: [String: Int] {
         Dictionary(lexicon.map { ($0.lemma, $0.rank) } + expressions.map { ($0.key, $0.rank) },
@@ -191,6 +220,8 @@ extension CurriculumPack {
                                                  language: language)
         // Ajouté à l'étape 4a, facultatif lui aussi.
         let themes: [Theme] = try readIfPresent("themes.json", key: "themes", in: directory, language: language)
+        // Ajouté au chantier 5, facultatif.
+        let tasks: [CanDoTask] = try readIfPresent("tasks.json", key: "tasks", in: directory, language: language)
 
         // Ajoutés à l'étape 5c (le total du corpus) et au chantier 4 (les expressions), à
         // côté des lemmes.
@@ -202,7 +233,7 @@ extension CurriculumPack {
             microlessons: Dictionary(lessons.map { ($0.objective, $0) }, uniquingKeysWith: { first, _ in first }),
             challenges: challenges, lexicon: lexicon, pseudowords: pseudowords, phonemes: phonemes,
             soundSentences: sounds, themes: themes, lexiconTotal: header?.totalCount ?? 0,
-            expressions: (header?.expressions ?? []).sorted { $0.rank < $1.rank })
+            expressions: (header?.expressions ?? []).sorted { $0.rank < $1.rank }, tasks: tasks)
         try pack.validate()
         return pack
     }
@@ -220,6 +251,13 @@ extension CurriculumPack {
         }
         guard lexicon.enumerated().allSatisfy({ $0.offset + 1 == $0.element.rank }) else {
             throw LoadError.inconsistent("rangs du lexique")
+        }
+        guard Set(tasks.map(\.id)).count == tasks.count else { throw LoadError.inconsistent("tâches en double") }
+        if let task = tasks.first(where: { $0.obstacles.isEmpty || !Self.levels.contains($0.level) }) {
+            throw LoadError.inconsistent("tâche sans obstacle ou sans niveau : \(task.id)")
+        }
+        if let task = tasks.first(where: { !$0.objectives.allSatisfy(ids.contains) }) {
+            throw LoadError.inconsistent("tâche sur un objectif inconnu : \(task.id)")
         }
     }
 

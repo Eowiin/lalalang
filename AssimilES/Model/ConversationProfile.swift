@@ -20,9 +20,12 @@ struct ConversationProfile: Codable, Equatable, Sendable {
     var allowedLemmas: [String] = []
     /// Des débuts de réponse sous chaque réplique, pour un débutant (étape 5b).
     var hints = false
+    /// La tâche du bloc 3 (chantier 5), avec `mode` = `roleplay` : elle remplace le
+    /// scénario de l'objectif, qui reste amené comme un moyen.
+    var task: ConversationTask?
 
     init(watch: String? = nil, words: [String] = [], level: String? = nil, objective: ConversationObjective? = nil,
-         mode: String? = nil, allowedLemmas: [String] = [], hints: Bool = false) {
+         mode: String? = nil, allowedLemmas: [String] = [], hints: Bool = false, task: ConversationTask? = nil) {
         self.watch = watch
         self.words = words
         self.level = level
@@ -30,10 +33,11 @@ struct ConversationProfile: Codable, Equatable, Sendable {
         self.mode = mode
         self.allowedLemmas = allowedLemmas
         self.hints = hints
+        self.task = task
     }
 
     private enum CodingKeys: String, CodingKey {
-        case watch, words, level, objective, mode, allowedLemmas = "allowed_lemmas", hints
+        case watch, words, level, objective, mode, allowedLemmas = "allowed_lemmas", hints, task
     }
 
     init(from decoder: Decoder) throws {
@@ -45,6 +49,7 @@ struct ConversationProfile: Codable, Equatable, Sendable {
         mode = try c.decodeIfPresent(String.self, forKey: .mode)
         allowedLemmas = try c.decodeIfPresent([String].self, forKey: .allowedLemmas) ?? []
         hints = try c.decodeIfPresent(Bool.self, forKey: .hints) ?? false
+        task = try c.decodeIfPresent(ConversationTask.self, forKey: .task)
     }
 
     /// Ce qui est vide ne part pas : le profil d'avant le moteur reste identique.
@@ -57,12 +62,15 @@ struct ConversationProfile: Codable, Equatable, Sendable {
         try c.encodeIfPresent(mode, forKey: .mode)
         if !allowedLemmas.isEmpty { try c.encode(allowedLemmas, forKey: .allowedLemmas) }
         if hints { try c.encode(hints, forKey: .hints) }
+        try c.encodeIfPresent(task, forKey: .task)
     }
 
     /// Une consigne courte garde l'IA rapide et concentrée.
     static let maxWords = 5
 
-    var isEmpty: Bool { watch == nil && words.isEmpty && level == nil && objective == nil && allowedLemmas.isEmpty }
+    var isEmpty: Bool {
+        watch == nil && words.isEmpty && level == nil && objective == nil && allowedLemmas.isEmpty && task == nil
+    }
 
     /// La ligne de l'écran : « Aujourd'hui : ser/estar · aprovechar, quedar con ».
     var summary: String? {

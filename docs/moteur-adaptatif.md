@@ -92,8 +92,8 @@ différents. Seul le produit compte pour la maîtrise (voir le chantier 3 plus b
 | `POST /placement/evaluate` | `level`, `items[{objective_id, instruction, prompt, expected, also_correct, check, answer}]` (`instruction` optionnel) | `[{objective_id, verdict, analyse_courte}]`, `verdict` : `shown`, `correct_not_shown`, `wrong` |
 | `POST /session/generate-input` | `level`, `theme`, `objective`, `known_lemmas[]`, `new_lemmas[6-8]`, `target_words` | `text`, `sentences[{es, fr}]`, `coverage`, `unknown_lemmas[]`, `new_used[]`, `objective_hits[]` (places des phrases, ou null), `attempts`, `new_occurrences[{lemma, sentence, form}]` (étape 4c) |
 | `POST /tts` | `sentences[]` (40 au plus) | `audios[{text, audio}]` : un m4a par phrase, en base64 ; `seconds` |
-| `POST /conversation/start`, `/turn` | `profile` étendu : `level`, `objective`, `mode` (`roleplay`, `speed`), `allowed_lemmas[]`, `hints` (5b) ; `/turn` : `closing` (5b), `ask` (6b) ; `history[]` : `ask` par message (6b) | + `coverage`, `attempts` (null sans `allowed_lemmas`), `hints[{es, fr}]` (null sans demande) |
-| `POST /conversation/review` | + `objective` | `corrections[]` : + `severity` (correction prioritisée), + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA) |
+| `POST /conversation/start`, `/turn` | `profile` étendu : `level`, `objective`, `mode` (`roleplay`, `speed`), `allowed_lemmas[]`, `hints` (5b), `task` (chantier 5) ; `/turn` : `closing` (5b), `ask` (6b) ; `history[]` : `ask` par message (6b) | + `coverage`, `attempts` (null sans `allowed_lemmas`), `hints[{es, fr}]` (null sans demande) |
+| `POST /conversation/review` | + `objective`, `task` (chantier 5) | `corrections[]` : + `severity` (correction prioritisée), + `objective_uses[{said, valide, analyse_courte}]`, `lemmas_produced[]`, `searched[{fr, es, lemma, sentence, sentence_fr}]` (6b ; null au-delà de l'A1 sans demande ; `sentence`, `sentence_fr` en 6c, null si la phrase n'est pas dans une réplique de l'IA), `task_outcome{task_id, achieved, reason}` (chantier 5 ; null sans `task`) |
 | `POST /writing/review` | `text`, `level`, `objective` | `corrections[]` (catégorie `orthographe` en plus, `severity`), `corrected_text`, `objective_uses[]`, `lemmas_produced[]` |
 
 Tout champ nouveau est optionnel. Le serveur annonce l'API 2 depuis l'étape 3b, avec
@@ -573,3 +573,77 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
   | Facteur de l'app | 0,80 | 0,85 | 0,90 | 0,95 | 1 | 1,15 | 1,25 |
   | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
   | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |
+
+## Les tâches « je peux… » (chantier 5 de la revue du 2026-12-07)
+
+Le niveau se lit aux tâches de communication réussies, plus à l'objectif de grammaire actif.
+Le jeu de rôle du bloc 3 devient une tâche à enjeu : un but concret, un obstacle tenu par
+l'IA, une issue. On juge la communication ; l'objectif du jour reste jugé, comme un moyen.
+Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur, l'app.
+
+- **Décisions** (2026-12-17, laissées à Claude par Ethan) : le niveau vient des tâches
+  seules, jamais sous le placement ; la tâche remplace le jeu de rôle du bloc 3 ; une
+  tâche est acquise après deux réussites, deux jours différents ; un niveau est validé
+  avec 4 tâches sur 6.
+- **L'essai** (`essais/taches.py`, 2026-12-17, mistral-small). L'IA tient l'obstacle : elle
+  ne cède jamais à la première demande, et cède quand l'apprenant explique ou propose (au
+  loyer, elle contre-propose). Le juge par constats (but atteint, porté par l'apprenant,
+  renonce, compris) sépare réussie et pas encore sur 13 conversations sur 13, stable, en
+  0,8 s. La frontière entre partielle et ratée reste floue : l'app ne montre donc que
+  « réussie » ou « pas encore », avec une raison adressée à l'apprenant.
+- **Le contenu** (`tasks.json`, `id`, `level`, `can_do`, `scene`, `obstacle`, `success`,
+  `formal`, `objectives`) : 24 tâches, 6 par niveau de A1 à B2, écrites par Claude, à relire
+  par Ethan. Les rôles formels vouvoient (*usted*) : à l'essai, la secrétaire tutoyait.
+  `formal` est fixé à la main, tâche par tâche (vrai : le rôle sert un client ou le public ;
+  faux : amis, voisins, collègues, propriétaire, serveur de bar, vente entre particuliers).
+  **Version 2** (même jour) : 24 tâches pour 125 objectifs, chacune revient vite ; avec un
+  seul obstacle, la seconde réussite mesurerait la mémoire de la scène. Chaque tâche a donc
+  deux `obstacles` (l'app en envoie un seul, dans `obstacle`), et une tâche n'est acquise
+  qu'avec deux réussites, deux jours différents, sur les deux obstacles. Elle reçoit aussi
+  un `brief` : la situation de l'apprenant (« tu as perdu ton sac… »), seule chose montrée
+  à l'écran avec `can_do` ; l'obstacle reste caché. Pas de tâche en C1-C2 pour l'instant.
+- **Le serveur** (étape 3, 2026-12-17). Champs facultatifs, `API_VERSION` reste 2.
+  - `profile.task` (avec `mode` = `roleplay`) : la consigne prend la scène, le but et
+    l'obstacle de la tâche (`consigne_tache`, celle de l'essai) à la place du scénario de
+    l'objectif. Deux lignes changent : « como dos amigos » devient « cada uno en su papel »,
+    et « termina siempre con una pregunta » devient « clos la scène quand un accord est
+    trouvé ou que l'apprenant renonce, sans question ». Une ligne de plus : *usted* si
+    `formal`, *tú* sinon. L'objectif du jour reste amené par la note du tour, une réplique
+    sur trois, « si la scène est encore ouverte ». Relancé le même jour, l'essai vouvoie juste
+    (4 scènes sur 4) mais ne clôt qu'une scène sur deux : l'IA relance par une question
+    pratique, ou ajoute une condition après l'accord. D'où une note à chaque tour d'une
+    tâche (`CLORE_SI_ACCORD`) : si l'apprenant accepte un accord ou dit au revoir, confirmer et
+    prendre congé, sans question ni condition nouvelle. L'essai construit désormais ses
+    messages par `messages_tour`, comme le serveur. Au troisième passage, la scène se clôt dans les 6
+    scènes, mais l'IA propose elle-même l'arrangement (le loyer, 2 fois sur 2 ; la
+    réclamation, 1 fois) : la note tient aussi l'obstacle (« no propongas tú la solución ;
+    que él la pida o la proponga »). Les astérisques sont retirés de toute réplique (« *usted* »).
+  - `/conversation/review` avec `task` : le juge 2 de l'essai (`Constats`,
+    `CONSIGNE_JUGE_TACHE`) rend `task_outcome` : `achieved` (but atteint **et** porté par
+    l'apprenant) et `reason` (une phrase pour l'apprenant). Un appel de plus, en parallèle
+    des corrections. Les demandes « Le dire en français » ne sont pas montrées au juge (la
+    phrase répétée ensuite l'est). Sans phrase de l'apprenant : pas encore, sans appel. Si
+    le juge échoue : `task_outcome` null, le reste du récapitulatif part.
+  - `essais/taches.py` prend désormais la consigne et le juge du serveur.
+- **L'app** (étape 4, 2026-12-17, dans la β).
+  - `TaskEvidence` (SwiftData) : une ligne par issue jugée (tâche, obstacle, jour, réussie,
+    raison, séance) ; rien si `task_outcome` est null. `TaskProgress` en tire l'état d'une
+    tâche (à faire, pas encore, réussie une fois, acquise), le niveau validé (4 sur 6) et
+    le niveau de travail (le premier, depuis celui de l'apprenant, qui a des tâches et
+    n'est pas validé ; aucun au-delà du B2).
+  - `LearnerLevel` = le plus haut niveau validé par les tâches, jamais sous le placement.
+    L'objectif actif ne le règle plus : l'IA, le texte du bloc 2 et la voix ne montent
+    plus avec le parcours de grammaire, seulement avec les tâches.
+  - Le choix (`SessionTask`), une fois par cycle, gardé dans `StudySession.taskID` et
+    `taskObstacle` (refaire le bloc rejoue la même) : une fois sur cinq, la tâche acquise
+    la plus ancienne (pas jouée de la semaine) ; sinon une tâche non acquise du niveau de
+    travail, pas jouée aujourd'hui ni hier, celle de l'objectif du jour d'abord, puis la
+    moins récente. L'obstacle : un pas encore réussi, autre que la dernière fois. Sans
+    tâche, le jeu de rôle de l'objectif, comme avant.
+  - `profile.task` part au start et à chaque tour, `task` au récapitulatif. Le bloc 3
+    montre `can_do`, le `brief` et l'objectif « en passant » ; jamais l'obstacle. Dans la
+    scène, « C'est réglé » termine dès la première réponse (la limite de 6 reste). Le
+    récapitulatif commence par « Réussie » ou « Pas encore » et la raison. Progrès : le
+    niveau de `LearnerLevel`, une section « Je peux… » (niveaux validés, puis le niveau de
+    travail tâche par tâche).
+
