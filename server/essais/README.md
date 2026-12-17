@@ -304,6 +304,12 @@ Résultats du 2026-12-17 (mistral-small) :
   Il donne « reussie » quand le vendeur devine tout à la place de l'apprenant, et
   « partielle » à un apprenant qui change de sujet. D'où le **juge 2** : quatre constats
   (but atteint, porté par l'apprenant, renonce, compris), l'issue déduite dans le code.
+- **Le juge 2** : 11/13, 13/13 stables, 0,8 s. Il corrige les deux erreurs du juge 1, mais
+  il prend « je vous rappelle » pour un renoncement (ratée au lieu de partielle), malgré la
+  consigne. **Décision** : seule une réussite compte pour la mesure, et l'app ne dit que
+  « réussie » ou « pas encore », avec la raison. Sur cette question-là, le juge 2 a 13/13
+  (le juge 1 : 12/13, il donne réussie quand le vendeur devine tout). Le serveur prendra
+  le juge 2 ; « partielle » et « ratée » ne servent qu'à l'essai.
 
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 

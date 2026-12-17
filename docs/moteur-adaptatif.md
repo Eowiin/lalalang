@@ -573,3 +573,25 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
   | Facteur de l'app | 0,80 | 0,85 | 0,90 | 0,95 | 1 | 1,15 | 1,25 |
   | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
   | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |
+
+## Les tâches « je peux… » (chantier 5 de la revue du 2026-12-07)
+
+Le niveau se lit aux tâches de communication réussies, plus à l'objectif de grammaire actif.
+Le jeu de rôle du bloc 3 devient une tâche à enjeu : un but concret, un obstacle tenu par
+l'IA, une issue. On juge la communication ; l'objectif du jour reste jugé, comme un moyen.
+Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur, l'app.
+
+- **Décisions** (2026-12-17, laissées à Claude par Ethan) : le niveau vient des tâches
+  seules, jamais sous le placement ; la tâche remplace le jeu de rôle du bloc 3 ; une
+  tâche est acquise après deux réussites, deux jours différents ; un niveau est validé
+  avec 4 tâches sur 6.
+- **L'essai** (`essais/taches.py`, 2026-12-17, mistral-small). L'IA tient l'obstacle : elle
+  ne cède jamais à la première demande, et cède quand l'apprenant explique ou propose (au
+  loyer, elle contre-propose). Le juge par constats (but atteint, porté par l'apprenant,
+  renonce, compris) sépare réussie et pas encore sur 13 conversations sur 13, stable, en
+  0,8 s. La frontière entre partielle et ratée reste floue : l'app ne montre donc que
+  « réussie » ou « pas encore », avec une raison adressée à l'apprenant.
+- **Le contenu** (`tasks.json`, `id`, `level`, `can_do`, `scene`, `obstacle`, `success`,
+  `objectives`) : 24 tâches, 6 par niveau de A1 à B2, écrites par Claude, à relire par
+  Ethan. Les rôles formels vouvoient (*usted*) : à l'essai, la secrétaire tutoyait.
+
