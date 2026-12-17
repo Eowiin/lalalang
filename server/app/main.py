@@ -296,6 +296,8 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         langue: Langue | None = request.app.state.langue
         debut = time.perf_counter()
         reponse, _ = penser(m.repondre, messages)
+        # Lue à voix haute : pas d'astérisques (l'IA en met parfois, « *usted* »).
+        reponse = reponse.replace("*", "")
         couverture = essais = None
         if profil and profil.allowed_lemmas and langue is not None:
             mesure = mesurer(reponse, m.repondre, langue, connus_du_tour(profil, phrase, langue),

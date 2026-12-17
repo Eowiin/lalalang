@@ -98,6 +98,13 @@ def test_chaque_tour_d_une_tache_rappelle_de_clore_sur_un_accord():
     assert CLORE_SI_ACCORD not in messages_tour(historique, "Vale.", profil(), fin=True)[-1]["content"]
 
 
+def test_la_replique_perd_ses_asterisques(faux):
+    faux.repliques = ["Buenos días. ¿Qué horario tiene disponible *usted*?"]
+    client = TestClient(main.create_app(moteurs=faux, charger=False))
+    corps = client.post("/conversation/start", json={"profile": profil().model_dump()}).json()
+    assert corps["reply"] == "Buenos días. ¿Qué horario tiene disponible usted?"
+
+
 def test_sans_tache_la_consigne_ne_change_pas():
     sans = Profil(level="A2", mode="roleplay", objective=OBJECTIF)
     texte = consigne(sans)

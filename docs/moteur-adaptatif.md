@@ -608,7 +608,10 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
     pratique, ou ajoute une condition après l'accord. D'où une note à chaque tour d'une
     tâche (`CLORE_SI_ACCORD`) : si l'apprenant accepte un accord ou dit au revoir, confirmer et
     prendre congé, sans question ni condition nouvelle. L'essai construit désormais ses
-    messages par `messages_tour`, comme le serveur.
+    messages par `messages_tour`, comme le serveur. Au troisième passage, la scène se clôt dans les 6
+    scènes, mais l'IA propose elle-même l'arrangement (le loyer, 2 fois sur 2 ; la
+    réclamation, 1 fois) : la note tient aussi l'obstacle (« no propongas tú la solución ;
+    que él la pida o la proponga »). Les astérisques sont retirés de toute réplique (« *usted* »).
   - `/conversation/review` avec `task` : le juge 2 de l'essai (`Constats`,
     `CONSIGNE_JUGE_TACHE`) rend `task_outcome` : `achieved` (but atteint **et** porté par
     l'apprenant) et `reason` (une phrase pour l'apprenant). Un appel de plus, en parallèle

@@ -199,8 +199,8 @@ FIN_DE_TACHE = ("- Mientras la escena siga abierta, termina con una pregunta o u
                 "papel que la haga avanzar. Cuando se llegue a un acuerdo, o si el estudiante "
                 "renuncia, cierra la escena con una frase natural y una despedida, sin ninguna "
                 "pregunta.")
-USTED = ("- Trata al estudiante de usted (usted, le, su), de principio a fin, como pide tu papel. "
-         "Nunca le tutees.")
+USTED = ("- Trata al estudiante de usted, de principio a fin, como pide tu papel. Nunca le "
+         "tutees.")
 TU = "- Trata al estudiante de tú."
 
 
@@ -391,9 +391,12 @@ RECAST_PASSE = "(En español se dice: «{es}»)"
 
 # Chantier 5 : la consigne de tête ne suffisait pas (essai du 2026-12-17, 3 scènes sur 6
 # relancées par une question après l'accord, une condition ajoutée) ; la note du tour, si.
+# Au second essai, la scène se clôt partout, mais l'IA proposait elle-même l'arrangement
+# (le loyer, 2 fois sur 2) : la note tient aussi l'obstacle.
 CLORE_SI_ACCORD = ("(Nota para ti, no la menciones: si con esta frase el estudiante acepta un "
                    "acuerdo o se despide, confirma lo acordado en pocas palabras y despídete, sin "
-                   "ninguna pregunta ni condición nueva.)")
+                   "ninguna pregunta ni condición nueva. Si no, mantén el obstáculo: no propongas "
+                   "tú la solución ni un arreglo; que él la pida o la proponga.)")
 
 
 def messages_tour(historique: list[Message], phrase: str, profil: Profil | None = None,
