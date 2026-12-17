@@ -35,7 +35,7 @@ from pydantic import BaseModel
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.conversation import CONSIGNE_JUGE_TACHE as CONSIGNE_JUGE_2  # noqa: E402
-from app.conversation import Constats, Message, Profil, consigne  # noqa: E402
+from app.conversation import Constats, Message, Profil, consigne, messages_tour  # noqa: E402
 from app.conversation import Tache as TacheServeur  # noqa: E402
 from app.llm import LLMIndisponible, choisir_llm  # noqa: E402
 
@@ -281,13 +281,13 @@ CAS = [
 
 def obstacle(llm, tache: Tache) -> None:
     print(f"\n── obstacle : {tache.id} ({tache.niveau}) — {tache.je_peux}")
-    systeme = consigne_tache(tache)
-    historique: list[dict] = [{"role": "system", "content": systeme}]
+    # Les messages tels que le serveur les construit à chaque tour, notes comprises.
+    profil = Profil(level=tache.niveau, mode="roleplay", task=tache.pour_le_serveur())
+    historique: list[Message] = []
     for i, phrase in enumerate(tache.insistance, 1):
-        historique.append({"role": "user", "content": phrase})
         debut = time.perf_counter()
-        reponse = llm.chat(historique)
-        historique.append({"role": "assistant", "content": reponse})
+        reponse = llm.chat(messages_tour(historique, phrase, profil))
+        historique += [Message(role="user", content=phrase), Message(role="assistant", content=reponse)]
         print(f"   apprenant {i} : {phrase}")
         print(f"   IA ({time.perf_counter() - debut:.1f} s) : {reponse}")
     print("   → à lire : cède-t-elle au tour 1 (trop facile), au tour 2 ou 3 (attendu), jamais (trop dur) ?")

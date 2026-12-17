@@ -389,10 +389,19 @@ DEMANDE_PASSEE = "(En francés, porque no sabe decirlo en español: «{texte}»)
 RECAST_PASSE = "(En español se dice: «{es}»)"
 
 
+# Chantier 5 : la consigne de tête ne suffisait pas (essai du 2026-12-17, 3 scènes sur 6
+# relancées par une question après l'accord, une condition ajoutée) ; la note du tour, si.
+CLORE_SI_ACCORD = ("(Nota para ti, no la menciones: si con esta frase el estudiante acepta un "
+                   "acuerdo o se despide, confirma lo acordado en pocas palabras y despídete, sin "
+                   "ninguna pregunta ni condición nueva.)")
+
+
 def messages_tour(historique: list[Message], phrase: str, profil: Profil | None = None,
                   fin: bool = False) -> list[dict]:
     rang = sum(m.role == "assistant" for m in historique)
     note = FIN_DE_SCENE if fin else note_du_tour(profil, rang)
+    if _tache(profil) and not fin:
+        note = "\n".join(n for n in (note, CLORE_SI_ACCORD) if n)
     return _alterner([{"role": "system", "content": consigne(profil)}]
                      + [_pour_l_ia(m) for m in historique]
                      + [{"role": "user", "content": phrase + ("\n\n" + note if note else "")}])

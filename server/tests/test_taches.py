@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from test_conversation import Faux
 
 from app import main
-from app.conversation import (CONSIGNE_MODELE, EN_SCENE, ENTRE_AMIS, FIN_DE_SCENE, FIN_DE_TACHE,
+from app.conversation import (CLORE_SI_ACCORD, CONSIGNE_MODELE, EN_SCENE, ENTRE_AMIS, FIN_DE_SCENE, FIN_DE_TACHE,
                               OUVERTURE_ROLEPLAY, QUESTION_A_LA_FIN, TU, USTED, Constats, Message,
                               Objectif, Profil, Tache, consigne, messages_juge_tache,
                               messages_ouverture, messages_tour, note_du_tour)
@@ -84,6 +84,18 @@ def test_l_ouverture_et_la_fin_d_une_tache():
     assert OUVERTURE_ROLEPLAY in messages_ouverture(None, profil())[1]["content"]
     historique = [Message(**m) for m in HISTOIRE[:3]]
     assert messages_tour(historique, "Vale, adiós.", profil(), fin=True)[-1]["content"].endswith(FIN_DE_SCENE)
+
+
+def test_chaque_tour_d_une_tache_rappelle_de_clore_sur_un_accord():
+    historique = [Message(**m) for m in HISTOIRE[:3]]
+    dernier = messages_tour(historique, "Vale, a las cinco.", profil(objective=OBJECTIF))[-1]["content"]
+    assert dernier.endswith(CLORE_SI_ACCORD)
+    # Avec la note de l'objectif, quand elle tombe : les deux.
+    premier = messages_tour([], "Hola.", profil(objective=OBJECTIF))[-1]["content"]
+    assert "Le futur proche" in premier and premier.endswith(CLORE_SI_ACCORD)
+    # Sans tâche, rien ; à la fin, la fin de scène seule.
+    assert CLORE_SI_ACCORD not in messages_tour(historique, "Vale.", Profil(level="A2"))[-1]["content"]
+    assert CLORE_SI_ACCORD not in messages_tour(historique, "Vale.", profil(), fin=True)[-1]["content"]
 
 
 def test_sans_tache_la_consigne_ne_change_pas():

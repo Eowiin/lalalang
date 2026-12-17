@@ -603,7 +603,12 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
     et « termina siempre con una pregunta » devient « clos la scène quand un accord est
     trouvé ou que l'apprenant renonce, sans question ». Une ligne de plus : *usted* si
     `formal`, *tú* sinon. L'objectif du jour reste amené par la note du tour, une réplique
-    sur trois, « si la scène est encore ouverte ».
+    sur trois, « si la scène est encore ouverte ». Relancé le même jour, l'essai vouvoie juste
+    (4 scènes sur 4) mais ne clôt qu'une scène sur deux : l'IA relance par une question
+    pratique, ou ajoute une condition après l'accord. D'où une note à chaque tour d'une
+    tâche (`CLORE_SI_ACCORD`) : si l'apprenant accepte un accord ou dit au revoir, confirmer et
+    prendre congé, sans question ni condition nouvelle. L'essai construit désormais ses
+    messages par `messages_tour`, comme le serveur.
   - `/conversation/review` avec `task` : le juge 2 de l'essai (`Constats`,
     `CONSIGNE_JUGE_TACHE`) rend `task_outcome` : `achieved` (but atteint **et** porté par
     l'apprenant) et `reason` (une phrase pour l'apprenant). Un appel de plus, en parallèle
