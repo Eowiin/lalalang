@@ -10,7 +10,9 @@ final class PronunciationRecord {
 
     var judgedAt: Date = Date.now
     var language: String = "es"
-    /// D'où vient la phrase : la leçon d'Assimil et son numéro de phrase.
+    /// D'où vient la phrase : `absorptionLesson` pour le texte du bloc 2, `placementLesson`
+    /// pour le placement, un numéro de leçon d'Assimil pour les prises d'avant 2026-12 ;
+    /// puis le numéro de la phrase, à partir de 1.
     var lesson: Int = 0
     var sentence: Int = 0
     var text: String = ""
@@ -22,7 +24,7 @@ final class PronunciationRecord {
     var judgement: Data = Data()
 
     convenience init(judgedAt: Date, sentence: DrillSentence, attempt: Int, result: PronunciationResult) {
-        self.init(judgedAt: judgedAt, lesson: sentence.lesson, sentence: sentence.n, text: sentence.text,
+        self.init(judgedAt: judgedAt, lesson: Self.absorptionLesson, sentence: sentence.index + 1, text: sentence.text,
                   attempt: attempt, result: result)
     }
 
@@ -39,6 +41,8 @@ final class PronunciationRecord {
     }
 
     static let placementLesson = 0
+    /// Le shadowing du bloc 2 : une phrase du texte du jour.
+    static let absorptionLesson = -1
 
     var result: PronunciationResult? {
         try? JSONDecoder().decode(PronunciationResult.self, from: judgement)

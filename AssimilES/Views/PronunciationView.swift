@@ -1,9 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// La séance de prononciation : une phrase, le natif, sa prise, puis le son fautif
-/// marqué dans le mot et détaillé dessous (`docs/module-prononciation.md`). La
-/// règle vit dans `PronunciationSession` ; l'écran affiche et transmet.
+/// Le shadowing du bloc 2 : une phrase du texte du jour, la voix d'Elena, sa prise, puis
+/// le son fautif marqué dans le mot et détaillé dessous (`docs/module-prononciation.md`).
+/// La règle vit dans `PronunciationSession` ; l'écran affiche et transmet.
 struct PronunciationView: View {
 
     @Environment(\.modelContext) private var context
@@ -25,15 +25,13 @@ struct PronunciationView: View {
     private static let maxGap: Double = 120
 
     /// `context` : chaque prise jugée y est gardée (`PronunciationRecord`).
-    init(sentences: [DrillSentence], service: any PronunciationService, manifest: Manifest,
-         context: ModelContext, focus: [SpanishTarget] = [], onFinished: (() -> Void)? = nil) {
+    init(sentences: [DrillSentence], service: any PronunciationService, context: ModelContext,
+         focus: [SpanishTarget] = [], onFinished: (() -> Void)? = nil) {
         self.focus = focus
         self.onFinished = onFinished
         _session = State(initialValue: PronunciationSession(
             sentences: sentences, service: service, sound: Self.sound(),
-            nativeURL: { sentence in
-                manifest.lesson(sentence.lesson).flatMap { manifest.url(for: sentence.clip, in: $0) }
-            },
+            nativeRate: LearnerLevel.voiceRate(in: context),
             onJudged: { sentence, attempt, result in
                 context.insert(PronunciationRecord(judgedAt: DayClock.systemNow(), sentence: sentence,
                                                    attempt: attempt, result: result))
@@ -71,7 +69,7 @@ struct PronunciationView: View {
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(StudyStyle.paper)
-        .sessionChrome("Prononciation", step: session.phase == .finished || session.sentences.isEmpty ? nil
+        .sessionChrome("Répéter", step: session.phase == .finished || session.sentences.isEmpty ? nil
                        : (min(session.index + 1, session.sentences.count), session.sentences.count))
         .toolbar {
             if session.phase == .finished {
@@ -110,6 +108,12 @@ struct PronunciationView: View {
                 .tracking(0.6)
                 .foregroundStyle(StudyStyle.secondary)
                 .accessibilityIdentifier("pronunciation-progress")
+            if session.current?.objective == true {
+                Text("Objectif du jour")
+                    .font(.sans(.caption2, .semibold))
+                    .foregroundStyle(StudyStyle.accent)
+                    .accessibilityIdentifier("pronunciation-objective")
+            }
             if let text = Self.focusText(focus) {
                 Text(text)
                     .font(.sans(.caption))
@@ -319,7 +323,7 @@ struct PronunciationView: View {
 
     // MARK: - Les actions
 
-    /// En bas, sous un filet : « Écouter » le natif et « Répéter » (le micro), puis la
+    /// En bas, sous un filet : « Écouter » Elena et « Lire » (le micro), puis la
     /// phrase suivante une fois celle-ci passée.
     private var controls: some View {
         let recording = session.phase == .recording
@@ -395,7 +399,7 @@ struct PronunciationView: View {
     private var status: some View {
         switch session.phase {
         case .ready:
-            hint("Écoute le natif, puis touche Lire et lis la phrase")
+            hint("Écoute Elena, puis touche Lire et répète la phrase")
         case .recording:
             VStack(spacing: 6) {
                 VoiceWaves(live: true).frame(width: 176, height: 24)
@@ -537,11 +541,12 @@ struct WordFlow: Layout {
     }
 }
 
-/// L'entrée de la séance : les phrases sont tirées une fois, à l'ouverture, et pas
-/// à chaque fois que l'accueil se redessine (elles lisent les textes des leçons).
-struct PronunciationEntry: View {
+/// L'entrée du shadowing : les phrases sont tirées une fois, à l'ouverture, et pas à
+/// chaque fois que le bloc se redessine.
+struct ShadowingEntry: View {
     let service: any PronunciationService
-    let lessons: Set<Int>
+    let text: AbsorptionText
+    let audio: (Int) -> URL?
     var onFinished: (() -> Void)? = nil
 
     /// Les sons les plus ratés du dernier mois (`PhonemeStats`). Seules les prises
@@ -553,14 +558,13 @@ struct PronunciationEntry: View {
         return PhonemeStats(records: records, now: now).weakest()
     }
 
-    @Environment(\.manifest) private var manifest
     @Environment(\.modelContext) private var context
     @State private var sentences: [DrillSentence]?
     @State private var focus: [SpanishTarget] = []
 
     var body: some View {
         if let sentences {
-            PronunciationView(sentences: sentences, service: service, manifest: manifest, context: context,
+            PronunciationView(sentences: sentences, service: service, context: context,
                               focus: focus, onFinished: onFinished)
         } else {
             ProgressView()
@@ -568,9 +572,7 @@ struct PronunciationEntry: View {
                 .background(StudyStyle.paper)
                 .task {
                     let weakest = Self.weakestSounds(in: context)
-                    let picked = PronunciationDrill.pick(
-                        from: PronunciationDrill.candidates(lessons: lessons, manifest: manifest),
-                        focus: weakest)
+                    let picked = PronunciationDrill.shadowing(text: text, focus: weakest, audio: audio)
                     focus = PronunciationDrill.announced(weakest, in: picked)
                     sentences = picked
                 }

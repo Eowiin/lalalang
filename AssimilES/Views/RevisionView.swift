@@ -174,32 +174,19 @@ struct RevisionView: View {
     /// pas de ligne grisée pour une fonction qu'on ne peut pas utiliser.
     @ViewBuilder
     private var practice: some View {
-        if server.pronunciation != nil || server.conversation != nil {
+        if let service = server.conversation {
             VStack(alignment: .leading, spacing: 0) {
                 SectionCaption("S'entraîner")
                     .padding(.bottom, 4)
-                if let service = server.pronunciation {
-                    NavigationLink {
-                        PronunciationEntry(service: service, lessons: PronunciationDrill.lessons(available: vocabLessons))
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        LineRow(symbol: "waveform", title: "Prononciation", detail: "Cinq phrases, tes sons corrigés")
-                    }
-                    .buttonStyle(ProgramRowStyle())
-                    .accessibilityIdentifier("start-pronunciation")
+                NavigationLink {
+                    ConversationView(service: service)
+                        .toolbar(.hidden, for: .tabBar)
+                } label: {
+                    LineRow(symbol: "bubble.left.and.text.bubble.right", title: "Conversation libre",
+                            detail: "Parler en espagnol avec l'IA")
                 }
-                if let service = server.conversation {
-                    if server.pronunciation != nil { Hairline() }
-                    NavigationLink {
-                        ConversationView(service: service)
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        LineRow(symbol: "bubble.left.and.text.bubble.right", title: "Conversation libre",
-                                detail: "Parler en espagnol avec l'IA")
-                    }
-                    .buttonStyle(ProgramRowStyle())
-                    .accessibilityIdentifier("start-conversation")
-                }
+                .buttonStyle(ProgramRowStyle())
+                .accessibilityIdentifier("start-conversation")
             }
         }
     }

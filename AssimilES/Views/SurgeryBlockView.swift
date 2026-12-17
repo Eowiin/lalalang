@@ -2,11 +2,11 @@ import SwiftUI
 import SwiftData
 
 /// Les parties du bloc 1, dans l'ordre. Une partie se coche quand elle est finie : les
-/// révisions à la dernière carte du cycle (dix au plus) ou quand rien n'est à revoir, les
-/// sons quand la séance est jugée jusqu'au bout, la micro-leçon quand on la referme après
-/// l'avoir lue.
+/// révisions à la dernière carte du cycle (dix au plus) ou quand rien n'est à revoir, la
+/// micro-leçon quand on la referme après l'avoir lue. Les sons faibles sont passés au
+/// bloc 2, sur les phrases du texte du jour (2026-12-17).
 enum SurgeryPart: String, CaseIterable, Identifiable, Hashable {
-    case reviews, microlesson, sounds
+    case reviews, microlesson
 
     var id: String { rawValue }
     /// La clé dans `StudyBlockProgress.parts`.
@@ -16,7 +16,6 @@ enum SurgeryPart: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .reviews: "Révisions"
         case .microlesson: "Micro-leçon"
-        case .sounds: "Tes sons faibles"
         }
     }
 
@@ -24,15 +23,12 @@ enum SurgeryPart: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .reviews: "character.book.closed"
         case .microlesson: "lightbulb"
-        case .sounds: "mouth"
         }
     }
 }
 
-/// Le bloc 1, « Chirurgie » : dix révisions au plus, la micro-leçon de l'objectif, puis
-/// cinq phrases sur les sons faibles. Les révisions sont celles du vocabulaire, les mots
-/// vus dans le texte du bloc 2 compris ; les sons, la séance de prononciation centrée
-/// sur les sons les plus ratés, au premier cycle du jour seulement.
+/// Le bloc 1, « Chirurgie » : dix révisions au plus, puis la micro-leçon de l'objectif. Les
+/// révisions sont celles du vocabulaire, les mots vus dans le texte du bloc 2 compris.
 struct SurgeryBlockContent: View {
     let session: StudySession
     let pack: CurriculumPack
@@ -41,7 +37,6 @@ struct SurgeryBlockContent: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.manifest) private var manifest
-    @Environment(ServerStatus.self) private var server
     @EnvironmentObject private var clock: DayClock
     @Query private var cards: [Card]
     /// Les mots du texte du bloc 2 ont leurs cartes dans la même file.
@@ -54,11 +49,6 @@ struct SurgeryBlockContent: View {
     /// La révision ne propose plus les mots d'Assimil (2026-12-16) : seulement ceux du
     /// lexique adaptatif. Leurs cartes ont été supprimées (`AssimilCardsRemoval`).
     private let vocabulary = Vocabulary.empty
-
-    /// Les sons faibles ne reviennent pas à chaque cycle : une série par jour suffit.
-    static func parts(cycle: Int) -> [SurgeryPart] {
-        cycle > 1 ? [.reviews, .microlesson] : SurgeryPart.allCases
-    }
 
     /// Les leçons dont les mots sont proposés, comme sur l'accueil.
     private var vocabLessons: Set<Int> {
@@ -75,7 +65,7 @@ struct SurgeryBlockContent: View {
     }
 
     var body: some View {
-        let parts = Array(Self.parts(cycle: session.cycle))
+        let parts = SurgeryPart.allCases
         VStack(alignment: .leading, spacing: 0) {
             ForEach(parts) { part in
                 if part != parts.first { Hairline() }
@@ -87,9 +77,9 @@ struct SurgeryBlockContent: View {
             guard new == nil, let old else { return }
             switch old {
             case .microlesson: mark(.microlesson)
-            // Les révisions se cochent à la dernière carte du cycle, les sons à la
-            // dernière phrase jugée (`onFinished`) ; fermées à mi-chemin, elles restent.
-            case .reviews, .sounds: break
+            // Les révisions se cochent à la dernière carte du cycle ; fermées à
+            // mi-chemin, elles restent.
+            case .reviews: break
             }
         }
     }
@@ -134,10 +124,6 @@ struct SurgeryBlockContent: View {
                 : (Self.reviewsDetail(counts), true)
         case .microlesson:
             return (objective?.title ?? "Aucun objectif aujourd'hui", objective != nil && pack.microlessons[objective!.id] != nil)
-        case .sounds:
-            return server.pronunciation == nil
-                ? ("Le PC ne répond pas : cette partie attendra", false)
-                : ("Cinq phrases, centrées sur les sons que tu rates", true)
         }
     }
 
@@ -159,12 +145,6 @@ struct SurgeryBlockContent: View {
         case .microlesson:
             if let objective, let lesson = pack.microlessons[objective.id] {
                 MicroLessonView(objective: objective, lesson: lesson)
-            }
-        case .sounds:
-            if let service = server.pronunciation {
-                PronunciationEntry(service: service, lessons: PronunciationDrill.lessons(available: vocabLessons)) {
-                    mark(.sounds)
-                }
             }
         }
     }
