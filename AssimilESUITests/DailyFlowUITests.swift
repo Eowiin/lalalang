@@ -220,40 +220,6 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["start-conversation"].waitForExistence(timeout: 5))
     }
 
-    /// La prononciation n'apparaît que si le serveur l'offre. Le faux serveur juge
-    /// fautif le premier mot qui a un r.
-    func testPronunciationOnlyWithServer() throws {
-        var app = launch(store: newStore(), lesson: 1)
-        XCTAssertTrue(app.buttons["start-session"].waitForExistence(timeout: 5))
-        app.tabBars.buttons["Révision"].tap()
-        XCTAssertFalse(app.buttons["start-pronunciation"].exists)
-        app.terminate()
-
-        app = launch(store: newStore(), lesson: 1, fakeServer: true)
-        app.tabBars.buttons["Révision"].tap()
-        tap(app.buttons["start-pronunciation"])
-        XCTAssertTrue(app.staticTexts["pronunciation-progress"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["pronunciation-progress"].label.hasPrefix("Phrase 1 sur"))
-        XCTAssertFalse(app.buttons["pronunciation-next"].exists)
-        snapshot(app, "prononciation-phrase")
-
-        // Une faute : la phrase se retente avant de passer.
-        tap(app.buttons["pronunciation-mic"])
-        tap(app.buttons["pronunciation-mic"])
-        XCTAssertTrue(app.staticTexts["pronunciation-correction"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["word-fault"].exists)
-        XCTAssertFalse(app.buttons["pronunciation-next"].exists)
-        snapshot(app, "prononciation-faute")
-
-        tap(app.buttons["pronunciation-mic"])
-        tap(app.buttons["pronunciation-mic"])
-        tap(app.buttons["pronunciation-next"])
-        XCTAssertTrue(app.staticTexts["pronunciation-progress"].label.hasPrefix("Phrase 2 sur"))
-
-        tap(app.buttons["session-quit"])
-        XCTAssertTrue(app.buttons["start-pronunciation"].waitForExistence(timeout: 5))
-    }
-
     /// Le test de vocabulaire du placement, sans serveur : on connaît les mots
     /// courants, puis plus rien, et le test s'arrête avant la fin. Le résultat reste
     /// quand on revient.
@@ -400,15 +366,13 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertFalse(app.buttons["block-absorption"].isEnabled, "l'ordre est fixe")
         snapshot(app, "seance-adaptative")
         tap(app.buttons["start-adaptive"])
-        // Le bloc 1 : la micro-leçon de l'objectif, puis les sons (faux serveur).
+        // Le bloc 1 : la micro-leçon de l'objectif. Les sons faibles sont passés au bloc 2.
         tap(app.buttons["surgery-microlesson"])
         XCTAssertTrue(app.staticTexts["Exemples"].waitForExistence(timeout: 5))
         snapshot(app, "seance-micro-lecon")
         tap(app.buttons["microlesson-done"])
-        tap(app.buttons["surgery-sounds"])
-        XCTAssertTrue(app.staticTexts["pronunciation-progress"].waitForExistence(timeout: 5))
-        tap(app.buttons["session-quit"])
         XCTAssertTrue(app.buttons["surgery-microlesson"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["surgery-sounds"].exists)
         snapshot(app, "seance-chirurgie")
         // Un seul bouton, qui enchaîne sur le bloc suivant sans repasser par l'accueil.
         XCTAssertEqual(app.buttons["block-continue"].label, "Continuer · Absorption")
@@ -422,6 +386,37 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["absorption-new-words"].exists)
         XCTAssertTrue(app.buttons["absorption-play-all"].exists)
         snapshot(app, "seance-absorption")
+        // Répéter : les deux phrases du texte imaginaire qui ont assez de mots, dans
+        // l'ordre du texte ; la deuxième emploie l'objectif. Le faux juge rate le premier
+        // mot qui a un r : chaque phrase se retente avant de passer.
+        tap(app.buttons["absorption-shadowing"])
+        XCTAssertTrue(app.staticTexts["pronunciation-progress"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["pronunciation-progress"].label, "Phrase 1 sur 2")
+        XCTAssertFalse(app.staticTexts["pronunciation-objective"].exists)
+        XCTAssertFalse(app.buttons["pronunciation-next"].exists)
+        snapshot(app, "seance-repeter")
+        tap(app.buttons["pronunciation-native"])
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-mic"])
+        XCTAssertTrue(app.staticTexts["pronunciation-correction"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["word-fault"].exists)
+        XCTAssertFalse(app.buttons["pronunciation-next"].exists)
+        snapshot(app, "seance-repeter-faute")
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-next"])
+        XCTAssertEqual(app.staticTexts["pronunciation-progress"].label, "Phrase 2 sur 2")
+        XCTAssertTrue(app.staticTexts["pronunciation-objective"].exists)
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-mic"])
+        XCTAssertTrue(app.staticTexts["pronunciation-correction"].waitForExistence(timeout: 5))
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-mic"])
+        tap(app.buttons["pronunciation-next"])
+        XCTAssertTrue(app.descendants(matching: .any)["pronunciation-summary"].firstMatch.waitForExistence(timeout: 5))
+        snapshot(app, "seance-repeter-bilan")
+        tap(app.buttons["pronunciation-close"])
+        XCTAssertTrue(app.buttons["absorption-shadowing"].waitForExistence(timeout: 5))
         tap(app.buttons["block-continue"])
         // Le bloc 3 : le jeu de rôle, une réponse, puis le récapitulatif et l'objectif jugé.
         // Rien n'y est fait encore : le bouton passe le bloc.

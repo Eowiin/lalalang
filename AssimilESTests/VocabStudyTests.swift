@@ -195,7 +195,6 @@ struct VocabStudyTests {
         #expect(VocabSession.capped(due: 4, new: 20, limit: 10) == (4, 6))
         #expect(SurgeryBlockContent.reviewsDetail((14, 5)) == "10 à revoir · 9 pour les cycles suivants")
         #expect(SurgeryBlockContent.reviewsDetail((2, 1)) == "2 à revoir · 1 nouveau")
-        #expect(SurgeryBlockContent.parts(cycle: 2) == [.reviews, .microlesson])
     }
 
     @Test("Séance : les dues puis les nouvelles ; une carte ratée revient dans la séance")

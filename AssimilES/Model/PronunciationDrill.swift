@@ -13,22 +13,27 @@ enum SpanishTarget: String, CaseIterable, Hashable, Sendable {
     case v
 }
 
-/// Une phrase à lire, avec la voix du natif.
+/// Une phrase du texte du jour à répéter, avec la voix d'Elena.
 struct DrillSentence: Identifiable, Hashable {
-    let lesson: Int
-    let n: Int
+    /// La place de la phrase dans le texte du jour, à partir de 0.
+    let index: Int
     let text: String
-    let clip: AudioClip
+    /// La voix de la phrase (`absorption/<séance>/NN.m4a`).
+    let audio: URL?
     let targets: Set<SpanishTarget>
+    /// La phrase emploie l'objectif du jour (`objective_hits`).
+    var objective = false
 
-    var id: String { "\(lesson)-\(n)" }
+    var id: Int { index }
 }
 
-/// Le choix des phrases d'une séance de prononciation (`docs/module-prononciation.md`).
+/// Le choix des phrases du shadowing, au bloc 2 : après l'écoute du texte du jour, on en
+/// répète quelques phrases (décidé le 2026-12-16, `docs/moteur-adaptatif.md`).
 enum PronunciationDrill {
 
-    /// Cinq phrases par séance (décision 1 du plan).
+    /// Cinq phrases au plus : deux de l'objectif, trois sur les sons faibles.
     static let size = 5
+    static let objectiveQuota = 2
     /// Plus court, il y a peu à juger. Plus long, la prise devient une lecture, et
     /// l'erreur se perd.
     static let wordRange = 4...12
@@ -53,99 +58,61 @@ enum PronunciationDrill {
         SpanishMatch.words(in: text).filter { !SpanishMatch.fold(String(text[$0])).folded.isEmpty }.count
     }
 
-    /// Les phrases possibles : le dialogue des leçons vues, avec sa voix, de la bonne
-    /// longueur, et avec au moins un son à travailler. Une leçon sans texte importé
-    /// ne donne rien.
-    static func candidates(lessons: Set<Int>, manifest: Manifest,
-                           text: (Int) -> LessonText? = LessonTextStore.text(for:)) -> [DrillSentence] {
+    /// Les phrases du texte du jour à répéter, dans l'ordre du texte.
+    ///
+    /// - d'abord deux phrases de l'objectif (`objective_hits`), avec ou sans son à travailler ;
+    /// - puis des phrases qui contiennent les sons les plus ratés (`focus`, le plus raté
+    ///   d'abord, chacun au moins une fois s'il le peut) ;
+    /// - puis, jusqu'à cinq, des phrases qui contiennent n'importe quel son à travailler,
+    ///   en couvrant d'abord les sons absents.
+    ///
+    /// Seules comptent les phrases de 4 à 12 mots qui ont leur voix ; une phrase écrite
+    /// deux fois n'est prise qu'une fois. Moins de candidates : moins de phrases.
+    static func shadowing<G: RandomNumberGenerator>(text: AbsorptionText, focus: [SpanishTarget],
+                                                    audio: (Int) -> URL?,
+                                                    using generator: inout G) -> [DrillSentence] {
         var seen = Set<String>()
-        var result: [DrillSentence] = []
-        for number in lessons.sorted() {
-            guard let lesson = manifest.lesson(number), let lessonText = text(number) else { continue }
-            for sentence in lessonText.sentences {
-                guard let clip = lesson.dialogue.first(where: { $0.n == sentence.n }),
-                      wordRange.contains(wordCount(sentence.es))
-                else { continue }
-                let targets = targets(in: sentence.es)
-                // Une même phrase dans deux leçons n'est proposée qu'une fois.
-                let key = String(SpanishMatch.fold(sentence.es).folded)
-                guard !targets.isEmpty, seen.insert(key).inserted else { continue }
-                result.append(DrillSentence(lesson: number, n: sentence.n, text: sentence.es,
-                                            clip: clip, targets: targets))
-            }
+        var pool: [DrillSentence] = []
+        for (index, sentence) in text.sentences.enumerated() {
+            guard wordRange.contains(wordCount(sentence.es)), let url = audio(index),
+                  seen.insert(String(SpanishMatch.fold(sentence.es).folded)).inserted
+            else { continue }
+            pool.append(DrillSentence(index: index, text: sentence.es, audio: url,
+                                      targets: targets(in: sentence.es), objective: text.isObjectiveHit(index)))
         }
-        return result
-    }
+        pool.shuffle(using: &generator)
 
-    /// Les phrases qui visent les sons les plus ratés, quand le profil en désigne
-    /// (décision 2 de `docs/module-profil.md`). Les autres continuent de mesurer les
-    /// sons restants : un son jamais travaillé ne doit pas disparaître.
-    static let focused = 3
-
-    /// Les phrases d'une séance. `focus` : les sons les plus ratés, le plus raté
-    /// d'abord (`PhonemeStats.weakest`). `focused` phrases en contiennent un, chacun
-    /// au moins une fois ; les autres sont tirées comme sans profil. Sans `focus`,
-    /// le tirage d'avant le profil.
-    static func pick<G: RandomNumberGenerator>(from candidates: [DrillSentence], count: Int = size,
-                                               focus: [SpanishTarget] = [],
-                                               using generator: inout G) -> [DrillSentence] {
-        guard !focus.isEmpty else { return cover(candidates, count: count, using: &generator) }
-        var pool = candidates.shuffled(using: &generator)
         var picked: [DrillSentence] = []
-        let quota = min(focused, count)
-        for target in focus where picked.count < quota {
-            if let index = pool.firstIndex(where: { $0.targets.contains(target) }) {
-                picked.append(pool.remove(at: index))
-            }
-        }
-        while picked.count < quota, let index = pool.firstIndex(where: { !$0.targets.isDisjoint(with: focus) }) {
+        func take(where match: (DrillSentence) -> Bool) -> Bool {
+            guard picked.count < size, let index = pool.firstIndex(where: match) else { return false }
             picked.append(pool.remove(at: index))
+            return true
         }
-        picked += cover(pool, count: count - picked.count, using: &generator)
-        return picked.shuffled(using: &generator)
+        // L'objectif d'abord.
+        while picked.count < objectiveQuota, take(where: \.objective) {}
+        // Chacun des sons faibles, puis d'autres phrases qui en contiennent un.
+        for target in focus { _ = take { $0.targets.contains(target) } }
+        while take(where: { !$0.targets.isDisjoint(with: focus) }) {}
+        // Le reste : les sons pas encore présents, les plus rares d'abord, puis n'importe lequel.
+        let rarestFirst = SpanishTarget.allCases.sorted { a, b in
+            let (ca, cb) = (pool.count { $0.targets.contains(a) }, pool.count { $0.targets.contains(b) })
+            return ca != cb ? ca < cb : a.rawValue < b.rawValue
+        }
+        for target in rarestFirst where !picked.contains(where: { $0.targets.contains(target) }) {
+            _ = take { $0.targets.contains(target) }
+        }
+        while take(where: { !$0.targets.isEmpty }) {}
+        return picked.sorted { $0.index < $1.index }
     }
 
-    static func pick(from candidates: [DrillSentence], count: Int = size,
-                     focus: [SpanishTarget] = []) -> [DrillSentence] {
+    static func shadowing(text: AbsorptionText, focus: [SpanishTarget], audio: (Int) -> URL?) -> [DrillSentence] {
         var generator = SystemRandomNumberGenerator()
-        return pick(from: candidates, count: count, focus: focus, using: &generator)
+        return shadowing(text: text, focus: focus, audio: audio, using: &generator)
     }
 
-    /// Les sons de `focus` que la séance travaille vraiment : un son sans phrase
-    /// parmi les leçons vues n'est pas annoncé.
+    /// Les sons de `focus` que les phrases travaillent vraiment : un son sans phrase
+    /// n'est pas annoncé.
     static func announced(_ focus: [SpanishTarget], in sentences: [DrillSentence]) -> [SpanishTarget] {
         focus.filter { target in sentences.contains { $0.targets.contains(target) } }
-    }
-
-    /// Au hasard, en couvrant d'abord chacun des sons, les plus rares en premier :
-    /// le r est partout, le θ beaucoup moins. Moins de `count` candidates : toutes,
-    /// mélangées.
-    private static func cover<G: RandomNumberGenerator>(_ candidates: [DrillSentence], count: Int,
-                                                        using generator: inout G) -> [DrillSentence] {
-        guard count > 0 else { return [] }
-        var pool = candidates.shuffled(using: &generator)
-        var picked: [DrillSentence] = []
-        let rarestFirst = SpanishTarget.allCases.shuffled(using: &generator).enumerated()
-            .sorted { a, b in
-                let (ca, cb) = (candidates.count { $0.targets.contains(a.element) },
-                                candidates.count { $0.targets.contains(b.element) })
-                return ca != cb ? ca < cb : a.offset < b.offset
-            }
-            .map(\.element)
-        for target in rarestFirst where picked.count < count {
-            guard !picked.contains(where: { $0.targets.contains(target) }),
-                  let index = pool.firstIndex(where: { $0.targets.contains(target) })
-            else { continue }
-            picked.append(pool.remove(at: index))
-        }
-        picked += pool.prefix(count - picked.count)
-        return picked.shuffled(using: &generator)
-    }
-
-    /// Les leçons d'où tirer les phrases : celles du vocabulaire (validées avant
-    /// aujourd'hui, et celles d'avant le point de départ). Au tout début du parcours,
-    /// il n'y en a aucune : on prend la première.
-    static func lessons(available: Set<Int>) -> Set<Int> {
-        available.isEmpty ? [1] : available
     }
 }

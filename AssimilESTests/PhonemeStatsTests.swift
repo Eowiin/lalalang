@@ -3,14 +3,6 @@ import Testing
 @testable import AssimilES
 
 /// Un hasard rejouable : le même germe donne toujours le même tirage.
-private struct Seeded: RandomNumberGenerator {
-    var state: UInt64
-    mutating func next() -> UInt64 {
-        state = state &* 6364136223846793005 &+ 1442695040888963407
-        return state
-    }
-}
-
 private func phone(_ expected: String, fault: Bool = false, hint: Bool = false) -> JudgedPhone {
     JudgedPhone(expected: expected, heard: fault || hint ? "?" : nil, fault: fault, reason: nil, hint: hint,
                 tip: nil, score: nil, threshold: nil, start: nil, end: nil)
@@ -82,59 +74,8 @@ struct PhonemeStatsTests {
     }
 }
 
-@Suite("Profil : la séance vise les sons ratés")
+@Suite("Profil : la ligne des sons visés")
 struct FocusedDrillTests {
-
-    private let manifest = Fixture.manifest(lessonCount: 10, sentences: 4)
-
-    private func text(_ number: Int, _ sentences: [String]) -> LessonText {
-        let items = sentences.enumerated().map { i, es in #"{"n": \#(i + 1), "es": "\#(es)"}"# }
-        return try! Fixture.text(#"{"number": \#(number), "sentences": [\#(items.joined(separator: ","))]}"#)
-    }
-
-    private var pool: [DrillSentence] {
-        let texts = [
-            1: text(1, ["Las cinco amigas cenan en la plaza.",   // θ
-                        "Hace sol en la ciudad de Zaragoza.",    // θ, r
-                        "Quiero un vaso de vino, por favor.",    // r, v
-                        "Mi perro se llama Ramón y vive aquí."]), // r, v
-            2: text(2, ["Hay un hotel en la calle mayor.",       // r
-                        "Tomo un zumo de naranja.",              // θ, r, jota
-                        "¿Dónde está la gente de Jaén?",         // jota
-                        "El tren sale a las ocho."]),            // r
-        ]
-        return PronunciationDrill.candidates(lessons: [1, 2], manifest: manifest) { texts[$0] }
-    }
-
-    @Test("Trois phrases sur cinq contiennent le son le plus raté")
-    func focusOne() {
-        #expect(pool.count == 8)
-        for seed in 0..<20 {
-            var generator = Seeded(state: UInt64(seed))
-            let picked = PronunciationDrill.pick(from: pool, focus: [.theta], using: &generator)
-            #expect(picked.count == 5)
-            #expect(Set(picked.map(\.id)).count == 5)
-            #expect(picked.count { $0.targets.contains(.theta) } >= 3)
-        }
-    }
-
-    @Test("Deux sons visés : chacun au moins une fois")
-    func focusTwo() {
-        for seed in 0..<20 {
-            var generator = Seeded(state: UInt64(seed))
-            let picked = PronunciationDrill.pick(from: pool, focus: [.v, .jota], using: &generator)
-            #expect(picked.contains { $0.targets.contains(.v) })
-            #expect(picked.contains { $0.targets.contains(.jota) })
-            #expect(picked.count { !$0.targets.isDisjoint(with: [.v, .jota]) } >= 3)
-        }
-    }
-
-    @Test("Un son visé sans phrase n'est pas annoncé")
-    func announced() {
-        let jotaOnly = pool.filter { $0.targets == [.jota] }
-        #expect(PronunciationDrill.announced([.theta, .jota], in: jotaOnly) == [.jota])
-        #expect(PronunciationDrill.announced([], in: pool).isEmpty)
-    }
 
     @Test("La ligne de l'écran")
     func focusText() {

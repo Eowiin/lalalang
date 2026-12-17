@@ -148,8 +148,7 @@ struct MigrationTests {
         #expect(try context.fetch(FetchDescriptor<ConversationRecord>()).count == 1)
         #expect(try context.fetch(FetchDescriptor<PronunciationRecord>()).isEmpty)
 
-        let sentence = DrillSentence(lesson: 3, n: 2, text: "Una jarra.", clip: AudioClip(file: "S02.m4a", duration: 1, n: 2),
-                                     targets: [.jota, .r])
+        let sentence = DrillSentence(index: 1, text: "Una jarra.", audio: nil, targets: [.jota, .r])
         let fault = JudgedPhone(expected: "r", heard: "ʁ", fault: true, reason: "r", hint: false, tip: "Le r…",
                                 score: nil, threshold: nil, start: 0.5, end: 0.6)
         let result = PronunciationResult(words: [JudgedWord(text: "una", fault: false, phonemes: []),
@@ -159,7 +158,7 @@ struct MigrationTests {
         try context.save()
 
         let saved = try #require(try context.fetch(FetchDescriptor<PronunciationRecord>()).first)
-        #expect(saved.lesson == 3 && saved.sentence == 2 && saved.attempt == 2)
+        #expect(saved.lesson == PronunciationRecord.absorptionLesson && saved.sentence == 2 && saved.attempt == 2)
         #expect(saved.text == "Una jarra.")
         #expect(saved.faultSymbols == ["r"])
         #expect(saved.result == result)

@@ -10,9 +10,9 @@ versionné ni distribué — voir `.gitignore`.
 
 ```
 audio-source/          copie intacte des mp3 d'origine (jamais modifiée)
-Resources/audio/       audio converti, embarqué dans l'app
-Resources/manifest.json  index des leçons, généré
-Resources/text/        texte des leçons relu et validé (L001.json…)
+Resources/audio/       audio converti (hors dépôt, plus embarqué depuis 2026-12-17)
+Resources/manifest.json  index des leçons, généré (embarqué jusqu'au ménage Assimil)
+Resources/text/        texte des leçons relu et validé (hors dépôt, plus embarqué)
 scans/                 PDF des doubles pages, hors dépôt
 content/               sorties OCR, transcriptions audio, brouillons — hors dépôt
 AssimilES/             sources SwiftUI
@@ -892,16 +892,19 @@ des faux dans les tests.
 
 ### La prononciation
 
-Quand `/health` annonce `pronunciation`, l'accueil montre une ligne Prononciation
-(`PronunciationView`, plan dans `docs/module-prononciation.md`). Une séance compte
-**cinq phrases**. Pour chacune, on écoute le natif, on touche le micro, on lit, et on
-touche à nouveau. Le serveur juge chaque son en 0,2 s (`POST /pronunciation`).
+Depuis le 2026-12-17, la prononciation se travaille au bloc 2 de la séance du jour, en
+shadowing : après l'écoute du texte, la partie « Répéter » (`ShadowingEntry`,
+`PronunciationView`) propose **cinq phrases du texte au plus**. Pour chacune, on écoute
+Elena à la vitesse du niveau, on touche le micro, on répète, et on touche à nouveau. Le
+serveur juge chaque son en 0,2 s (`POST /pronunciation`). Sans le PC, la partie n'apparaît
+pas. L'entrée Prononciation de l'onglet Révision et « Tes sons faibles » du bloc 1, qui
+prenaient leurs phrases chez Assimil, sont retirées.
 
-- **Les phrases** (`PronunciationDrill`) viennent du dialogue des leçons du
-  vocabulaire (validées avant aujourd'hui), avec la voix du natif, de 4 à 12 mots. Elles
-  contiennent un son qu'un francophone rate : θ (`z`, `ce`, `ci`), jota (`j`, `ge`,
-  `gi`), r, ou `v`. L'app les repère à l'orthographe, et le tirage couvre d'abord
-  les sons les plus rares. Il y en a 46 sur les leçons 1 à 10, 715 sur les 100.
+- **Les phrases** (`PronunciationDrill.shadowing`) : deux qui emploient l'objectif du
+  jour (`objective_hits`), puis celles qui contiennent les sons les plus ratés du dernier
+  mois (`PhonemeStats.weakest`), puis, jusqu'à cinq, celles qui contiennent un autre son à
+  travailler : θ (`z`, `ce`, `ci`), jota (`j`, `ge`, `gi`), r, ou `v`, repérés à
+  l'orthographe. De 4 à 12 mots, avec leur voix, sans doublon, dans l'ordre du texte.
 - **Une faute à la fois.** Le son fautif est marqué dans le mot, lettres en rouge
   (« ja**rr**a », `SpanishSpelling`). La première faute est détaillée dessous, en
   clair et sans alphabet phonétique (« Tu as dit un s. Il faut le th anglais. »,
@@ -917,9 +920,9 @@ touche à nouveau. Le serveur juge chaque son en 0,2 s (`POST /pronunciation`).
   échoue, on renvoie la prise, ou on passe la phrase.
 - **Le bilan** compte les sons fautifs de la séance, du plus fréquent au plus rare.
 - **Chaque prise jugée est gardée sur l'iPhone** (`PronunciationRecord`) : la phrase,
-  le numéro de tentative, les sons fautifs et le jugement complet en JSON. Rien ne la
-  réaffiche : elle attend le profil d'apprenant. C'est une nouvelle entité, ajoutée par
-  migration légère. La prise audio, elle, ne vit que le temps de la séance.
+  le numéro de tentative, les sons fautifs et le jugement complet en JSON (leçon -1 :
+  le texte du bloc 2). Elle nourrit `PhonemeStats` et l'onglet Progrès. La prise audio,
+  elle, ne vit que le temps de la séance.
 - **Le temps compte** dans `StudyEvent`, activité `pronunciation`, sans cours.
 - La règle vit dans `PronunciationSession`. `PronunciationClient` parle au serveur, et
   `PronunciationAudio` passe par `VoiceRecorder`. Les deux se remplacent par des faux

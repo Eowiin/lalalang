@@ -163,7 +163,8 @@ verdict.
    - **4b, Chirurgie** (`SurgeryBlockContent`, `MicroLessonView`) : trois parties à
      ouvrir, cochées quand elles sont finies (depuis la 4d) : les révisions quand la file
      du jour est vide (ou qu'il n'y a rien à revoir), les sons à la dernière phrase jugée,
-     la micro-leçon quand on la referme. Les révisions reprennent celles du vocabulaire (les mots
+     la micro-leçon quand on la referme. Depuis le 2026-12-17, les sons sont passés au
+     bloc 2 (shadowing, plus bas) : le bloc 1 n'a plus que deux parties. Les révisions reprennent celles du vocabulaire (les mots
      du lexique les rejoignent en 4c) ; la micro-leçon de l'objectif (lignes, exemples à
      traduction cachée) ; la séance de prononciation centrée sur les sons faibles. Le
      temps du bloc compte les écrans ouverts ; le temps d'étude, lui, n'est pas compté
@@ -242,7 +243,8 @@ verdict.
        bloc 1 (celles en apprentissage qui reviennent, puis les dues, puis les
        nouvelles ; la partie se coche à la dernière, ou quand rien n'est à revoir ; la
        révision ouverte depuis l'accueil reste sans plafond) ; les sons faibles au
-       premier cycle seulement ; rafale de 3 minutes ; 5 minutes affichées par bloc.
+       premier cycle seulement (jusqu'au 2026-12-17 : le shadowing du bloc 2 revient
+       à chaque cycle, sur le texte du cycle) ; rafale de 3 minutes ; 5 minutes affichées par bloc.
      - L'écrit et le bilan de conversation d'un cycle se lisent depuis son début
        (`startedAt`), plus depuis minuit. La rafale prend le thème du cycle d'avant
        (celui du même jour compte).
@@ -573,3 +575,32 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
   | Facteur de l'app | 0,80 | 0,85 | 0,90 | 0,95 | 1 | 1,15 | 1,25 |
   | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
   | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |
+
+## Le shadowing au bloc 2 (2026-12-17)
+
+Décidé le 2026-12-16 : les sons faibles se travaillent sur le texte du jour, plus sur les
+phrases d'Assimil. Écarté : répéter les phrases dites en conversation (une phrase fautive
+n'a pas de voix de référence).
+
+- **Le bloc 2 en deux temps.** Écouter (le lecteur du texte, inchangé), puis « Répéter » :
+  une ligne sous le texte, qui ouvre la séance de prononciation (`ShadowingEntry`,
+  `PronunciationView`, `PronunciationSession`). Elle se coche à la dernière phrase jugée
+  (`absorption.shadowing`) ; elle n'apparaît pas sans le PC ; elle se refait. Le bloc
+  compte fait dès que le texte est là, comme avant.
+- **Les phrases** (`PronunciationDrill.shadowing`) : cinq au plus. Deux de l'objectif
+  (`objective_hits`), avec ou sans son à travailler ; puis celles qui contiennent les sons
+  les plus ratés du dernier mois (`PhonemeStats.weakest`, chacun au moins une fois s'il le
+  peut) ; puis, jusqu'à cinq, les sons absents d'abord, puis n'importe quel son. De 4 à
+  12 mots, avec leur voix, sans doublon ; montrées dans l'ordre du texte. Un texte qui en
+  a moins en propose moins. Une phrase de l'objectif est marquée « Objectif du jour ».
+- **Une phrase** : la voix d'Elena du texte (`absorption/<séance>/NN.m4a`, déjà sur
+  l'iPhone) à la vitesse du niveau (`LearnerLevel.voiceRate`), la prise, le jugement son
+  par son, la réécoute (son mot, sa prise) et un nouvel essai, comme avant. Les prises
+  vont dans `PronunciationRecord` (`lesson` = -1, `absorptionLesson`, phrase numérotée à
+  partir de 1) et nourrissent `PhonemeStats`.
+- **Retirés** : « Tes sons faibles » du bloc 1, l'entrée Prononciation de l'onglet
+  Révision, le tirage dans le dialogue d'Assimil (`PronunciationDrill.candidates`,
+  `PronunciationEntry`), et du projet Xcode `Resources/text` et `Resources/audio` : un
+  clone propre compile. `manifest.json` reste embarqué jusqu'au ménage Assimil : l'app
+  affiche « Aucun contenu » sans lui (`RootView`), et le lecteur de leçons et la séance
+  Assimil de l'accueil en dépendent encore.

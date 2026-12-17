@@ -1,14 +1,28 @@
 import SwiftUI
 import SwiftData
 
-/// Le bloc 2, « Absorption » : le texte du jour, phrase par phrase. On écoute une
-/// phrase en la touchant, ou tout le texte à la suite ; la traduction se montre à la
-/// demande ; les phrases de l'objectif sont marquées, les mots nouveaux en gras. Les
-/// mots nouveaux passent « vus » dès que le texte est là : ils arrivent dans les
-/// révisions, une carte chacun.
+/// Les parties du bloc 2 qui s'ouvrent par-dessus le texte.
+enum AbsorptionPart: String, Identifiable, Hashable {
+    /// Le shadowing : répéter des phrases du texte, chaque son jugé par le PC.
+    case shadowing
+
+    var id: String { rawValue }
+    /// La clé dans `StudyBlockProgress.parts`.
+    var key: String { "\(StudyBlock.absorption.rawValue).\(rawValue)" }
+}
+
+/// Le bloc 2, « Absorption », en deux temps. Écouter : le texte du jour, phrase par
+/// phrase ; on écoute une phrase en la touchant, ou tout le texte à la suite ; la
+/// traduction se montre à la demande ; les phrases de l'objectif sont marquées, les mots
+/// nouveaux en gras. Les mots nouveaux passent « vus » dès que le texte est là : ils
+/// arrivent dans les révisions, une carte chacun. Répéter : cinq phrases du texte au
+/// plus, celles de l'objectif et celles des sons faibles, jugées par le PC ; la partie
+/// se coche à la dernière phrase jugée, et n'apparaît pas sans le PC.
 struct AbsorptionBlockContent: View {
     let session: StudySession
     let pack: CurriculumPack
+    /// Le shadowing s'ouvre par-dessus le bloc : son temps n'est pas celui du bloc seul.
+    let onOpen: () -> Void
 
     @Environment(\.modelContext) private var context
     @Environment(ServerStatus.self) private var server
@@ -16,6 +30,7 @@ struct AbsorptionBlockContent: View {
     @EnvironmentObject private var sessionPlayer: SessionPlayer
     @State private var player = AbsorptionPlayer()
     @State private var revealed: Set<Int> = []
+    @State private var openedPart: AbsorptionPart?
 
     private var text: AbsorptionText? { Absorption.text(of: session) }
     private var phase: AbsorptionPreparer.Phase { preparer.phase(for: session) }
@@ -33,6 +48,7 @@ struct AbsorptionBlockContent: View {
             prepareIfIdle()
         }
         .onDisappear { player.stop() }
+        .navigationDestination(item: $openedPart) { part in destination(part) }
         .task(id: text != nil) {
             guard let text else { return }
             Absorption.markSeen(text, in: session, ranks: pack.ranks, at: .now, in: context)
@@ -98,6 +114,56 @@ struct AbsorptionBlockContent: View {
                 }
             }
             newWords(text)
+            shadowingRow(text)
+        }
+    }
+
+    // MARK: Répéter
+
+    /// Les phrases que le shadowing proposerait : leur nombre ne dépend pas des sons visés.
+    private func shadowingCount(_ text: AbsorptionText) -> Int {
+        PronunciationDrill.shadowing(text: text, focus: [], audio: audioURL).count
+    }
+
+    private func audioURL(_ sentence: Int) -> URL? {
+        preparer.audioURL(for: session, sentence: sentence)
+    }
+
+    @ViewBuilder
+    private func shadowingRow(_ text: AbsorptionText) -> some View {
+        if server.pronunciation != nil {
+            let count = shadowingCount(text)
+            let done = session.blocks.parts[AbsorptionPart.shadowing.key] != nil
+            let detail: String = switch (count, phase) {
+            case (0, .speaking): "La voix arrive : les phrases à répéter suivent"
+            case (0, _): "Pas de phrase à répéter dans ce texte"
+            case (1, _): "Une phrase du texte, jugée son par son"
+            default: "\(count) phrases du texte : l'objectif et tes sons faibles"
+            }
+            Button {
+                onOpen()
+                openedPart = .shadowing
+            } label: {
+                ProgramRow(dot: done ? StudyStyle.sage : count > 0 ? StudyStyle.accent : StudyStyle.hairline,
+                           title: "Répéter", detail: detail, meta: nil, chevron: count > 0, detailLines: 2)
+            }
+            .buttonStyle(ProgramRowStyle())
+            .disabled(count == 0)
+            .overlay(alignment: .top) { Hairline() }
+            .accessibilityIdentifier("absorption-shadowing")
+        }
+    }
+
+    @ViewBuilder
+    private func destination(_ part: AbsorptionPart) -> some View {
+        switch part {
+        case .shadowing:
+            if let service = server.pronunciation, let text {
+                ShadowingEntry(service: service, text: text, audio: audioURL) {
+                    StudySessionProgress.markPart(AbsorptionPart.shadowing.key, in: session, at: .now)
+                    try? context.save()
+                }
+            }
         }
     }
 

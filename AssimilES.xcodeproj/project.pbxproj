@@ -7,9 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA0000000000000000000011 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* audio */; };
 		AA0000000000000000000013 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* manifest.json */; };
-		AA0000000000000000000021 /* text in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000020 /* text */; };
 		AA0000000000000000000041 /* curriculum in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000040 /* curriculum */; };
 /* End PBXBuildFile section */
 
@@ -32,9 +30,7 @@
 
 /* Begin PBXFileReference section */
 		AA0000000000000000000005 /* AssimilES.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AssimilES.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0000000000000000000010 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = Resources/audio; sourceTree = "<group>"; };
 		AA0000000000000000000012 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
-		AA0000000000000000000020 /* text */ = {isa = PBXFileReference; lastKnownFileType = folder; name = text; path = Resources/text; sourceTree = "<group>"; };
 		AA0000000000000000000040 /* curriculum */ = {isa = PBXFileReference; lastKnownFileType = folder; name = curriculum; path = Resources/curriculum; sourceTree = "<group>"; };
 		BB0000000000000000000001 /* AssimilESTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC0000000000000000000001 /* AssimilESUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,9 +76,7 @@
 				BB0000000000000000000002 /* AssimilESTests */,
 				CC0000000000000000000002 /* AssimilESUITests */,
 				AA0000000000000000000012 /* manifest.json */,
-				AA0000000000000000000020 /* text */,
 				AA0000000000000000000040 /* curriculum */,
-				AA0000000000000000000010 /* audio */,
 				AA0000000000000000000030 /* AssimilES.xcconfig */,
 				AA0000000000000000000031 /* AssimilES-beta.xcconfig */,
 				AA0000000000000000000003 /* Products */,
@@ -213,9 +207,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000000000000000000011 /* audio in Resources */,
 				AA0000000000000000000013 /* manifest.json in Resources */,
-				AA0000000000000000000021 /* text in Resources */,
 				AA0000000000000000000041 /* curriculum in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
