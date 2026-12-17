@@ -17,7 +17,9 @@ struct RevisionView: View {
     @Query private var objectives: [ObjectiveProgress]
     @Query(sort: \ReviewLog.reviewedAt, order: .reverse) private var logs: [ReviewLog]
 
-    private var vocabulary: Vocabulary? { VocabularyStore.current }
+    /// La révision ne propose plus les mots d'Assimil (2026-12-16) : seulement ceux du
+    /// lexique adaptatif. Leurs cartes ont été supprimées (`AssimilCardsRemoval`).
+    private let vocabulary = Vocabulary.empty
 
     /// Les leçons dont les mots sont proposés : validées avant aujourd'hui.
     private var vocabLessons: Set<Int> {
@@ -31,13 +33,11 @@ struct RevisionView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     TabTitle("Révision")
                         .padding(.bottom, 20)
-                    if let vocabulary {
-                        let counts = Self.counts(cards: cards, vocabulary: vocabulary, lessons: vocabLessons,
-                                                 lexicon: LexiconWords(states: lexemes), today: clock.today)
-                        todayBlock(counts, vocabulary: vocabulary)
-                        families(vocabulary)
-                            .padding(.top, 28)
-                    }
+                    let counts = Self.counts(cards: cards, vocabulary: vocabulary, lessons: vocabLessons,
+                                             lexicon: LexiconWords(states: lexemes), today: clock.today)
+                    todayBlock(counts, vocabulary: vocabulary)
+                    families(vocabulary)
+                        .padding(.top, 28)
                     practice
                         .padding(.top, 28)
                 }
