@@ -292,7 +292,18 @@ Avant de faire du jeu de rôle du bloc 3 une tâche à enjeu, deux mesures sur t
 uv run python essais/taches.py              # les deux (environ 50 appels)
 uv run python essais/taches.py --juge       # le juge seulement
 uv run python essais/taches.py --obstacle   # l'obstacle seulement
+uv run python essais/taches.py --juge --version 2   # le juge 2 seulement
 ```
+
+Résultats du 2026-12-17 (mistral-small) :
+- **L'obstacle tient.** Sur 6 scènes, l'IA ne cède jamais à la première demande. Elle cède
+  quand l'apprenant explique ou propose (tour 2 ou 3). Au loyer, elle contre-propose
+  (70 % tout de suite, le reste le 5), comme un vrai propriétaire. Défauts mineurs : elle
+  finit souvent sur une question au lieu de clore la scène, et la secrétaire tutoie.
+- **Le juge 1** (une étiquette) : 11/13 issues justes, 13/13 stables, 0,7 s par appel.
+  Il donne « reussie » quand le vendeur devine tout à la place de l'apprenant, et
+  « partielle » à un apprenant qui change de sujet. D'où le **juge 2** : quatre constats
+  (but atteint, porté par l'apprenant, renonce, compris), l'issue déduite dans le code.
 
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 

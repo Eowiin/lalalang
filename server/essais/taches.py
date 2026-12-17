@@ -18,6 +18,7 @@ mesures sur trois tâches (A2, B1, B2) :
     uv run python essais/taches.py
     uv run python essais/taches.py --juge        # le juge seulement (moins d'appels)
     uv run python essais/taches.py --obstacle    # l'obstacle seulement
+    uv run python essais/taches.py --juge --version 2   # le juge 2 seulement
 """
 
 from __future__ import annotations
@@ -145,10 +146,54 @@ Dans "raison", une phrase courte en français, adressée à l'apprenant (« tu�
 a fait la réussite ou ce qui a manqué. Réponds en JSON : {{"issue": …, "raison": …}}."""
 
 
-def messages_juge(tache: Tache, historique: list[Message]) -> list[dict]:
+class Constats(BaseModel):
+    """Le juge 2 : quatre constats, l'issue se déduit dans le code. Au premier essai
+    (2026-12-17), le juge 1 donnait « reussie » quand le vendeur devinait tout à la place de
+    l'apprenant, et « partielle » à un apprenant qui changeait de sujet."""
+    but_atteint: bool
+    porte_par_l_apprenant: bool
+    renonce: bool
+    compris: bool
+    raison: str
+
+    @property
+    def issue(self) -> str:
+        if self.but_atteint:
+            return "reussie" if self.porte_par_l_apprenant else "partielle"
+        return "ratee" if self.renonce or not self.compris else "partielle"
+
+
+CONSIGNE_JUGE_2 = """Tu juges une tâche de communication jouée par un apprenant d'espagnol \
+(niveau {niveau}) avec un partenaire.
+
+La tâche : « {je_peux} »
+La scène : {scene}
+La réussite : {reussite}
+
+Juge seulement la communication. Les fautes de grammaire, de vocabulaire ou d'accent ne \
+comptent pas tant que le sens passe ; une phrase simple qui contourne une structure difficile \
+fait aussi bien le travail. Réponds à quatre questions, chacune par true ou false :
+
+- "but_atteint" : la réussite décrite plus haut est obtenue à la fin de la conversation \
+(quelque chose de précis est conclu ou obtenu).
+- "porte_par_l_apprenant" : l'essentiel vient des phrases de l'apprenant : c'est lui qui dit \
+le problème ou la demande, et qui obtient ou accepte la solution en connaissance de cause. \
+false si le partenaire a dû deviner, reformuler à sa place ou tout proposer pendant que \
+l'apprenant répondait par un mot ou « vale ».
+- "renonce" : l'apprenant abandonne le but : il accepte un refus sans rien tenter, change de \
+sujet ou met fin à l'échange sans issue. Remettre à plus tard avec une suite prévue (« je \
+vous rappelle demain ») n'est pas renoncer.
+- "compris" : le partenaire comprend ce que veut l'apprenant sans avoir à deviner.
+
+Dans "raison", une phrase courte en français, adressée à l'apprenant (« tu… »), qui dit ce qui \
+a fait la réussite ou ce qui a manqué. Réponds en JSON : {{"but_atteint": …, \
+"porte_par_l_apprenant": …, "renonce": …, "compris": …, "raison": …}}."""
+
+
+def messages_juge(tache: Tache, historique: list[Message], consigne_juge: str = CONSIGNE_JUGE) -> list[dict]:
     dialogue = "\n".join(("Apprenant" if m.role == "user" else "Partenaire") + " : " + m.content
                          for m in historique)
-    return [{"role": "system", "content": CONSIGNE_JUGE.format(
+    return [{"role": "system", "content": consigne_juge.format(
                 niveau=tache.niveau, je_peux=tache.je_peux, scene=tache.scene, reussite=tache.reussite)},
             {"role": "user", "content": dialogue}]
 
@@ -300,24 +345,32 @@ class Bilan:
     rates: list[str] | None = None
 
 
-def juge(llm, cas: Cas, taches: dict[str, Tache], passages: int, bilan: Bilan) -> None:
+JUGES = {1: (CONSIGNE_JUGE, Issue), 2: (CONSIGNE_JUGE_2, Constats)}
+
+
+def juge(llm, cas: Cas, taches: dict[str, Tache], passages: int, bilan: Bilan, version: int) -> None:
     tache = taches[cas.tache]
-    issues = []
+    consigne_juge, modele = JUGES[version]
+    rendus = []
     for _ in range(passages):
         debut = time.perf_counter()
-        issues.append(llm.structured(messages_juge(tache, cas.historique), Issue))
+        rendus.append(llm.structured(messages_juge(tache, cas.historique, consigne_juge), modele))
         bilan.secondes += time.perf_counter() - debut
-    premiere = issues[0]
+    premiere = rendus[0]
     bilan.total += 1
     juste = premiere.issue == cas.attendue
     bilan.justes += juste
-    stable = all(i.issue == premiere.issue for i in issues)
+    stable = all(r.issue == premiere.issue for r in rendus)
     bilan.stables += stable
     if not juste:
         bilan.rates = (bilan.rates or []) + [f"{tache.id} / {cas.nom}"]
     marque = "✓" if juste else "✗"
-    print(f"   {marque} {tache.id} / {cas.nom} : {premiere.issue} (attendu {cas.attendue})"
-          f"{'' if stable else ' — instable : ' + ', '.join(i.issue for i in issues)}")
+    constats = ""
+    if isinstance(premiere, Constats):
+        constats = (f" [but {premiere.but_atteint:d}, porté {premiere.porte_par_l_apprenant:d}, "
+                    f"renonce {premiere.renonce:d}, compris {premiere.compris:d}]")
+    print(f"   {marque} {tache.id} / {cas.nom} : {premiere.issue} (attendu {cas.attendue}){constats}"
+          f"{'' if stable else ' — instable : ' + ', '.join(r.issue for r in rendus)}")
     print(f"       {premiere.raison}")
 
 
@@ -326,6 +379,8 @@ def main() -> None:
     p.add_argument("--juge", action="store_true", help="le juge seulement")
     p.add_argument("--obstacle", action="store_true", help="l'obstacle seulement")
     p.add_argument("--une-fois", action="store_true", help="un seul passage du juge par cas")
+    p.add_argument("--version", type=int, choices=(1, 2), action="append",
+                   help="le juge 1 (une étiquette) ou 2 (quatre constats) ; les deux par défaut")
     args = p.parse_args()
     tout = not (args.juge or args.obstacle)
     try:
@@ -341,15 +396,17 @@ def main() -> None:
                 for _ in range(2):
                     obstacle(llm, tache)
         if tout or args.juge:
-            print("\n== 2. Le juge")
-            bilan = Bilan()
-            for cas in CAS:
-                juge(llm, cas, taches, 1 if args.une_fois else 2, bilan)
-            appels = bilan.total * (1 if args.une_fois else 2)
-            print(f"\n== bilan du juge : {bilan.justes}/{bilan.total} issues justes, "
-                  f"{bilan.stables}/{bilan.total} stables, {bilan.secondes / appels:.1f} s par appel")
-            if bilan.rates:
-                print("   à revoir : " + " ; ".join(bilan.rates))
+            for version in args.version or (1, 2):
+                print(f"\n== 2. Le juge {version}"
+                      + (" : une étiquette" if version == 1 else " : quatre constats, l'issue déduite"))
+                bilan = Bilan()
+                for cas in CAS:
+                    juge(llm, cas, taches, 1 if args.une_fois else 2, bilan, version)
+                appels = bilan.total * (1 if args.une_fois else 2)
+                print(f"\n== bilan du juge {version} : {bilan.justes}/{bilan.total} issues justes, "
+                      f"{bilan.stables}/{bilan.total} stables, {bilan.secondes / appels:.1f} s par appel")
+                if bilan.rates:
+                    print("   à revoir : " + " ; ".join(bilan.rates))
     except LLMIndisponible as erreur:
         sys.exit(f"indisponible : {erreur}")
 
