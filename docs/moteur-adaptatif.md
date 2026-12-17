@@ -596,6 +596,12 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
   par Ethan. Les rôles formels vouvoient (*usted*) : à l'essai, la secrétaire tutoyait.
   `formal` est fixé à la main, tâche par tâche (vrai : le rôle sert un client ou le public ;
   faux : amis, voisins, collègues, propriétaire, serveur de bar, vente entre particuliers).
+  **Version 2** (même jour) : 24 tâches pour 125 objectifs, chacune revient vite ; avec un
+  seul obstacle, la seconde réussite mesurerait la mémoire de la scène. Chaque tâche a donc
+  deux `obstacles` (l'app en envoie un seul, dans `obstacle`), et une tâche n'est acquise
+  qu'avec deux réussites, deux jours différents, sur les deux obstacles. Elle reçoit aussi
+  un `brief` : la situation de l'apprenant (« tu as perdu ton sac… »), seule chose montrée
+  à l'écran avec `can_do` ; l'obstacle reste caché. Pas de tâche en C1-C2 pour l'instant.
 - **Le serveur** (étape 3, 2026-12-17). Champs facultatifs, `API_VERSION` reste 2.
   - `profile.task` (avec `mode` = `roleplay`) : la consigne prend la scène, le but et
     l'obstacle de la tâche (`consigne_tache`, celle de l'essai) à la place du scénario de

@@ -190,6 +190,11 @@ def test_review_sans_phrase_de_l_apprenant_pas_encore_sans_appel(client, faux):
 # --- Le paquet ---------------------------------------------------------------------
 
 def test_chaque_tache_du_paquet_se_lit():
-    taches = [Tache(**t) for t in json.loads(TASKS.read_text())["tasks"]]
-    assert len(taches) == 24
-    assert all("formal" in t for t in json.loads(TASKS.read_text())["tasks"])
+    # L'app envoie la tâche avec un seul de ses obstacles : chacun doit passer.
+    paquet = json.loads(TASKS.read_text())["tasks"]
+    assert len(paquet) == 24
+    for t in paquet:
+        assert "formal" in t and t["brief"] and len(t["obstacles"]) == 2
+        champs = {k: v for k, v in t.items() if k not in ("obstacles", "brief", "objectives")}
+        for obstacle in t["obstacles"]:
+            Tache(**champs, obstacle=obstacle)

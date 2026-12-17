@@ -85,9 +85,10 @@ class Objectif(BaseModel):
 
 class Tache(BaseModel):
     """Une tâche « je peux… » (chantier 5), telle que `Resources/curriculum/es/tasks.json`
-    la décrit. L'app l'envoie en entière, comme l'objectif. `scene`, `obstacle` et
-    `success` sont en français, pour l'IA et le juge seuls. `formal` : le rôle de l'IA
-    vouvoie (*usted*) ; à l'essai, la secrétaire tutoyait."""
+    la décrit. L'app l'envoie en entière, comme l'objectif, avec un seul des `obstacles`
+    du paquet (celui du jour) dans `obstacle` ; le `brief` de l'apprenant ne part pas.
+    `scene`, `obstacle` et `success` sont en français, pour l'IA et le juge seuls.
+    `formal` : le rôle de l'IA vouvoie (*usted*) ; à l'essai, la secrétaire tutoyait."""
     id: str
     level: Niveau | None = None
     can_do: str
