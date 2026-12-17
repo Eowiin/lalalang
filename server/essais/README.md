@@ -277,6 +277,23 @@ Avec les premiers facteurs (0,80 → 1,10), l'apprenant entendait 4,9 (A0), 6,1 
 (C2) syllabes par seconde, sous le débit natif (7,5-8). C1 et C2 passent à 1,15 et 1,25 :
 7,0 et 7,7 syllabes par seconde ; A0 à B2 ne changent pas.
 
+## `taches.py` : les tâches « je peux… » (chantier 5, 2026-12-17)
+
+Avant de faire du jeu de rôle du bloc 3 une tâche à enjeu, deux mesures sur trois tâches
+(prendre un rendez-vous, A2 ; se plaindre d'un achat, B1 ; négocier un report de loyer, B2) :
+
+1. **L'obstacle** : un apprenant scripté demande, insiste, puis propose une autre solution.
+   À lire : l'IA cède-t-elle trop tôt (dès la demande), au bon moment, ou jamais ?
+2. **Le juge** : 13 conversations écrites à la main avec l'issue attendue (réussie,
+   partielle, ratée), dont des réussites avec fautes et en contournant la grammaire. Deux
+   passages à température 0 pour la stabilité.
+
+```bash
+uv run python essais/taches.py              # les deux (environ 50 appels)
+uv run python essais/taches.py --juge       # le juge seulement
+uv run python essais/taches.py --obstacle   # l'obstacle seulement
+```
+
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 
 Le prototype du 10 novembre (README principal, « L'accent au phonème »), repris
