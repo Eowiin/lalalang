@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "language": "es",
   "tasks": [
     {
       "id": "task_a1_cafe",

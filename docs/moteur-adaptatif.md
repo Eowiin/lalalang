@@ -625,4 +625,25 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
     phrase répétée ensuite l'est). Sans phrase de l'apprenant : pas encore, sans appel. Si
     le juge échoue : `task_outcome` null, le reste du récapitulatif part.
   - `essais/taches.py` prend désormais la consigne et le juge du serveur.
+- **L'app** (étape 4, 2026-12-17, dans la β).
+  - `TaskEvidence` (SwiftData) : une ligne par issue jugée (tâche, obstacle, jour, réussie,
+    raison, séance) ; rien si `task_outcome` est null. `TaskProgress` en tire l'état d'une
+    tâche (à faire, pas encore, réussie une fois, acquise), le niveau validé (4 sur 6) et
+    le niveau de travail (le premier, depuis celui de l'apprenant, qui a des tâches et
+    n'est pas validé ; aucun au-delà du B2).
+  - `LearnerLevel` = le plus haut niveau validé par les tâches, jamais sous le placement.
+    L'objectif actif ne le règle plus : l'IA, le texte du bloc 2 et la voix ne montent
+    plus avec le parcours de grammaire, seulement avec les tâches.
+  - Le choix (`SessionTask`), une fois par cycle, gardé dans `StudySession.taskID` et
+    `taskObstacle` (refaire le bloc rejoue la même) : une fois sur cinq, la tâche acquise
+    la plus ancienne (pas jouée de la semaine) ; sinon une tâche non acquise du niveau de
+    travail, pas jouée aujourd'hui ni hier, celle de l'objectif du jour d'abord, puis la
+    moins récente. L'obstacle : un pas encore réussi, autre que la dernière fois. Sans
+    tâche, le jeu de rôle de l'objectif, comme avant.
+  - `profile.task` part au start et à chaque tour, `task` au récapitulatif. Le bloc 3
+    montre `can_do`, le `brief` et l'objectif « en passant » ; jamais l'obstacle. Dans la
+    scène, « C'est réglé » termine dès la première réponse (la limite de 6 reste). Le
+    récapitulatif commence par « Réussie » ou « Pas encore » et la raison. Progrès : le
+    niveau de `LearnerLevel`, une section « Je peux… » (niveaux validés, puis le niveau de
+    travail tâche par tâche).
 

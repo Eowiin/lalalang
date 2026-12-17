@@ -471,6 +471,10 @@ final class StudySession {
     var newLemmas: [String] = []
     /// Un objectif laissé de côté, que la consigne de l'écrit du bloc 4 rappelle.
     var reinjectObjectiveID: String?
+    /// La tâche « je peux… » du bloc 3 et le rang de son obstacle (chantier 5), choisis à
+    /// la première ouverture du bloc (`SessionTask`). Nil : pas encore choisie, ou aucune.
+    var taskID: String?
+    var taskObstacle: Int?
     var blocksData: Data = Data()
     /// La réponse de `/session/generate-input`, en JSON. Nil avant la génération.
     var inputData: Data?

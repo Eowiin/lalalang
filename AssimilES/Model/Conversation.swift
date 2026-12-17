@@ -161,6 +161,45 @@ struct ConversationObjective: Codable, Equatable, Sendable {
     }
 }
 
+/// Une tâche « je peux… » telle que le serveur la reçoit (`Tache`, chantier 5) : un seul
+/// obstacle, celui du jour. Le `brief` de l'apprenant ne part pas.
+struct ConversationTask: Codable, Equatable, Sendable {
+    let id: String
+    let level: String
+    let canDo: String
+    let scene: String
+    let obstacle: String
+    let success: String
+    let formal: Bool
+
+    /// `obstacle` : le rang de l'obstacle dans `obstacles`, ramené dans les bornes.
+    init(_ task: CurriculumPack.CanDoTask, obstacle: Int) {
+        id = task.id
+        level = task.level
+        canDo = task.canDo
+        scene = task.scene
+        self.obstacle = task.obstacles[min(max(0, obstacle), task.obstacles.count - 1)]
+        success = task.success
+        formal = task.formal
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, level, canDo = "can_do", scene, obstacle, success, formal
+    }
+}
+
+/// L'issue d'une tâche au récapitulatif : réussie ou pas encore, et pourquoi, en une
+/// phrase adressée à l'apprenant.
+struct TaskOutcome: Codable, Equatable, Sendable {
+    let taskID: String
+    let achieved: Bool
+    let reason: String
+
+    private enum CodingKeys: String, CodingKey {
+        case taskID = "task_id", achieved, reason
+    }
+}
+
 /// Une phrase où l'apprenant a tenté l'objectif, jugée au récapitulatif.
 struct ObjectiveUse: Codable, Equatable, Sendable {
     let said: String
@@ -211,9 +250,12 @@ struct ConversationReview: Decodable, Equatable, Sendable {
     var objectiveUses: [ObjectiveUse]? = nil
     var lemmasProduced: [String]? = nil
     var searched: [SearchedWord]? = nil
+    /// La tâche jouée, jugée (chantier 5). Nil sans tâche, ou si le juge n'a pas répondu.
+    var taskOutcome: TaskOutcome? = nil
 
     private enum CodingKeys: String, CodingKey {
-        case corrections, objectiveUses = "objective_uses", lemmasProduced = "lemmas_produced", searched
+        case corrections, objectiveUses = "objective_uses", lemmasProduced = "lemmas_produced", searched,
+             taskOutcome = "task_outcome"
     }
 }
 
@@ -228,13 +270,19 @@ protocol ConversationService: Sendable {
     func turn(audio: Data?, text: String?, history: [ConversationMessage],
               profile: ConversationProfile?, closing: Bool, ask: Bool) async throws -> TurnReply
     /// `objective` : l'objectif à juger dans les phrases de l'apprenant. `level` : son niveau.
+    /// `task` : la tâche jouée, dont le serveur rend l'issue.
     func review(history: [ConversationMessage], objective: ConversationObjective?,
-                level: String?) async throws -> ConversationReview
+                level: String?, task: ConversationTask?) async throws -> ConversationReview
 }
 
 extension ConversationService {
     func review(history: [ConversationMessage]) async throws -> ConversationReview {
-        try await review(history: history, objective: nil, level: nil)
+        try await review(history: history, objective: nil, level: nil, task: nil)
+    }
+
+    func review(history: [ConversationMessage], objective: ConversationObjective?,
+                level: String?) async throws -> ConversationReview {
+        try await review(history: history, objective: objective, level: level, task: nil)
     }
 
     func start(topic: String?) async throws -> PartnerReply {
@@ -281,6 +329,7 @@ struct ConversationClient: ConversationService {
         let history: [ConversationMessage]
         let objective: ConversationObjective?
         let level: String?
+        let task: ConversationTask?
     }
 
     private struct StartBody: Encodable {
@@ -303,8 +352,9 @@ struct ConversationClient: ConversationService {
     }
 
     func review(history: [ConversationMessage], objective: ConversationObjective?,
-                level: String?) async throws -> ConversationReview {
-        let body = try JSONEncoder().encode(ReviewRequest(history: history, objective: objective, level: level))
+                level: String?, task: ConversationTask?) async throws -> ConversationReview {
+        let body = try JSONEncoder().encode(ReviewRequest(history: history, objective: objective, level: level,
+                                                          task: task))
         return try await post("conversation/review", body: body, contentType: "application/json",
                               as: ConversationReview.self)
     }
@@ -505,7 +555,7 @@ final class ConversationSession {
             // Une « correction » qui ne change aucun mot n'en est pas une : elle ne
             // s'affiche pas, et n'est pas gardée pour le profil.
             let reviewed = try await service.review(history: history, objective: profile?.objective,
-                                                    level: profile?.level)
+                                                    level: profile?.level, task: profile?.task)
             lastReview = reviewed
             review = .done(reviewed.corrections.filter { !$0.changesNothing })
         } catch {
@@ -681,7 +731,7 @@ struct FakeConversationService: ConversationService {
     }
 
     func review(history: [ConversationMessage], objective: ConversationObjective?,
-                level: String?) async throws -> ConversationReview {
+                level: String?, task: ConversationTask?) async throws -> ConversationReview {
         ConversationReview(
             corrections: [ConversationCorrection(said: "Hoy yo soy cansado.", corrected: "Hoy estoy cansado.",
                                                  explanation: "Un état passager se dit avec « estar », pas avec « ser ».",
@@ -697,7 +747,11 @@ struct FakeConversationService: ConversationService {
             searched: history.contains(where: \.ask) || LearnerLevel.isBeginner(level) ? [
                 SearchedWord(fr: "Je suis fatigué", es: "cansado", lemma: "cansado",
                              sentence: "Estoy cansado", sentenceFR: "Je suis fatigué"),
-            ] : nil)
+            ] : nil,
+            // Avec une tâche : réussie.
+            taskOutcome: task.map {
+                TaskOutcome(taskID: $0.id, achieved: true, reason: "Tu as obtenu ce que tu voulais, et c'est toi qui l'as demandé.")
+            })
     }
 }
 
