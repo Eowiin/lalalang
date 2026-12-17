@@ -42,6 +42,15 @@ l'accueil à côté, tant que la nouvelle n'a pas fait ses preuves.
     le texte du bloc 2 trop court (49 mots pour 150). La carte graphique ne porte plus
     que Whisper, XTTS et la prononciation. En échange, l'IA demande internet, et les
     phrases de l'apprenant partent chez Mistral.
+11. **Une prod, une β** (2026-12-16). L'app change trop pour apprendre avec : l'app
+    « lalalang » (prod) se compile depuis `main` seulement et garde la vraie progression ;
+    « lalalang β » (`com.ethansaux.AssimilES.dev`, ses propres données) porte les
+    chantiers. Sur le PC, deux serveurs : la prod (`~/projects/lalalang` sur `main`, port
+    6157, le lanceur) et le dev (worktree `~/projects/lalalang-dev`, port 6158, lancé à la
+    main). **On développe dans la β ; `dev` ne passe dans `main` qu'après validation dans
+    la β, puis on réinstalle la prod et on met à jour son serveur.** `API_VERSION` reste le
+    garde-fou entre une app et un serveur. Commandes : `README.md` (« Deux apps ») et
+    `server/README.md` (« Deux serveurs »).
 
 ## Le paquet `curriculum/es/`
 

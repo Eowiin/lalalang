@@ -228,6 +228,12 @@ final class ServerStarter {
 
     func start(serverAddress: String, upSnap: UpSnapAccount, status: ServerStatus) async {
         guard !isBusy else { return }
+        guard AppVariant.controlsServerPower else {
+            // La β : le lanceur ne sert que la prod. On regarde seulement si le serveur dev répond.
+            phase = .contacting
+            await status.check(address: serverAddress)
+            return phase = status.isOnline ? .idle : .failed(AppVariant.manualServerHint)
+        }
         guard let base = HomeServer.baseURL(from: serverAddress) else {
             return phase = .failed("Adresse du serveur invalide")
         }
@@ -290,7 +296,7 @@ final class ServerStarter {
     }
 
     func stop(serverAddress: String, status: ServerStatus) async {
-        guard !isBusy, let base = HomeServer.baseURL(from: serverAddress) else { return }
+        guard AppVariant.controlsServerPower, !isBusy, let base = HomeServer.baseURL(from: serverAddress) else { return }
         phase = .stopping
         do {
             _ = try await HomeServer.post("arreter", base: ServerPower.launcherURL(base: base), body: Data(),
@@ -306,7 +312,7 @@ final class ServerStarter {
     /// Éteindre le PC : le lanceur arrête le serveur, puis Windows. Le PC ne répond
     /// plus quelques secondes après.
     func shutDownPC(serverAddress: String, status: ServerStatus) async {
-        guard !isBusy, let base = HomeServer.baseURL(from: serverAddress) else { return }
+        guard AppVariant.controlsServerPower, !isBusy, let base = HomeServer.baseURL(from: serverAddress) else { return }
         struct Off: Decodable { let eteint: Bool }
         phase = .shuttingDown
         do {

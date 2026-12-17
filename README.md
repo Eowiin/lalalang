@@ -956,6 +956,34 @@ qui peut désigner une autre icône gardée hors dépôt. `tools/assimil-icon.sw
 ainsi l'icône d'Assimil aux couleurs de l'Espagne (`AppIconAssimil`) ; elle n'est plus
 choisie depuis lalalang.
 
+## Deux apps : lalalang (prod) et lalalang β (dev)
+
+Deux apps vivent côte à côte sur l'iPhone, chacune avec ses données :
+
+- **« lalalang »**, l'app de l'apprentissage, celle de tous les jours. Bundle id
+  `com.ethansaux.AssimilES`, configuration Release, compilée **depuis `main` seulement**.
+- **« lalalang β »**, les chantiers en cours. Bundle id `com.ethansaux.AssimilES.dev`,
+  configuration Beta (`AssimilES-beta.xcconfig`, schéma « AssimilES β »), icône bleu nuit
+  à pastille « β » (`AppIconBeta`, `tools/icone-beta.py`), compilée depuis n'importe quelle branche.
+
+Le bundle id sépare tout : base SwiftData, réglages (`@AppStorage`), trousseau (mot de
+passe UpSnap), cache de voix, textes du bloc 2, enregistrements. Il n'y a ni App Group ni
+iCloud qui les relierait. Dans le code, `AppVariant` (`#if BETA`) tient les seules
+différences : la β parle au serveur dev (port 8443 quand l'adresse n'en donne pas) et
+ne touche pas au lanceur du PC, qui ne sert que la prod.
+
+```bash
+scripts/installer.sh dev    # la β, depuis la branche courante
+scripts/installer.sh prod   # la prod : refuse hors de `main`, si `main` n'est pas à jour
+                            # avec origin/main, ou s'il reste des modifications locales
+```
+
+**La règle** : on développe et on essaie dans la β. `dev` ne passe dans `main` qu'une fois
+le chantier validé dans la β ; puis on réinstalle la prod (`git switch main && git pull
+--ff-only && scripts/installer.sh prod`) et on met à jour le serveur de prod
+(`server/README.md`, « Deux serveurs »). `API_VERSION` reste le garde-fou : une app
+refuse un serveur d'une autre version.
+
 ## Construire l'app
 
 ```bash
@@ -963,7 +991,7 @@ xcodebuild -project AssimilES.xcodeproj -scheme AssimilES \
   -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
-Pour l'iPhone, sans passer par Xcode :
+Pour l'iPhone, `scripts/installer.sh prod|dev` (ci-dessus). À la main, sans passer par Xcode :
 
 ```bash
 xcodebuild -project AssimilES.xcodeproj -scheme AssimilES -sdk iphoneos \
@@ -973,7 +1001,9 @@ xcrun devicectl list devices          # pour retrouver l'identifiant
 xcrun devicectl device install app --device <identifiant> <chemin>/AssimilES.app
 ```
 
-L'équipe de signature (`DEVELOPMENT_TEAM`) est déjà renseignée dans le projet.
+L'équipe de signature (`DEVELOPMENT_TEAM`) est déjà renseignée dans le projet. C'est un
+compte payant de l'Apple Developer Program : une app installée ainsi tient tant que son
+profil de développement est valide (un an), pas 7 jours comme avec un compte gratuit.
 Pour des mises à jour sans fil sur la durée, passer par TestFlight.
 
 Le projet utilise les *synchronized file groups* de Xcode 16+ : tout fichier

@@ -1,0 +1,11 @@
+// L'app « lalalang β » (configuration Beta) : les chantiers en cours, à côté de l'app de
+// prod sur l'iPhone. Un autre bundle id lui donne son propre bac à sable : sa base
+// SwiftData, ses réglages (UserDefaults), son trousseau, son cache de voix. Elle se
+// compile depuis n'importe quelle branche (scripts/installer.sh dev).
+#include "AssimilES.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.ethansaux.AssimilES.dev
+INFOPLIST_KEY_CFBundleDisplayName = lalalang β
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIconBeta
+// `#if BETA` dans le code : le serveur dev proposé par défaut, les boutons du lanceur cachés.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) BETA
