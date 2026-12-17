@@ -310,6 +310,10 @@ Résultats du 2026-12-17 (mistral-small) :
   « réussie » ou « pas encore », avec la raison. Sur cette question-là, le juge 2 a 13/13
   (le juge 1 : 12/13, il donne réussie quand le vendeur devine tout). Le serveur prendra
   le juge 2 ; « partielle » et « ratée » ne servent qu'à l'essai.
+- **Depuis l'étape 3** (même jour), l'essai prend la consigne (`consigne`, avec
+  `Profil.task`) et le juge 2 (`Constats`, `CONSIGNE_JUGE_TACHE`) du serveur. Relancer
+  `--obstacle` vérifie les deux corrections de la consigne : clore la scène, vouvoyer dans
+  les rôles formels (la secrétaire, le vendeur).
 
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 

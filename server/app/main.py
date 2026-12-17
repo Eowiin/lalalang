@@ -22,7 +22,8 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 from .conversation import (Amorce, Amorces, Correction, CorrectionEcrite, Corrections, CorrectionsEcrit,
                            CorrectionsEcritObjectif, CorrectionsObjectif, Message, MotTrouve, Moteurs,
-                           Niveau, Objectif, Profil, Recast, UsageObjectif, amorces_propres, avec_cherches,
+                           IssueTache, Niveau, Objectif, Profil, Recast, Tache,
+                           UsageObjectif, juger_tache, amorces_propres, avec_cherches,
                            connus_du_tour, derniere_replique, langue_d_ecoute, lemmes_produits,
                            messages_amorces, messages_correction, messages_ecrit, messages_ouverture,
                            messages_recast, messages_tour, mesurer, modele_correction,
@@ -95,17 +96,21 @@ class ReviewRequest(BaseModel):
     history: list[Message]
     objective: Objectif | None = None
     level: Niveau | None = None
+    # La tâche jouée (chantier 5) : le récapitulatif dit si elle est réussie.
+    task: Tache | None = None
 
 
 class Review(BaseModel):
     """`objective_uses` : null sans objectif demandé. `lemmas_produced` : les lemmes
     des phrases de l'apprenant, par spaCy ; null si la langue n'est pas chargée.
     `searched` : les mots dits en français ou demandés (étape 6b), null au-delà de
-    l'A1 sans demande."""
+    l'A1 sans demande. `task_outcome` : la tâche réussie ou pas encore (chantier 5) ;
+    null sans tâche demandée, ou si le juge n'a pas pu répondre."""
     corrections: list[Correction]
     objective_uses: list[UsageObjectif] | None = None
     lemmas_produced: list[str] | None = None
     searched: list[MotTrouve] | None = None
+    task_outcome: IssueTache | None = None
 
 
 class WritingRequest(BaseModel):
@@ -413,14 +418,17 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         if not any(msg.role == "user" for msg in body.history):
             return Review(corrections=[], objective_uses=[] if body.objective else None,
                           lemmas_produced=[] if request.app.state.langue is not None else None,
-                          searched=[] if cherches else None)
+                          searched=[] if cherches else None,
+                          task_outcome=issue_tache(m, body) if body.task else None)
         bloc = (messages_correction(body.history, body.objective, body.level),
                 modele_correction(bool(body.objective), cherches))
         # Chaque phrase sans l'objectif : il est jugé d'un bloc (`juger_par_phrase`).
         par_phrase = [(messages_correction(morceau, None, body.level),
                        modele_correction(False, avec_cherches(morceau, body.level)))
                       for morceau in morceaux_conversation(body.history)]
-        with verrou:
+        with verrou, ThreadPoolExecutor(1) as pool:
+            # La tâche se juge pendant les corrections : un appel à part, à Mistral.
+            tache = pool.submit(issue_tache, m, body) if body.task else None
             (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
             if corrections is None:
                 journal.warning("Récapitulatif : une phrase n'a pas pu être jugée seule, "
@@ -439,7 +447,16 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                                         body.history),
                           usages=recap.objective_uses if body.objective else None),
                       objective_uses=recap.objective_uses if body.objective else None,
-                      lemmas_produced=produits, searched=trouves)
+                      lemmas_produced=produits, searched=trouves,
+                      task_outcome=tache.result() if tache else None)
+
+    def issue_tache(m: Moteurs, body: ReviewRequest) -> IssueTache | None:
+        """La tâche jugée ; null si le juge échoue : le récapitulatif part quand même."""
+        try:
+            return juger_tache(m.structurer, body.task, body.history, body.level)
+        except Exception as erreur:  # noqa: BLE001 — le reste du récapitulatif vaut plus que la tâche
+            journal.warning("Récapitulatif : la tâche %s n'a pas pu être jugée (%s).", body.task.id, erreur)
+            return None
 
     @app.post("/writing/review")
     def writing_review(request: Request, body: WritingRequest) -> WritingReview:

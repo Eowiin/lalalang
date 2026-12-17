@@ -8,6 +8,7 @@
       "scene": "Tu es serveur dans un bar de quartier à Madrid, le matin. L'apprenant s'assoit au comptoir.",
       "obstacle": "Il n'y a plus de tortilla. Ne propose rien de toi-même : dis seulement qu'il n'y en a plus. Si l'apprenant demande ce qu'il y a, cite deux choses (tostada con tomate, croissant).",
       "success": "L'apprenant a commandé une boisson et quelque chose à manger qui existent, et il a demandé ou compris le prix.",
+      "formal": false,
       "objectives": [
         "obj_019",
         "obj_011"
@@ -20,6 +21,7 @@
       "scene": "Tu es un passant dans une rue de Séville. L'apprenant t'arrête pour aller à la gare de Santa Justa.",
       "obstacle": "Tu ne connais pas bien le chemin à pied. Si l'apprenant demande un autre moyen (bus, métro, taxi) ou un point de repère, tu sais : le bus 32, à l'arrêt en face de la pharmacie.",
       "success": "L'apprenant sait comment aller à la gare (le bus 32 et l'arrêt, ou un autre chemin précis) et il l'a confirmé.",
+      "formal": true,
       "objectives": [
         "obj_018",
         "obj_016"
@@ -32,6 +34,7 @@
       "scene": "Tu es un nouveau voisin, Javier, dans l'escalier de l'immeuble. L'apprenant vient d'emménager.",
       "obstacle": "Tu es sympathique, mais samedi tu travailles. Si l'apprenant propose un autre jour, dimanche ou un soir de semaine après 19 h te conviennent.",
       "success": "L'apprenant s'est présenté (prénom, d'où il vient) et un café est fixé à un jour et une heure précis.",
+      "formal": false,
       "objectives": [
         "obj_012",
         "obj_017"
@@ -44,6 +47,7 @@
       "scene": "Tu es vendeur dans un magasin de vêtements à Valence. L'apprenant cherche un tee-shirt.",
       "obstacle": "Dans sa taille, le bleu n'existe plus. Ne propose rien d'emblée. S'il demande une autre couleur ou une autre taille, il reste du blanc et du vert dans sa taille.",
       "success": "L'apprenant a choisi un tee-shirt précis (couleur et taille) et dit qu'il le prend.",
+      "formal": true,
       "objectives": [
         "obj_021",
         "obj_004"
@@ -56,6 +60,7 @@
       "scene": "Tu réponds au téléphone d'un restaurant à Bilbao, un vendredi.",
       "obstacle": "Ce soir à 21 h, c'est complet. Si l'apprenant propose une autre heure ou un autre jour, il reste une table à 22 h 30 ce soir ou à 21 h demain.",
       "success": "Une réservation précise est faite : jour, heure, nombre de personnes et nom.",
+      "formal": true,
       "objectives": [
         "obj_012",
         "obj_007"
@@ -68,6 +73,7 @@
       "scene": "Tu es au guichet de la gare routière de Grenade. L'apprenant veut aller à Malaga.",
       "obstacle": "Le bus de 18 h est plein. Ne propose rien d'emblée. S'il demande un autre horaire, il y en a un à 20 h 15, ou demain à 8 h.",
       "success": "L'apprenant a acheté un billet pour un horaire précis et il a compris le prix ou le quai.",
+      "formal": true,
       "objectives": [
         "obj_016",
         "obj_012"
@@ -80,6 +86,7 @@
       "scene": "Tu es la secrétaire d'un cabinet médical à Madrid. Tu vouvoies l'apprenant (usted). Il appelle pour un rendez-vous.",
       "obstacle": "Demain matin est complet. Ne propose rien toi-même au début : demande ce qu'il a. S'il explique que c'est urgent ou propose un autre moment, tu peux offrir demain à 17 h ou après-demain à 9 h.",
       "success": "Un rendez-vous précis (jour et heure) est fixé, et la secrétaire sait pourquoi l'apprenant vient.",
+      "formal": true,
       "objectives": [
         "obj_040",
         "obj_044"
@@ -92,6 +99,7 @@
       "scene": "Tu es à la réception d'un hôtel à Barcelone, le soir. Tu vouvoies le client (usted).",
       "obstacle": "L'hôtel est complet : pas d'autre chambre ce soir. Si l'apprenant explique bien le problème (climatisation en panne, chaleur, impossible de dormir) et insiste, tu peux proposer un ventilateur ce soir et une autre chambre demain, ou une réduction.",
       "success": "L'apprenant a expliqué le problème et obtenu une solution concrète pour ce soir ou pour demain.",
+      "formal": true,
       "objectives": [
         "obj_048",
         "obj_033"
@@ -104,6 +112,7 @@
       "scene": "Tu travailles au bureau des objets trouvés du métro de Madrid.",
       "obstacle": "Tu as trois sacs à dos noirs. Ne dis pas lequel est le bon : demande où et quand il l'a perdu et ce qu'il y avait dedans, et ne rends le sac que si la description est précise.",
       "success": "L'apprenant a décrit le sac, le lieu, le moment et le contenu assez précisément pour que tu le lui rendes.",
+      "formal": true,
       "objectives": [
         "obj_031",
         "obj_030"
@@ -116,6 +125,7 @@
       "scene": "Tu es Lucía, une amie de l'apprenant. Il t'appelle pour faire quelque chose ce week-end.",
       "obstacle": "Tu es allée au cinéma la semaine dernière et tu n'as pas envie d'y retourner. S'il propose autre chose et explique pourquoi c'est mieux, accepte ; discute le jour et l'heure.",
       "success": "Une sortie précise est décidée : l'activité, le jour, l'heure et le lieu du rendez-vous.",
+      "formal": false,
       "objectives": [
         "obj_035",
         "obj_029"
@@ -128,6 +138,7 @@
       "scene": "Tu travailles dans une agence de location à Majorque. L'apprenant veut une petite voiture pour trois jours.",
       "obstacle": "Il ne reste plus de petites voitures, seulement une plus grande, plus chère (60 € au lieu de 40 € par jour). Si l'apprenant négocie, compare ou demande une autre solution, tu peux proposer un scooter à 25 € ou la grande voiture à 50 €.",
       "success": "L'apprenant a loué un véhicule précis, pour une durée et un prix qu'il a compris et acceptés.",
+      "formal": true,
       "objectives": [
         "obj_035",
         "obj_048"
@@ -140,6 +151,7 @@
       "scene": "Tu es Pablo, un ami. L'apprenant part en vacances une semaine et te demande de t'occuper de son chat et de ses plantes.",
       "obstacle": "Tu es un peu distrait : tu poses des questions (combien de fois, où est la nourriture, la clé) et tu te trompes une fois en répétant. Ne devine rien toi-même.",
       "success": "À la fin, Pablo sait quoi faire (nourriture, fréquence, plantes, clé) parce que l'apprenant l'a expliqué et corrigé l'erreur.",
+      "formal": false,
       "objectives": [
         "obj_037",
         "obj_038"
@@ -152,6 +164,7 @@
       "scene": "Tu es vendeur dans un magasin d'électronique. L'apprenant revient avec un casque acheté il y a trois semaines. Tu le vouvoies (usted).",
       "obstacle": "Le casque était en promotion : la politique du magasin est de ne pas rembourser les articles soldés. Refuse le remboursement. Si l'apprenant explique clairement la panne et montre le ticket, tu peux proposer un échange contre le même modèle ou un bon d'achat.",
       "success": "L'apprenant obtient une solution concrète (échange, réparation, bon d'achat ou remboursement) après avoir expliqué le problème.",
+      "formal": true,
       "objectives": [
         "obj_080",
         "obj_052"
@@ -164,6 +177,7 @@
       "scene": "Tu es Marta, la voisine du dessus. Tu joues de la batterie le soir. L'apprenant sonne chez toi.",
       "obstacle": "Tu trouves normal de jouer chez toi et tu travailles tard. Ne cède pas à un simple « c'est trop fort ». Si l'apprenant explique ce que ça lui fait et propose un arrangement (une heure limite, des jours), tu acceptes un compromis.",
       "success": "Un arrangement précis est conclu (heure limite ou jours), accepté par la voisine.",
+      "formal": false,
       "objectives": [
         "obj_054",
         "obj_076"
@@ -176,6 +190,7 @@
       "scene": "Tu recrutes des moniteurs pour un camp d'été à Salamanque. L'apprenant passe un court entretien.",
       "obstacle": "Tu doutes : il n'a jamais été moniteur. Si l'apprenant parle d'expériences proches (enfants, sport, groupes), de ses qualités et de ce qu'il ferait, tu es convaincu.",
       "success": "Le recruteur propose une étape suivante (essai, deuxième entretien, embauche) parce que l'apprenant a répondu au doute.",
+      "formal": true,
       "objectives": [
         "obj_070",
         "obj_062"
@@ -188,6 +203,7 @@
       "scene": "Tu es Diego, un ami. Tu hésites à quitter ton travail stable pour ouvrir un petit café, et tu en parles à l'apprenant.",
       "obstacle": "Les conseils vagues (« fais ce que tu sens ») ne t'aident pas. Si l'apprenant pose des questions et donne des conseils précis avec ses raisons, tu décides une prochaine étape concrète.",
       "success": "Diego choisit une prochaine étape concrète (faire un budget, essayer le week-end, demander un congé) grâce aux conseils de l'apprenant.",
+      "formal": false,
       "objectives": [
         "obj_056",
         "obj_057"
@@ -200,6 +216,7 @@
       "scene": "Tu travailles à l'accueil téléphonique d'un hôtel à Cadix. Tu vouvoies l'apprenant (usted).",
       "obstacle": "Sa réservation est non remboursable et non modifiable. Si l'apprenant explique l'imprévu et propose une solution (d'autres dates, un avoir), tu peux accepter de déplacer le séjour, sans remboursement.",
       "success": "La réservation est déplacée à des dates précises, ou un avoir est accordé, après que l'apprenant a expliqué l'imprévu.",
+      "formal": true,
       "objectives": [
         "obj_075",
         "obj_071"
@@ -212,6 +229,7 @@
       "scene": "Tu es agent au commissariat de Saragosse. L'apprenant vient déclarer le vol de son vélo.",
       "obstacle": "Tu as besoin de détails : où, à quelle heure, comment il était attaché, à quoi il ressemble. Tant que c'est vague, redemande. Ne propose pas de réponses.",
       "success": "La déclaration est enregistrée avec le lieu, le moment, la description du vélo et les circonstances, donnés par l'apprenant.",
+      "formal": true,
       "objectives": [
         "obj_062",
         "obj_067"
@@ -224,6 +242,7 @@
       "scene": "Tu es Antonio, le propriétaire de l'appartement de l'apprenant. Il t'appelle parce qu'il ne peut pas payer le loyer de ce mois-ci à temps.",
       "obstacle": "Tu as besoin de cet argent pour ton propre crédit et tu es méfiant. Refuse un report d'un mois entier. Si l'apprenant explique la situation et propose un plan crédible (une partie maintenant, le reste à une date précise), tu peux accepter ou contre-proposer.",
       "success": "Un arrangement précis est conclu (montants et dates), accepté par le propriétaire.",
+      "formal": false,
       "objectives": [
         "obj_104",
         "obj_096"
@@ -236,6 +255,7 @@
       "scene": "Tu es Carmen, responsable d'équipe dans une entreprise à Madrid. L'apprenant demande deux jours de télétravail par semaine.",
       "obstacle": "La règle de l'entreprise est un jour par semaine. Si l'apprenant argumente (résultats, trajets, organisation) et propose des garanties, tu peux accepter deux jours à l'essai pendant trois mois.",
       "success": "Un arrangement précis est obtenu (nombre de jours, durée d'essai ou conditions), après des arguments de l'apprenant.",
+      "formal": false,
       "objectives": [
         "obj_104",
         "obj_082"
@@ -248,6 +268,7 @@
       "scene": "Tu es le président de la copropriété. L'apprenant veut transformer un local vide en local à vélos.",
       "obstacle": "Tu es contre : ça coûte, et le local pourrait être loué. Réponds à chaque argument par une objection. Si l'apprenant répond aux objections (coût partagé, devis, sécurité, valeur de l'immeuble), accepte de le mettre au vote ou de l'essayer.",
       "success": "Le président accepte une suite précise (vote à la prochaine réunion, devis, essai) parce que l'apprenant a répondu à ses objections.",
+      "formal": false,
       "objectives": [
         "obj_093",
         "obj_070"
@@ -260,6 +281,7 @@
       "scene": "Tu travailles au service client d'une compagnie de téléphone. Tu vouvoies l'apprenant (usted).",
       "obstacle": "Selon ton écran, la facture est correcte : 45 € de hors-forfait. Ne cède pas à un simple désaccord. Si l'apprenant explique précisément pourquoi c'est faux (dates, ce qu'on lui avait dit) et le rapporte clairement, tu ouvres une réclamation ou annules les frais.",
       "success": "Les frais sont annulés, ou une réclamation est ouverte avec un numéro, après l'explication de l'apprenant.",
+      "formal": true,
       "objectives": [
         "obj_086",
         "obj_100"
@@ -272,6 +294,7 @@
       "scene": "Tu es Elena, une amie proche. L'apprenant n'est pas venu à ton dîner d'anniversaire hier, sans prévenir.",
       "obstacle": "Tu es vexée : un simple « lo siento » ne suffit pas. Si l'apprenant reconnaît sa faute, explique sans se chercher d'excuses faciles et propose de réparer, tu acceptes peu à peu.",
       "success": "Elena accepte les excuses et un projet précis pour se revoir, grâce à ce que dit l'apprenant.",
+      "formal": false,
       "objectives": [
         "obj_089",
         "obj_083"
@@ -284,6 +307,7 @@
       "scene": "Tu vends ta voiture d'occasion, 6 000 €, à Valladolid. L'apprenant l'a essayée.",
       "obstacle": "Tu tiens à ton prix. Ne baisse pas pour un simple « c'est cher ». Si l'apprenant s'appuie sur des défauts précis (pneus usés, rayure, révision à faire) ou sur des annonces comparables, tu peux descendre jusqu'à 5 400 €.",
       "success": "Un prix et des conditions précis sont conclus, obtenus par les arguments de l'apprenant.",
+      "formal": false,
       "objectives": [
         "obj_093",
         "obj_092"

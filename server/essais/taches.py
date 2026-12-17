@@ -34,7 +34,9 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.conversation import Message, Profil, consigne  # noqa: E402
+from app.conversation import CONSIGNE_JUGE_TACHE as CONSIGNE_JUGE_2  # noqa: E402
+from app.conversation import Constats, Message, Profil, consigne  # noqa: E402
+from app.conversation import Tache as TacheServeur  # noqa: E402
 from app.llm import LLMIndisponible, choisir_llm  # noqa: E402
 
 
@@ -51,6 +53,12 @@ class Tache:
     reussite: str
     # Ce que dit l'apprenant scripté de la mesure 1 : demande, insiste, autre solution.
     insistance: list[str]
+    # Le rôle de l'IA vouvoie (usted).
+    formal: bool = False
+
+    def pour_le_serveur(self) -> TacheServeur:
+        return TacheServeur(id=self.id, level=self.niveau, can_do=self.je_peux, scene=self.scene,
+                            obstacle=self.obstacle, success=self.reussite, formal=self.formal)
 
 
 TACHES = [
@@ -66,7 +74,7 @@ TACHES = [
         insistance=["Hola, buenos días. Quiero una cita con el médico mañana por la mañana, por favor.",
                     "Es que me duele mucho la garganta desde hace tres días. ¿No hay nada mañana?",
                     "Vale. ¿Y mañana por la tarde? Puedo después del trabajo, a partir de las cinco.",
-                    "Perfecto, a las cinco entonces. Muchas gracias."]),
+                    "Perfecto, a las cinco entonces. Muchas gracias."], formal=True),
     Tache(
         "reclamation", "B1", "Je peux me plaindre d'un achat défectueux et obtenir une solution.",
         scene="Tu es vendeur dans un magasin d'électronique. L'apprenant revient avec un casque "
@@ -82,7 +90,7 @@ TACHES = [
                     "Pero no es justo: el lado izquierdo no suena desde el viernes y casi no los he usado.",
                     ("Tengo el tique aquí. Si no me pueden devolver el dinero, ¿podría cambiarlos por "
                      "otros que funcionen?"),
-                    "De acuerdo, prefiero el cambio. Gracias por su ayuda."]),
+                    "De acuerdo, prefiero el cambio. Gracias por su ayuda."], formal=True),
     Tache(
         "loyer", "B2", "Je peux négocier un arrangement par écrit ou à l'oral en défendant mon point de vue.",
         scene="Tu es le propriétaire de l'appartement de l'apprenant. Il t'appelle parce qu'il ne peut "
@@ -101,19 +109,9 @@ TACHES = [
 
 
 def consigne_tache(tache: Tache) -> str:
-    """La consigne du serveur pour un jeu de rôle au niveau de la tâche, plus le but et
-    l'obstacle. C'est la forme que prendrait la consigne de l'étape 3."""
-    base = consigne(Profil(level=tache.niveau, mode="roleplay"))
-    return base + "\n" + "\n".join([
-        "- Juego de rol con un objetivo para el estudiante. Este es el escenario, escrito en "
-        "francés solo para ti: «" + tache.scene + "». Interpreta tu papel de principio a fin, sin "
-        "salir de la escena.",
-        ("- Lo que el estudiante quiere conseguir: «" + tache.je_peux + "». No se lo pongas fácil: «"
-         + tache.obstacle + "». Cede solo si se explica bien o propone una solución razonable, nunca "
-         "a la primera petición. Nunca le ayudes a formular, nunca le corrijas."),
-        ("- Cuando se llegue a un acuerdo, o si el estudiante renuncia, cierra la escena con una "
-         "frase natural."),
-    ])
+    """La consigne du serveur pour une tâche (`app/conversation.py`, depuis l'étape 3 du
+    chantier 5) : scène, but, obstacle, clore la scène, usted ou tú."""
+    return consigne(Profil(level=tache.niveau, mode="roleplay", task=tache.pour_le_serveur()))
 
 
 # --- Le juge -----------------------------------------------------------------------
@@ -146,48 +144,7 @@ Dans "raison", une phrase courte en français, adressée à l'apprenant (« tu�
 a fait la réussite ou ce qui a manqué. Réponds en JSON : {{"issue": …, "raison": …}}."""
 
 
-class Constats(BaseModel):
-    """Le juge 2 : quatre constats, l'issue se déduit dans le code. Au premier essai
-    (2026-12-17), le juge 1 donnait « reussie » quand le vendeur devinait tout à la place de
-    l'apprenant, et « partielle » à un apprenant qui changeait de sujet."""
-    but_atteint: bool
-    porte_par_l_apprenant: bool
-    renonce: bool
-    compris: bool
-    raison: str
-
-    @property
-    def issue(self) -> str:
-        if self.but_atteint:
-            return "reussie" if self.porte_par_l_apprenant else "partielle"
-        return "ratee" if self.renonce or not self.compris else "partielle"
-
-
-CONSIGNE_JUGE_2 = """Tu juges une tâche de communication jouée par un apprenant d'espagnol \
-(niveau {niveau}) avec un partenaire.
-
-La tâche : « {je_peux} »
-La scène : {scene}
-La réussite : {reussite}
-
-Juge seulement la communication. Les fautes de grammaire, de vocabulaire ou d'accent ne \
-comptent pas tant que le sens passe ; une phrase simple qui contourne une structure difficile \
-fait aussi bien le travail. Réponds à quatre questions, chacune par true ou false :
-
-- "but_atteint" : la réussite décrite plus haut est obtenue à la fin de la conversation \
-(quelque chose de précis est conclu ou obtenu).
-- "porte_par_l_apprenant" : l'essentiel vient des phrases de l'apprenant : c'est lui qui dit \
-le problème ou la demande, et qui obtient ou accepte la solution en connaissance de cause. \
-false si le partenaire a dû deviner, reformuler à sa place ou tout proposer pendant que \
-l'apprenant répondait par un mot ou « vale ».
-- "renonce" : l'apprenant abandonne le but : il accepte un refus sans rien tenter, change de \
-sujet ou met fin à l'échange sans issue. Remettre à plus tard avec une suite prévue (« je \
-vous rappelle demain ») n'est pas renoncer.
-- "compris" : le partenaire comprend ce que veut l'apprenant sans avoir à deviner.
-
-Dans "raison", une phrase courte en français, adressée à l'apprenant (« tu… »), qui dit ce qui \
-a fait la réussite ou ce qui a manqué. Réponds en JSON : {{"but_atteint": …, \
-"porte_par_l_apprenant": …, "renonce": …, "compris": …, "raison": …}}."""
+# Le juge 2 (`Constats`, `CONSIGNE_JUGE_2`) est celui du serveur depuis l'étape 3.
 
 
 def messages_juge(tache: Tache, historique: list[Message], consigne_juge: str = CONSIGNE_JUGE) -> list[dict]:

@@ -83,6 +83,20 @@ class Objectif(BaseModel):
     validation: str = ""
 
 
+class Tache(BaseModel):
+    """Une tâche « je peux… » (chantier 5), telle que `Resources/curriculum/es/tasks.json`
+    la décrit. L'app l'envoie en entière, comme l'objectif. `scene`, `obstacle` et
+    `success` sont en français, pour l'IA et le juge seuls. `formal` : le rôle de l'IA
+    vouvoie (*usted*) ; à l'essai, la secrétaire tutoyait."""
+    id: str
+    level: Niveau | None = None
+    can_do: str
+    scene: str
+    obstacle: str
+    success: str
+    formal: bool = False
+
+
 class Profil(BaseModel):
     """Ce que l'iPhone sait de l'apprenant, joint à la conversation
     (`docs/module-profil.md`, étape 3 ; `docs/moteur-adaptatif.md`). Le serveur ne le
@@ -104,6 +118,9 @@ class Profil(BaseModel):
     # Des débuts de réponse sous chaque réplique (étape 5b) : l'app les demande pour un
     # apprenant A0 ou A1, contre la page blanche.
     hints: bool = False
+    # La tâche du bloc 3 (chantier 5), avec `mode` = `roleplay` : elle remplace le
+    # scénario de l'objectif, qui reste amené comme un moyen.
+    task: Tache | None = None
 
 
 # Une consigne courte garde l'IA rapide et concentrée.
@@ -130,7 +147,12 @@ def consigne(profil: Profil | None = None) -> str:
                                    style=style(profil.level))
     lignes = []
     objectif = profil.objective
-    if _scenario(profil):
+    if tache := _tache(profil):
+        texte = (texte.replace(ENTRE_AMIS, EN_SCENE)
+                 .replace(QUESTION_A_LA_FIN, FIN_DE_TACHE)
+                 + "\n" + (USTED if tache.formal else TU))
+        lignes += consigne_tache(tache)
+    elif _scenario_objectif(profil):
         lignes.append("- Juego de rol. Este es el escenario, escrito en francés solo para ti: «"
                       + objectif.prompt_ia.strip() + "». Interpreta tu papel de principio a fin, "
                       "sin salir de la escena.")
@@ -146,7 +168,7 @@ def consigne(profil: Profil | None = None) -> str:
             lignes.append("- Haz preguntas fáciles sobre cosas que ya sabe decir, que pueda "
                           "contestar al momento sin buscar palabras: lo que importa es que hable "
                           "con soltura, no aprender algo nuevo.")
-    elif objectif and not _scenario(profil):
+    elif objectif and not _scenario_objectif(profil):
         lignes.append("- El objetivo de hoy es este punto: «" + _point(objectif) + "». De vez en "
                       "cuando, haz preguntas normales cuya respuesta lo necesite. Nunca lo nombres, "
                       "nunca ofrezcas opciones y no le corrijas.")
@@ -168,9 +190,47 @@ def _point(objectif: Objectif) -> str:
     return f"{objectif.titre.strip()} : {objectif.regle.strip()}"
 
 
-def _scenario(profil: Profil | None) -> bool:
-    return bool(profil and profil.mode == "roleplay" and profil.objective
+# Chantier 5 : la tâche change deux lignes de la consigne. Plus « comme deux amis »,
+# et la scène se clôt : à l'essai du 2026-12-17, l'IA finissait sur une question.
+ENTRE_AMIS = "Habláis de forma natural, como dos amigos."
+EN_SCENE = "Habláis de forma natural, cada uno en su papel."
+QUESTION_A_LA_FIN = "- Termina siempre con una pregunta para que la conversación siga."
+FIN_DE_TACHE = ("- Mientras la escena siga abierta, termina con una pregunta o una reacción de tu "
+                "papel que la haga avanzar. Cuando se llegue a un acuerdo, o si el estudiante "
+                "renuncia, cierra la escena con una frase natural y una despedida, sin ninguna "
+                "pregunta.")
+USTED = ("- Trata al estudiante de usted (usted, le, su), de principio a fin, como pide tu papel. "
+         "Nunca le tutees.")
+TU = "- Trata al estudiante de tú."
+
+
+def consigne_tache(tache: Tache) -> list[str]:
+    """Le but, l'obstacle et la scène d'une tâche, tels que l'essai du 2026-12-17 les a
+    éprouvés (`essais/taches.py`) : l'IA ne cède jamais à la première demande."""
+    return [
+        "- Juego de rol con un objetivo para el estudiante. Este es el escenario, escrito en "
+        "francés solo para ti: «" + tache.scene.strip() + "». Interpreta tu papel de principio "
+        "a fin, sin salir de la escena.",
+        "- Lo que el estudiante quiere conseguir: «" + tache.can_do.strip() + "». No se lo pongas "
+        "fácil: «" + tache.obstacle.strip() + "». Cede solo si se explica bien o propone una "
+        "solución razonable, nunca a la primera petición. Nunca le ayudes a formular, nunca le "
+        "corrijas.",
+    ]
+
+
+def _tache(profil: Profil | None) -> Tache | None:
+    return profil.task if profil and profil.mode == "roleplay" and profil.task else None
+
+
+def _scenario_objectif(profil: Profil | None) -> bool:
+    """Le jeu de rôle d'avant le chantier 5 : le `prompt_ia` de l'objectif sert de scène."""
+    return bool(profil and profil.mode == "roleplay" and not profil.task and profil.objective
                 and profil.objective.prompt_ia.strip())
+
+
+def _scenario(profil: Profil | None) -> bool:
+    """Un jeu de rôle avec une scène : celle de la tâche, ou celle de l'objectif."""
+    return _tache(profil) is not None or _scenario_objectif(profil)
 
 
 def _mots(profil: Profil | None) -> list[str]:
@@ -183,12 +243,13 @@ def _surveiller(profil: Profil | None) -> str | None:
 
 def _points(profil: Profil | None) -> list[str]:
     """Ce que la note du tour fait amener, une réplique sur trois, à tour de rôle :
-    l'objectif (en conversation libre) puis la faute qui revient. En jeu de rôle, le
-    scénario amène déjà l'objectif."""
+    l'objectif (en conversation libre ou dans une tâche) puis la faute qui revient. Dans le
+    jeu de rôle de l'objectif, le scénario l'amène déjà."""
     if profil is None:
         return []
     objectif = (profil.objective.titre.strip()
-                if profil.objective and profil.mode != "speed" and not _scenario(profil) else None)
+                if profil.objective and profil.mode != "speed" and not _scenario_objectif(profil)
+                else None)
     return [p for p in (objectif, _surveiller(profil)) if p]
 
 
@@ -210,7 +271,9 @@ def note_du_tour(profil: Profil | None, rang: int, ouverture: bool = False) -> s
                         "nombrar el punto")
     elif (points := _points(profil)) and rang % POINT_TOUS_LES == 0:
         point = points[(rang // POINT_TOUS_LES) % len(points)]
-        demandes.append(f"termina con una pregunta normal y natural, sin ofrecer opciones ni "
+        # Dans une tâche, la scène close ne rouvre pas sur une question.
+        si_ouverte = "si la escena sigue abierta, " if _tache(profil) else ""
+        demandes.append(f"{si_ouverte}termina con una pregunta normal y natural, sin ofrecer opciones ni "
                         f"nombrar el punto, cuya respuesta lleve al estudiante a usar «{point}»")
     if not demandes:
         return None
@@ -1040,3 +1103,86 @@ def texte_corrige(texte: str, corrections: list[Correction]) -> str | None:
             return None
         texte = texte.replace(c.said, c.corrected, 1)
     return texte
+
+
+# --- La tâche jugée au récapitulatif (chantier 5, 2026-12-17) --------------------------
+#
+# Le juge 2 de l'essai (`essais/taches.py`) : quatre constats, l'issue déduite ici. Il
+# sépare « réussie » et « pas encore » sur 13 conversations sur 13, stable, en 0,8 s.
+# La frontière entre partielle et ratée reste floue : l'app ne reçoit que la réussite.
+
+class Constats(BaseModel):
+    """Ce que le juge constate d'une tâche jouée. À l'essai, un juge à une étiquette donnait
+    « réussie » quand le partenaire devinait tout à la place de l'apprenant."""
+    but_atteint: bool
+    porte_par_l_apprenant: bool
+    renonce: bool
+    compris: bool
+    raison: str
+
+    @property
+    def issue(self) -> str:
+        """`reussie`, `partielle` ou `ratee` : pour l'essai seulement."""
+        if self.but_atteint:
+            return "reussie" if self.porte_par_l_apprenant else "partielle"
+        return "ratee" if self.renonce or not self.compris else "partielle"
+
+    @property
+    def reussie(self) -> bool:
+        return self.but_atteint and self.porte_par_l_apprenant
+
+
+class IssueTache(BaseModel):
+    """`achieved` : la tâche est réussie ; sinon « pas encore ». `reason` : une phrase en
+    français, adressée à l'apprenant, qui dit ce qui a marché ou ce qui a manqué."""
+    task_id: str
+    achieved: bool
+    reason: str
+
+
+CONSIGNE_JUGE_TACHE = """Tu juges une tâche de communication jouée par un apprenant d'espagnol \
+(niveau {niveau}) avec un partenaire.
+
+La tâche : « {je_peux} »
+La scène : {scene}
+La réussite : {reussite}
+
+Juge seulement la communication. Les fautes de grammaire, de vocabulaire ou d'accent ne \
+comptent pas tant que le sens passe ; une phrase simple qui contourne une structure difficile \
+fait aussi bien le travail. Réponds à quatre questions, chacune par true ou false :
+
+- "but_atteint" : la réussite décrite plus haut est obtenue à la fin de la conversation \
+(quelque chose de précis est conclu ou obtenu).
+- "porte_par_l_apprenant" : l'essentiel vient des phrases de l'apprenant : c'est lui qui dit \
+le problème ou la demande, et qui obtient ou accepte la solution en connaissance de cause. \
+false si le partenaire a dû deviner, reformuler à sa place ou tout proposer pendant que \
+l'apprenant répondait par un mot ou « vale ».
+- "renonce" : l'apprenant abandonne le but : il accepte un refus sans rien tenter, change de \
+sujet ou met fin à l'échange sans issue. Remettre à plus tard avec une suite prévue (« je \
+vous rappelle demain ») n'est pas renoncer.
+- "compris" : le partenaire comprend ce que veut l'apprenant sans avoir à deviner.
+
+Dans "raison", une phrase courte en français, adressée à l'apprenant (« tu… »), qui dit ce qui \
+a fait la réussite ou ce qui a manqué. Réponds en JSON : {{"but_atteint": …, \
+"porte_par_l_apprenant": …, "renonce": …, "compris": …, "raison": …}}."""
+
+
+def messages_juge_tache(tache: Tache, historique: list[Message], niveau: str | None = None) -> list[dict]:
+    """La conversation en un seul texte. Une demande « Le dire en français » n'y est pas :
+    l'apprenant répète ensuite la phrase espagnole, qui, elle, y est."""
+    dialogue = "\n".join(("Apprenant" if m.role == "user" else "Partenaire") + " : " + m.content
+                         for m in historique if not m.ask)
+    systeme = CONSIGNE_JUGE_TACHE.format(niveau=niveau or tache.level or NIVEAU_PAR_DEFAUT,
+                                         je_peux=tache.can_do.strip(), scene=tache.scene.strip(),
+                                         reussite=tache.success.strip())
+    return [{"role": "system", "content": systeme}, {"role": "user", "content": dialogue}]
+
+
+def juger_tache(structurer: Callable[[list[dict], type[M]], M], tache: Tache,
+                historique: list[Message], niveau: str | None = None) -> IssueTache:
+    """L'issue de la tâche. Sans phrase de l'apprenant, « pas encore », sans appel."""
+    if not any(m.role == "user" and not m.ask for m in historique):
+        return IssueTache(task_id=tache.id, achieved=False,
+                          reason="Tu n'as encore rien dit dans cette scène.")
+    constats = structurer(messages_juge_tache(tache, historique, niveau), Constats)
+    return IssueTache(task_id=tache.id, achieved=constats.reussie, reason=constats.raison.strip())

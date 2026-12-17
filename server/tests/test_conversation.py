@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main
-from app.conversation import (CONSIGNE, CONSIGNE_CHERCHES, CONSIGNE_CORRECTION, FIN_DE_SCENE, RECAST_PASSE,
+from app.conversation import (CONSIGNE, Constats, CONSIGNE_CHERCHES, CONSIGNE_CORRECTION, FIN_DE_SCENE, RECAST_PASSE,
                               Amorce, Amorces, Correction, Corrections, CorrectionsCherches,
                               Message, MotCherche, MotTrouve, Profil, Recast, amorces_propres, consigne,
                               langue_d_ecoute, morceaux_conversation, mots_cherches_propres, note_du_tour,
@@ -47,6 +47,12 @@ class Faux:
         self.demandes_recast: list[list[dict]] = []
         # Chaque jugement demandé (`structurer`), dans l'ordre d'arrivée.
         self.jugements: list[tuple[list[dict], type]] = []
+        # Ce que rend le juge d'une tâche (chantier 5) ; une exception : il échoue. Les
+        # demandes reçues, à part des corrections.
+        self.constats: Constats | Exception = Constats(
+            but_atteint=True, porte_par_l_apprenant=True, renonce=False, compris=True,
+            raison="Tu as obtenu un rendez-vous précis en expliquant ton problème.")
+        self.demandes_tache: list[list[dict]] = []
         self.verrou = threading.Lock()
 
     def ecouter(self, audio: bytes, contexte: str | None = None, langue: str = "es") -> str:
@@ -78,6 +84,11 @@ class Faux:
                 raise LLMIndisponible("Mistral ne répond pas")
             self.demandes_recast.append(messages)
             return self.recast
+        if modele is Constats:
+            self.demandes_tache.append(messages)
+            if isinstance(self.constats, Exception):
+                raise self.constats
+            return self.constats
         with self.verrou:
             self.jugements.append((messages, modele))
             # Le récapitulatif juge d'un bloc et phrase par phrase, en même temps : `messages`
@@ -341,7 +352,7 @@ def test_la_consigne_previent_des_erreurs_de_transcription():
 def test_review_sans_phrase_de_l_eleve(client, faux):
     corps = client.post("/conversation/review", json={"history": HISTORIQUE}).json()
     assert corps == {"corrections": [], "objective_uses": None, "lemmas_produced": None,
-                     "searched": None}
+                     "searched": None, "task_outcome": None}
     assert faux.messages is None
 
 
