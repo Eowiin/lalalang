@@ -307,7 +307,8 @@ def test_review_sans_objectif_comme_avant(faux):
 def test_review_objectif_sans_phrase_de_l_eleve(faux):
     corps = client_avec(faux, FausseLangue()).post(
         "/conversation/review", json={"history": HISTORIQUE[:1], "objective": OBJ_031}).json()
-    assert corps == {"corrections": [], "objective_uses": [], "lemmas_produced": [], "searched": None}
+    assert corps == {"corrections": [], "objective_uses": [], "lemmas_produced": [], "searched": None,
+                     "task_outcome": None}
     assert faux.messages is None
 
 

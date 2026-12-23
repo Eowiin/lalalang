@@ -16,7 +16,18 @@ struct ProgressTabView: View {
     @Query private var pronunciations: [PronunciationRecord]
     @Query private var conversations: [ConversationRecord]
     @Query(sort: \PlacementResult.takenAt, order: .reverse) private var placements: [PlacementResult]
+    @Query(sort: \TaskEvidence.at) private var taskEvidences: [TaskEvidence]
     @State private var selectedDay: Date?
+
+    /// Le niveau de l'apprenant (`LearnerLevel`) : les tâches, jamais sous le placement.
+    private func learnerLevel(_ pack: CurriculumPack) -> String? {
+        let placement = placements.first { $0.isCompleted && $0.language == pack.language }?.level
+        return TaskProgress.level(placement: placement, pack: pack, evidences: evidences(pack))
+    }
+
+    private func evidences(_ pack: CurriculumPack) -> [TaskEvidence] {
+        taskEvidences.filter { $0.language == pack.language }
+    }
 
     /// Les mêmes jours que la série de l'accueil.
     private var validatedDates: [Date] {
@@ -30,7 +41,7 @@ struct ProgressTabView: View {
                     HStack(alignment: .firstTextBaseline) {
                         TabTitle("Progrès")
                         Spacer()
-                        if let level = ObjectiveLevels.current(objectives: objectives) {
+                        if let level = CurriculumStore.spanish.flatMap(learnerLevel) {
                             Text("Niveau \(level)")
                                 .font(.mono(.caption, .medium))
                                 .foregroundStyle(StudyStyle.sage)
@@ -40,6 +51,10 @@ struct ProgressTabView: View {
                         .padding(.top, 12)
                     week
                         .padding(.top, 24)
+                    if let pack = CurriculumStore.spanish, !pack.tasks.isEmpty {
+                        canDo(pack)
+                            .padding(.top, 28)
+                    }
                     pillars
                         .padding(.top, 28)
                 }
@@ -126,6 +141,74 @@ struct ProgressTabView: View {
             WeekBars(days: days, minutes: minutes, selected: selected, target: target) { selectedDay = $0 }
                 .frame(height: 120)
         }
+    }
+
+    // MARK: Les tâches « je peux… »
+
+    /// Le niveau de travail, tâche par tâche ; les niveaux déjà validés en une ligne.
+    private func canDo(_ pack: CurriculumPack) -> some View {
+        let evidences = evidences(pack)
+        let working = TaskProgress.workingLevel(from: learnerLevel(pack), pack: pack, evidences: evidences)
+        let validated = CurriculumPack.levels.filter {
+            TaskProgress.isValidated($0, pack: pack, evidences: evidences)
+        }
+        return VStack(alignment: .leading, spacing: 0) {
+            Hairline()
+            SectionCaption("Je peux…")
+                .padding(.top, 24)
+                .padding(.bottom, 16)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(validated, id: \.self) { level in
+                    let count = TaskProgress.count(level: level, pack: pack, evidences: evidences)
+                    Label("\(level) validé · \(count.acquired) tâches sur \(count.total)", systemImage: "checkmark.seal.fill")
+                        .font(.sans(.subheadline, .medium))
+                        .foregroundStyle(StudyStyle.sage)
+                }
+                if let working {
+                    let count = TaskProgress.count(level: working, pack: pack, evidences: evidences)
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("Vers \(working)").font(.sans(.subheadline, .medium))
+                            Spacer()
+                            Text("\(count.acquired) sur \(min(TaskProgress.required, count.total))")
+                                .font(.mono(.caption))
+                                .foregroundStyle(StudyStyle.secondary)
+                        }
+                        ThinBar(value: Double(count.acquired) / Double(max(1, min(TaskProgress.required, count.total))),
+                                color: StudyStyle.accent)
+                        Text("Une tâche est acquise réussie deux jours différents, face aux deux obstacles.")
+                            .font(.sans(.caption))
+                            .foregroundStyle(StudyStyle.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                    ForEach(pack.tasks.filter { $0.level == working }) { task in
+                        taskRow(task, state: TaskProgress.state(of: task, evidences: evidences))
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("progress-can-do")
+    }
+
+    private func taskRow(_ task: CurriculumPack.CanDoTask, state: TaskProgress.State) -> some View {
+        let (icon, color, label): (String, Color, String) = switch state {
+        case .acquired: ("checkmark.circle.fill", StudyStyle.sage, "acquise")
+        case .halfway: ("circle.lefthalf.filled", StudyStyle.accent, "réussie une fois")
+        case .notYet: ("circle.dashed", StudyStyle.ochre, "pas encore")
+        case .untried: ("circle", StudyStyle.secondary, "à faire")
+        }
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: icon).foregroundStyle(color)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(task.canDo.replacingOccurrences(of: "Je peux ", with: "").capitalizedFirst)
+                    .font(.sans(.subheadline))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(label)
+                    .font(.sans(.caption))
+                    .foregroundStyle(StudyStyle.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Les piliers

@@ -277,6 +277,44 @@ Avec les premiers facteurs (0,80 → 1,10), l'apprenant entendait 4,9 (A0), 6,1 
 (C2) syllabes par seconde, sous le débit natif (7,5-8). C1 et C2 passent à 1,15 et 1,25 :
 7,0 et 7,7 syllabes par seconde ; A0 à B2 ne changent pas.
 
+## `taches.py` : les tâches « je peux… » (chantier 5, 2026-12-17)
+
+Avant de faire du jeu de rôle du bloc 3 une tâche à enjeu, deux mesures sur trois tâches
+(prendre un rendez-vous, A2 ; se plaindre d'un achat, B1 ; négocier un report de loyer, B2) :
+
+1. **L'obstacle** : un apprenant scripté demande, insiste, puis propose une autre solution.
+   À lire : l'IA cède-t-elle trop tôt (dès la demande), au bon moment, ou jamais ?
+2. **Le juge** : 13 conversations écrites à la main avec l'issue attendue (réussie,
+   partielle, ratée), dont des réussites avec fautes et en contournant la grammaire. Deux
+   passages à température 0 pour la stabilité.
+
+```bash
+uv run python essais/taches.py              # les deux (environ 50 appels)
+uv run python essais/taches.py --juge       # le juge seulement
+uv run python essais/taches.py --obstacle   # l'obstacle seulement
+uv run python essais/taches.py --juge --version 2   # le juge 2 seulement
+```
+
+Résultats du 2026-12-17 (mistral-small) :
+- **L'obstacle tient.** Sur 6 scènes, l'IA ne cède jamais à la première demande. Elle cède
+  quand l'apprenant explique ou propose (tour 2 ou 3). Au loyer, elle contre-propose
+  (70 % tout de suite, le reste le 5), comme un vrai propriétaire. Défauts mineurs : elle
+  finit souvent sur une question au lieu de clore la scène, et la secrétaire tutoie.
+- **Le juge 1** (une étiquette) : 11/13 issues justes, 13/13 stables, 0,7 s par appel.
+  Il donne « reussie » quand le vendeur devine tout à la place de l'apprenant, et
+  « partielle » à un apprenant qui change de sujet. D'où le **juge 2** : quatre constats
+  (but atteint, porté par l'apprenant, renonce, compris), l'issue déduite dans le code.
+- **Le juge 2** : 11/13, 13/13 stables, 0,8 s. Il corrige les deux erreurs du juge 1, mais
+  il prend « je vous rappelle » pour un renoncement (ratée au lieu de partielle), malgré la
+  consigne. **Décision** : seule une réussite compte pour la mesure, et l'app ne dit que
+  « réussie » ou « pas encore », avec la raison. Sur cette question-là, le juge 2 a 13/13
+  (le juge 1 : 12/13, il donne réussie quand le vendeur devine tout). Le serveur prendra
+  le juge 2 ; « partielle » et « ratée » ne servent qu'à l'essai.
+- **Depuis l'étape 3** (même jour), l'essai prend la consigne (`consigne`, avec
+  `Profil.task`) et le juge 2 (`Constats`, `CONSIGNE_JUGE_TACHE`) du serveur. Relancer
+  `--obstacle` vérifie les deux corrections de la consigne : clore la scène, vouvoyer dans
+  les rôles formels (la secrétaire, le vendeur).
+
 ## `prononciation/` : le jugement des sons, sur les prises du 10 novembre
 
 Le prototype du 10 novembre (README principal, « L'accent au phonème »), repris

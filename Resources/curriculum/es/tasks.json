@@ -1,0 +1,414 @@
+{
+  "version": 2,
+  "language": "es",
+  "tasks": [
+    {
+      "id": "task_a1_cafe",
+      "level": "A1",
+      "can_do": "Je peux commander à boire et à manger dans un bar et payer.",
+      "brief": "Tu as faim et soif : tu entres dans un bar de quartier pour prendre ton petit-déjeuner, puis tu paies.",
+      "scene": "Tu es serveur dans un bar de quartier à Madrid, le matin. L'apprenant s'assoit au comptoir.",
+      "obstacles": [
+        "Il n'y a plus de tortilla. Ne propose rien de toi-même : dis seulement qu'il n'y en a plus. Si l'apprenant demande ce qu'il y a, cite deux choses (tostada con tomate, croissant).",
+        "La machine à café est en panne : pas de café ni de boisson chaude. Ne propose rien de toi-même : dis seulement que la machine ne marche pas. Si l'apprenant demande ce qu'il y a à boire, cite deux choses (zumo de naranja, agua con gas)."
+      ],
+      "success": "L'apprenant a commandé une boisson et quelque chose à manger qui existent, et il a demandé ou compris le prix.",
+      "formal": false,
+      "objectives": [
+        "obj_019",
+        "obj_011"
+      ]
+    },
+    {
+      "id": "task_a1_chemin",
+      "level": "A1",
+      "can_do": "Je peux demander mon chemin et comprendre une indication simple.",
+      "brief": "Tu es à Séville et tu dois aller à la gare de Santa Justa. Tu arrêtes un passant pour demander ton chemin.",
+      "scene": "Tu es un passant dans une rue de Séville. L'apprenant t'arrête pour aller à la gare de Santa Justa.",
+      "obstacles": [
+        "Tu ne connais pas bien le chemin à pied. Si l'apprenant demande un autre moyen (bus, métro, taxi) ou un point de repère, tu sais : le bus 32, à l'arrêt en face de la pharmacie.",
+        "Tu connais le chemin à pied, mais tu parles vite et tu donnes tout d'un coup : tout droit jusqu'au pont, la deuxième rue à gauche, puis la grande avenue. Si l'apprenant demande de répéter, de parler plus lentement ou vérifie une étape, tu reprends une indication à la fois."
+      ],
+      "success": "L'apprenant sait comment aller à la gare (un moyen ou un chemin précis) et il l'a confirmé.",
+      "formal": true,
+      "objectives": [
+        "obj_018",
+        "obj_016"
+      ]
+    },
+    {
+      "id": "task_a1_voisin",
+      "level": "A1",
+      "can_do": "Je peux me présenter à quelqu'un et fixer un moment pour se revoir.",
+      "brief": "Tu viens d'emménager. Dans l'escalier, tu croises un voisin : présente-toi et propose-lui de prendre un café un de ces jours.",
+      "scene": "Tu es un nouveau voisin, Javier, dans l'escalier de l'immeuble. L'apprenant vient d'emménager.",
+      "obstacles": [
+        "Tu es sympathique, mais samedi tu travailles. Si l'apprenant propose un autre jour, dimanche ou un soir de semaine après 19 h te conviennent.",
+        "Tu es pressé, tu pars travailler. En répétant, tu te trompes une fois sur son prénom ou sur son pays ; ne te corrige pas tout seul. Pour le café, tu n'es libre que le samedi matin ou le mercredi soir après 20 h ; ne le dis que si l'apprenant propose un moment."
+      ],
+      "success": "L'apprenant s'est présenté (prénom, d'où il vient) et un café est fixé à un jour et une heure précis.",
+      "formal": false,
+      "objectives": [
+        "obj_012",
+        "obj_017"
+      ]
+    },
+    {
+      "id": "task_a1_vetement",
+      "level": "A1",
+      "can_do": "Je peux acheter un vêtement en demandant la taille et la couleur.",
+      "brief": "Tu cherches un tee-shirt bleu dans ta taille, pas trop cher. Tu entres dans un magasin de vêtements à Valence.",
+      "scene": "Tu es vendeur dans un magasin de vêtements à Valence. L'apprenant cherche un tee-shirt.",
+      "obstacles": [
+        "Dans sa taille, le bleu n'existe plus. Ne propose rien d'emblée. S'il demande une autre couleur ou une autre taille, il reste du blanc et du vert dans sa taille.",
+        "Le tee-shirt bleu existe dans sa taille, mais il coûte 35 €. Ne propose rien d'emblée. Si l'apprenant dit que c'est cher ou demande moins cher, il y a un modèle simple à 15 €, en bleu clair ou en gris."
+      ],
+      "success": "L'apprenant a choisi un tee-shirt précis (couleur et taille) et dit qu'il le prend.",
+      "formal": true,
+      "objectives": [
+        "obj_021",
+        "obj_004"
+      ]
+    },
+    {
+      "id": "task_a1_resto",
+      "level": "A1",
+      "can_do": "Je peux réserver une table au restaurant par téléphone.",
+      "brief": "Tu appelles un restaurant de Bilbao pour réserver une table ce soir vers 21 h, pour toi et un ami.",
+      "scene": "Tu réponds au téléphone d'un restaurant à Bilbao, un vendredi.",
+      "obstacles": [
+        "Ce soir à 21 h, c'est complet. Si l'apprenant propose une autre heure ou un autre jour, il reste une table à 22 h 30 ce soir ou à 21 h demain.",
+        "Ce soir à 21 h, il ne reste de la place qu'en terrasse, et il fait froid. Ne propose rien d'autre d'emblée. Si l'apprenant demande l'intérieur ou une autre solution, il reste une table à l'intérieur à 20 h, ou en terrasse près d'un chauffage à 21 h."
+      ],
+      "success": "Une réservation précise est faite : jour, heure, nombre de personnes et nom.",
+      "formal": true,
+      "objectives": [
+        "obj_012",
+        "obj_007"
+      ]
+    },
+    {
+      "id": "task_a1_bus",
+      "level": "A1",
+      "can_do": "Je peux acheter un billet de bus et comprendre l'horaire.",
+      "brief": "Tu es à la gare routière de Grenade. Tu veux aller à Malaga ce soir, vers 18 h.",
+      "scene": "Tu es au guichet de la gare routière de Grenade. L'apprenant veut aller à Malaga.",
+      "obstacles": [
+        "Le bus de 18 h est plein. Ne propose rien d'emblée. S'il demande un autre horaire, il y en a un à 20 h 15, ou demain à 8 h.",
+        "À 18 h, il ne reste de la place que dans un bus avec un changement à Antequera, qui arrive à 21 h 30. Ne propose rien d'emblée. Si l'apprenant demande un bus direct, il y en a un à 19 h 30, plus cher (18 € au lieu de 12 €)."
+      ],
+      "success": "L'apprenant a acheté un billet pour un horaire précis et il a compris le prix ou le quai.",
+      "formal": true,
+      "objectives": [
+        "obj_016",
+        "obj_012"
+      ]
+    },
+    {
+      "id": "task_a2_medecin",
+      "level": "A2",
+      "can_do": "Je peux prendre un rendez-vous chez le médecin et expliquer ce que j'ai.",
+      "brief": "Tu as mal à la gorge et de la fièvre depuis deux jours. Tu appelles le cabinet de ton médecin, le docteur Ruiz, pour avoir un rendez-vous demain matin.",
+      "scene": "Tu es la secrétaire d'un cabinet médical à Madrid. Tu vouvoies l'apprenant (usted). Il appelle pour un rendez-vous.",
+      "obstacles": [
+        "Demain matin est complet. Ne propose rien toi-même au début : demande ce qu'il a. S'il explique que c'est urgent ou propose un autre moment, tu peux offrir demain à 17 h ou après-demain à 9 h.",
+        "Le docteur Ruiz est en congé toute la semaine. Ne propose rien toi-même au début : demande ce qu'il a. Si l'apprenant demande une autre solution ou accepte un autre médecin, la doctora Sanz peut le recevoir demain à 11 h ; sinon, le docteur Ruiz lundi à 10 h."
+      ],
+      "success": "Un rendez-vous précis (jour et heure) est fixé, et la secrétaire sait pourquoi l'apprenant vient.",
+      "formal": true,
+      "objectives": [
+        "obj_040",
+        "obj_044"
+      ]
+    },
+    {
+      "id": "task_a2_hotel",
+      "level": "A2",
+      "can_do": "Je peux signaler un problème à l'hôtel et obtenir une solution.",
+      "brief": "Dans ta chambre d'hôtel à Barcelone, la climatisation ne marche pas : il fait très chaud et tu ne peux pas dormir. Tu descends à la réception.",
+      "scene": "Tu es à la réception d'un hôtel à Barcelone, le soir. Tu vouvoies le client (usted). Il descend se plaindre de sa chambre.",
+      "obstacles": [
+        "L'hôtel est complet : pas d'autre chambre ce soir. Si l'apprenant explique bien le problème (climatisation en panne, chaleur, impossible de dormir) et insiste, tu peux proposer un ventilateur ce soir et une autre chambre demain, ou une réduction.",
+        "Le technicien est parti et ne revient que demain midi. Tu penses d'abord que l'apprenant règle mal la télécommande : demande-lui s'il a bien essayé. S'il explique précisément ce qu'il a fait et insiste, tu peux proposer une chambre plus petite ce soir, ou un ventilateur et le petit-déjeuner offert."
+      ],
+      "success": "L'apprenant a expliqué le problème et obtenu une solution concrète pour ce soir ou pour demain.",
+      "formal": true,
+      "objectives": [
+        "obj_048",
+        "obj_033"
+      ]
+    },
+    {
+      "id": "task_a2_objet",
+      "level": "A2",
+      "can_do": "Je peux décrire un objet perdu et dire où et quand je l'ai perdu.",
+      "brief": "Hier, tu as perdu ton sac à dos noir dans le métro de Madrid. Tu vas au bureau des objets trouvés. Les détails (ligne, heure, contenu), c'est toi qui les choisis.",
+      "scene": "Tu travailles au bureau des objets trouvés du métro de Madrid.",
+      "obstacles": [
+        "Tu as trois sacs à dos noirs. Ne dis pas lequel est le bon : demande où et quand il l'a perdu et ce qu'il y avait dedans, et ne rends le sac que si la description est précise.",
+        "Tu as un seul sac à dos noir, mais tu ne le rends qu'avec une preuve. Demande où et quand il l'a perdu, puis un détail qu'on ne voit pas de l'extérieur (ce qu'il y a dans les poches, un porte-clés). Ne suggère aucune réponse ; si c'est vague, redemande."
+      ],
+      "success": "L'apprenant a décrit le sac, le lieu, le moment et le contenu assez précisément pour que tu le lui rendes.",
+      "formal": true,
+      "objectives": [
+        "obj_031",
+        "obj_030"
+      ]
+    },
+    {
+      "id": "task_a2_sortie",
+      "level": "A2",
+      "can_do": "Je peux proposer une sortie à un ami et me mettre d'accord avec lui.",
+      "brief": "C'est jeudi. Tu appelles ton amie Lucía pour faire quelque chose ensemble ce week-end. Tu as envie d'aller au cinéma.",
+      "scene": "Tu es Lucía, une amie de l'apprenant. Il t'appelle pour faire quelque chose ce week-end.",
+      "obstacles": [
+        "Tu es allée au cinéma la semaine dernière et tu n'as pas envie d'y retourner. S'il propose autre chose et explique pourquoi c'est mieux, accepte ; discute le jour et l'heure.",
+        "Samedi, tu es prise toute la journée (un mariage). Ne propose pas d'autre jour toi-même. Si l'apprenant propose dimanche ou un soir de semaine, accepte ; l'activité te va, discute l'heure et le lieu du rendez-vous."
+      ],
+      "success": "Une sortie précise est décidée : l'activité, le jour, l'heure et le lieu du rendez-vous.",
+      "formal": false,
+      "objectives": [
+        "obj_035",
+        "obj_029"
+      ]
+    },
+    {
+      "id": "task_a2_location",
+      "level": "A2",
+      "can_do": "Je peux louer un vélo ou une voiture en comparant les offres.",
+      "brief": "Tu es en vacances à Majorque et tu veux louer une petite voiture pour trois jours, sans trop dépenser.",
+      "scene": "Tu travailles dans une agence de location à Majorque. L'apprenant veut une petite voiture pour trois jours.",
+      "obstacles": [
+        "Il ne reste plus de petites voitures, seulement une plus grande, plus chère (60 € au lieu de 40 € par jour). Si l'apprenant négocie, compare ou demande une autre solution, tu peux proposer un scooter à 25 € ou la grande voiture à 50 €.",
+        "Il reste des petites voitures à 40 € par jour, mais l'assurance (15 € par jour) est obligatoire : ne la mentionne qu'au moment du prix total. Si l'apprenant demande ce qui est compris, compare ou négocie, tu peux offrir l'assurance du troisième jour, ou proposer un vélo électrique à 20 € par jour."
+      ],
+      "success": "L'apprenant a loué un véhicule précis, pour une durée et un prix qu'il a compris et acceptés.",
+      "formal": true,
+      "objectives": [
+        "obj_035",
+        "obj_048"
+      ]
+    },
+    {
+      "id": "task_a2_consignes",
+      "level": "A2",
+      "can_do": "Je peux expliquer à quelqu'un ce qu'il doit faire pendant mon absence.",
+      "brief": "Tu pars une semaine en vacances. Ton ami Pablo va s'occuper de ton chat et de tes plantes : explique-lui ce qu'il doit faire et où il trouvera la clé.",
+      "scene": "Tu es Pablo, un ami. L'apprenant part en vacances une semaine et te demande de t'occuper de son chat et de ses plantes.",
+      "obstacles": [
+        "Tu es un peu distrait : tu poses des questions (combien de fois, où est la nourriture, la clé) et tu te trompes une fois en répétant. Ne devine rien toi-même.",
+        "Tu es pressé et tu crois avoir tout compris : tu ne poses pas de questions. Quand l'apprenant a fini, répète en oubliant une chose (les plantes ou la clé) et en te trompant sur une autre (combien de fois nourrir le chat). Ne te corrige pas tout seul."
+      ],
+      "success": "À la fin, Pablo sait quoi faire (nourriture, fréquence, plantes, clé) parce que l'apprenant l'a expliqué et a corrigé ce que Pablo avait mal compris.",
+      "formal": false,
+      "objectives": [
+        "obj_037",
+        "obj_038"
+      ]
+    },
+    {
+      "id": "task_b1_reclamation",
+      "level": "B1",
+      "can_do": "Je peux me plaindre d'un achat défectueux et obtenir une solution.",
+      "brief": "Il y a trois semaines, tu as acheté un casque dans un magasin d'électronique. L'écouteur gauche ne marche plus. Tu as gardé le ticket et tu retournes au magasin.",
+      "scene": "Tu es vendeur dans un magasin d'électronique. L'apprenant revient avec un casque acheté il y a trois semaines. Tu le vouvoies (usted).",
+      "obstacles": [
+        "Le casque était en promotion : la politique du magasin est de ne pas rembourser les articles soldés. Refuse le remboursement. Si l'apprenant explique clairement la panne et montre le ticket, tu peux proposer un échange contre le même modèle ou un bon d'achat.",
+        "Le casque est sous garantie, mais pour toi la panne vient d'une chute, donc elle n'est pas couverte. Ne cède pas à un simple désaccord. Si l'apprenant explique précisément quand et comment la panne est arrivée, et insiste, tu peux proposer une réparation (deux semaines) ou un échange."
+      ],
+      "success": "L'apprenant obtient une solution concrète (échange, réparation, bon d'achat ou remboursement) après avoir expliqué le problème.",
+      "formal": true,
+      "objectives": [
+        "obj_080",
+        "obj_052"
+      ]
+    },
+    {
+      "id": "task_b1_bruit",
+      "level": "B1",
+      "can_do": "Je peux demander poliment à un voisin de changer quelque chose et trouver un compromis.",
+      "brief": "Ta voisine du dessus, Marta, joue de la batterie tous les soirs, tard, et tu n'arrives pas à dormir. Tu sonnes chez elle.",
+      "scene": "Tu es Marta, la voisine du dessus. Tu joues de la batterie le soir. L'apprenant sonne chez toi.",
+      "obstacles": [
+        "Tu trouves normal de jouer chez toi et tu travailles tard. Ne cède pas à un simple « c'est trop fort ». Si l'apprenant explique ce que ça lui fait et propose un arrangement (une heure limite, des jours), tu acceptes un compromis.",
+        "Tu ne savais pas que ça s'entendait et personne ne s'est jamais plaint : tu es surprise, un peu sur la défensive. Ne propose pas toi-même d'arrangement. Si l'apprenant décrit concrètement ce qu'il entend et à quelle heure, puis propose un arrangement, tu acceptes, en lui demandant de te prévenir à son tour s'il fait du bruit un jour."
+      ],
+      "success": "Un arrangement précis est conclu (heure limite ou jours), accepté par la voisine.",
+      "formal": false,
+      "objectives": [
+        "obj_054",
+        "obj_076"
+      ]
+    },
+    {
+      "id": "task_b1_entretien",
+      "level": "B1",
+      "can_do": "Je peux me présenter à un entretien et défendre ma candidature.",
+      "brief": "Tu passes un entretien pour être moniteur dans un camp d'été à Salamanque. Tu n'as jamais été moniteur : à toi de montrer que tu en es capable.",
+      "scene": "Tu recrutes des moniteurs pour un camp d'été à Salamanque. L'apprenant passe un court entretien.",
+      "obstacles": [
+        "Tu doutes : il n'a jamais été moniteur. Si l'apprenant parle d'expériences proches (enfants, sport, groupes), de ses qualités et de ce qu'il ferait, tu es convaincu.",
+        "Tu doutes de son espagnol et de sa disponibilité : le camp dure tout juillet et les enfants ne parlent qu'espagnol. Si l'apprenant te rassure par des exemples précis (comment il se fait comprendre, ce qu'il ferait avec un enfant qui pleure, ses dates), tu es convaincu."
+      ],
+      "success": "Le recruteur propose une étape suivante (essai, deuxième entretien, embauche) parce que l'apprenant a répondu au doute.",
+      "formal": true,
+      "objectives": [
+        "obj_070",
+        "obj_062"
+      ]
+    },
+    {
+      "id": "task_b1_conseil",
+      "level": "B1",
+      "can_do": "Je peux conseiller quelqu'un qui hésite, en donnant mes raisons.",
+      "brief": "Ton ami Diego veut te parler : il hésite à quitter son travail pour ouvrir un café. Écoute-le, pose-lui des questions et conseille-le.",
+      "scene": "Tu es Diego, un ami. Tu hésites à quitter ton travail stable pour ouvrir un petit café, et tu en parles à l'apprenant.",
+      "obstacles": [
+        "Les conseils vagues (« fais ce que tu sens ») ne t'aident pas. Si l'apprenant pose des questions et donne des conseils précis avec ses raisons, tu décides une prochaine étape concrète.",
+        "Tu as presque décidé de démissionner demain, sur un coup de tête, sans économies. Les encouragements vagues te confortent. Si l'apprenant pose des questions sur l'argent et les risques, et défend une étape prudente avec ses raisons, tu acceptes de ne pas démissionner tout de suite et tu choisis une étape concrète."
+      ],
+      "success": "Diego choisit une prochaine étape concrète (faire un budget, essayer le week-end, demander un congé) grâce aux conseils de l'apprenant.",
+      "formal": false,
+      "objectives": [
+        "obj_056",
+        "obj_057"
+      ]
+    },
+    {
+      "id": "task_b1_reservation",
+      "level": "B1",
+      "can_do": "Je peux modifier une réservation en expliquant un imprévu.",
+      "brief": "Tu as réservé trois nuits dans un hôtel à Cadix le mois prochain, mais un imprévu t'empêche d'y aller à ces dates. Tu appelles l'hôtel. L'imprévu, c'est toi qui le choisis.",
+      "scene": "Tu travailles à l'accueil téléphonique d'un hôtel à Cadix. Tu vouvoies l'apprenant (usted).",
+      "obstacles": [
+        "Sa réservation est non remboursable et non modifiable. Si l'apprenant explique l'imprévu et propose une solution (d'autres dates, un avoir), tu peux accepter de déplacer le séjour, sans remboursement.",
+        "La réservation est modifiable, mais avec 50 € de frais, et les dates que l'apprenant demande d'abord sont complètes. Ne propose pas de dates toi-même. Si l'apprenant explique l'imprévu, demande à éviter les frais ou propose d'autres dates, tu peux annuler les frais et accepter des dates une semaine plus tard."
+      ],
+      "success": "La réservation est déplacée à des dates précises, ou un avoir est accordé, après que l'apprenant a expliqué l'imprévu.",
+      "formal": true,
+      "objectives": [
+        "obj_075",
+        "obj_071"
+      ]
+    },
+    {
+      "id": "task_b1_vol",
+      "level": "B1",
+      "can_do": "Je peux raconter un incident et faire une déclaration précise.",
+      "brief": "On t'a volé ton vélo à Saragosse. Tu vas au commissariat pour faire une déclaration. Les détails (où, quand, le vélo), c'est toi qui les choisis.",
+      "scene": "Tu es agent au commissariat de Saragosse. L'apprenant vient déclarer le vol de son vélo.",
+      "obstacles": [
+        "Tu as besoin de détails : où, à quelle heure, comment il était attaché, à quoi il ressemble. Tant que c'est vague, redemande. Ne propose pas de réponses.",
+        "Tu crois d'abord à une simple perte : demande-lui s'il est sûr de ne pas l'avoir laissé ailleurs. S'il explique ce qui montre le vol (cadenas coupé, témoin, endroit), tu prends la déclaration : demande le lieu, l'heure et la description. Ne propose pas de réponses."
+      ],
+      "success": "La déclaration est enregistrée avec le lieu, le moment, la description du vélo et les circonstances, donnés par l'apprenant.",
+      "formal": true,
+      "objectives": [
+        "obj_062",
+        "obj_067"
+      ]
+    },
+    {
+      "id": "task_b2_loyer",
+      "level": "B2",
+      "can_do": "Je peux négocier un arrangement en défendant mon point de vue.",
+      "brief": "Ce mois-ci, ton salaire arrive en retard et tu ne peux pas payer le loyer à temps. Tu appelles ton propriétaire, Antonio, pour trouver un arrangement.",
+      "scene": "Tu es Antonio, le propriétaire de l'appartement de l'apprenant. Il t'appelle parce qu'il ne peut pas payer le loyer de ce mois-ci à temps.",
+      "obstacles": [
+        "Tu as besoin de cet argent pour ton propre crédit et tu es méfiant. Refuse un report d'un mois entier. Si l'apprenant explique la situation et propose un plan crédible (une partie maintenant, le reste à une date précise), tu peux accepter ou contre-proposer.",
+        "Tu acceptes un retard, mais avec une pénalité de 50 € et un engagement écrit. Ne propose pas toi-même d'arrangement. Si l'apprenant explique sa situation et argumente (locataire fiable depuis longtemps, date de son salaire), tu peux renoncer à la pénalité si tout est payé à une date précise."
+      ],
+      "success": "Un arrangement précis est conclu (montants et dates), accepté par le propriétaire.",
+      "formal": false,
+      "objectives": [
+        "obj_104",
+        "obj_096"
+      ]
+    },
+    {
+      "id": "task_b2_teletravail",
+      "level": "B2",
+      "can_do": "Je peux négocier mes conditions de travail avec un responsable.",
+      "brief": "Tu travailles dans une entreprise à Madrid. Tu voudrais deux jours de télétravail par semaine. Tu en parles à ta responsable, Carmen.",
+      "scene": "Tu es Carmen, responsable d'équipe dans une entreprise à Madrid. L'apprenant demande deux jours de télétravail par semaine.",
+      "obstacles": [
+        "La règle de l'entreprise est un jour par semaine. Si l'apprenant argumente (résultats, trajets, organisation) et propose des garanties, tu peux accepter deux jours à l'essai pendant trois mois.",
+        "Tu n'es pas contre, mais l'équipe a besoin de tout le monde le lundi et le jeudi, et un collègue a déjà le vendredi. Ne propose pas de jours toi-même. Si l'apprenant propose des jours compatibles et explique comment il restera joignable, tu acceptes."
+      ],
+      "success": "Un arrangement précis est obtenu (nombre de jours, durée d'essai ou conditions), après des arguments de l'apprenant.",
+      "formal": false,
+      "objectives": [
+        "obj_104",
+        "obj_082"
+      ]
+    },
+    {
+      "id": "task_b2_copropriete",
+      "level": "B2",
+      "can_do": "Je peux défendre une proposition devant quelqu'un d'opposé et répondre à ses objections.",
+      "brief": "Dans ton immeuble, un local au rez-de-chaussée est vide. Tu voudrais en faire un local à vélos. Tu vas voir le président de la copropriété pour le convaincre.",
+      "scene": "Tu es le président de la copropriété. L'apprenant veut transformer un local vide en local à vélos.",
+      "obstacles": [
+        "Tu es contre : ça coûte, et le local pourrait être loué. Réponds à chaque argument par une objection. Si l'apprenant répond aux objections (coût partagé, devis, sécurité, valeur de l'immeuble), accepte de le mettre au vote ou de l'essayer.",
+        "Tu es d'accord sur le principe, mais tu crains les vols et la responsabilité de la copropriété. Ne propose pas de solution toi-même. Si l'apprenant répond à ces craintes (serrure, clés numérotées, règlement, assurance), accepte de le mettre au vote ou de l'essayer."
+      ],
+      "success": "Le président accepte une suite précise (vote à la prochaine réunion, devis, essai) parce que l'apprenant a répondu à ses objections.",
+      "formal": false,
+      "objectives": [
+        "obj_093",
+        "obj_070"
+      ]
+    },
+    {
+      "id": "task_b2_facture",
+      "level": "B2",
+      "can_do": "Je peux contester une facture et obtenir qu'elle soit revue.",
+      "brief": "Ta facture de téléphone de ce mois dépasse de 45 € ce que tu paies d'habitude. Tu penses que c'est une erreur et tu appelles le service client. Les raisons, c'est toi qui les choisis.",
+      "scene": "Tu travailles au service client d'une compagnie de téléphone. Tu vouvoies l'apprenant (usted).",
+      "obstacles": [
+        "Selon ton écran, la facture est correcte : 45 € de hors-forfait. Ne cède pas à un simple désaccord. Si l'apprenant explique précisément pourquoi c'est faux (dates, ce qu'on lui avait dit) et le rapporte clairement, tu ouvres une réclamation ou annules les frais.",
+        "Tu admets une erreur possible, mais pour toi la seule voie est une réclamation écrite, qui prend deux mois. Ne propose rien d'autre. Si l'apprenant insiste avec des raisons et demande une solution plus rapide, tu peux annuler les frais tout de suite ou les déduire de la prochaine facture."
+      ],
+      "success": "Les frais sont annulés, ou une réclamation est ouverte avec un numéro, après l'explication de l'apprenant.",
+      "formal": true,
+      "objectives": [
+        "obj_086",
+        "obj_100"
+      ]
+    },
+    {
+      "id": "task_b2_excuses",
+      "level": "B2",
+      "can_do": "Je peux m'excuser d'une faute et regagner la confiance de quelqu'un.",
+      "brief": "Hier, tu n'es pas allé au dîner d'anniversaire de ton amie Elena, sans prévenir. Tu l'appelles pour t'excuser.",
+      "scene": "Tu es Elena, une amie proche. L'apprenant n'est pas venu à ton dîner d'anniversaire hier, sans prévenir.",
+      "obstacles": [
+        "Tu es vexée : un simple « lo siento » ne suffit pas. Si l'apprenant reconnaît sa faute, explique sans se chercher d'excuses faciles et propose de réparer, tu acceptes peu à peu.",
+        "Tu réponds d'abord par des phrases courtes et froides : ce n'est pas la première fois, il avait déjà annulé le mois dernier. Si l'apprenant reconnaît que ça se répète, s'explique sans excuse facile et propose quelque chose de précis, tu acceptes peu à peu."
+      ],
+      "success": "Elena accepte les excuses et un projet précis pour se revoir, grâce à ce que dit l'apprenant.",
+      "formal": false,
+      "objectives": [
+        "obj_089",
+        "obj_083"
+      ]
+    },
+    {
+      "id": "task_b2_voiture",
+      "level": "B2",
+      "can_do": "Je peux négocier un achat entre particuliers en argumentant.",
+      "brief": "Tu veux acheter la voiture d'occasion d'un particulier à Valladolid. Il en demande 6 000 € ; tu viens de l'essayer et tu voudrais payer moins.",
+      "scene": "Tu vends ta voiture d'occasion, 6 000 €, à Valladolid. L'apprenant l'a essayée.",
+      "obstacles": [
+        "Tu tiens à ton prix. Ne baisse pas pour un simple « c'est cher ». Si l'apprenant s'appuie sur des défauts précis (pneus usés, rayure, révision à faire) ou sur des annonces comparables, tu peux descendre jusqu'à 5 400 €.",
+        "Tu veux bien baisser un peu, mais tu veux vendre aujourd'hui et être payé tout de suite, en entier. Ne propose pas de prix toi-même. Si l'apprenant justifie un prix plus bas (défauts, annonces comparables) et discute tes conditions (virement, acompte, date), tu peux descendre jusqu'à 5 500 €."
+      ],
+      "success": "Un prix et des conditions précis sont conclus, obtenus par les arguments de l'apprenant.",
+      "formal": false,
+      "objectives": [
+        "obj_093",
+        "obj_092"
+      ]
+    }
+  ]
+}

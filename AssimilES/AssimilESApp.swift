@@ -102,7 +102,7 @@ struct AssimilESApp: App {
         PronunciationRecord.self,
         // Le moteur adaptatif.
         ObjectiveProgress.self, ObjectiveEvidence.self, LexemeState.self, PlacementResult.self,
-        StudySession.self, WritingRecord.self,
+        StudySession.self, WritingRecord.self, TaskEvidence.self,
     ]
 
     private static func makeContainer() -> ModelContainer {

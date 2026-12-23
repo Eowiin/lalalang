@@ -201,11 +201,13 @@ private final class ScriptedService: ConversationService, @unchecked Sendable {
     var corrections: [ConversationCorrection] = []
     var reviewed: [[ConversationMessage]] = []
     var reviewedObjectives: [ConversationObjective?] = []
+    var reviewedTasks: [ConversationTask?] = []
 
     func review(history: [ConversationMessage], objective: ConversationObjective?,
-                level: String?) async throws -> ConversationReview {
+                level: String?, task: ConversationTask?) async throws -> ConversationReview {
         reviewed.append(history)
         reviewedObjectives.append(objective)
+        reviewedTasks.append(task)
         if let error = failNext { failNext = nil; throw error }
         return ConversationReview(corrections: corrections, lemmasProduced: ["ir", "mercado"])
     }

@@ -16,6 +16,9 @@ struct ConversationRecapView: View {
     var searched: [SearchedWord]? = nil
     /// Les mots cherchés deviennent des cartes (le jeu de rôle, la rafale) : on le dit.
     var searchedBecomeCards = false
+    /// L'issue de la tâche jouée (chantier 5). Nil : pas de tâche, ou le juge n'a pas
+    /// répondu ; rien ne s'affiche.
+    var taskOutcome: TaskOutcome? = nil
     let retry: () async -> Void
 
     var body: some View {
@@ -73,6 +76,7 @@ struct ConversationRecapView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 200)
         case .done(let corrections):
+            if let taskOutcome { task(taskOutcome) }
             if let objectiveUses { objective(objectiveUses) }
             if let searched, !searched.isEmpty { searchedWords(searched) }
             if corrections.isEmpty { clean } else { list(corrections) }
@@ -142,6 +146,23 @@ struct ConversationRecapView: View {
         guard count > 0 else { return nil }
         if priority.foldedAreDetails { return count == 1 ? "Un détail" : "\(count) détails" }
         return count == 1 ? "Une autre correction" : "\(count) autres corrections"
+    }
+
+    /// La tâche : « Réussie » ou « Pas encore », et la phrase du juge. Seule une réussite
+    /// compte pour le niveau ; le reste n'est pas un échec, c'est « pas encore ».
+    private func task(_ outcome: TaskOutcome) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(outcome.achieved ? "Réussie" : "Pas encore",
+                  systemImage: outcome.achieved ? "checkmark.seal.fill" : "circle.dashed")
+                .font(.serif(.title3))
+                .foregroundStyle(outcome.achieved ? StudyStyle.sage : StudyStyle.ochre)
+            Text(outcome.reason)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .studySection()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("recap-task")
     }
 
     /// L'objectif du jour : chaque phrase où il a été tenté, réussie ou non, et le mot
