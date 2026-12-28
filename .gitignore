@@ -32,3 +32,6 @@ server/.pytest_cache/
 
 # Les sources téléchargées par server/scripts/build_lexicon.py
 server/scripts/.cache/
+
+# Les clés des services (Mistral, Google), sur le PC.
+*.env

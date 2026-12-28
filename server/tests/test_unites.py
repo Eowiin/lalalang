@@ -1,0 +1,27 @@
+"""Chaque unité du dépôt a la forme attendue (6 CO, 6 CE, 3 questions, bonne réponse)."""
+
+import copy
+import json
+
+import pytest
+
+from essais.unite import RACINE, verifier
+
+UNITES = sorted((RACINE / "unites").glob("*/*.json"))
+
+
+def lire(chemin):
+    return json.loads(chemin.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("chemin", UNITES, ids=lambda c: c.stem)
+def test_unite_bien_formee(chemin):
+    assert verifier(lire(chemin)) == []
+
+
+def test_les_defauts_sont_vus():
+    unite = copy.deepcopy(lire(UNITES[0]))
+    unite["co"][0]["questions"][0]["answer"] = 3
+    unite["ce"].pop()
+    unite["co"][1]["speakers"] = {"Camarero": "m", "Laura": "m"}
+    assert len(verifier(unite)) >= 3

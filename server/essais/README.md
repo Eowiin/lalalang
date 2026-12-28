@@ -390,3 +390,20 @@ fait vraiment le seseo). En mode français, les fautes visées sortent presque t
 sons signalés), plus fort que celui d'un apprenant. Common Voice n'a pas de francophones
 utilisables (un seul, d'accent mexicain) : la détection chez d'autres francophones
 reste à mesurer.
+
+## `unite.py` : l'unité pilote « Manger dehors »
+
+Une unité (`unites/a1/manger-dehors.json`) réunit une situation, ses mots, sa grammaire,
+6 compréhensions orales, 6 écrites et une tâche. Trois essais avant de fixer le modèle :
+
+```bash
+uv run python essais/unite.py --voix                  # 1. quelles voix ?
+uv run python essais/unite.py --audio --femme kore --homme charon   # 2. les 6 dialogues
+uv run python essais/unite.py --questions             # 3. l'IA répond avec, puis sans le texte
+```
+
+Voxtral 3.1 n'a qu'une voix espagnole, Elena : ses voix d'homme sont catalane, italienne et
+française, forcées en espagnol. Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`) a de vraies voix
+d'Espagne ; sans cette clé, elles sont sautées. Tout s'écoute dans `essais/sortie/unite/a1_manger_dehors/index.html`.
+Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 4 fois
+sur 5, options mélangées).
