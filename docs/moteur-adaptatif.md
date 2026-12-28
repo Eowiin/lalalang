@@ -4,8 +4,8 @@
 progression ne suit plus des leçons ni des unités, mais 125 micro-objectifs du CECRL
 (A0 à C2), un lexique de fréquence et les sons faibles de l'apprenant. La séance est
 un cycle d'un quart d'heure en 4 blocs, qu'on enchaîne autant qu'on a de temps (étape
-5 ; jusque-là, une séance de 60 minutes par jour). La séance Assimil reste sur
-l'accueil à côté, tant que la nouvelle n'a pas fait ses preuves.
+5 ; jusque-là, une séance de 60 minutes par jour). La séance Assimil,
+restée un temps sur l'accueil à côté, est retirée depuis le 2026-12-28.
 
 ## Décisions
 
@@ -601,9 +601,7 @@ n'a pas de voix de référence).
 - **Retirés** : « Tes sons faibles » du bloc 1, l'entrée Prononciation de l'onglet
   Révision, le tirage dans le dialogue d'Assimil (`PronunciationDrill.candidates`,
   `PronunciationEntry`), et du projet Xcode `Resources/text` et `Resources/audio` : un
-  clone propre compile. `manifest.json` reste embarqué jusqu'au ménage Assimil : l'app
-  affiche « Aucun contenu » sans lui (`RootView`), et le lecteur de leçons et la séance
-  Assimil de l'accueil en dépendent encore.
+  clone propre compile. Le reste d'Assimil est parti le 2026-12-28 (voir plus bas).
 
 ## Les tâches « je peux… » (chantier 5 de la revue du 2026-12-07)
 
@@ -677,3 +675,20 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
     récapitulatif commence par « Réussie » ou « Pas encore » et la raison. Progrès : le
     niveau de `LearnerLevel`, une section « Je peux… » (niveaux validés, puis le niveau de
     travail tâche par tâche).
+
+## La fin d'Assimil (2026-12-28)
+
+L'app ne contient plus rien des leçons : lecteur, séance Assimil de l'accueil, exercices,
+essai de prononciation du lecteur (reconnaissance d'Apple, courbe d'intonation), `manifest.json`
+et outils de préparation. L'accueil ne montre que la séance du jour, et avant le placement le
+seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement le micro.
+
+- **Données** : cinq tables retirées du schéma. Les mots appris, les cartes du lexique, le
+  temps d'étude et la série restent (README, « Ce qui reste d'Assimil dans les données »).
+  Un jour d'Assimil se reconnaît désormais à son temps d'étude, plus à sa validation.
+- **`LegacyCopy` est retirée** : elle est dans `main` depuis le 2026-11-06. Les autres
+  reprises restent, car la prod n'a pas encore reçu `AssimilCardsRemoval`.
+- **La catégorie audio** (`.playback`) se pose au lancement de l'app : c'était le lecteur de
+  leçons qui le faisait, et sans elle la voix se tairait en mode silencieux.
+- Les documents d'avant (`cadrage-app.md`, `module-vocabulaire.md`,
+  `refonte-modele-donnees.md`) restent tels quels, pour l'historique.

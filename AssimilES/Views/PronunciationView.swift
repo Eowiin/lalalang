@@ -9,7 +9,6 @@ struct PronunciationView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject private var player: SessionPlayer
 
     @State private var session: PronunciationSession
     /// Les sons que la séance vise, d'après les prises passées. Vide sans profil.
@@ -80,7 +79,6 @@ struct PronunciationView: View {
             }
         }
         .task {
-            player.pause()
             lastTick = DayClock.systemNow()
             session.open()
         }
@@ -412,7 +410,7 @@ struct PronunciationView: View {
                 hint("Réessaie la phrase en visant ce son")
             }
         case .micDenied:
-            hint("Le micro est refusé : autorise-le dans Réglages › Assimil")
+            hint("Le micro est refusé : autorise-le dans Réglages › lalalang")
         case .failed:
             Button("Renvoyer la prise", systemImage: "arrow.clockwise") {
                 Task { await session.retry() }

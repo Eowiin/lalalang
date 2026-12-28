@@ -11,6 +11,8 @@ import SwiftData
 enum AssimilCardsRemoval {
 
     static let completionKey = "assimil-cards-removed"
+    /// Le paquet des cartes d'Assimil, tel qu'il est écrit dans les stockages d'avant.
+    static let pack = "assimil-es"
 
     enum Outcome: Equatable {
         case alreadyDone
@@ -40,7 +42,7 @@ enum AssimilCardsRemoval {
     /// `assimil-es` (« assimil-es:L012:S04 », « assimil-es:V:casa ») ; son journal, une
     /// `cardKey` qui commence de même.
     static func remove(in context: ModelContext) throws -> (cards: Int, logs: Int) {
-        let prefix = PackStore.assimilSpanishID + ":"
+        let prefix = pack + ":"
         let cards = try context.fetch(FetchDescriptor<Card>(predicate: #Predicate { $0.itemID.starts(with: prefix) }))
         let logs = try context.fetch(FetchDescriptor<ReviewLog>(predicate: #Predicate { $0.cardKey.starts(with: prefix) }))
         cards.forEach(context.delete)

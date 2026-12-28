@@ -42,8 +42,7 @@ struct SearchedWordsTests {
         // Il devient une carte recognize du lexique, annoncée comme cherchée.
         let lexicon = LexiconWords(states: [state])
         #expect(lexicon.words.first?.searched == true)
-        let new = VocabStudy.newCards(vocabulary: try VocabStudyTests().vocabulary(lessons: 1), lessons: [],
-                                      cards: [], limit: 5, lexicon: lexicon)
+        let new = VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 5)
         #expect(new.map(\.key) == ["lexique-es:V:cuchillo#recognize"])
     }
 

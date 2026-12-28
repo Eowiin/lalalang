@@ -36,32 +36,18 @@ struct SurgeryBlockContent: View {
     let onOpen: () -> Void
 
     @Environment(\.modelContext) private var context
-    @Environment(\.manifest) private var manifest
-    @EnvironmentObject private var clock: DayClock
     @Query private var cards: [Card]
     /// Les mots du texte du bloc 2 ont leurs cartes dans la même file.
     @Query private var lexemes: [LexemeState]
-    @Query private var dailySessions: [DailySession]
-    @Query private var anchors: [CourseAnchor]
     @State private var openedPart: SurgeryPart?
 
     private var objective: CurriculumPack.Objective? { session.objectiveID.flatMap(pack.objective) }
-    /// La révision ne propose plus les mots d'Assimil (2026-12-16) : seulement ceux du
-    /// lexique adaptatif. Leurs cartes ont été supprimées (`AssimilCardsRemoval`).
-    private let vocabulary = Vocabulary.empty
-
-    /// Les leçons dont les mots sont proposés, comme sur l'accueil.
-    private var vocabLessons: Set<Int> {
-        VocabStudy.availableLessons(sessions: dailySessions, anchorUnit: anchors.first?.unit,
-                                    manifest: manifest, now: clock.today)
-    }
-
     private var reviewCounts: (due: Int, new: Int) {
         let now = DayClock.systemNow()
         let lexicon = LexiconWords(states: lexemes)
-        let new = VocabStudy.newCards(vocabulary: vocabulary, lessons: vocabLessons, cards: cards,
-                                      limit: VocabStudy.newRemaining(cards, now: now), lexicon: lexicon).count
-        return (VocabStudy.due(cards, in: vocabulary, lexicon: lexicon, now: now).count, new)
+        let new = VocabStudy.newCards(lexicon: lexicon, cards: cards,
+                                      limit: VocabStudy.newRemaining(cards, now: now)).count
+        return (VocabStudy.due(cards, in: lexicon, now: now).count, new)
     }
 
     var body: some View {
@@ -139,7 +125,7 @@ struct SurgeryBlockContent: View {
     private func destination(_ part: SurgeryPart) -> some View {
         switch part {
         case .reviews:
-            VocabReviewView(vocabulary: vocabulary, lessons: vocabLessons, limit: VocabStudy.perCycle) {
+            VocabReviewView(limit: VocabStudy.perCycle) {
                 mark(.reviews)
             }
         case .microlesson:

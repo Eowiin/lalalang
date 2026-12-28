@@ -51,7 +51,7 @@ final class DayClock: ObservableObject {
 
 /// Crochets de vérification, lus **en Debug seulement** : ils permettent de faire
 /// tourner l'app dans le simulateur sur des données fictives et à une autre date,
-/// sans toucher au contenu Assimil ni au stockage réel. Sans effet en Release.
+/// sans toucher au stockage réel. Sans effet en Release.
 enum AppEnvironment {
     private static var values: [String: String] {
         #if DEBUG
@@ -59,11 +59,6 @@ enum AppEnvironment {
         #else
         [:]
         #endif
-    }
-
-    /// Dossier de textes remplaçant `Resources/text`.
-    static var textDirectory: URL? {
-        values["ASSIMIL_TEXT_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
     }
 
     /// Décale « maintenant » de N jours, pour vérifier le lendemain.

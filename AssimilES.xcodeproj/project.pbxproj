@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA0000000000000000000013 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* manifest.json */; };
 		AA0000000000000000000041 /* curriculum in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000040 /* curriculum */; };
 /* End PBXBuildFile section */
 
@@ -30,7 +29,6 @@
 
 /* Begin PBXFileReference section */
 		AA0000000000000000000005 /* AssimilES.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AssimilES.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0000000000000000000012 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
 		AA0000000000000000000040 /* curriculum */ = {isa = PBXFileReference; lastKnownFileType = folder; name = curriculum; path = Resources/curriculum; sourceTree = "<group>"; };
 		BB0000000000000000000001 /* AssimilESTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC0000000000000000000001 /* AssimilESUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,7 +73,6 @@
 				AA0000000000000000000009 /* AssimilES */,
 				BB0000000000000000000002 /* AssimilESTests */,
 				CC0000000000000000000002 /* AssimilESUITests */,
-				AA0000000000000000000012 /* manifest.json */,
 				AA0000000000000000000040 /* curriculum */,
 				AA0000000000000000000030 /* AssimilES.xcconfig */,
 				AA0000000000000000000031 /* AssimilES-beta.xcconfig */,
@@ -207,7 +204,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000000000000000000013 /* manifest.json in Resources */,
 				AA0000000000000000000041 /* curriculum in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -340,8 +336,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour t'enregistrer quand tu réponds à voix haute ou compares ta prononciation au natif. Les prises restent sur le téléphone.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Pour reconnaître, en local, les mots que tu viens de dire.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour parler en espagnol : la conversation et la prononciation.";
 				INFOPLIST_FILE = "AssimilES-Info.plist";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -367,8 +362,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour t'enregistrer quand tu réponds à voix haute ou compares ta prononciation au natif. Les prises restent sur le téléphone.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Pour reconnaître, en local, les mots que tu viens de dire.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour parler en espagnol : la conversation et la prononciation.";
 				INFOPLIST_FILE = "AssimilES-Info.plist";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -394,8 +388,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour t'enregistrer quand tu réponds à voix haute ou compares ta prononciation au natif. Les prises restent sur le téléphone.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Pour reconnaître, en local, les mots que tu viens de dire.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pour parler en espagnol : la conversation et la prononciation.";
 				INFOPLIST_FILE = "AssimilES-Info.plist";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

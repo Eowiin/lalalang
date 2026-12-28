@@ -6,39 +6,35 @@ import SwiftData
 // `ItemID`, le paquet fournit le reste.
 //
 // Ces tables s'ajoutent aux anciennes (migration légère). Depuis la bascule, la
-// révision, le drapeau et le temps d'étude n'écrivent plus qu'ici ;
-// `DifficultSentence` et `StudyDay` restent dans le schéma, figés.
+// révision et le temps d'étude n'écrivent plus qu'ici.
 
-/// Un élément à retenir, sous un angle donné. « Écouter la phrase L012:S04 » est une
-/// carte ; « la retrouver depuis le français » en serait une autre, sur le même item.
+/// Un élément à retenir, sous un angle donné. « Reconnaître casa » est une carte ; « la
+/// retrouver depuis le français » en est une autre, sur le même item.
 @Model
 final class Card {
     #Unique<Card>([\.key])
     #Index<Card>([\.dueAt], [\.itemID])
 
-    /// « assimil-es:L012:S04#listen ». Pas `id` : sous `@Model`, ce nom entre en
+    /// « lexique-es:V:casa#recognize ». Pas `id` : sous `@Model`, ce nom entre en
     /// conflit avec l'`id` d'`Identifiable`.
     var key: String = ""
-    /// « assimil-es:L012:S04 » — ce qui relie la carte au contenu du paquet.
+    /// « lexique-es:V:casa » — ce qui relie la carte au contenu du paquet.
     var itemID: String = ""
-    var angle: String = Card.Angle.listen
+    var angle: String = Card.Angle.recognize
     var language: String = "es"
-    /// Ce qui calcule l'échéance : FSRS pour les mots ; l'ancienne échelle fixe pour
-    /// les cartes de phrases, désactivées depuis.
-    var scheduler: String = Card.Scheduler.ladder
-    /// Désactiver au lieu de supprimer : une phrase démarquée garde son historique,
-    /// et le retrouve si elle est remarquée.
+    /// Ce qui calcule l'échéance.
+    var scheduler: String = Card.Scheduler.fsrs
+    /// Désactiver au lieu de supprimer : un mot retiré garde son historique.
     var isActive: Bool = true
     var createdAt: Date = Date.now
-    /// Dernière activation. La liste « À revoir » est triée dessus : une phrase
-    /// remarquée remonte en tête, comme une phrase marquée pour la première fois.
+    /// Dernière activation.
     var activatedAt: Date = Date.now
 
     var dueAt: Date = Date.now
     var reps: Int = 0
     var lastReviewedAt: Date?
 
-    /// Réservés à FSRS, jamais écrits par l'échelle.
+    /// La mémoire FSRS.
     var stability: Double?
     var difficulty: Double?
     /// L'état FSRS (`FSRS.State`) et l'étape d'apprentissage. Nil sur une carte
@@ -61,10 +57,6 @@ final class Card {
     static func makeKey(item: ItemID, angle: String) -> String {
         "\(item.rawValue)#\(angle)"
     }
-
-    /// La phrase Assimil que la carte désigne ; nil pour un autre paquet, ou un
-    /// identifiant illisible.
-    var assimilItem: AssimilItem? { ItemID(itemID).flatMap(AssimilItem.init) }
 
     /// Le mot que la carte désigne, pour les cartes de vocabulaire.
     var vocabItem: VocabItem? { ItemID(itemID).flatMap(VocabItem.init) }
@@ -102,9 +94,6 @@ final class Card {
     }
 
     enum Angle {
-        /// Une phrase marquée au drapeau. Le drapeau et sa révision sont retirés :
-        /// ces cartes restent en base, désactivées, avec leur journal.
-        static let listen = "listen"
         /// Un mot : de l'espagnol vers son sens.
         static let recognize = "recognize"
         /// Un mot : du français vers l'espagnol. N'arrive qu'une fois `recognize` connue.
@@ -112,9 +101,6 @@ final class Card {
     }
 
     enum Scheduler {
-        /// L'ancienne échelle fixe des phrases marquées (1, 3, 7, 21, 60 jours),
-        /// retirée avec le drapeau. Les cartes copiées de l'ancien modèle la portent.
-        static let ladder = "ladder"
         static let fsrs = "fsrs"
     }
 }
@@ -148,8 +134,7 @@ final class ReviewLog {
     }
 }
 
-/// Un moment d'étude, par activité. Remplace `StudyDay`, qui n'a qu'un total par
-/// jour et ne dit pas à quoi le temps a servi.
+/// Un moment d'étude, par activité. Un par enregistrement : il dit à quoi le temps a servi.
 @Model
 final class StudyEvent {
     #Index<StudyEvent>([\.day])
@@ -160,7 +145,7 @@ final class StudyEvent {
     var seconds: Double = 0
     var language: String = "es"
     var activity: String = ""
-    /// « assimil-es » pour les activités Assimil, nil pour la révision, commune.
+    /// « assimil-es » sur les anciens événements d'Assimil et de révision ; plus écrit.
     var courseID: String?
 
     init(day: Date, startedAt: Date, seconds: Double, language: String, activity: String, courseID: String?) {
@@ -173,46 +158,31 @@ final class StudyEvent {
     }
 
     enum Activity {
+        /// La leçon Assimil du jour, retirée : ses anciens événements comptent encore dans
+        /// le temps total et dans la série (`Streak.dates`).
         static let assimilDaily = "assimil.daily"
-        /// La révision des phrases marquées, retirée : d'anciens événements la portent.
-        static let review = "review"
-        static let assimilListen = "assimil.listen"
         static let vocab = "vocab"
         static let conversation = "conversation"
         static let pronunciation = "pronunciation"
         /// La séance adaptative du moteur (`StudySession`), tous blocs confondus.
         static let adaptive = "adaptive"
-        /// Le total d'un jour de l'ancien `StudyDay`, sans détail d'activité.
-        static let assimilLegacy = "assimil.legacy"
     }
 }
 
-/// À quoi a servi un moment d'étude : l'activité et, pour Assimil, le cours.
+/// À quoi a servi un moment d'étude.
 struct StudyActivity: Equatable {
     let name: String
-    /// Nil pour la révision : elle est commune, pas propre à un cours.
-    let courseID: String?
 
-    static let assimilDaily = StudyActivity(name: StudyEvent.Activity.assimilDaily,
-                                            courseID: PackStore.assimilSpanishID)
-    static let assimilListen = StudyActivity(name: StudyEvent.Activity.assimilListen,
-                                             courseID: PackStore.assimilSpanishID)
-    /// Les mots viennent des leçons d'Assimil : le cours est le leur.
-    static let vocab = StudyActivity(name: StudyEvent.Activity.vocab,
-                                     courseID: PackStore.assimilSpanishID)
-    /// La conversation ne dépend d'aucun cours.
-    static let conversation = StudyActivity(name: StudyEvent.Activity.conversation, courseID: nil)
-    /// Les phrases viennent d'Assimil, mais c'est la prononciation qu'on travaille,
-    /// pas le cours : aucun cours, comme la conversation.
-    static let pronunciation = StudyActivity(name: StudyEvent.Activity.pronunciation, courseID: nil)
-    /// La séance adaptative ne dépend d'aucun cours.
-    static let adaptive = StudyActivity(name: StudyEvent.Activity.adaptive, courseID: nil)
+    static let vocab = StudyActivity(name: StudyEvent.Activity.vocab)
+    static let conversation = StudyActivity(name: StudyEvent.Activity.conversation)
+    static let pronunciation = StudyActivity(name: StudyEvent.Activity.pronunciation)
+    /// La séance adaptative, tous blocs confondus.
+    static let adaptive = StudyActivity(name: StudyEvent.Activity.adaptive)
 }
 
 enum StudyTime {
-    /// Inscrit un moment d'étude qui vient de se terminer. L'appelant passe ce que
-    /// le lecteur n'a pas encore rendu (`SessionPlayer.takeUnrecordedSeconds`) :
-    /// rouvrir un écran ne recompte rien.
+    /// Inscrit un moment d'étude qui vient de se terminer. L'appelant ne passe que
+    /// les secondes pas encore inscrites : rouvrir un écran ne recompte rien.
     ///
     /// Un événement par enregistrement, jamais un total qu'on gonfle : il dit à
     /// quoi le temps a servi, et le jour se recalcule (`secondsByDay`).
@@ -225,7 +195,7 @@ enum StudyTime {
                                   seconds: seconds,
                                   language: "es",
                                   activity: activity.name,
-                                  courseID: activity.courseID))
+                                  courseID: nil))
     }
 
     /// Tout le temps d'étude, jours recopiés de l'ancien modèle compris : ceux-là

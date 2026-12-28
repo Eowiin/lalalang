@@ -20,7 +20,7 @@ struct AssimilCardsRemovalTests {
         }
         _ = card("assimil-es:V:casa", Card.Angle.recognize)
         _ = card("assimil-es:V:casa", Card.Angle.recall)
-        _ = card("assimil-es:L012:S04", Card.Angle.listen)
+        _ = card("assimil-es:L012:S04", "listen")
         let lexicon = card("\(VocabStudy.lexiconPack):V:perro", Card.Angle.recognize)
         let state = LexemeState(language: "es", lemma: "casa", rank: 100, source: "assimil", at: date)
         state.raise(to: LexemeState.Status.recalled, at: date)
@@ -32,13 +32,5 @@ struct AssimilCardsRemovalTests {
         #expect(try context.fetch(FetchDescriptor<ReviewLog>()).map(\.cardKey) == [lexicon.key])
         #expect(try context.fetch(FetchDescriptor<LexemeState>()).first?.status == LexemeState.Status.recalled)
         #expect(AssimilCardsRemoval.finishIfNeeded(in: context) == .alreadyDone)
-    }
-
-    @Test("Le vocabulaire vide ne propose que les mots du lexique")
-    func emptyVocabulary() {
-        let lexicon = LexiconWords(words: [.init(lemma: "perro", sentence: "El perro come.", form: "perro",
-                                                 translation: "Le chien mange.")])
-        let new = VocabStudy.newCards(vocabulary: .empty, lessons: [1, 2], cards: [], limit: 5, lexicon: lexicon)
-        #expect(new.map(\.key) == ["\(VocabStudy.lexiconPack):V:perro#\(Card.Angle.recognize)"])
     }
 }

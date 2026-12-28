@@ -27,7 +27,6 @@ struct AbsorptionBlockContent: View {
     @Environment(\.modelContext) private var context
     @Environment(ServerStatus.self) private var server
     @Environment(AbsorptionPreparer.self) private var preparer
-    @EnvironmentObject private var sessionPlayer: SessionPlayer
     @State private var player = AbsorptionPlayer()
     @State private var revealed: Set<Int> = []
     @State private var openedPart: AbsorptionPart?
@@ -276,7 +275,6 @@ struct AbsorptionBlockContent: View {
     // MARK: Gestes
 
     private func play(from index: Int, continuous: Bool, _ text: AbsorptionText) {
-        sessionPlayer.pause()
         player.play(index, count: text.sentences.count, continuous: continuous) { [preparer, session] i in
             preparer.audioURL(for: session, sentence: i)
         }

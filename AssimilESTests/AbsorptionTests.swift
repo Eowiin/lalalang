@@ -117,45 +117,30 @@ struct AbsorptionTests {
         LexiconWords(words: lemmas.map { .init(lemma: $0, sentence: "Una \($0).", form: $0, translation: "Un \($0).") })
     }
 
-    @Test("Les mots du texte passent devant ceux d'Assimil, sous le même plafond, une carte recognize chacun")
+    @Test("Les mots du texte deviennent des cartes, dans l'ordre où ils ont été vus, sous le plafond")
     func newCardsFromLexicon() throws {
-        let vocabulary = try VocabStudyTests().vocabulary(lessons: 1)
         let lexicon = Self.lexicon(["cumbre", "mochila"])
-        let new = VocabStudy.newCards(vocabulary: vocabulary, lessons: [1], cards: [], limit: 3, lexicon: lexicon)
-        #expect(new.map(\.item.lemma) == ["cumbre", "mochila", "mot1x1"])
-        #expect(new.map(\.isLexicon) == [true, true, false])
-        #expect(new[0].key == "lexique-es:V:cumbre#recognize")
-        #expect(VocabStudy.newCards(vocabulary: vocabulary, lessons: [1], cards: [], limit: 1, lexicon: lexicon)
-            .map(\.item.lemma) == ["cumbre"])
+        let new = VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 3)
+        #expect(new.map(\.key) == ["lexique-es:V:cumbre#recognize", "lexique-es:V:mochila#recognize"])
+        #expect(VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 1).map(\.item.lemma) == ["cumbre"])
+        #expect(VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 0).isEmpty)
     }
 
-    @Test("Une carte du lexique est due comme les autres ; sans sa phrase, elle est orpheline ; « mot1x1 » d'Assimil reste à part")
+    @Test("Une carte du lexique est due ; sans sa phrase, elle est orpheline")
     func dueLexiconCards() throws {
         let container = try Fixture.container()
         let context = container.mainContext
-        let vocabulary = try VocabStudyTests().vocabulary(lessons: 1)
         let created = Fixture.date(day: 1)
-        let lexiconCard = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: "cumbre")),
-                                                     angle: Card.Angle.recognize, pack: VocabStudy.lexiconPack),
-                                               at: created, in: context)
-        CardReview.grade(lexiconCard, .easy, at: created, in: context)
-        // Le même lemme qu'un mot d'Assimil, dans le paquet du lexique, sans phrase connue.
-        let homonym = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: "mot1x1")),
-                                                 angle: Card.Angle.recognize, pack: VocabStudy.lexiconPack),
-                                           at: created, in: context)
-        CardReview.grade(homonym, .easy, at: created, in: context)
+        for lemma in ["cumbre", "tal"] {
+            let card = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: lemma)),
+                                                  angle: Card.Angle.recognize), at: created, in: context)
+            CardReview.grade(card, .easy, at: created, in: context)
+        }
         let cards = try context.fetch(FetchDescriptor<Card>())
         let later = Fixture.date(day: 60)
-
-        #expect(VocabStudy.due(cards, in: vocabulary, lexicon: Self.lexicon(["cumbre"]), now: later)
-            .map(\.key) == ["lexique-es:V:cumbre#recognize"])
-        #expect(VocabStudy.due(cards, in: vocabulary, now: later).isEmpty)
-
-        // Retirer le mot du lexique ne touche pas au mot d'Assimil.
-        var session = VocabSession(due: [lexiconCard], new: [.init(item: try #require(VocabItem(lemma: "cumbre")),
-                                                                     angle: Card.Angle.recognize)])
-        session.drop(try #require(VocabItem(lemma: "cumbre")), pack: VocabStudy.lexiconPack)
-        #expect(session.remaining == 1)
+        #expect(VocabStudy.due(cards, in: Self.lexicon(["cumbre"]), now: later).map(\.key)
+                == ["lexique-es:V:cumbre#recognize"])
+        #expect(VocabStudy.due(cards, in: .empty, now: later).isEmpty)
     }
 
     @Test("Une carte recognize connue rend le mot reconnu ; sa carte à trou connue, rappelé")
@@ -166,7 +151,7 @@ struct AbsorptionTests {
                                 at: Fixture.date(day: 1))
         context.insert(state)
         let item = try #require(VocabItem(lemma: "cumbre"))
-        let card = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recognize, pack: VocabStudy.lexiconPack),
+        let card = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recognize),
                                         at: Fixture.date(day: 1), in: context)
         CardReview.grade(card, .good, at: Fixture.date(day: 1), in: context)
         VocabStudy.noteKnowledge(of: card, ranks: [:], at: Fixture.date(day: 1), calendar: Fixture.calendar, in: context)
@@ -178,7 +163,7 @@ struct AbsorptionTests {
         VocabStudy.noteKnowledge(of: card, ranks: [:], at: Fixture.date(day: 4), calendar: Fixture.calendar, in: context)
         #expect(state.status == LexemeState.Status.recognized)
 
-        let recall = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recall, pack: VocabStudy.lexiconPack),
+        let recall = VocabStudy.introduce(.init(item: item, angle: Card.Angle.recall),
                                           at: Fixture.date(day: 5), in: context)
         CardReview.grade(recall, .good, at: Fixture.date(day: 5), in: context)
         CardReview.grade(recall, .good, at: Fixture.date(day: 5, hour: 10), in: context)
@@ -192,8 +177,10 @@ struct AbsorptionTests {
     func assimilCardsIgnored() throws {
         let container = try Fixture.container()
         let context = container.mainContext
-        let recall = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: "hablar")), angle: Card.Angle.recall),
-                                          at: Fixture.date(day: 1), in: context)
+        let recall = Card(item: try #require(VocabItem(lemma: "hablar")).itemID(pack: AssimilCardsRemoval.pack),
+                          angle: Card.Angle.recall, language: "es", scheduler: Card.Scheduler.fsrs,
+                          at: Fixture.date(day: 1))
+        context.insert(recall)
         CardReview.grade(recall, .good, at: Fixture.date(day: 1), in: context)
         CardReview.grade(recall, .good, at: Fixture.date(day: 1, hour: 10), in: context)
         CardReview.grade(recall, .good, at: Fixture.date(day: 4), in: context)
@@ -226,21 +213,18 @@ struct AbsorptionTests {
         #expect(lexicon.word("cumbre")?.cloze == nil)
 
         for lemma in ["madrugar", "cumbre"] {
-            let card = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: lemma)), angle: Card.Angle.recognize,
-                                                  pack: VocabStudy.lexiconPack), at: Fixture.date(day: 1), in: context)
+            let card = VocabStudy.introduce(.init(item: try #require(VocabItem(lemma: lemma)), angle: Card.Angle.recognize), at: Fixture.date(day: 1), in: context)
             CardReview.grade(card, .good, at: Fixture.date(day: 1), in: context)
         }
         var cards = try context.fetch(FetchDescriptor<Card>())
         // Pas encore connues : rien de neuf.
-        #expect(VocabStudy.newCards(vocabulary: try VocabStudyTests().vocabulary(lessons: 1), lessons: [], cards: cards,
-                                    limit: 5, lexicon: lexicon, calendar: Fixture.calendar).isEmpty)
+        #expect(VocabStudy.newCards(lexicon: lexicon, cards: cards, limit: 5, calendar: Fixture.calendar).isEmpty)
         for card in cards {
             CardReview.grade(card, .good, at: Fixture.date(day: 1, hour: 10), in: context)
             CardReview.grade(card, .good, at: Fixture.date(day: 4), in: context)
         }
         cards = try context.fetch(FetchDescriptor<Card>())
-        let new = VocabStudy.newCards(vocabulary: try VocabStudyTests().vocabulary(lessons: 1), lessons: [], cards: cards,
-                                      limit: 5, lexicon: lexicon, calendar: Fixture.calendar)
+        let new = VocabStudy.newCards(lexicon: lexicon, cards: cards, limit: 5, calendar: Fixture.calendar)
         #expect(new.map(\.key) == ["lexique-es:V:madrugar#recall"])
     }
 

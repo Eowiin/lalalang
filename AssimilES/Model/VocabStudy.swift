@@ -5,12 +5,12 @@ import SwiftData
 /// testée (`VocabStudyTests`) ; l'écran (`VocabReviewView`) ne fait qu'afficher.
 ///
 /// Une carte de mot n'existe en base qu'à partir de sa première note : tant qu'elle
-/// n'a jamais été vue, c'est une « nouvelle » (`NewCard`), calculée depuis le
-/// vocabulaire du paquet. Le plafond du jour compte donc les cartes créées
+/// n'a jamais été vue, c'est une « nouvelle » (`NewCard`), calculée depuis
+/// le lexique. Le plafond du jour compte donc les cartes créées
 /// aujourd'hui.
 ///
-/// Deux sources dans la même file : les mots d'Assimil (paquet `assimil-es`) et ceux
-/// du lexique adaptatif vus dans le texte du bloc 2 (`lexique-es`, `LexiconWords`).
+/// Les mots viennent du lexique adaptatif : vus dans le texte du bloc 2, ou cherchés en
+/// conversation (`lexique-es`, `LexiconWords`).
 @MainActor
 enum VocabStudy {
 
@@ -25,30 +25,14 @@ enum VocabStudy {
     /// finirait avec des cartes qui reviennent dans dix minutes.
     static let learnAhead: TimeInterval = 20 * 60
 
-    /// Le paquet des cartes du lexique adaptatif : un mot vu dans le texte du bloc 2.
-    /// À part d'Assimil, pour qu'un même lemme n'y soit pas pris pour l'autre.
+    /// Le paquet des cartes du lexique adaptatif.
     nonisolated static let lexiconPack = "lexique-es"
 
     /// Une carte qui n'existe pas encore.
     struct NewCard: Hashable {
         let item: VocabItem
         let angle: String
-        var pack: String = PackStore.assimilSpanishID
-        var key: String { Card.makeKey(item: item.itemID(pack: pack), angle: angle) }
-        var isLexicon: Bool { pack == VocabStudy.lexiconPack }
-    }
-
-    // MARK: - Les leçons dont les mots sont proposés
-
-    /// Les leçons validées **avant aujourd'hui** : les mots de la leçon du jour
-    /// arrivent le lendemain, une fois la leçon digérée. Plus celles d'avant le point
-    /// de départ du parcours : elles ont été faites, simplement pas dans l'app.
-    static func availableLessons(sessions: [DailySession], anchorUnit: Int?, manifest: Manifest,
-                                 now: Date, calendar: Calendar = .current) -> Set<Int> {
-        let startOfToday = calendar.startOfDay(for: now)
-        var units = Set(sessions.compactMap { s in s.completedAt.flatMap { $0 < startOfToday ? s.unit : nil } })
-        if let anchorUnit, anchorUnit > 1 { units.formUnion(1..<anchorUnit) }
-        return Set(units.compactMap { Curriculum.plan(unit: $0, manifest: manifest)?.newLesson })
+        var key: String { Card.makeKey(item: item.itemID(), angle: angle) }
     }
 
     // MARK: - Ce qui est dû
@@ -57,39 +41,38 @@ enum VocabStudy {
     /// la révision est quotidienne, l'heure n'a pas à décider. Une carte en
     /// apprentissage, elle, attend ses minutes.
     ///
-    /// Une carte dont le mot n'est plus dans le vocabulaire (« tal », absorbé par
-    /// « qué tal ») est orpheline : écartée, pas supprimée — son journal reste.
-    static func due(_ cards: [Card], in vocabulary: Vocabulary, lexicon: LexiconWords = .empty, now: Date,
+    /// Une carte dont le mot n'a pas sa phrase dans le lexique est orpheline : écartée, pas
+    /// supprimée — son journal reste.
+    static func due(_ cards: [Card], in lexicon: LexiconWords, now: Date,
                     calendar: Calendar = .current) -> [Card] {
         let endOfToday: Date = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
         let due: [Card] = cards.filter { card in
             guard card.isActive, card.scheduler == Card.Scheduler.fsrs,
-                  isInVocabulary(card, vocabulary, lexicon) else { return false }
+                  isKnown(card, to: lexicon) else { return false }
             return card.isInReview ? card.dueAt < endOfToday : card.dueAt <= now
         }
         return due.sorted { a, b in a.dueAt == b.dueAt ? a.key < b.key : a.dueAt < b.dueAt }
     }
 
     /// Les cartes en apprentissage qui reviennent dans la séance (moins de 20 minutes).
-    static func dueSoon(_ cards: [Card], in vocabulary: Vocabulary, lexicon: LexiconWords = .empty,
-                        now: Date) -> [Card] {
+    static func dueSoon(_ cards: [Card], in lexicon: LexiconWords, now: Date) -> [Card] {
         cards.filter {
             $0.isActive && $0.scheduler == Card.Scheduler.fsrs && !$0.isInReview
                 && $0.dueAt > now && $0.dueAt <= now.addingTimeInterval(learnAhead)
-                && isInVocabulary($0, vocabulary, lexicon)
+                && isKnown($0, to: lexicon)
         }
         .sorted { $0.dueAt < $1.dueAt }
     }
 
-    /// Une carte d'Assimil dont le mot est au vocabulaire, ou une carte du lexique dont
-    /// la phrase est connue. Une autre est orpheline.
-    private static func isInVocabulary(_ card: Card, _ vocabulary: Vocabulary, _ lexicon: LexiconWords) -> Bool {
-        guard let id = ItemID(card.itemID), let item = VocabItem(id) else { return false }
-        switch id.pack {
-        case PackStore.assimilSpanishID: return vocabulary.word(item) != nil
-        case lexiconPack: return lexicon.word(item.lemma) != nil
-        default: return false
-        }
+    /// Une carte de mot du lexique, active ou non.
+    static func isLexicon(_ card: Card) -> Bool {
+        card.scheduler == Card.Scheduler.fsrs && card.vocabItem != nil && ItemID(card.itemID)?.pack == lexiconPack
+    }
+
+    /// Le mot de la carte a sa phrase dans le lexique : sans elle, rien à montrer.
+    private static func isKnown(_ card: Card, to lexicon: LexiconWords) -> Bool {
+        guard isLexicon(card), let item = card.vocabItem else { return false }
+        return lexicon.word(item.lemma) != nil
     }
 
     /// Combien de nouvelles cartes sont encore permises aujourd'hui.
@@ -99,37 +82,24 @@ enum VocabStudy {
         return max(0, newPerDay - introduced)
     }
 
-    /// Les prochaines nouvelles cartes. D'abord les mots du lexique (texte du bloc 2,
-    /// mots cherchés), dans l'ordre où ils ont été vus : leur carte `recognize` (la
-    /// phrase au recto) ; une fois connue, leur carte à trou `recall`, si le mot se
-    /// retrouve dans sa phrase. Puis ceux d'Assimil, dans l'ordre du livre (première
-    /// leçon, puis fréquence) : sa carte `recognize` s'il n'en a pas ; sa carte `recall`
-    /// une fois la première connue. Un mot retiré a ses cartes inactives : il ne revient pas.
-    static func newCards(vocabulary: Vocabulary, lessons: Set<Int>, cards: [Card], limit: Int,
-                         lexicon: LexiconWords = .empty, calendar: Calendar = .current) -> [NewCard] {
+    /// Les prochaines nouvelles cartes, dans l'ordre où les mots ont été vus : leur carte
+    /// `recognize` (la phrase au recto) ; une fois connue, leur carte à trou `recall`, si
+    /// le mot se retrouve dans sa phrase. Un mot retiré a ses cartes inactives : il ne
+    /// revient pas.
+    static func newCards(lexicon: LexiconWords, cards: [Card], limit: Int,
+                         calendar: Calendar = .current) -> [NewCard] {
         guard limit > 0 else { return [] }
         let byKey = Dictionary(cards.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
         var result: [NewCard] = []
         for word in lexicon.words {
             guard let item = VocabItem(lemma: word.lemma) else { continue }
-            let recognize = NewCard(item: item, angle: Card.Angle.recognize, pack: lexiconPack)
-            let recall = NewCard(item: item, angle: Card.Angle.recall, pack: lexiconPack)
+            let recognize = NewCard(item: item, angle: Card.Angle.recognize)
+            let recall = NewCard(item: item, angle: Card.Angle.recall)
             if let known = byKey[recognize.key] {
                 if known.isActive, known.isKnown(calendar: calendar), byKey[recall.key] == nil,
                    word.cloze != nil {
                     result.append(recall)
                 }
-            } else {
-                result.append(recognize)
-            }
-            if result.count == limit { return result }
-        }
-        for word in vocabulary.words where lessons.contains(word.firstLesson) {
-            guard let item = word.item else { continue }
-            let recognize = NewCard(item: item, angle: Card.Angle.recognize)
-            let recall = NewCard(item: item, angle: Card.Angle.recall)
-            if let known = byKey[recognize.key] {
-                if known.isActive, known.isKnown(calendar: calendar), byKey[recall.key] == nil { result.append(recall) }
             } else {
                 result.append(recognize)
             }
@@ -143,7 +113,7 @@ enum VocabStudy {
     /// La première note d'une nouvelle carte la crée.
     @discardableResult
     static func introduce(_ new: NewCard, at date: Date, in context: ModelContext) -> Card {
-        let card = Card(item: new.item.itemID(pack: new.pack), angle: new.angle, language: "es",
+        let card = Card(item: new.item.itemID(), angle: new.angle, language: "es",
                         scheduler: Card.Scheduler.fsrs, at: date)
         context.insert(card)
         return card
@@ -151,22 +121,20 @@ enum VocabStudy {
 
     /// « Retirer ce mot » : ses deux cartes deviennent inactives, créées au besoin
     /// pour que le mot ne soit plus proposé. Rien n'est supprimé.
-    static func retire(_ item: VocabItem, pack: String = PackStore.assimilSpanishID, cards: [Card],
-                       at date: Date, in context: ModelContext) {
+    static func retire(_ item: VocabItem, cards: [Card], at date: Date, in context: ModelContext) {
         for angle in [Card.Angle.recognize, Card.Angle.recall] {
-            let key = Card.makeKey(item: item.itemID(pack: pack), angle: angle)
+            let key = Card.makeKey(item: item.itemID(), angle: angle)
             if let card = cards.first(where: { $0.key == key }) {
                 card.isActive = false
             } else {
-                introduce(NewCard(item: item, angle: angle, pack: pack), at: date, in: context).isActive = false
+                introduce(NewCard(item: item, angle: angle), at: date, in: context).isActive = false
             }
         }
     }
 
     /// Une carte du lexique notée qui devient connue fait monter son mot dans le lexique
     /// adaptatif (`docs/moteur-adaptatif.md`) : `recognize` connue, reconnu ; carte à
-    /// trou `recall` connue, rappelé. Le mot entre dans l'état s'il n'y était pas. Les
-    /// cartes d'Assimil ne comptent plus.
+    /// trou `recall` connue, rappelé. Le mot entre dans l'état s'il n'y était pas.
     static func noteKnowledge(of card: Card, ranks: [String: Int], at date: Date,
                               calendar: Calendar = .current, in context: ModelContext) {
         guard card.isActive, card.isKnown(calendar: calendar),
@@ -187,36 +155,6 @@ enum VocabStudy {
             state.raise(to: LexemeState.Status.recognized, at: date)
         }
     }
-
-    /// Une forme de base corrigée dans le paquet (`Vocabulary.renamed`) : les cartes
-    /// posées sur l'ancienne passent sur la nouvelle, historique compris. Si la
-    /// nouvelle a déjà sa carte, l'ancienne est désactivée plutôt que fusionnée.
-    /// Rend le nombre de cartes touchées.
-    @discardableResult
-    static func applyRenames(_ renamed: [String: String], cards: [Card], in context: ModelContext) -> Int {
-        guard !renamed.isEmpty else { return 0 }
-        var keys = Set(cards.map(\.key))
-        var touched = 0
-        for card in cards where card.scheduler == Card.Scheduler.fsrs {
-            guard let old = card.vocabItem, let target = renamed[old.lemma],
-                  let item = VocabItem(lemma: target) else { continue }
-            let newKey = Card.makeKey(item: item.itemID(), angle: card.angle)
-            if keys.contains(newKey) {
-                card.isActive = false
-            } else {
-                let oldKey = card.key
-                card.key = newKey
-                card.itemID = item.itemID().rawValue
-                keys.remove(oldKey)
-                keys.insert(newKey)
-                // Le journal suit la carte : il est la source de vérité.
-                let logs = (try? context.fetch(FetchDescriptor<ReviewLog>(predicate: #Predicate { $0.cardKey == oldKey }))) ?? []
-                logs.forEach { $0.cardKey = newKey }
-            }
-            touched += 1
-        }
-        return touched
-    }
 }
 
 /// La file d'une séance de vocabulaire : les cartes dues, puis les nouvelles. Une
@@ -234,16 +172,6 @@ struct VocabSession {
             case .new(let new): new.item
             }
         }
-
-        var pack: String? {
-            switch self {
-            case .card(let card): ItemID(card.itemID)?.pack
-            case .new(let new): new.pack
-            }
-        }
-
-        /// Un mot vu dans le texte du bloc 2 : sa carte montre la phrase.
-        var isLexicon: Bool { pack == VocabStudy.lexiconPack }
 
         var angle: String {
             switch self {
@@ -304,11 +232,10 @@ struct VocabSession {
         advance(now: now)
     }
 
-    /// Un mot retiré : ses autres cartes quittent aussi la séance. Le même lemme dans
-    /// l'autre source reste.
-    mutating func drop(_ item: VocabItem, pack: String = PackStore.assimilSpanishID) {
-        pending.removeAll { $0.item == item && $0.pack == pack }
-        waiting.removeAll { $0.vocabItem == item && ItemID($0.itemID)?.pack == pack }
+    /// Un mot retiré : ses autres cartes quittent aussi la séance.
+    mutating func drop(_ item: VocabItem) {
+        pending.removeAll { $0.item == item }
+        waiting.removeAll { $0.vocabItem == item }
     }
 }
 
