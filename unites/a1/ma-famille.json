@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "a1_ma_famille",
+  "number": 4,
+  "level": "A1",
+  "theme": "Relations",
+  "title": "Ma famille",
+  "can_do": "Je peux présenter et décrire mes proches.",
+  "functions": [
+    {"fr": "Présenter sa famille", "es": ["Esta es mi hermana.", "Tengo dos hijos."]},
+    {"fr": "Décrire le physique", "es": ["Es alto y moreno.", "Tiene los ojos verdes."]},
+    {"fr": "Décrire le caractère", "es": ["Es muy simpática.", "Es un poco tímido."]},
+    {"fr": "Poser des questions", "es": ["¿Tienes hermanos?", "¿Cómo es tu padre?"]}
+  ],
+  "to_recognise": [
+    {"es": "¿Cuántos sois en tu familia?", "fr": "Vous êtes combien dans ta famille ?"},
+    {"es": "¿Quién es este chico?", "fr": "Qui est ce garçon ?"},
+    {"es": "¡Qué guapa!", "fr": "Qu'elle est belle !"},
+    {"es": "¿Cómo es?", "fr": "Il est comment ? Elle est comment ?"}
+  ],
+  "words": [
+    {"es": "la familia", "fr": "la famille"},
+    {"es": "el padre, la madre", "fr": "le père, la mère"},
+    {"es": "los padres", "fr": "les parents"},
+    {"es": "el hijo, la hija", "fr": "le fils, la fille"},
+    {"es": "el hermano, la hermana", "fr": "le frère, la sœur"},
+    {"es": "el abuelo, la abuela", "fr": "le grand-père, la grand-mère"},
+    {"es": "el tío, la tía", "fr": "l'oncle, la tante"},
+    {"es": "el primo, la prima", "fr": "le cousin, la cousine"},
+    {"es": "el marido", "fr": "le mari"},
+    {"es": "la mujer", "fr": "la femme, l'épouse"},
+    {"es": "el novio, la novia", "fr": "le petit ami, la petite amie"},
+    {"es": "el niño, la niña", "fr": "le petit garçon, la petite fille"},
+    {"es": "el chico, la chica", "fr": "le garçon, la fille"},
+    {"es": "el hombre", "fr": "l'homme"},
+    {"es": "la foto", "fr": "la photo"},
+    {"es": "el pelo", "fr": "les cheveux"},
+    {"es": "los ojos", "fr": "les yeux"},
+    {"es": "las gafas", "fr": "les lunettes"},
+    {"es": "alto, baja", "fr": "grand, petite", "note": "la taille d'une personne"},
+    {"es": "rubio, moreno", "fr": "blond, brun"},
+    {"es": "guapo", "fr": "beau"},
+    {"es": "joven", "fr": "jeune"},
+    {"es": "pequeño", "fr": "petit"},
+    {"es": "simpático", "fr": "sympathique"},
+    {"es": "alegre", "fr": "joyeux"},
+    {"es": "serio", "fr": "sérieux"},
+    {"es": "tímido", "fr": "timide"},
+    {"es": "trabajador, trabajadora", "fr": "travailleur, travailleuse"},
+    {"es": "azul, verde, rojo", "fr": "bleu, vert, rouge"},
+    {"es": "blanco, negro", "fr": "blanc, noir"},
+    {"es": "llevar", "fr": "porter", "note": "llevo, llevas, lleva"}
+  ],
+  "grammar": [
+    {
+      "title": "Mon, ton, son",
+      "lines": [
+        "mi, tu, su au singulier ; mis, tus, sus au pluriel : mi hermano, mis hermanos.",
+        "nuestro, nuestra (notre) et vuestro, vuestra (votre) s'accordent aussi en genre.",
+        "Piège : « su » veut dire son, sa, leur et votre (avec usted). C'est le contexte qui décide."
+      ],
+      "examples": [
+        {
+          "es": "Mis padres viven en Lugo.",
+          "fr": "Mes parents habitent à Lugo."
+        },
+        {
+          "es": "Nuestra hija es alta.",
+          "fr": "Notre fille est grande."
+        }
+      ]
+    },
+    {
+      "title": "Décrire quelqu'un",
+      "lines": [
+        "« Ser » pour la taille et le caractère, « tener » pour les cheveux et les yeux, « llevar » pour les lunettes.",
+        "L'adjectif s'accorde : alto, alta, altos, altas. En -e, seul le pluriel change : alegre, alegres.",
+        "Il se place après le nom : « una chica alta »."
+      ],
+      "examples": [
+        {
+          "es": "Es bajo y lleva gafas.",
+          "fr": "Il est petit et porte des lunettes."
+        },
+        {
+          "es": "Tiene el pelo negro.",
+          "fr": "Elle a les cheveux noirs."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "« Los padres » veut dire les parents, et « los hermanos » les frères et sœurs, même mélangés.",
+    "Le repas du dimanche en famille, souvent chez les grands-parents, reste une vraie habitude.",
+    "Une femme garde son nom de famille quand elle se marie."
+  ],
+  "task": {
+    "can_do": "Je peux présenter ma famille à partir d'une photo.",
+    "brief": "Un ami espagnol regarde une photo de ta famille sur ton téléphone. Dis-lui qui est qui. Tu peux inventer.",
+    "scene": "Tu es un ami espagnol de l'apprenant. Il te montre une photo de sa famille. Pose des questions courtes : qui est-ce, quel âge, comment il ou elle est.",
+    "obstacles": [
+      "Tu prends une personne pour une autre (« ¿Es tu madre? » pour une sœur ou une tante). Si l'apprenant corrige, demande comment est cette personne.",
+      "Tu demandes où est l'apprenant sur la photo. Il doit se décrire pour que tu le trouves."
+    ],
+    "success": "L'apprenant a présenté au moins deux personnes et en a décrit une.",
+    "formal": false
+  },
+  "co": [
+    {
+      "id": "co1", "role": "core", "title": "La fille de la photo",
+      "speakers": {"Eli": "f", "Raúl": "m"},
+      "lines": [
+        ["Eli", "¿Quién es la chica de la foto?"],
+        ["Raúl", "Es mi hermana, Carla."],
+        ["Eli", "¡Es muy alta! ¿Y el hombre bajo?"],
+        ["Raúl", "Es su marido."],
+        ["Eli", "¿Tienen hijos?"],
+        ["Raúl", "Sí, una niña de tres años."]
+      ],
+      "questions": [
+        {"q": "¿Quién es Carla?", "options": ["La novia de Raúl", "La hermana de Raúl", "La prima de Raúl"], "answer": 1, "why": "« Es mi hermana, Carla. »"},
+        {"q": "¿Cómo es el marido de Carla?", "options": ["Alto", "Rubio", "Bajo"], "answer": 2, "why": "« ¿Y el hombre bajo? — Es su marido. »"},
+        {"q": "¿Cuántos hijos tiene Carla?", "options": ["Uno", "Dos", "Tres"], "answer": 0, "why": "« Una niña de tres años » : une seule fille, qui a trois ans."}
+      ]
+    },
+    {
+      "id": "co2", "role": "core", "title": "Une petite famille",
+      "speakers": {"Óscar": "m", "Marina": "f"},
+      "lines": [
+        ["Óscar", "¿Cómo es tu familia, Marina?"],
+        ["Marina", "Pequeña: mi madre, mi abuelo y yo."],
+        ["Óscar", "¿Y cómo es tu madre?"],
+        ["Marina", "Es seria y muy trabajadora."],
+        ["Óscar", "¿Y tu abuelo?"],
+        ["Marina", "Es muy alegre. ¡Y tiene noventa años!"]
+      ],
+      "questions": [
+        {"q": "¿Cuántos son en la familia de Marina?", "options": ["Dos", "Cuatro", "Tres"], "answer": 2, "why": "Sa mère, son grand-père et elle : trois."},
+        {"q": "¿Cómo es su madre?", "options": ["Seria", "Alegre", "Tímida"], "answer": 0, "why": "« Es seria y muy trabajadora. » C'est le grand-père qui est « alegre »."},
+        {"q": "¿Cuántos años tiene su abuelo?", "options": ["70", "90", "80"], "answer": 1, "why": "« Noventa » : 90."}
+      ]
+    },
+    {
+      "id": "co3", "role": "reserve", "title": "Frères et cousins",
+      "speakers": {"Ada": "f", "Nino": "m"},
+      "lines": [
+        ["Ada", "¿Tienes hermanos, Nino?"],
+        ["Nino", "Sí, dos hermanas. ¿Y tú?"],
+        ["Ada", "No, pero tengo muchos primos."],
+        ["Nino", "¿Cuántos?"],
+        ["Ada", "¡Once!"]
+      ],
+      "questions": [
+        {"q": "¿Qué tiene Nino?", "options": ["Un hermano", "Dos hermanas", "Muchos primos"], "answer": 1, "why": "« Sí, dos hermanas. »"},
+        {"q": "¿Quién tiene muchos primos?", "options": ["Ada", "Nino", "Los dos"], "answer": 0, "why": "Ada dit « tengo muchos primos »."},
+        {"q": "¿Cuántos primos son?", "options": ["Dos", "Doce", "Once"], "answer": 2, "why": "« ¡Once! » : 11."}
+      ]
+    },
+    {
+      "id": "co4", "role": "reserve", "title": "Mon petit ami",
+      "speakers": {"Lola": "f"},
+      "lines": [
+        ["Lola", "Mi novio se llama Samuel."],
+        ["Lola", "Es rubio y tiene los ojos negros."],
+        ["Lola", "No es muy alto."],
+        ["Lola", "Es un poco tímido, pero muy simpático."]
+      ],
+      "questions": [
+        {"q": "¿Cómo tiene los ojos Samuel?", "options": ["Azules", "Verdes", "Negros"], "answer": 2, "why": "« Tiene los ojos negros. »"},
+        {"q": "¿Cómo es su pelo?", "options": ["Rubio", "Moreno", "Blanco"], "answer": 0, "why": "« Es rubio. »"},
+        {"q": "¿Cómo es Samuel?", "options": ["Serio", "Tímido", "Alto"], "answer": 1, "why": "« Es un poco tímido », et « no es muy alto »."}
+      ]
+    },
+    {
+      "id": "co5", "role": "reserve", "title": "Les garçons de la classe",
+      "speakers": {"Abuelo": "m", "Paula": "f"},
+      "lines": [
+        ["Abuelo", "¿Quién es este chico, Paula?"],
+        ["Paula", "Es Bruno, un compañero de clase."],
+        ["Abuelo", "¿Y el chico rubio?"],
+        ["Paula", "Es Teo, su primo."],
+        ["Abuelo", "¿Tiene los ojos azules?"],
+        ["Paula", "No, verdes."]
+      ],
+      "questions": [
+        {"q": "¿Quién es Bruno?", "options": ["El novio de Paula", "Un compañero de Paula", "El hermano de Paula"], "answer": 1, "why": "« Un compañero de clase. »"},
+        {"q": "¿Quién es Teo para Bruno?", "options": ["Su primo", "Su hermano", "Su amigo"], "answer": 0, "why": "« Es Teo, su primo. »"},
+        {"q": "¿Cómo tiene los ojos Teo?", "options": ["Azules", "Negros", "Verdes"], "answer": 2, "why": "« ¿Azules? — No, verdes. »"}
+      ]
+    },
+    {
+      "id": "co6", "role": "final", "title": "Un enfant perdu",
+      "speakers": {"Empleada": "f", "Señor": "m"},
+      "lines": [
+        ["Empleada", "¿Cómo es su hijo, señor?"],
+        ["Señor", "Tiene seis años. Es bajo y moreno."],
+        ["Empleada", "¿Lleva gafas?"],
+        ["Señor", "Sí, unas gafas rojas."],
+        ["Empleada", "¿Es este niño?"],
+        ["Señor", "¡Sí! ¡Y está con su abuela! Gracias."]
+      ],
+      "questions": [
+        {"q": "¿Cuántos años tiene el niño?", "options": ["Seis", "Siete", "Dieciséis"], "answer": 0, "why": "« Tiene seis años. »"},
+        {"q": "¿Con quién está el niño?", "options": ["Con su madre", "Con su abuela", "Con su tía"], "answer": 1, "why": "« ¡Está con su abuela! »"},
+        {"q": "¿Cómo son sus gafas?", "options": ["Negras", "Azules", "Rojas"], "answer": 2, "why": "« Unas gafas rojas. »"}
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1", "role": "core", "title": "L'arbre de la famille Ramos", "kind": "form",
+      "text": "LA FAMILIA RAMOS\n\nAntonio (70) y Luisa (68)\n\nSus hijos: Marta (45) y Félix (40)\n\nEl marido de Marta: Iván (44)\n\nLos hijos de Marta: Sofía (12) y Hugo (9)",
+      "questions": [
+        {"q": "¿Quién es Félix?", "options": ["El marido de Marta", "El hermano de Marta", "El padre de Marta"], "answer": 1, "why": "Marta et Félix sont les enfants d'Antonio et Luisa."},
+        {"q": "¿Quién es la abuela de Hugo?", "options": ["Luisa", "Marta", "Sofía"], "answer": 0, "why": "Marta est sa mère, et Luisa la mère de Marta."},
+        {"q": "¿Cuántos años tiene el padre de Sofía?", "options": ["40", "45", "44"], "answer": 2, "why": "Son père est Iván, le mari de Marta : 44 ans."}
+      ]
+    },
+    {
+      "id": "ce2", "role": "core", "title": "Ma famille en photo", "kind": "message",
+      "text": "Hola, Emma:\n\nEsta es mi familia. La mujer rubia es mi madre y el hombre de las gafas es mi tío Pedro. Mi padre no está en la foto. Los niños son mis primos: Leo tiene cinco años y Alba, ocho.\n\n¿Y la chica morena? ¡Soy yo!\n\nNerea",
+      "questions": [
+        {"q": "¿Quién lleva gafas?", "options": ["El padre", "El primo", "El tío"], "answer": 2, "why": "« El hombre de las gafas es mi tío Pedro. »"},
+        {"q": "¿Quién no está en la foto?", "options": ["El padre", "La madre", "El tío"], "answer": 0, "why": "« Mi padre no está en la foto. »"},
+        {"q": "¿Cómo es Nerea?", "options": ["Rubia", "Morena", "Alta"], "answer": 1, "why": "« ¿Y la chica morena? ¡Soy yo! »"}
+      ]
+    },
+    {
+      "id": "ce3", "role": "reserve", "title": "Qui est qui ?", "kind": "signs",
+      "text": "A. Es alto y rubio. Lleva gafas.\n\nB. Es baja y morena. Tiene los ojos verdes.\n\nC. Es alta y tiene el pelo blanco.",
+      "questions": [
+        {"q": "«Mi hermano no es moreno.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 0, "why": "Un homme, et blond : A."},
+        {"q": "«Mi prima no es alta.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 1, "why": "Une femme, et petite : B."},
+        {"q": "«Mi abuela tiene noventa años.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 2, "why": "Les cheveux blancs : C."}
+      ]
+    },
+    {
+      "id": "ce4", "role": "reserve", "title": "C'est ton petit ami ?", "kind": "chat",
+      "text": "Carla: ¿Es tu novio el chico de la foto?\nIrene: ¡No! Es mi primo Gael.\nCarla: Es muy guapo. ¿Cuántos años tiene?\nIrene: Veintiséis.\nCarla: ¿Y tiene novia?\nIrene: No, vive con sus padres.",
+      "questions": [
+        {"q": "¿Quién es Gael para Irene?", "options": ["Su novio", "Su hermano", "Su primo"], "answer": 2, "why": "« ¡No! Es mi primo Gael. »"},
+        {"q": "¿Cuántos años tiene Gael?", "options": ["16", "26", "36"], "answer": 1, "why": "« Veintiséis » : 26."},
+        {"q": "¿Con quién vive Gael?", "options": ["Con sus padres", "Con su novia", "Con su abuelo"], "answer": 0, "why": "« Vive con sus padres. »"}
+      ]
+    },
+    {
+      "id": "ce5", "role": "reserve", "title": "Une série", "kind": "web",
+      "text": "LOS GARCÍA\nUna serie para toda la familia\n\nRamón, el padre, es taxista y muy serio. Lola, la madre, es alegre y trabaja en un hospital.\n\nTienen tres hijas: dos son altas y rubias, y la pequeña es morena.",
+      "questions": [
+        {"q": "¿Quién es serio?", "options": ["El abuelo", "El padre", "El hijo"], "answer": 1, "why": "« Ramón, el padre, es […] muy serio. »"},
+        {"q": "¿Dónde trabaja Lola?", "options": ["En un taxi", "En una tienda", "En un hospital"], "answer": 2, "why": "« Trabaja en un hospital. »"},
+        {"q": "¿Cómo es la hija pequeña?", "options": ["Morena", "Rubia", "Alta"], "answer": 0, "why": "« La pequeña es morena. »"}
+      ]
+    },
+    {
+      "id": "ce6", "role": "final", "title": "La famille d'Aitor", "kind": "web",
+      "text": "Me llamo Aitor y vivo en San Sebastián con mi mujer, Karen. Karen es de Canadá.\n\nTenemos dos hijos. Jon tiene quince años: es alto, tímido y estudia mucho. Su hermana Maia tiene diez años y es muy alegre.\n\nMis padres viven en un pueblo pequeño.",
+      "questions": [
+        {"q": "¿De qué país es la mujer de Aitor?", "options": ["De España", "De Canadá", "De Alemania"], "answer": 1, "why": "« Karen es de Canadá. »"},
+        {"q": "¿Cómo es Jon?", "options": ["Tímido", "Alegre", "Bajo"], "answer": 0, "why": "« Es alto, tímido. » C'est Maia qui est « alegre »."},
+        {"q": "¿Dónde viven los padres de Aitor?", "options": ["En San Sebastián", "En Canadá", "En un pueblo"], "answer": 2, "why": "« Mis padres viven en un pueblo pequeño. »"}
+      ]
+    }
+  ]
+}

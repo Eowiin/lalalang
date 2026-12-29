@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from essais.unite import RACINE, verifier
+from essais.unite import RACINE, lire_unites, verifier
 
 UNITES = sorted((RACINE / "unites").glob("*/*.json"))
 
@@ -17,6 +17,12 @@ def lire(chemin):
 @pytest.mark.parametrize("chemin", UNITES, ids=lambda c: c.stem)
 def test_unite_bien_formee(chemin):
     assert verifier(lire(chemin)) == []
+
+
+def test_numeros_et_ids_uniques():
+    unites = lire_unites()
+    for cle in ("number", "id"):
+        assert len({u[cle] for u in unites}) == len(unites)
 
 
 def test_les_defauts_sont_vus():

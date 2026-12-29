@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "id": "a1_qui_es_tu",
+  "number": 2,
+  "level": "A1",
+  "theme": "Identité",
+  "title": "Qui es-tu ?",
+  "can_do": "Je peux dire mon âge, mon pays et mon métier, et poser les mêmes questions.",
+  "functions": [
+    {"fr": "Dire d'où on vient", "es": ["Soy francés.", "Soy de Lyon."]},
+    {"fr": "Dire où on habite", "es": ["Vivo en Madrid."]},
+    {"fr": "Dire son âge", "es": ["Tengo treinta años."]},
+    {"fr": "Dire son métier", "es": ["Soy médica.", "Trabajo en una tienda."]},
+    {"fr": "Poser les questions", "es": ["¿De dónde eres?", "¿Cuántos años tienes?", "¿En qué trabajas?"]}
+  ],
+  "to_recognise": [
+    {"es": "¿A qué se dedica?", "fr": "Que faites-vous dans la vie ?"},
+    {"es": "¿Edad?", "fr": "Votre âge ?"},
+    {"es": "¿Dirección?", "fr": "Votre adresse ?"},
+    {"es": "¿Y tú?", "fr": "Et toi ?"}
+  ],
+  "words": [
+    {"es": "el país", "fr": "le pays"},
+    {"es": "la ciudad", "fr": "la ville"},
+    {"es": "el pueblo", "fr": "le village"},
+    {"es": "la calle", "fr": "la rue"},
+    {"es": "la dirección", "fr": "l'adresse"},
+    {"es": "el número", "fr": "le numéro, le nombre"},
+    {"es": "el móvil", "fr": "le téléphone portable"},
+    {"es": "el correo electrónico", "fr": "l'e-mail"},
+    {"es": "la edad", "fr": "l'âge"},
+    {"es": "el año", "fr": "l'année, l'an"},
+    {"es": "el trabajo", "fr": "le travail"},
+    {"es": "la profesión", "fr": "le métier"},
+    {"es": "el médico, la médica", "fr": "le médecin"},
+    {"es": "el abogado, la abogada", "fr": "l'avocat, l'avocate"},
+    {"es": "el ingeniero, la ingeniera", "fr": "l'ingénieur, l'ingénieure"},
+    {"es": "el taxista, la taxista", "fr": "le chauffeur, la chauffeuse de taxi"},
+    {"es": "la oficina", "fr": "le bureau"},
+    {"es": "la tienda", "fr": "le magasin"},
+    {"es": "la empresa", "fr": "l'entreprise"},
+    {"es": "el hospital", "fr": "l'hôpital"},
+    {"es": "español, española", "fr": "espagnol, espagnole"},
+    {"es": "francés, francesa", "fr": "français, française"},
+    {"es": "alemán, alemana", "fr": "allemand, allemande"},
+    {"es": "italiano, italiana", "fr": "italien, italienne"},
+    {"es": "mexicano, mexicana", "fr": "mexicain, mexicaine"},
+    {"es": "vivir", "fr": "habiter, vivre", "note": "vivo, vives, vive"},
+    {"es": "trabajar", "fr": "travailler", "note": "trabajo, trabajas, trabaja"},
+    {"es": "tener", "fr": "avoir", "note": "tengo, tienes, tiene"}
+  ],
+  "grammar": [
+    {
+      "title": "L'âge avec tener",
+      "lines": [
+        "En espagnol, on « a » son âge, comme en français : tengo, tienes, tiene.",
+        "Le mot « años » est obligatoire dans une phrase : « tengo veinte años ». Seul, le nombre suffit en réponse."
+      ],
+      "examples": [
+        {
+          "es": "Tengo cuarenta años.",
+          "fr": "J'ai quarante ans."
+        },
+        {
+          "es": "¿Cuántos años tiene?",
+          "fr": "Quel âge a-t-il ?"
+        }
+      ]
+    },
+    {
+      "title": "Masculin et féminin",
+      "lines": [
+        "-o devient -a : médico, médica ; mexicano, mexicana.",
+        "Après une consonne, on ajoute -a, et l'accent écrit disparaît souvent : francés, francesa ; alemán, alemana.",
+        "Les mots en -ista ne changent pas : el taxista, la taxista. Et on dit « soy médica », sans article."
+      ],
+      "examples": [
+        {
+          "es": "Es alemana.",
+          "fr": "Elle est allemande."
+        },
+        {
+          "es": "Soy ingeniero.",
+          "fr": "Je suis ingénieur."
+        }
+      ]
+    },
+    {
+      "title": "Les nombres jusqu'à 100",
+      "lines": [
+        "uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince.",
+        "De 16 à 29, en un seul mot : dieciséis, veinte, veintiuno, veintidós…",
+        "Ensuite avec « y » : treinta y uno, cuarenta y dos, cincuenta, sesenta, setenta, ochenta, noventa, cien.",
+        "Piège à l'oreille : sesenta (60) et setenta (70)."
+      ],
+      "examples": [
+        {
+          "es": "veintitrés",
+          "fr": "vingt-trois"
+        },
+        {
+          "es": "cincuenta y cuatro",
+          "fr": "cinquante-quatre"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Un numéro de téléphone espagnol a neuf chiffres. On le dit souvent par groupes : 612, 34, 50, 18.",
+    "Une adresse se dit dans cet ordre : la rue, puis le numéro. « Calle Mayor, 15 ».",
+    "L'espagnol est langue officielle dans une vingtaine de pays."
+  ],
+  "task": {
+    "can_do": "Je peux faire connaissance avec quelqu'un.",
+    "brief": "À une soirée d'échange de langues à Valence, quelqu'un s'assoit à côté de toi. Faites connaissance.",
+    "scene": "Tu es à une soirée d'échange de langues à Valence. Tu es mexicain, tu as 35 ans, tu vis à Valence et tu travailles dans un hôpital, mais tu n'es pas médecin. Ne donne une information que si on te la demande.",
+    "obstacles": [
+      "Tu comprends mal un nombre ou une ville que dit l'apprenant, et tu répètes faux. S'il corrige, excuse-toi.",
+      "Tu dis seulement « trabajo en un hospital ». Si l'apprenant demande si tu es médecin, réponds que non : tu es ingénieur."
+    ],
+    "success": "L'apprenant a dit d'où il vient et ce qu'il fait, et il a posé au moins deux questions.",
+    "formal": false
+  },
+  "co": [
+    {
+      "id": "co1", "role": "core", "title": "Dans un taxi",
+      "speakers": {"Sara": "f", "Karim": "m"},
+      "lines": [
+        ["Sara", "¿De dónde eres, Karim?"],
+        ["Karim", "Soy francés, de Lyon. Pero vivo en Madrid."],
+        ["Sara", "¿Y eres taxista?"],
+        ["Karim", "Sí, soy taxista. ¿Y tú?"],
+        ["Sara", "Yo soy abogada."]
+      ],
+      "questions": [
+        {"q": "¿Dónde vive Karim?", "options": ["En Lyon", "En Madrid", "En París"], "answer": 1, "why": "« De Lyon, pero vivo en Madrid. »"},
+        {"q": "¿En qué trabaja Karim?", "options": ["Es taxista", "Es médico", "Es ingeniero"], "answer": 0, "why": "« Sí, soy taxista. »"},
+        {"q": "¿En qué trabaja Sara?", "options": ["Es profesora", "Es médica", "Es abogada"], "answer": 2, "why": "« Yo soy abogada. »"}
+      ]
+    },
+    {
+      "id": "co2", "role": "core", "title": "La fiche à remplir",
+      "speakers": {"Empleado": "m", "Alicia": "f"},
+      "lines": [
+        ["Empleado", "¿Nombre?"],
+        ["Alicia", "Alicia Torres."],
+        ["Empleado", "¿Edad?"],
+        ["Alicia", "Cuarenta y dos años."],
+        ["Empleado", "¿Dónde trabaja?"],
+        ["Alicia", "En una tienda."],
+        ["Empleado", "¿Y su dirección?"],
+        ["Alicia", "Calle Mayor, quince."]
+      ],
+      "questions": [
+        {"q": "¿Cuántos años tiene Alicia?", "options": ["22", "32", "42"], "answer": 2, "why": "« Cuarenta y dos » : 42."},
+        {"q": "¿Dónde trabaja?", "options": ["En una tienda", "En una oficina", "En un hospital"], "answer": 0, "why": "« En una tienda. »"},
+        {"q": "¿En qué número de la calle vive?", "options": ["En el 5", "En el 15", "En el 50"], "answer": 1, "why": "« Calle Mayor, quince » : 15."}
+      ]
+    },
+    {
+      "id": "co3", "role": "reserve", "title": "Deux jeunes",
+      "speakers": {"Iván": "m", "Olga": "f"},
+      "lines": [
+        ["Iván", "¿Cuántos años tienes, Olga?"],
+        ["Olga", "Veinte. ¿Y tú?"],
+        ["Iván", "Yo tengo dieciocho."],
+        ["Olga", "¿Eres estudiante?"],
+        ["Iván", "No, trabajo en un hotel."],
+        ["Olga", "Yo soy estudiante."]
+      ],
+      "questions": [
+        {"q": "¿Cuántos años tiene Olga?", "options": ["18", "20", "12"], "answer": 1, "why": "Olga répond « veinte ». Dix-huit, c'est Iván."},
+        {"q": "¿Quién es estudiante?", "options": ["Olga", "Iván", "Los dos"], "answer": 0, "why": "Iván travaille. Olga dit « yo soy estudiante »."},
+        {"q": "¿Dónde trabaja Iván?", "options": ["En una tienda", "En una oficina", "En un hotel"], "answer": 2, "why": "« Trabajo en un hotel. »"}
+      ]
+    },
+    {
+      "id": "co4", "role": "reserve", "title": "Je me présente",
+      "speakers": {"Laura": "f"},
+      "lines": [
+        ["Laura", "Hola, me llamo Laura."],
+        ["Laura", "Soy alemana, pero vivo en México."],
+        ["Laura", "Tengo cincuenta años."],
+        ["Laura", "Trabajo en una empresa."]
+      ],
+      "questions": [
+        {"q": "¿De qué país es Laura?", "options": ["De Alemania", "De México", "De España"], "answer": 0, "why": "« Soy alemana. »"},
+        {"q": "¿Cuántos años tiene?", "options": ["15", "50", "60"], "answer": 1, "why": "« Cincuenta » : 50. Quinze se dit « quince »."},
+        {"q": "¿Dónde vive?", "options": ["En Alemania", "En España", "En México"], "answer": 2, "why": "« Vivo en México. »"}
+      ]
+    },
+    {
+      "id": "co5", "role": "reserve", "title": "Qui est-ce ?",
+      "speakers": {"Dani": "m", "Rosa": "f"},
+      "lines": [
+        ["Dani", "¿Quién es, Rosa?"],
+        ["Rosa", "Es Paco, un amigo."],
+        ["Dani", "¿Es español?"],
+        ["Rosa", "No, es italiano. Pero vive en Sevilla."],
+        ["Dani", "¿Y trabaja?"],
+        ["Rosa", "Sí, es médico."]
+      ],
+      "questions": [
+        {"q": "¿De dónde es Paco?", "options": ["De España", "De Italia", "De México"], "answer": 1, "why": "« No, es italiano. »"},
+        {"q": "¿En qué trabaja Paco?", "options": ["Es médico", "Es taxista", "Es abogado"], "answer": 0, "why": "« Sí, es médico. »"},
+        {"q": "¿Dónde vive Paco?", "options": ["En Roma", "En Madrid", "En Sevilla"], "answer": 2, "why": "« Vive en Sevilla. »"}
+      ]
+    },
+    {
+      "id": "co6", "role": "final", "title": "Une interview",
+      "speakers": {"Periodista": "f", "Andrés": "m"},
+      "lines": [
+        ["Periodista", "¿De dónde es usted, Andrés?"],
+        ["Andrés", "Soy mexicano, de Oaxaca."],
+        ["Periodista", "¿Y vive en México?"],
+        ["Andrés", "No, vivo en Bilbao. Soy ingeniero en una empresa alemana."],
+        ["Periodista", "¿Cuántos años tiene?"],
+        ["Andrés", "Treinta y tres."]
+      ],
+      "questions": [
+        {"q": "¿Dónde vive Andrés?", "options": ["En Oaxaca", "En Berlín", "En Bilbao"], "answer": 2, "why": "« No, vivo en Bilbao. »"},
+        {"q": "¿De qué país es la empresa?", "options": ["De Alemania", "De México", "De España"], "answer": 0, "why": "« Una empresa alemana. »"},
+        {"q": "¿Cuántos años tiene Andrés?", "options": ["13", "33", "63"], "answer": 1, "why": "« Treinta y tres » : 33."}
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1", "role": "core", "title": "Une fiche", "kind": "form",
+      "text": "Nombre: Teresa\nApellidos: Pons Vidal\nEdad: 61 años\nPaís: España\nCiudad: Valencia\nProfesión: taxista",
+      "questions": [
+        {"q": "¿En qué trabaja Teresa?", "options": ["Es taxista", "Es profesora", "Es médica"], "answer": 0, "why": "« Profesión: taxista »."},
+        {"q": "¿Cuántos años tiene?", "options": ["Dieciséis", "Setenta y uno", "Sesenta y uno"], "answer": 2, "why": "61 : « sesenta y uno »."},
+        {"q": "¿Cuál es el segundo apellido?", "options": ["Pons", "Vidal", "Valencia"], "answer": 1, "why": "« Pons Vidal » : Pons est le premier, Vidal le second."}
+      ]
+    },
+    {
+      "id": "ce2", "role": "core", "title": "Une correspondante", "kind": "message",
+      "text": "Hola, Marc:\n\nMe llamo Elisa y tengo veintinueve años. Soy de Granada, pero vivo en Málaga. Trabajo en un hospital, pero no soy médica: soy ingeniera.\n\n¿Y tú? ¿En qué trabajas?\n\nElisa",
+      "questions": [
+        {"q": "¿Dónde vive Elisa?", "options": ["En Granada", "En Málaga", "En Madrid"], "answer": 1, "why": "« Soy de Granada, pero vivo en Málaga. »"},
+        {"q": "¿Dónde trabaja?", "options": ["En una empresa", "En una tienda", "En un hospital"], "answer": 2, "why": "« Trabajo en un hospital. »"},
+        {"q": "¿Cuál es su profesión?", "options": ["Ingeniera", "Médica", "Abogada"], "answer": 0, "why": "« No soy médica: soy ingeniera. »"}
+      ]
+    },
+    {
+      "id": "ce3", "role": "reserve", "title": "Trois profils", "kind": "signs",
+      "text": "A. Lin\n24 años. Vivo en Madrid.\nSoy estudiante.\n\nB. Bruno\n45 años. Vivo en Roma.\nSoy profesor de español.\n\nC. Nadia\n38 años. Vivo en Madrid.\nSoy abogada.",
+      "questions": [
+        {"q": "¿Quién es estudiante?", "options": ["A", "B", "C"], "answer": 0, "why": "Lin écrit « soy estudiante »."},
+        {"q": "¿Quién no vive en Madrid?", "options": ["A", "B", "C"], "answer": 1, "why": "Bruno vit à Rome."},
+        {"q": "¿Quién tiene treinta y ocho años?", "options": ["A", "B", "C"], "answer": 2, "why": "38 : c'est Nadia."}
+      ]
+    },
+    {
+      "id": "ce4", "role": "reserve", "title": "Tu es d'où ?", "kind": "chat",
+      "text": "Inés: ¿De dónde eres, Paolo?\nPaolo: Soy italiano, de Milán. Pero vivo en Toledo. ¿Y tú?\nInés: Yo soy francesa, de París.\nPaolo: ¿Y vives en París?\nInés: No, vivo en Lyon.",
+      "questions": [
+        {"q": "¿De qué país es Inés?", "options": ["De España", "De Italia", "De Francia"], "answer": 2, "why": "« Yo soy francesa. »"},
+        {"q": "¿Dónde vive Paolo?", "options": ["En Milán", "En Toledo", "En Roma"], "answer": 1, "why": "« De Milán, pero vivo en Toledo. »"},
+        {"q": "¿Dónde vive Inés?", "options": ["En Lyon", "En Toledo", "En París"], "answer": 0, "why": "« No, vivo en Lyon. »"}
+      ]
+    },
+    {
+      "id": "ce5", "role": "reserve", "title": "Une annonce", "kind": "signs",
+      "text": "HOTEL MAR\n\nTrabajo para taxistas\n¿Tienes más de treinta años?\n¿Vives en Cádiz?\n\nDirección: calle Real, 14",
+      "questions": [
+        {"q": "¿Para quién es el trabajo?", "options": ["Para estudiantes", "Para taxistas", "Para ingenieros"], "answer": 1, "why": "« Trabajo para taxistas »."},
+        {"q": "¿Para quién es bueno este trabajo?", "options": ["Eva, cincuenta años", "Ana, veinte años", "Leo, dieciocho años"], "answer": 0, "why": "Il faut plus de trente ans : seule Eva convient."},
+        {"q": "¿En qué número está el hotel?", "options": ["En el cuatro", "En el cuarenta", "En el catorce"], "answer": 2, "why": "« Calle Real, 14 » : « catorce »."}
+      ]
+    },
+    {
+      "id": "ce6", "role": "final", "title": "Portrait", "kind": "web",
+      "text": "GENTE DEL PUEBLO\n\nSamira tiene cuarenta y siete años. Es de una ciudad de Marruecos, pero vive en un pueblo de Murcia.\n\nEs abogada y trabaja en una oficina pequeña. También es profesora de francés.",
+      "questions": [
+        {"q": "¿Dónde vive Samira?", "options": ["En una ciudad", "En un pueblo", "En Marruecos"], "answer": 1, "why": "« Vive en un pueblo de Murcia. »"},
+        {"q": "¿Dónde trabaja?", "options": ["En un hospital", "En una tienda", "En una oficina"], "answer": 2, "why": "« Trabaja en una oficina pequeña. »"},
+        {"q": "¿De qué es profesora?", "options": ["De francés", "De español", "De árabe"], "answer": 0, "why": "« También es profesora de francés. »"}
+      ]
+    }
+  ]
+}

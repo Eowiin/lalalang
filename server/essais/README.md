@@ -391,25 +391,25 @@ sons signalés), plus fort que celui d'un apprenant. Common Voice n'a pas de fra
 utilisables (un seul, d'accent mexicain) : la détection chez d'autres francophones
 reste à mesurer.
 
-## `unite.py` : l'unité pilote « Manger dehors »
+## `unite.py` : les unités
 
-Une unité (`unites/a1/manger-dehors.json`) réunit une situation, ses mots, sa grammaire,
-6 compréhensions orales, 6 écrites et une tâche. Trois essais avant de fixer le modèle :
+Une unité (`unites/a1/*.json`) réunit une situation, ses mots, sa grammaire, 6 compréhensions
+orales, 6 écrites et une tâche. Leur ordre est dans `unites/carte.md`. Sans nom, le script
+prend toutes les unités ; avec, seulement celles-là :
 
 ```bash
-uv run python essais/unite.py --voix                  # 1. quelles voix ?
-uv run python essais/unite.py --audio --femme kore --homme charon   # 2. les 6 dialogues
-uv run python essais/unite.py --questions             # 3. l'IA répond avec, puis sans le texte
+uv run python essais/unite.py --questions qui-es-tu ma-famille   # l'IA répond avec, puis sans le texte
+uv run python essais/unite.py --audio qui-es-tu ma-famille       # les dialogues, par Kore et Charon
+uv run python essais/unite.py --voix                             # comparer des voix
 ```
 
-Voxtral 3.1 n'a qu'une voix espagnole, Elena : ses voix d'homme sont catalane, italienne et
-française, forcées en espagnol. Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`) a de vraies voix
-d'Espagne ; sans cette clé, elles sont sautées. Tout s'écoute dans `essais/sortie/unite/a1_manger_dehors/index.html`.
-Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 7 fois
-sur 10, options mélangées).
+Les dialogues sont dits par Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`), qui a de vraies voix
+d'Espagne : Kore et Charon, choisies par Ethan le 2026-12-29. Voxtral 3.1 n'a qu'une voix
+espagnole, Elena. Tout s'écoute dans `essais/sortie/unite/<id>/index.html`.
 
-Premier passage (2026-12-29, 5 essais, seuil 4) : avec le texte, 36 réponses justes sur 36 ;
-sans le texte, 15 questions devinées, réécrites depuis. Pour qu'une question ne se devine pas :
+Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 7 fois
+sur 10, options mélangées). Au premier passage de l'unité pilote, 15 questions sur 36 se
+devinaient. Pour l'éviter :
 - la bonne réponse n'est pas la plus banale (payer par carte, un menu du lundi au vendredi) ;
 - elle ne se trouve pas par recoupement : « carne con verdura », entre « carne con ensalada »
   et « pescado con verdura », partage un mot avec chacune ;

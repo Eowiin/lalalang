@@ -1,6 +1,7 @@
 {
   "version": 1,
   "id": "a1_manger_dehors",
+  "number": 6,
   "level": "A1",
   "theme": "Alimentation",
   "title": "Manger dehors",
@@ -46,11 +47,12 @@
     {"es": "el té", "fr": "le thé"},
     {"es": "el vino", "fr": "le vin"},
     {"es": "la cerveza", "fr": "la bière"},
-    {"es": "desayunar", "fr": "prendre le petit-déjeuner"},
-    {"es": "comer", "fr": "manger, déjeuner"},
-    {"es": "cenar", "fr": "dîner"},
     {"es": "beber", "fr": "boire"},
-    {"es": "pagar", "fr": "payer"}
+    {"es": "pagar", "fr": "payer"},
+    {"es": "el precio", "fr": "le prix"},
+    {"es": "el euro", "fr": "l'euro"},
+    {"es": "costar", "fr": "coûter", "note": "cuesta, cuestan"},
+    {"es": "caro, barato", "fr": "cher, pas cher"}
   ],
   "grammar": [
     {

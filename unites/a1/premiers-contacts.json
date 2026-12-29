@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "id": "a1_premiers_contacts",
+  "number": 1,
+  "level": "A1",
+  "theme": "Identité",
+  "title": "Premiers contacts",
+  "can_do": "Je peux saluer, me présenter et épeler mon nom.",
+  "functions": [
+    {"fr": "Saluer", "es": ["Hola, ¿qué tal?", "Buenos días."]},
+    {"fr": "Prendre congé", "es": ["Adiós.", "¡Hasta mañana!"]},
+    {"fr": "Me présenter", "es": ["Me llamo Ana.", "Soy Ana."]},
+    {"fr": "Demander un nom", "es": ["¿Cómo te llamas?", "¿Cómo se llama usted?"]},
+    {"fr": "Présenter quelqu'un", "es": ["Este es Leo.", "Esta es Marta."]},
+    {"fr": "Épeler", "es": ["¿Cómo se escribe?", "Con be."]}
+  ],
+  "to_recognise": [
+    {"es": "¿Qué dice Hugo primero?", "fr": "Que dit Hugo en premier ?"},
+    {"es": "¿Qué dice Hugo al final?", "fr": "Que dit Hugo à la fin ?"},
+    {"es": "¿Nombre y apellido?", "fr": "Nom et prénom ?"},
+    {"es": "¿Con be o con uve?", "fr": "Avec un b ou avec un v ?"},
+    {"es": "Encantado. / Encantada.", "fr": "Enchanté. / Enchantée."},
+    {"es": "Muy bien, gracias.", "fr": "Très bien, merci."}
+  ],
+  "words": [
+    {"es": "hola", "fr": "salut, bonjour"},
+    {"es": "buenos días", "fr": "bonjour", "note": "jusqu'au déjeuner, vers 14 h"},
+    {"es": "buenas tardes", "fr": "bonjour, bonsoir", "note": "de l'après-midi jusqu'à la nuit"},
+    {"es": "buenas noches", "fr": "bonsoir, bonne nuit"},
+    {"es": "adiós", "fr": "au revoir"},
+    {"es": "hasta mañana", "fr": "à demain"},
+    {"es": "gracias", "fr": "merci"},
+    {"es": "por favor", "fr": "s'il te plaît, s'il vous plaît"},
+    {"es": "perdón", "fr": "pardon"},
+    {"es": "sí", "fr": "oui"},
+    {"es": "no", "fr": "non, ne… pas"},
+    {"es": "bien", "fr": "bien"},
+    {"es": "muy", "fr": "très"},
+    {"es": "el señor, la señora", "fr": "monsieur, madame"},
+    {"es": "el nombre", "fr": "le prénom, le nom"},
+    {"es": "el apellido", "fr": "le nom de famille"},
+    {"es": "el amigo, la amiga", "fr": "l'ami, l'amie"},
+    {"es": "el profesor, la profesora", "fr": "le professeur, la professeure"},
+    {"es": "el estudiante, la estudiante", "fr": "l'étudiant, l'étudiante"},
+    {"es": "el director, la directora", "fr": "le directeur, la directrice"},
+    {"es": "la letra", "fr": "la lettre"},
+    {"es": "el español", "fr": "l'espagnol"}
+  ],
+  "grammar": [
+    {
+      "title": "Dire qui on est",
+      "lines": [
+        "« Ser » : soy (je suis), eres (tu es), es (il, elle est ; vous êtes, avec usted).",
+        "« Llamarse » : me llamo, te llamas, se llama.",
+        "Le verbe suffit : « soy Ana ». On ajoute « yo » ou « tú » seulement pour insister : « Soy Ana, ¿y tú? »"
+      ],
+      "examples": [
+        {
+          "es": "Soy estudiante.",
+          "fr": "Je suis étudiant."
+        },
+        {
+          "es": "Se llama Marta.",
+          "fr": "Elle s'appelle Marta."
+        }
+      ]
+    },
+    {
+      "title": "Tú ou usted",
+      "lines": [
+        "« Tú » est très courant en Espagne, même entre inconnus du même âge.",
+        "« Usted » marque le respect. Il se conjugue comme « il / elle » : « ¿Cómo se llama usted? »"
+      ],
+      "examples": [
+        {
+          "es": "¿Eres Leo?",
+          "fr": "Tu es Leo ?"
+        },
+        {
+          "es": "¿Es usted la señora Gil?",
+          "fr": "Vous êtes madame Gil ?"
+        }
+      ]
+    },
+    {
+      "title": "L'alphabet, les pièges",
+      "lines": [
+        "b se dit « be » et v « uve » : les deux ont le même son.",
+        "g se dit « ge », j « jota », h « hache » (toujours muette), z « zeta », y « ye » ou « i griega ».",
+        "ñ (« eñe ») est une lettre à part, après le n : « Pena » et « Peña » sont deux noms différents."
+      ],
+      "examples": [
+        {
+          "es": "Uve, e, ge, a.",
+          "fr": "V, e, g, a."
+        },
+        {
+          "es": "Con hache.",
+          "fr": "Avec un h."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "On se fait souvent la bise dès la première rencontre entre amis. Au travail, on se serre la main.",
+    "Les Espagnols ont deux noms de famille : en général, un de chaque parent.",
+    "« Buenos días » se dit jusqu'au déjeuner, donc jusque vers 14 h."
+  ],
+  "task": {
+    "can_do": "Je peux m'inscrire quelque part en donnant et en épelant mon nom.",
+    "brief": "Tu arrives à l'accueil d'une école de langues pour ton premier cours. Présente-toi et donne ton nom.",
+    "scene": "Tu es à l'accueil d'une école d'espagnol à Salamanque. Tu cherches l'apprenant sur ta liste. Fais des phrases très courtes.",
+    "obstacles": [
+      "Tu comprends mal le nom de famille et tu le répètes avec une lettre fausse. Si l'apprenant corrige ou épelle, remercie-le et répète le bon nom.",
+      "Tu crois que l'apprenant est le nouveau professeur. S'il corrige, excuse-toi."
+    ],
+    "success": "L'apprenant a salué, donné son prénom et son nom, et l'a épelé ou corrigé.",
+    "formal": true
+  },
+  "co": [
+    {
+      "id": "co1", "role": "core", "title": "À l'accueil de l'hôtel",
+      "speakers": {"Recepcionista": "f", "Señor": "m"},
+      "lines": [
+        ["Recepcionista", "Buenas tardes, señor. ¿Cómo se llama?"],
+        ["Señor", "Pablo Belasco."],
+        ["Recepcionista", "¿Con uve?"],
+        ["Señor", "No, con be. Be, e, ele, a, ese, ce, o."],
+        ["Recepcionista", "Gracias, señor Belasco."]
+      ],
+      "questions": [
+        {"q": "¿Cómo se llama el señor?", "options": ["Pablo", "Pedro", "Paco"], "answer": 0, "why": "Il dit « Pablo Belasco »."},
+        {"q": "¿Qué dice la recepcionista primero?", "options": ["Buenos días", "Buenas tardes", "Buenas noches"], "answer": 1, "why": "Elle commence par « buenas tardes, señor »."},
+        {"q": "¿Cómo se escribe el apellido?", "options": ["Velasco", "Velazco", "Belasco"], "answer": 2, "why": "« No, con be » : avec un b."}
+      ]
+    },
+    {
+      "id": "co2", "role": "core", "title": "Le premier jour de cours",
+      "speakers": {"Lucía": "f", "Tom": "m"},
+      "lines": [
+        ["Lucía", "¡Hola! ¿Cómo te llamas?"],
+        ["Tom", "Me llamo Tom. ¿Y tú?"],
+        ["Lucía", "Soy Lucía."],
+        ["Tom", "¿Eres estudiante?"],
+        ["Lucía", "No, soy la profesora."],
+        ["Tom", "¡Ah! Perdón. Encantado."]
+      ],
+      "questions": [
+        {"q": "¿Quién es Lucía?", "options": ["Una estudiante", "La profesora", "Una amiga de Tom"], "answer": 1, "why": "Elle répond « no, soy la profesora »."},
+        {"q": "¿Qué pregunta Tom primero?", "options": ["¿Y tú?", "¿Qué tal?", "¿Eres la profesora?"], "answer": 0, "why": "Après son nom, il demande « ¿y tú? »."},
+        {"q": "¿Qué dice Tom al final?", "options": ["Gracias", "Adiós", "Encantado"], "answer": 2, "why": "« ¡Ah! Perdón. Encantado. »"}
+      ]
+    },
+    {
+      "id": "co3", "role": "reserve", "title": "Dans la rue",
+      "speakers": {"Hugo": "m", "Ana": "f"},
+      "lines": [
+        ["Hugo", "¡Hola, Ana! ¿Qué tal?"],
+        ["Ana", "Bien, gracias. ¿Y tú?"],
+        ["Hugo", "Muy bien. Este es Leo, un amigo."],
+        ["Ana", "Hola, Leo."],
+        ["Hugo", "Adiós, Ana. ¡Hasta mañana!"]
+      ],
+      "questions": [
+        {"q": "¿Qué tal está Ana?", "options": ["Bien", "Muy bien", "Mal"], "answer": 0, "why": "Ana dit « bien ». C'est Hugo qui dit « muy bien »."},
+        {"q": "¿Quién es Leo?", "options": ["Un profesor", "Un amigo", "Un estudiante"], "answer": 1, "why": "Hugo le présente : « este es Leo, un amigo »."},
+        {"q": "¿Qué dice Hugo al final?", "options": ["Buenas noches", "Hasta luego", "Hasta mañana"], "answer": 2, "why": "« Adiós, Ana. ¡Hasta mañana! »"}
+      ]
+    },
+    {
+      "id": "co4", "role": "reserve", "title": "Un message vocal",
+      "speakers": {"Señora": "f"},
+      "lines": [
+        ["Señora", "Buenos días."],
+        ["Señora", "Me llamo Carmen Sáez."],
+        ["Señora", "Sáez: ese, a, e, zeta."],
+        ["Señora", "Soy la profesora de español."],
+        ["Señora", "Gracias. ¡Adiós!"]
+      ],
+      "questions": [
+        {"q": "¿Cómo se llama la señora?", "options": ["Carla", "Carmen", "Clara"], "answer": 1, "why": "« Me llamo Carmen Sáez. »"},
+        {"q": "¿Cómo se escribe el apellido?", "options": ["Sáez", "Sanz", "Sainz"], "answer": 0, "why": "Elle épelle : « ese, a, e, zeta »."},
+        {"q": "¿Qué dice la señora primero?", "options": ["Hola", "Buenas tardes", "Buenos días"], "answer": 2, "why": "Elle commence par « buenos días »."}
+      ]
+    },
+    {
+      "id": "co5", "role": "reserve", "title": "Une erreur de nom",
+      "speakers": {"Andrés": "m", "Julia": "f"},
+      "lines": [
+        ["Andrés", "Buenos días. ¿Es usted la señora Gil?"],
+        ["Julia", "No. Soy Julia Mora."],
+        ["Andrés", "Perdón, señora Mora."],
+        ["Andrés", "Yo soy Andrés, el director."],
+        ["Julia", "Encantada."]
+      ],
+      "questions": [
+        {"q": "¿Cómo se llama la señora?", "options": ["Julia Gil", "Julia Mora", "Ana Gil"], "answer": 1, "why": "Elle corrige : « no, soy Julia Mora »."},
+        {"q": "¿Quién es Andrés?", "options": ["Un profesor", "Un estudiante", "El director"], "answer": 2, "why": "« Yo soy Andrés, el director. »"},
+        {"q": "¿Qué dice Andrés a la señora Mora?", "options": ["Perdón", "Gracias", "Hasta mañana"], "answer": 0, "why": "Il s'est trompé de nom : « perdón, señora Mora »."}
+      ]
+    },
+    {
+      "id": "co6", "role": "final", "title": "L'inscription",
+      "speakers": {"Secretaria": "f", "Nicolás": "m"},
+      "lines": [
+        ["Secretaria", "Buenas noches. ¿Nombre?"],
+        ["Nicolás", "Nicolás."],
+        ["Secretaria", "¿Y el apellido?"],
+        ["Nicolás", "Pena."],
+        ["Secretaria", "¿Peña, con eñe?"],
+        ["Nicolás", "No, con ene. Pe, e, ene, a."],
+        ["Secretaria", "Gracias. ¡Hasta mañana!"]
+      ],
+      "questions": [
+        {"q": "¿Cómo se llama el estudiante?", "options": ["Nicolás", "Marcos", "Tomás"], "answer": 0, "why": "À « ¿nombre? », il répond « Nicolás »."},
+        {"q": "¿Cómo se escribe el apellido?", "options": ["Peña", "Pena", "Piña"], "answer": 1, "why": "« No, con ene » : avec un n simple."},
+        {"q": "¿Qué dice la secretaria al final?", "options": ["Buenas noches", "Encantada", "Hasta mañana"], "answer": 2, "why": "« Gracias. ¡Hasta mañana! »"}
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1", "role": "core", "title": "La liste du cours", "kind": "signs",
+      "text": "CLASE DE ESPAÑOL\n\nProfesora: Anna Weber\n\nEstudiantes:\nMarta Ríos\nPaul Martin\nLeo Rossi",
+      "questions": [
+        {"q": "¿Quién es Anna?", "options": ["Una estudiante", "La profesora", "La directora"], "answer": 1, "why": "« Profesora: Anna Weber »."},
+        {"q": "¿Cuál es el apellido de Leo?", "options": ["Rossi", "Martin", "Ríos"], "answer": 0, "why": "Sur la liste : « Leo Rossi »."},
+        {"q": "¿Quién es Marta?", "options": ["La profesora", "La amiga de Paul", "Una estudiante"], "answer": 2, "why": "Marta Ríos est dans la liste « Estudiantes »."}
+      ]
+    },
+    {
+      "id": "ce2", "role": "core", "title": "Un premier message", "kind": "message",
+      "text": "Hola, Ben:\n\nMe llamo Clara Soto y soy amiga de Marta. No soy estudiante, soy profesora. ¿Y tú?\n\n¡Hasta mañana!\nClara",
+      "questions": [
+        {"q": "¿Quién escribe?", "options": ["Ben", "Marta", "Clara"], "answer": 2, "why": "Le message est signé Clara, et adressé à Ben."},
+        {"q": "¿Quién es Clara?", "options": ["Una profesora", "Una estudiante", "Una amiga de Ben"], "answer": 0, "why": "« No soy estudiante, soy profesora. »"},
+        {"q": "¿Quién es Marta?", "options": ["La profesora de Clara", "Una amiga de Clara", "Una estudiante"], "answer": 1, "why": "Clara écrit « soy amiga de Marta »."}
+      ]
+    },
+    {
+      "id": "ce3", "role": "reserve", "title": "Mauvaise personne", "kind": "chat",
+      "text": "Eva: ¡Hola! ¿Eres Luis?\nLuisa: No, soy Luisa.\nEva: ¡Perdón! Soy Eva, una estudiante.\nLuisa: Encantada, Eva. Yo soy la directora.",
+      "questions": [
+        {"q": "¿Con quién habla Eva?", "options": ["Con Luis", "Con Luisa", "Con una estudiante"], "answer": 1, "why": "« No, soy Luisa. »"},
+        {"q": "¿Quién es la directora?", "options": ["Luisa", "Eva", "Las dos"], "answer": 0, "why": "Luisa écrit « yo soy la directora »."},
+        {"q": "¿Qué escribe Eva?", "options": ["Gracias", "Adiós", "Perdón"], "answer": 2, "why": "Elle s'est trompée : « ¡perdón! »."}
+      ]
+    },
+    {
+      "id": "ce4", "role": "reserve", "title": "La fiche de l'hôtel", "kind": "form",
+      "text": "HOTEL CENTRAL\n\nNombre: Martín\nPrimer apellido: Jorge\nSegundo apellido: Vera",
+      "questions": [
+        {"q": "¿Cuál es el nombre?", "options": ["Jorge", "Martín", "Vera"], "answer": 1, "why": "« Nombre: Martín ». Jorge est ici un nom de famille."},
+        {"q": "¿Cuál es el primer apellido?", "options": ["Jorge", "Vera", "Martín"], "answer": 0, "why": "« Primer apellido: Jorge »."},
+        {"q": "¿De dónde es la ficha?", "options": ["De una clase", "De un hospital", "De un hotel"], "answer": 2, "why": "En haut : « HOTEL CENTRAL »."}
+      ]
+    },
+    {
+      "id": "ce5", "role": "reserve", "title": "Sur les portes", "kind": "signs",
+      "text": "A. Señor Costa\nProfesor de español\n\nB. Señora Lima\nProfesora de portugués\n\nC. Señor Abad\nDirector",
+      "questions": [
+        {"q": "¿Quién es el profesor de español?", "options": ["El señor Lima", "El señor Costa", "El señor Abad"], "answer": 1, "why": "Porte A : « Señor Costa, profesor de español »."},
+        {"q": "¿Quién es el señor Abad?", "options": ["El director", "Un profesor", "Un estudiante"], "answer": 0, "why": "Porte C : « Director »."},
+        {"q": "¿De qué es profesora la señora Lima?", "options": ["De español", "De francés", "De portugués"], "answer": 2, "why": "Porte B : « profesora de portugués »."}
+      ]
+    },
+    {
+      "id": "ce6", "role": "final", "title": "Je me présente", "kind": "web",
+      "text": "¡Buenas noches!\n\nMe llamo Omar Díaz. Soy profesor de francés y estudiante de español. Mi profesora se llama Irene.\n\n¿Y tú? ¿Cómo te llamas?",
+      "questions": [
+        {"q": "¿Qué dice Omar primero?", "options": ["Hola", "Buenos días", "Buenas noches"], "answer": 2, "why": "Le message commence par « ¡buenas noches! »."},
+        {"q": "¿De qué es profesor Omar?", "options": ["De francés", "De español", "De árabe"], "answer": 0, "why": "« Soy profesor de francés. » L'espagnol, il l'étudie."},
+        {"q": "¿Quién es Irene?", "options": ["Una amiga de Omar", "La profesora de Omar", "Una estudiante de Omar"], "answer": 1, "why": "« Mi profesora se llama Irene. »"}
+      ]
+    }
+  ]
+}

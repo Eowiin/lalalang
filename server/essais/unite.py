@@ -1,4 +1,4 @@
-"""L'unité pilote : la lire, choisir ses voix, vérifier ses questions.
+"""Les unités : les lire, dire leurs dialogues, vérifier leurs questions.
 
 Une unité (`unites/<niveau>/<nom>.json`) porte 6 compréhensions orales (CO) et 6 écrites
 (CE) : 2 pour tout le monde (`core`), 3 en réserve pour qui bloque (`reserve`), 1 gardée
@@ -8,7 +8,8 @@ pour le test final (`final`). Trois étapes, chacune se lance seule :
     uv run python essais/unite.py --audio --femme kore --homme charon   # les 6 CO
     uv run python essais/unite.py --questions             # l'IA répond avec, puis sans le texte
 
-Sans option, le script vérifie l'unité et écrit seulement la page de relecture
+Le script prend toutes les unités, ou celles qu'on nomme (`qui-es-tu ma-famille`).
+Sans option, il les vérifie et écrit seulement leurs pages de relecture
 (`essais/sortie/unite/<id>/index.html`) ; il n'a alors besoin ni de clé ni du serveur :
 
     python3 essais/unite.py
@@ -37,7 +38,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 sys.path.insert(0, str(ICI.parent))
 
-UNITE = RACINE / "unites" / "a1" / "manger-dehors.json"
+UNITES = RACINE / "unites"
 SORTIE = ICI / "sortie" / "unite"
 # Le service, le nom de la voix chez lui, et son genre.
 VOIX = {
@@ -69,6 +70,14 @@ PHRASES = [
 ]
 
 
+def lire_unites(noms: list[str] = ()) -> list[dict]:
+    """Les unités nommées, ou toutes, dans l'ordre de la carte."""
+    chemins = [c for c in UNITES.glob("*/*.json") if not noms or c.stem in noms]
+    if inconnus := set(noms) - {c.stem for c in chemins}:
+        raise SystemExit(f"Unité inconnue : {', '.join(sorted(inconnus))}")
+    return sorted((json.loads(c.read_text(encoding="utf-8")) for c in chemins), key=lambda u: u.get("number", 0))
+
+
 def texte(item: dict) -> str:
     """Le texte d'une CE, ou les répliques d'une CO."""
     if "text" in item:
@@ -79,6 +88,8 @@ def texte(item: dict) -> str:
 def verifier(unite: dict) -> list[str]:
     """Les défauts de forme d'une unité ; une liste vide si tout va bien."""
     defauts = []
+    if not isinstance(unite.get("number"), int):
+        defauts.append("il manque son numéro dans la carte (`number`)")
     for genre in ("co", "ce"):
         items = unite[genre]
         compte = {r: sum(i["role"] == r for i in items) for r in ROLES}
@@ -155,12 +166,12 @@ def cle_manquante(voix: str) -> str | None:
     return None if os.environ.get(cle) else cle
 
 
-def comparer_voix(dossier: Path) -> None:
+def comparer_voix() -> None:
     for voix in VOIX:
         if cle := cle_manquante(voix):
             print(f"voix {voix:<9} sautée : il manque {cle}")
             continue
-        duree = ecrire_wav([dire(voix, p) for p in PHRASES], dossier / "voix" / f"{voix}.wav")
+        duree = ecrire_wav([dire(voix, p) for p in PHRASES], SORTIE / "voix" / f"{voix}.wav")
         print(f"voix {voix:<9} {duree:5.1f} s")
 
 
@@ -177,7 +188,7 @@ def dire_les_co(unite: dict, femme: str, homme: str, dossier: Path) -> None:
 
 # --- Les questions ----------------------------------------------------------------------
 
-def verifier_questions(unite: dict) -> None:
+def verifier_questions(unite: dict) -> int:
     """Avec le texte, l'IA doit trouver la bonne réponse et aucune autre. Sans le texte,
     elle ne doit pas la deviner à presque tous les coups (hasard : 1 sur 3)."""
     from pydantic import BaseModel
@@ -225,7 +236,7 @@ def verifier_questions(unite: dict) -> None:
             print(f"{'✓' if trouve and not devinable else '✗'} {item['id']} {q['q']}"
                   + ("" if trouve else f"  avec le texte : {avec[n] if n < len(avec) else 'rien'}, attendu [{q['answer']}]")
                   + (f"  devinée {devinees[n]}/{ESSAIS_SANS_TEXTE} sans le texte" if devinable else ""))
-    print(f"\n{a_revoir} question(s) à revoir.")
+    return a_revoir
 
 
 # --- La page de relecture ---------------------------------------------------------------
@@ -262,11 +273,9 @@ def page(unite: dict, dossier: Path) -> Path:
         return (f"<h3>{item['id'].upper()} · {e(item['title'])} <span class=role>({ROLES_FR[item['role']]})</span></h3>"
                 + corps + questions)
 
-    voix = "".join(f"<p><b>{v.capitalize()}</b></p>{son(f'voix/{v}.wav')}" for v in VOIX if son(f"voix/{v}.wav"))
     tache = unite["task"]
     morceaux = [
         f"<h1>{e(unite['title'])}</h1><p class=gris>{unite['level']} · {e(unite['theme'])}</p><p>{e(unite['can_do'])}</p>",
-        f"<h2>Les voix à comparer</h2>{voix}" if voix else "",
         "<h2>Ce qu'on apprend à dire</h2>" + liste(
             f"{e(f['fr'])} : <i>{e(' '.join(f['es']))}</i>" for f in unite["functions"]),
         "<h2>À comprendre quand on te le dit</h2>" + liste(
@@ -295,7 +304,7 @@ def page(unite: dict, dossier: Path) -> Path:
 
 def main() -> None:
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    options.add_argument("unite", nargs="?", type=Path, default=UNITE)
+    options.add_argument("unites", nargs="*", help="les noms des fichiers, sans .json ; toutes par défaut")
     options.add_argument("--voix", action="store_true", help="comparer les voix candidates")
     options.add_argument("--audio", action="store_true", help="dire les CO")
     options.add_argument("--femme", choices=[v for v in VOIX if VOIX[v][2] == "f"], default="kore")
@@ -303,17 +312,23 @@ def main() -> None:
     options.add_argument("--questions", action="store_true", help="faire répondre l'IA")
     choix = options.parse_args()
 
-    unite = json.loads(choix.unite.read_text(encoding="utf-8"))
-    if defauts := verifier(unite):
-        raise SystemExit("Unité à corriger :\n- " + "\n- ".join(defauts))
-    dossier = SORTIE / unite["id"]
+    unites = lire_unites(choix.unites)
+    defauts = [f"{u['id']} : {d}" for u in unites for d in verifier(u)]
+    if defauts:
+        raise SystemExit("À corriger :\n- " + "\n- ".join(defauts))
     if choix.voix:
-        comparer_voix(dossier)
-    if choix.audio:
-        dire_les_co(unite, choix.femme, choix.homme, dossier)
+        comparer_voix()
+    a_revoir = 0
+    for unite in unites:
+        print(f"\n{unite['number']}. {unite['title']}")
+        dossier = SORTIE / unite["id"]
+        if choix.audio:
+            dire_les_co(unite, choix.femme, choix.homme, dossier)
+        if choix.questions:
+            a_revoir += verifier_questions(unite)
+        print(f"Page de relecture : {page(unite, dossier)}")
     if choix.questions:
-        verifier_questions(unite)
-    print(f"Page de relecture : {page(unite, dossier)}")
+        print(f"\n{a_revoir} question(s) à revoir.")
 
 
 if __name__ == "__main__":
