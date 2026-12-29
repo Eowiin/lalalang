@@ -202,8 +202,8 @@
       "speakers": {"Camarera": "f", "Hugo": "m"},
       "lines": [
         ["Camarera", "Buenas noches. ¿Qué quiere cenar?"],
-        ["Hugo", "De primero, una sopa. Y de segundo, la paella, por favor."],
-        ["Camarera", "Lo siento, hoy no hay paella. Hay carne con verdura o pescado con ensalada."],
+        ["Hugo", "De primero, verdura. Y de segundo, la paella, por favor."],
+        ["Camarera", "Lo siento, hoy no hay paella. Hay carne o pescado."],
         ["Hugo", "Entonces, el pescado."],
         ["Camarera", "¿Y para beber? ¿Un vino?"],
         ["Hugo", "No, gracias. Un agua sin gas."],
@@ -211,7 +211,7 @@
         ["Hugo", "No, prefiero un café solo."]
       ],
       "questions": [
-        {"q": "¿Qué quiere Hugo de primero?", "options": ["Una ensalada", "Verdura", "Una sopa"], "answer": 2, "why": "« De primero, una sopa. »"},
+        {"q": "¿Qué quiere Hugo de primero?", "options": ["Ensalada", "Sopa", "Verdura"], "answer": 2, "why": "« De primero, verdura. »"},
         {"q": "¿Qué come Hugo de segundo?", "options": ["Pescado", "Carne", "Paella"], "answer": 0, "why": "Il n'y a pas de paella : il prend « el pescado »."},
         {"q": "¿Qué quiere Hugo después de comer?", "options": ["Un postre", "Un café", "Un postre y un café"], "answer": 1, "why": "Il refuse le dessert : « no, prefiero un café solo »."}
       ]

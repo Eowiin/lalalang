@@ -154,7 +154,7 @@
         ["Igor", "A las tres de la tarde."]
       ],
       "questions": [
-        {"q": "¿A qué hora se levanta Igor?", "options": ["A las 7:00", "A las 5:30", "A las 6:00"], "answer": 1, "why": "« A las cinco y media » : 5 h 30."},
+        {"q": "¿A qué hora se levanta Igor?", "options": ["A las 7:00", "A las 5:30", "A las 7:30"], "answer": 1, "why": "« A las cinco y media » : 5 h 30."},
         {"q": "¿Dónde trabaja?", "options": ["En una oficina", "En una tienda", "En un hospital"], "answer": 2, "why": "« Trabajo en un hospital. »"},
         {"q": "¿A qué hora termina?", "options": ["A las 15:00", "A las 17:00", "A las 19:00"], "answer": 0, "why": "« A las tres de la tarde » : 15 h."}
       ]
@@ -182,13 +182,13 @@
       "lines": [
         ["Señora", "Perdón, ¿qué hora es?"],
         ["Chico", "Son las cuatro menos cuarto."],
-        ["Señora", "¿Y a qué hora empieza la clase?"],
+        ["Señora", "¿Y a qué hora empieza el examen?"],
         ["Chico", "A las cuatro."],
         ["Señora", "¡Gracias!"]
       ],
       "questions": [
         {"q": "¿Qué hora es?", "options": ["Las 4:15", "Las 3:45", "Las 4:45"], "answer": 1, "why": "« Las cuatro menos cuarto » : quatre heures moins le quart."},
-        {"q": "¿Qué empieza a las cuatro?", "options": ["La clase", "El examen", "El trabajo"], "answer": 0, "why": "« ¿A qué hora empieza la clase? — A las cuatro. »"},
+        {"q": "¿Qué empieza a las cuatro?", "options": ["El examen", "La clase", "El trabajo"], "answer": 0, "why": "« ¿A qué hora empieza el examen? — A las cuatro. »"},
         {"q": "¿En cuántos minutos empieza?", "options": ["En cinco", "En diez", "En quince"], "answer": 2, "why": "De 3 h 45 à 4 h : quinze minutes."}
       ]
     },
@@ -214,13 +214,13 @@
         ["Tomás", "¿Trabajas todos los días, Lidia?"],
         ["Lidia", "No, los miércoles no trabajo."],
         ["Tomás", "¿Y qué haces?"],
-        ["Lidia", "Por la mañana estudio inglés, y por la tarde salgo con mi hija."],
+        ["Lidia", "Por la mañana leo en casa, y por la tarde salgo con mi hija."],
         ["Tomás", "¿Y los domingos?"],
         ["Lidia", "¡Los domingos trabajo!"]
       ],
       "questions": [
         {"q": "¿Qué día no trabaja Lidia?", "options": ["El domingo", "El miércoles", "El viernes"], "answer": 1, "why": "« Los miércoles no trabajo. »"},
-        {"q": "¿Qué hace por la mañana?", "options": ["Estudia", "Lee", "Se acuesta"], "answer": 0, "why": "« Por la mañana estudio inglés. »"},
+        {"q": "¿Qué hace los miércoles por la mañana?", "options": ["Lee", "Estudia", "Trabaja"], "answer": 0, "why": "« Por la mañana leo en casa. »"},
         {"q": "¿Con quién sale por la tarde?", "options": ["Con Tomás", "Con su madre", "Con su hija"], "answer": 2, "why": "« Por la tarde salgo con mi hija. »"}
       ]
     },
@@ -283,9 +283,9 @@
       "id": "ce5", "role": "reserve", "title": "C'est ouvert ?", "kind": "signs",
       "text": "A. TIENDA ROSA\nDe lunes a sábado, de 10:00 a 20:00\n\nB. BAR LUNA\nTodos los días, de 20:00 a 3:00\n\nC. HOSPITAL SAN JUAN\nSiempre abierto",
       "questions": [
-        {"q": "Es lunes, son las doce. Necesitas un bolígrafo. ¿Adónde vas?", "options": ["A", "B", "C"], "answer": 0, "why": "Le magasin est ouvert le lundi à midi."},
         {"q": "Es sábado, son las diez de la noche. Sales con un amigo. ¿Adónde vas?", "options": ["A", "B", "C"], "answer": 1, "why": "Le bar ouvre à 20 h, tous les jours."},
-        {"q": "Es domingo, son las cinco de la tarde. ¿Qué está abierto?", "options": ["A", "B", "C"], "answer": 2, "why": "Le magasin est fermé le dimanche, et le bar n'ouvre qu'à 20 h."}
+        {"q": "Es domingo, son las cinco de la tarde. ¿Qué está abierto?", "options": ["A", "B", "C"], "answer": 2, "why": "Le magasin est fermé le dimanche, et le bar n'ouvre qu'à 20 h."},
+        {"q": "Es lunes, son las doce. Necesitas un bolígrafo. ¿Adónde vas?", "options": ["A", "B", "C"], "answer": 0, "why": "Le magasin est ouvert le lundi à midi."}
       ]
     },
     {

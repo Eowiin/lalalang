@@ -168,7 +168,7 @@
       "questions": [
         {"q": "¿Cómo tiene los ojos Samuel?", "options": ["Azules", "Verdes", "Negros"], "answer": 2, "why": "« Tiene los ojos negros. »"},
         {"q": "¿Cómo es su pelo?", "options": ["Rubio", "Moreno", "Blanco"], "answer": 0, "why": "« Es rubio. »"},
-        {"q": "¿Cómo es Samuel?", "options": ["Serio", "Tímido", "Alto"], "answer": 1, "why": "« Es un poco tímido », et « no es muy alto »."}
+        {"q": "¿Cómo es Samuel?", "options": ["Serio", "Tímido", "Trabajador"], "answer": 1, "why": "« Es un poco tímido, pero muy simpático. »"}
       ]
     },
     {
@@ -229,18 +229,18 @@
       "id": "ce3", "role": "reserve", "title": "Qui est qui ?", "kind": "signs",
       "text": "A. Es alto y rubio. Lleva gafas.\n\nB. Es baja y morena. Tiene los ojos verdes.\n\nC. Es alta y tiene el pelo blanco.",
       "questions": [
-        {"q": "«Mi hermano no es moreno.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 0, "why": "Un homme, et blond : A."},
         {"q": "«Mi prima no es alta.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 1, "why": "Une femme, et petite : B."},
-        {"q": "«Mi abuela tiene noventa años.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 2, "why": "Les cheveux blancs : C."}
+        {"q": "«Mi abuela tiene noventa años.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 2, "why": "Les cheveux blancs : C."},
+        {"q": "«Mi hermano lleva gafas.» ¿Quién es?", "options": ["A", "B", "C"], "answer": 0, "why": "Un homme, avec des lunettes : A."}
       ]
     },
     {
       "id": "ce4", "role": "reserve", "title": "C'est ton petit ami ?", "kind": "chat",
-      "text": "Carla: ¿Es tu novio el chico de la foto?\nIrene: ¡No! Es mi primo Gael.\nCarla: Es muy guapo. ¿Cuántos años tiene?\nIrene: Veintiséis.\nCarla: ¿Y tiene novia?\nIrene: No, vive con sus padres.",
+      "text": "Carla: ¿Es tu novio el chico de la foto?\nIrene: ¡No! Es mi primo Gael.\nCarla: Es muy guapo. ¿Cuántos años tiene?\nIrene: Veintiséis.\nCarla: ¿Y tiene novia?\nIrene: No, vive con su abuela.",
       "questions": [
         {"q": "¿Quién es Gael para Irene?", "options": ["Su novio", "Su hermano", "Su primo"], "answer": 2, "why": "« ¡No! Es mi primo Gael. »"},
-        {"q": "¿Cuántos años tiene Gael?", "options": ["16", "26", "36"], "answer": 1, "why": "« Veintiséis » : 26."},
-        {"q": "¿Con quién vive Gael?", "options": ["Con sus padres", "Con su novia", "Con su abuelo"], "answer": 0, "why": "« Vive con sus padres. »"}
+        {"q": "¿Cuántos años tiene Gael?", "options": ["36", "26", "46"], "answer": 1, "why": "« Veintiséis » : 26."},
+        {"q": "¿Con quién vive Gael?", "options": ["Con su abuela", "Con su novia", "Con sus padres"], "answer": 0, "why": "« Vive con su abuela. »"}
       ]
     },
     {

@@ -130,13 +130,13 @@
         ["Mei", "Perdón, ¿qué significa «deberes»?"],
         ["Profesor", "Son los ejercicios para casa."],
         ["Mei", "¿Y hoy tenemos deberes?"],
-        ["Profesor", "Sí, el ejercicio cinco."],
+        ["Profesor", "Sí, el ejercicio once."],
         ["Mei", "¿Es difícil?"],
         ["Profesor", "No, es fácil, pero es muy largo."]
       ],
       "questions": [
         {"q": "¿Qué palabra no entiende Mei?", "options": ["Examen", "Deberes", "Página"], "answer": 1, "why": "Elle demande « ¿qué significa «deberes»? »."},
-        {"q": "¿Qué ejercicio tienen?", "options": ["El cuatro", "El quince", "El cinco"], "answer": 2, "why": "« Sí, el ejercicio cinco. »"},
+        {"q": "¿Qué ejercicio tienen?", "options": ["El dos", "El doce", "El once"], "answer": 2, "why": "« Sí, el ejercicio once. »"},
         {"q": "¿Cómo es el ejercicio?", "options": ["Largo", "Corto", "Difícil"], "answer": 0, "why": "« Es fácil, pero es muy largo. »"}
       ]
     },
@@ -145,13 +145,13 @@
       "speakers": {"Leo": "m", "Nora": "f"},
       "lines": [
         ["Leo", "¿Estudias español, Nora?"],
-        ["Nora", "Sí, en la universidad. ¿Y tú?"],
+        ["Nora", "Sí, en la biblioteca. ¿Y tú?"],
         ["Leo", "Yo estudio en casa, con un libro."],
         ["Nora", "¿Y practicas?"],
         ["Leo", "Sí, hablo con un amigo mexicano."]
       ],
       "questions": [
-        {"q": "¿Dónde estudia Nora?", "options": ["En casa", "En la universidad", "En la biblioteca"], "answer": 1, "why": "« Sí, en la universidad. »"},
+        {"q": "¿Dónde estudia Nora?", "options": ["En casa", "En la biblioteca", "En la universidad"], "answer": 1, "why": "« Sí, en la biblioteca. »"},
         {"q": "¿Con qué estudia Leo?", "options": ["Con un libro", "Con un ordenador", "Con un diccionario"], "answer": 0, "why": "« Estudio en casa, con un libro. »"},
         {"q": "¿Con quién habla Leo?", "options": ["Con una profesora", "Con una compañera", "Con un amigo"], "answer": 2, "why": "« Hablo con un amigo mexicano. »"}
       ]
@@ -161,15 +161,15 @@
       "speakers": {"Javier": "m"},
       "lines": [
         ["Javier", "Hola, soy Javier, el profesor."],
-        ["Javier", "El examen es en la clase doce."],
-        ["Javier", "Necesitas un bolígrafo."],
-        ["Javier", "No necesitas el diccionario ni el libro."],
+        ["Javier", "El examen es en la clase dos."],
+        ["Javier", "Necesitas un ordenador."],
+        ["Javier", "No necesitas el bolígrafo ni el diccionario."],
         ["Javier", "¡Hasta mañana!"]
       ],
       "questions": [
         {"q": "¿Cómo se llama el profesor?", "options": ["Daniel", "Javier", "Miguel"], "answer": 1, "why": "« Hola, soy Javier, el profesor. »"},
-        {"q": "¿Dónde es el examen?", "options": ["En la clase dos", "En la clase veinte", "En la clase doce"], "answer": 2, "why": "« En la clase doce. »"},
-        {"q": "¿Qué necesitas?", "options": ["Un bolígrafo", "Un diccionario", "Un libro"], "answer": 0, "why": "« Necesitas un bolígrafo. » Le reste, non."}
+        {"q": "¿Dónde es el examen?", "options": ["En la clase once", "En la clase doce", "En la clase dos"], "answer": 2, "why": "« En la clase dos. »"},
+        {"q": "¿Qué necesitas?", "options": ["Un ordenador", "Un bolígrafo", "Un diccionario"], "answer": 0, "why": "« Necesitas un ordenador. » Le reste, non."}
       ]
     },
     {

@@ -127,13 +127,13 @@
       "speakers": {"Sara": "f", "Karim": "m"},
       "lines": [
         ["Sara", "¿De dónde eres, Karim?"],
-        ["Karim", "Soy francés, de Lyon. Pero vivo en Madrid."],
+        ["Karim", "Soy francés, de Lyon. Pero vivo en Cádiz."],
         ["Sara", "¿Y eres taxista?"],
         ["Karim", "Sí, soy taxista. ¿Y tú?"],
         ["Sara", "Yo soy abogada."]
       ],
       "questions": [
-        {"q": "¿Dónde vive Karim?", "options": ["En Lyon", "En Madrid", "En París"], "answer": 1, "why": "« De Lyon, pero vivo en Madrid. »"},
+        {"q": "¿Dónde vive Karim?", "options": ["En Lyon", "En Cádiz", "En Madrid"], "answer": 1, "why": "« De Lyon. Pero vivo en Cádiz. »"},
         {"q": "¿En qué trabaja Karim?", "options": ["Es taxista", "Es médico", "Es ingeniero"], "answer": 0, "why": "« Sí, soy taxista. »"},
         {"q": "¿En qué trabaja Sara?", "options": ["Es profesora", "Es médica", "Es abogada"], "answer": 2, "why": "« Yo soy abogada. »"}
       ]
@@ -218,9 +218,9 @@
         ["Andrés", "Treinta y tres."]
       ],
       "questions": [
-        {"q": "¿Dónde vive Andrés?", "options": ["En Oaxaca", "En Berlín", "En Bilbao"], "answer": 2, "why": "« No, vivo en Bilbao. »"},
+        {"q": "¿Dónde vive Andrés?", "options": ["En Oaxaca", "En Madrid", "En Bilbao"], "answer": 2, "why": "« No, vivo en Bilbao. »"},
         {"q": "¿De qué país es la empresa?", "options": ["De Alemania", "De México", "De España"], "answer": 0, "why": "« Una empresa alemana. »"},
-        {"q": "¿Cuántos años tiene Andrés?", "options": ["13", "33", "63"], "answer": 1, "why": "« Treinta y tres » : 33."}
+        {"q": "¿Cuántos años tiene Andrés?", "options": ["43", "33", "53"], "answer": 1, "why": "« Treinta y tres » : 33."}
       ]
     }
   ],
@@ -247,9 +247,9 @@
       "id": "ce3", "role": "reserve", "title": "Trois profils", "kind": "signs",
       "text": "A. Lin\n24 años. Vivo en Madrid.\nSoy estudiante.\n\nB. Bruno\n45 años. Vivo en Roma.\nSoy profesor de español.\n\nC. Nadia\n38 años. Vivo en Madrid.\nSoy abogada.",
       "questions": [
-        {"q": "¿Quién es estudiante?", "options": ["A", "B", "C"], "answer": 0, "why": "Lin écrit « soy estudiante »."},
         {"q": "¿Quién no vive en Madrid?", "options": ["A", "B", "C"], "answer": 1, "why": "Bruno vit à Rome."},
-        {"q": "¿Quién tiene treinta y ocho años?", "options": ["A", "B", "C"], "answer": 2, "why": "38 : c'est Nadia."}
+        {"q": "¿Quién tiene treinta y ocho años?", "options": ["A", "B", "C"], "answer": 2, "why": "38 : c'est Nadia."},
+        {"q": "¿Quién es estudiante?", "options": ["A", "B", "C"], "answer": 0, "why": "Lin écrit « soy estudiante »."}
       ]
     },
     {
@@ -257,8 +257,8 @@
       "text": "Inés: ¿De dónde eres, Paolo?\nPaolo: Soy italiano, de Milán. Pero vivo en Toledo. ¿Y tú?\nInés: Yo soy francesa, de París.\nPaolo: ¿Y vives en París?\nInés: No, vivo en Lyon.",
       "questions": [
         {"q": "¿De qué país es Inés?", "options": ["De España", "De Italia", "De Francia"], "answer": 2, "why": "« Yo soy francesa. »"},
-        {"q": "¿Dónde vive Paolo?", "options": ["En Milán", "En Toledo", "En Roma"], "answer": 1, "why": "« De Milán, pero vivo en Toledo. »"},
-        {"q": "¿Dónde vive Inés?", "options": ["En Lyon", "En Toledo", "En París"], "answer": 0, "why": "« No, vivo en Lyon. »"}
+        {"q": "¿Dónde vive Paolo?", "options": ["En Milán", "En Toledo", "En Madrid"], "answer": 1, "why": "« De Milán. Pero vivo en Toledo. »"},
+        {"q": "¿Dónde vive Inés?", "options": ["En Lyon", "En Madrid", "En París"], "answer": 0, "why": "« No, vivo en Lyon. »"}
       ]
     },
     {
@@ -266,7 +266,7 @@
       "text": "HOTEL MAR\n\nTrabajo para taxistas\n¿Tienes más de treinta años?\n¿Vives en Cádiz?\n\nDirección: calle Real, 14",
       "questions": [
         {"q": "¿Para quién es el trabajo?", "options": ["Para estudiantes", "Para taxistas", "Para ingenieros"], "answer": 1, "why": "« Trabajo para taxistas »."},
-        {"q": "¿Para quién es bueno este trabajo?", "options": ["Eva, cincuenta años", "Ana, veinte años", "Leo, dieciocho años"], "answer": 0, "why": "Il faut plus de trente ans : seule Eva convient."},
+        {"q": "¿Para qué edad es el trabajo?", "options": ["Más de 30 años", "Más de 20 años", "Más de 25 años"], "answer": 0, "why": "« ¿Tienes más de treinta años? »"},
         {"q": "¿En qué número está el hotel?", "options": ["En el cuatro", "En el cuarenta", "En el catorce"], "answer": 2, "why": "« Calle Real, 14 » : « catorce »."}
       ]
     },

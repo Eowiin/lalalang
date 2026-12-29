@@ -171,16 +171,16 @@
       "id": "co4", "role": "reserve", "title": "Un message vocal",
       "speakers": {"Señora": "f"},
       "lines": [
-        ["Señora", "Buenos días."],
-        ["Señora", "Me llamo Carmen Sáez."],
+        ["Señora", "Buenas tardes."],
+        ["Señora", "Me llamo Clara Sáez."],
         ["Señora", "Sáez: ese, a, e, zeta."],
         ["Señora", "Soy la profesora de español."],
         ["Señora", "Gracias. ¡Adiós!"]
       ],
       "questions": [
-        {"q": "¿Cómo se llama la señora?", "options": ["Carla", "Carmen", "Clara"], "answer": 1, "why": "« Me llamo Carmen Sáez. »"},
+        {"q": "¿Cómo se llama la señora?", "options": ["Carla", "Clara", "Carmen"], "answer": 1, "why": "« Me llamo Clara Sáez. »"},
         {"q": "¿Cómo se escribe el apellido?", "options": ["Sáez", "Sanz", "Sainz"], "answer": 0, "why": "Elle épelle : « ese, a, e, zeta »."},
-        {"q": "¿Qué dice la señora primero?", "options": ["Hola", "Buenas tardes", "Buenos días"], "answer": 2, "why": "Elle commence par « buenos días »."}
+        {"q": "¿Qué dice la señora primero?", "options": ["Hola", "Buenos días", "Buenas tardes"], "answer": 2, "why": "Elle commence par « buenas tardes »."}
       ]
     },
     {
@@ -241,9 +241,9 @@
       "id": "ce3", "role": "reserve", "title": "Mauvaise personne", "kind": "chat",
       "text": "Eva: ¡Hola! ¿Eres Luis?\nLuisa: No, soy Luisa.\nEva: ¡Perdón! Soy Eva, una estudiante.\nLuisa: Encantada, Eva. Yo soy la directora.",
       "questions": [
-        {"q": "¿Con quién habla Eva?", "options": ["Con Luis", "Con Luisa", "Con una estudiante"], "answer": 1, "why": "« No, soy Luisa. »"},
-        {"q": "¿Quién es la directora?", "options": ["Luisa", "Eva", "Las dos"], "answer": 0, "why": "Luisa écrit « yo soy la directora »."},
-        {"q": "¿Qué escribe Eva?", "options": ["Gracias", "Adiós", "Perdón"], "answer": 2, "why": "Elle s'est trompée : « ¡perdón! »."}
+        {"q": "¿Quién es Luisa?", "options": ["Una estudiante", "La directora", "Una profesora"], "answer": 1, "why": "Luisa écrit « yo soy la directora »."},
+        {"q": "¿Quién es Eva?", "options": ["Una estudiante", "La directora", "Una profesora"], "answer": 0, "why": "« Soy Eva, una estudiante. »"},
+        {"q": "¿Quién escribe «perdón»?", "options": ["Luis", "Luisa", "Eva"], "answer": 2, "why": "Eva s'est trompée de personne : « ¡perdón! »."}
       ]
     },
     {
@@ -260,7 +260,7 @@
       "text": "A. Señor Costa\nProfesor de español\n\nB. Señora Lima\nProfesora de portugués\n\nC. Señor Abad\nDirector",
       "questions": [
         {"q": "¿Quién es el profesor de español?", "options": ["El señor Lima", "El señor Costa", "El señor Abad"], "answer": 1, "why": "Porte A : « Señor Costa, profesor de español »."},
-        {"q": "¿Quién es el señor Abad?", "options": ["El director", "Un profesor", "Un estudiante"], "answer": 0, "why": "Porte C : « Director »."},
+        {"q": "¿Quién es el director?", "options": ["El señor Abad", "El señor Costa", "La señora Lima"], "answer": 0, "why": "Porte C : « Señor Abad, director »."},
         {"q": "¿De qué es profesora la señora Lima?", "options": ["De español", "De francés", "De portugués"], "answer": 2, "why": "Porte B : « profesora de portugués »."}
       ]
     },

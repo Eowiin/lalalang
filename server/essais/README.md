@@ -413,4 +413,8 @@ devinaient. Pour l'éviter :
 - la bonne réponse n'est pas la plus banale (payer par carte, un menu du lundi au vendredi) ;
 - elle ne se trouve pas par recoupement : « carne con verdura », entre « carne con ensalada »
   et « pescado con verdura », partage un mot avec chacune ;
-- les deux autres sont crédibles, et de la même longueur.
+- les deux autres sont crédibles, et de la même longueur ;
+- pour A, B, C, les bonnes réponses ne se suivent pas dans cet ordre.
+
+Mistral lit parfois mal un texte clair (une heure, un lien de famille) : relire la question
+avant de la changer, et la garder si elle est juste.
