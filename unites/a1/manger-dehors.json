@@ -209,7 +209,7 @@
         ["Hugo", "No, prefiero un café solo."]
       ],
       "questions": [
-        {"q": "¿Qué problema hay?", "options": ["No hay mesa", "No hay sopa", "No hay paella"], "answer": 2, "why": "« Lo siento, hoy no hay paella. »"},
+        {"q": "¿Qué quiere Hugo de primero?", "options": ["Una ensalada", "Verdura", "Una sopa"], "answer": 2, "why": "« De primero, una sopa. »"},
         {"q": "¿Qué come Hugo de segundo?", "options": ["Pescado", "Carne", "Paella"], "answer": 0, "why": "Il n'y a pas de paella : il prend « el pescado »."},
         {"q": "¿Qué quiere Hugo después de comer?", "options": ["Un postre", "Un café", "Un postre y un café"], "answer": 1, "why": "Il refuse le dessert : « no, prefiero un café solo »."}
       ]
@@ -218,10 +218,10 @@
   "ce": [
     {
       "id": "ce1", "role": "core", "title": "La carte de Casa Pepe", "kind": "menu",
-      "text": "CASA PEPE\nMenú del día: 13 €\nDe martes a sábado, de 13:00 a 16:00\n\nPrimeros\nSopa de verdura\nEnsalada con huevo\nPaella\n\nSegundos\nCarne con patatas\nPescado con verdura\nTortilla\n\nPan, bebida y postre (fruta o helado) en el precio.\nCafé: 1,50 €",
+      "text": "CASA PEPE\nMenú del día: 13 €\nDe martes a sábado, de 13:00 a 16:00\n\nPrimeros\nSopa de verdura\nEnsalada con huevo\nPaella\n\nSegundos\nCarne con patatas\nPescado con verdura\nTortilla\n\nPan, bebida y café en el precio.\nPostre (fruta o helado): 2 €",
       "questions": [
         {"q": "¿Cuándo hay menú del día?", "options": ["De lunes a viernes", "De martes a sábado", "Todos los días"], "answer": 1, "why": "« De martes a sábado » : du mardi au samedi."},
-        {"q": "¿Qué no está en el precio?", "options": ["El café", "El postre", "La bebida"], "answer": 0, "why": "Pain, boisson et dessert sont compris. Le café coûte 1,50 € en plus."},
+        {"q": "¿Qué no está en el precio?", "options": ["El postre", "El café", "La bebida"], "answer": 0, "why": "Pain, boisson et café sont compris. Le dessert coûte 2 € en plus."},
         {"q": "Sofía no come carne ni pescado. ¿Qué puede comer de segundo?", "options": ["Sopa de verdura", "Ensalada con huevo", "Tortilla"], "answer": 2, "why": "La soupe et la salade sont des « primeros ». Dans les « segundos », il reste la tortilla."}
       ]
     },
