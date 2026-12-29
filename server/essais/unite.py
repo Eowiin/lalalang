@@ -57,7 +57,9 @@ FREQUENCE = 24000
 PAUSE = 0.5
 ROLES = {"core": 2, "reserve": 3, "final": 1}
 ROLES_FR = {"core": "pour tout le monde", "reserve": "en réserve", "final": "test final"}
-ESSAIS_SANS_TEXTE = 5
+# Au hasard, une question est devinée 7 fois sur 10 dans 2 % des cas.
+ESSAIS_SANS_TEXTE = 10
+DEVINEE = 7
 PHRASES = [
     "Buenos días. ¿Qué quiere?",
     "Un café con leche y una cerveza, por favor.",
@@ -218,7 +220,7 @@ def verifier_questions(unite: dict) -> None:
                 devinees[n] += n < len(sans) and sans[n] in range(3) and ordre[sans[n]] == q["answer"]
         for n, q in enumerate(questions):
             trouve = n < len(avec) and avec[n] == [q["answer"]]
-            devinable = devinees[n] >= ESSAIS_SANS_TEXTE - 1
+            devinable = devinees[n] >= DEVINEE
             a_revoir += not trouve or devinable
             print(f"{'✓' if trouve and not devinable else '✗'} {item['id']} {q['q']}"
                   + ("" if trouve else f"  avec le texte : {avec[n] if n < len(avec) else 'rien'}, attendu [{q['answer']}]")

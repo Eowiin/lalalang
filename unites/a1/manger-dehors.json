@@ -110,18 +110,18 @@
       "speakers": {"Camarera": "f", "Marcos": "m"},
       "lines": [
         ["Camarera", "Buenos días. ¿Qué quiere?"],
-        ["Marcos", "Hola, buenos días. Un café con leche y un bocadillo de tortilla, por favor."],
+        ["Marcos", "Hola, buenos días. Un té y un bocadillo de carne, por favor."],
         ["Camarera", "¿El bocadillo, grande o pequeño?"],
         ["Marcos", "Pequeño, gracias."],
         ["Camarera", "¿Algo más?"],
-        ["Marcos", "Sí, un agua sin gas. ¿Cuánto es?"],
-        ["Camarera", "Son seis euros."],
+        ["Marcos", "No, gracias. ¿Cuánto es?"],
+        ["Camarera", "Son siete euros."],
         ["Marcos", "Aquí tiene. ¡Gracias!"]
       ],
       "questions": [
-        {"q": "¿Qué quiere beber Marcos?", "options": ["Un té y un agua", "Un café con leche y un agua", "Solo un café con leche"], "answer": 1, "why": "Il demande « un café con leche », puis « un agua sin gas »."},
-        {"q": "¿Cómo quiere el bocadillo?", "options": ["Pequeño", "Grande", "Sin pan"], "answer": 0, "why": "À « ¿grande o pequeño? », il répond « pequeño »."},
-        {"q": "¿Cuánto paga Marcos?", "options": ["Tres euros", "Siete euros", "Seis euros"], "answer": 2, "why": "La serveuse dit « son seis euros »."}
+        {"q": "¿Qué quiere beber Marcos?", "options": ["Un café con leche", "Un té", "Un agua"], "answer": 1, "why": "Il demande « un té »."},
+        {"q": "¿De qué es el bocadillo?", "options": ["De carne", "De tortilla", "De pescado"], "answer": 0, "why": "Il demande « un bocadillo de carne »."},
+        {"q": "¿Cuánto paga Marcos?", "options": ["Cinco euros", "Seis euros", "Siete euros"], "answer": 2, "why": "La serveuse dit « son siete euros »."}
       ]
     },
     {
@@ -135,14 +135,14 @@
         ["Camarero", "Hay sopa, ensalada o paella."],
         ["Laura", "La ensalada, por favor."],
         ["Camarero", "¿Y de segundo? ¿Carne o pescado?"],
-        ["Laura", "El pescado. No como carne."],
+        ["Laura", "El pescado. En casa siempre como carne."],
         ["Camarero", "¿Y para beber?"],
         ["Laura", "Agua con gas, por favor."]
       ],
       "questions": [
         {"q": "¿Con quién come Laura?", "options": ["Con un amigo", "Con su familia", "Come sola"], "answer": 2, "why": "Elle veut une table « solo para mí » : seulement pour elle."},
         {"q": "¿Qué come de primero?", "options": ["Ensalada", "Sopa", "Paella"], "answer": 0, "why": "Elle choisit « la ensalada »."},
-        {"q": "¿Por qué quiere pescado?", "options": ["Porque es más barato", "Porque no come carne", "Porque hoy no hay carne"], "answer": 1, "why": "Elle dit « no como carne ». Il y a de la viande, mais elle n'en mange pas."}
+        {"q": "¿Por qué quiere pescado?", "options": ["Porque no come carne", "Porque en casa come carne", "Porque es más barato"], "answer": 1, "why": "Elle mange de la viande, mais déjà chez elle : « en casa siempre como carne »."}
       ]
     },
     {
@@ -153,13 +153,13 @@
         ["Camarera", "Sí. Una paella y dos cervezas, ¿no?"],
         ["Pablo", "No, una cerveza y un agua."],
         ["Camarera", "¡Ay, perdón! Entonces, son quince euros."],
-        ["Pablo", "¿Puedo pagar con tarjeta?"],
+        ["Pablo", "¿Puedo pagar con el móvil?"],
         ["Camarera", "Sí, claro."]
       ],
       "questions": [
         {"q": "¿Qué quiere Pablo?", "options": ["Una mesa", "El menú", "La cuenta"], "answer": 2, "why": "Il commence par « la cuenta, por favor »."},
         {"q": "¿Qué bebidas paga?", "options": ["Dos cervezas", "Una cerveza y un agua", "Dos aguas"], "answer": 1, "why": "La serveuse se trompe, il corrige : « una cerveza y un agua »."},
-        {"q": "¿Cómo quiere pagar?", "options": ["Con tarjeta", "Con un billete", "Con el móvil"], "answer": 0, "why": "Il demande « ¿puedo pagar con tarjeta? »."}
+        {"q": "¿Cómo quiere pagar?", "options": ["Con el móvil", "Con tarjeta", "Con un billete"], "answer": 0, "why": "Il demande « ¿puedo pagar con el móvil? »."}
       ]
     },
     {
@@ -168,13 +168,13 @@
       "lines": [
         ["Diego", "Hola, Ana, soy Diego."],
         ["Diego", "Esta noche cenamos en el restaurante Casa Lola. Está al lado del cine."],
-        ["Diego", "Tenemos mesa a las nueve y media."],
+        ["Diego", "Tenemos mesa a las diez."],
         ["Diego", "Somos cuatro: tú, yo, Marta y Luis."],
         ["Diego", "¡Hasta luego!"]
       ],
       "questions": [
         {"q": "¿Qué hacen esta noche?", "options": ["Van al cine", "Cenan en un restaurante", "Cenan en casa de Diego"], "answer": 1, "why": "« Esta noche cenamos en el restaurante. » Le cinéma sert seulement à situer."},
-        {"q": "¿A qué hora tienen mesa?", "options": ["A las nueve", "A las diez y media", "A las nueve y media"], "answer": 2, "why": "« Tenemos mesa a las nueve y media » : 21 h 30."},
+        {"q": "¿A qué hora tienen mesa?", "options": ["A las nueve", "A las nueve y media", "A las diez"], "answer": 2, "why": "« Tenemos mesa a las diez » : 22 h, une heure normale en Espagne."},
         {"q": "¿Cuántas personas cenan?", "options": ["Cuatro", "Tres", "Dos"], "answer": 0, "why": "« Somos cuatro » : nous sommes quatre."}
       ]
     },
@@ -184,14 +184,14 @@
       "lines": [
         ["Luis", "Ana, ¿qué quieres comer?"],
         ["Ana", "Una tortilla. ¿Y tú?"],
-        ["Luis", "No, a mí no me gustan los huevos. Prefiero un bocadillo de carne."],
+        ["Luis", "No, a mí no me gustan los huevos. Prefiero una sopa."],
         ["Ana", "Vale. ¿Y para beber?"],
         ["Luis", "Una cerveza. ¿Quieres una?"],
         ["Ana", "No, gracias. Prefiero un té."]
       ],
       "questions": [
         {"q": "¿Por qué Luis no quiere tortilla?", "options": ["Porque no le gustan los huevos", "Porque es cara", "Porque no hay"], "answer": 0, "why": "Il dit « no me gustan los huevos »."},
-        {"q": "¿Qué come Luis?", "options": ["Una ensalada", "Un pescado", "Un bocadillo"], "answer": 2, "why": "« Prefiero un bocadillo de carne. »"},
+        {"q": "¿Qué come Luis?", "options": ["Una ensalada", "Un bocadillo", "Una sopa"], "answer": 2, "why": "« Prefiero una sopa. »"},
         {"q": "¿Quién bebe cerveza?", "options": ["Ana", "Luis", "Los dos"], "answer": 1, "why": "Luis en prend une. Ana refuse : « no, gracias, prefiero un té »."}
       ]
     },
@@ -202,7 +202,7 @@
         ["Camarera", "Buenas noches. ¿Qué quiere cenar?"],
         ["Hugo", "De primero, una sopa. Y de segundo, la paella, por favor."],
         ["Camarera", "Lo siento, hoy no hay paella. Hay carne con verdura o pescado con ensalada."],
-        ["Hugo", "Entonces, la carne."],
+        ["Hugo", "Entonces, el pescado."],
         ["Camarera", "¿Y para beber? ¿Un vino?"],
         ["Hugo", "No, gracias. Un agua sin gas."],
         ["Camarera", "¿Quiere postre?"],
@@ -210,7 +210,7 @@
       ],
       "questions": [
         {"q": "¿Qué problema hay?", "options": ["No hay mesa", "No hay sopa", "No hay paella"], "answer": 2, "why": "« Lo siento, hoy no hay paella. »"},
-        {"q": "¿Qué come Hugo de segundo?", "options": ["Carne con verdura", "Pescado con ensalada", "Carne con ensalada"], "answer": 0, "why": "Il prend « la carne », servie « con verdura »."},
+        {"q": "¿Qué come Hugo de segundo?", "options": ["Pescado", "Carne", "Paella"], "answer": 0, "why": "Il n'y a pas de paella : il prend « el pescado »."},
         {"q": "¿Qué quiere Hugo después de comer?", "options": ["Un postre", "Un café", "Un postre y un café"], "answer": 1, "why": "Il refuse le dessert : « no, prefiero un café solo »."}
       ]
     }
@@ -218,20 +218,20 @@
   "ce": [
     {
       "id": "ce1", "role": "core", "title": "La carte de Casa Pepe", "kind": "menu",
-      "text": "CASA PEPE\nMenú del día: 13 €\nDe lunes a viernes, de 13:00 a 16:00\n\nPrimeros\nSopa de verdura\nEnsalada con huevo\nPaella\n\nSegundos\nCarne con patatas\nPescado con verdura\nTortilla\n\nPan, bebida y postre (fruta o helado) en el precio.\nCafé: 1,50 €",
+      "text": "CASA PEPE\nMenú del día: 13 €\nDe martes a sábado, de 13:00 a 16:00\n\nPrimeros\nSopa de verdura\nEnsalada con huevo\nPaella\n\nSegundos\nCarne con patatas\nPescado con verdura\nTortilla\n\nPan, bebida y postre (fruta o helado) en el precio.\nCafé: 1,50 €",
       "questions": [
-        {"q": "¿Cuándo hay menú del día?", "options": ["Todos los días", "De lunes a viernes", "Los sábados y domingos"], "answer": 1, "why": "« De lunes a viernes » : du lundi au vendredi."},
+        {"q": "¿Cuándo hay menú del día?", "options": ["De lunes a viernes", "De martes a sábado", "Todos los días"], "answer": 1, "why": "« De martes a sábado » : du mardi au samedi."},
         {"q": "¿Qué no está en el precio?", "options": ["El café", "El postre", "La bebida"], "answer": 0, "why": "Pain, boisson et dessert sont compris. Le café coûte 1,50 € en plus."},
         {"q": "Sofía no come carne ni pescado. ¿Qué puede comer de segundo?", "options": ["Sopa de verdura", "Ensalada con huevo", "Tortilla"], "answer": 2, "why": "La soupe et la salade sont des « primeros ». Dans les « segundos », il reste la tortilla."}
       ]
     },
     {
       "id": "ce2", "role": "core", "title": "Un message de Séville", "kind": "message",
-      "text": "Hola, Paul:\n\nEstoy en Sevilla con mi hermana. Hoy comemos en un bar pequeño, cerca del hotel. El camarero es muy simpático y habla despacio. Yo como un bocadillo y mi hermana, una ensalada. ¡Y la cerveza cuesta dos euros!\n\nEsta noche queremos cenar en un restaurante, al lado del río.\n\nUn beso,\nAna",
+      "text": "Hola, Paul:\n\nEstoy en Sevilla con mi hermana. Hoy comemos en un bar pequeño, al lado de la estación. El camarero es muy simpático y habla despacio. Yo como un bocadillo y mi hermana, una ensalada. ¡Y la cerveza cuesta dos euros!\n\nEsta noche cenamos en el hotel porque estamos cansadas.\n\nUn beso,\nAna",
       "questions": [
-        {"q": "¿Dónde está el bar?", "options": ["Al lado del río", "Lejos del hotel", "Cerca del hotel"], "answer": 2, "why": "Le bar est « cerca del hotel ». C'est le restaurant du soir qui est « al lado del río »."},
+        {"q": "¿Dónde está el bar?", "options": ["Cerca del hotel", "Al lado del río", "Al lado de la estación"], "answer": 2, "why": "Le bar est « al lado de la estación » : à côté de la gare."},
         {"q": "¿Qué come la hermana de Ana?", "options": ["Una ensalada", "Un bocadillo", "Una tortilla"], "answer": 0, "why": "« Yo como un bocadillo y mi hermana, una ensalada. »"},
-        {"q": "¿Qué quieren hacer esta noche?", "options": ["Cenar en el hotel", "Cenar en un restaurante", "Volver al bar"], "answer": 1, "why": "« Queremos cenar en un restaurante. »"}
+        {"q": "¿Qué hacen esta noche?", "options": ["Cenan en un restaurante", "Cenan en el hotel", "Vuelven al bar"], "answer": 1, "why": "« Esta noche cenamos en el hotel porque estamos cansadas. »"}
       ]
     },
     {
@@ -245,11 +245,11 @@
     },
     {
       "id": "ce4", "role": "reserve", "title": "On déjeune où ?", "kind": "chat",
-      "text": "Marta: ¿Comemos mañana en el bar de la plaza?\nLuis: No puedo, trabajo hasta las tres. ¿Y el restaurante de mi calle?\nMarta: Vale. ¿A las tres y cuarto?\nLuis: Perfecto. ¿Qué hay de menú?\nMarta: Mañana hay paella.\nLuis: ¡Qué bien! Me gusta mucho.",
+      "text": "Marta: ¿Comemos mañana en el restaurante de la plaza?\nLuis: Es muy caro. ¿Y el bar de mi calle?\nMarta: Vale. ¿A las tres?\nLuis: Trabajo hasta las tres. ¿A las tres y cuarto?\nMarta: Perfecto. Mañana hay pescado.\nLuis: ¡Qué bien! Me gusta mucho.",
       "questions": [
-        {"q": "¿Dónde comen mañana?", "options": ["En el bar de la plaza", "En el restaurante de la calle de Luis", "En casa de Marta"], "answer": 1, "why": "Marta propose le bar, Luis propose « el restaurante de mi calle », et elle dit « vale »."},
+        {"q": "¿Dónde comen mañana?", "options": ["En un restaurante", "En un bar", "En casa de Luis"], "answer": 1, "why": "Le restaurant est trop cher. Luis propose « el bar de mi calle », et Marta dit « vale »."},
         {"q": "¿A qué hora comen?", "options": ["A las tres y cuarto", "A las tres", "A las cuatro"], "answer": 0, "why": "Luis travaille jusqu'à trois heures. Ils mangent « a las tres y cuarto »."},
-        {"q": "¿Qué le gusta a Luis?", "options": ["Su trabajo", "La plaza", "La paella"], "answer": 2, "why": "Au menu il y a de la paella, et il répond « me gusta mucho »."}
+        {"q": "¿Qué hay mañana para comer?", "options": ["Paella", "Carne", "Pescado"], "answer": 2, "why": "Marta écrit « mañana hay pescado »."}
       ]
     },
     {
@@ -257,16 +257,16 @@
       "text": "Carmen (5/5)\nMe gusta mucho este restaurante. La paella está muy buena y los camareros son simpáticos. No es barato, pero como aquí todos los domingos.\n\nJavier (2/5)\nLa carne está bien, pero la sopa está fría. Y es muy caro: ¡cuatro euros por un agua!",
       "questions": [
         {"q": "¿Cuándo come Carmen en el restaurante?", "options": ["Los domingos", "Los viernes", "Todos los días"], "answer": 0, "why": "« Como aquí todos los domingos. »"},
-        {"q": "¿Qué problema tiene Javier con la sopa?", "options": ["Es cara", "Está fría", "No hay"], "answer": 1, "why": "« La sopa está fría. » Ce qui est cher, c'est l'eau."},
+        {"q": "¿Qué cuesta cuatro euros?", "options": ["La sopa", "El agua", "La carne"], "answer": 1, "why": "« ¡Cuatro euros por un agua! »"},
         {"q": "¿Qué dicen los dos?", "options": ["La comida está mal", "Los camareros son simpáticos", "El restaurante no es barato"], "answer": 2, "why": "Carmen : « no es barato ». Javier : « es muy caro »."}
       ]
     },
     {
       "id": "ce6", "role": "final", "title": "La page d'un bar", "kind": "web",
-      "text": "BAR LA ESTACIÓN\n\nAbrimos todos los días a las siete. Por la mañana hay café, té y bocadillos.\n\nDe una a cuatro tenemos el menú del día: primero, segundo, postre y pan por doce euros. La bebida no está en el precio.\n\nLos viernes por la noche hay tapas y música.\n\nNo tenemos mesas en la calle, pero dentro hay veinte. Puede pagar con tarjeta.",
+      "text": "BAR LA ESTACIÓN\n\nAbrimos todos los días a las siete. Por la mañana hay café, té y bocadillos.\n\nDe una a cuatro tenemos el menú del día: primero, segundo, postre y pan por doce euros. La bebida no está en el precio.\n\nLos domingos por la tarde hay tapas y música.\n\nNo tenemos mesas en la calle, pero dentro hay veinte. Puede pagar con tarjeta.",
       "questions": [
         {"q": "¿Qué cuesta doce euros?", "options": ["El menú con bebida", "Un café y un bocadillo", "El menú sin bebida"], "answer": 2, "why": "Le menu est à douze euros, mais « la bebida no está en el precio »."},
-        {"q": "¿Cuándo hay música?", "options": ["Los viernes por la noche", "Todas las noches", "Los domingos por la mañana"], "answer": 0, "why": "« Los viernes por la noche hay tapas y música. »"},
+        {"q": "¿Cuándo hay música?", "options": ["Los domingos por la tarde", "Los viernes por la noche", "Los sábados por la noche"], "answer": 0, "why": "« Los domingos por la tarde hay tapas y música. »"},
         {"q": "¿Dónde están las mesas?", "options": ["En la calle", "Dentro del bar", "En la calle y dentro"], "answer": 1, "why": "« No tenemos mesas en la calle, pero dentro hay veinte. »"}
       ]
     }

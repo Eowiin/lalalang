@@ -405,5 +405,12 @@ uv run python essais/unite.py --questions             # 3. l'IA répond avec, pu
 Voxtral 3.1 n'a qu'une voix espagnole, Elena : ses voix d'homme sont catalane, italienne et
 française, forcées en espagnol. Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`) a de vraies voix
 d'Espagne ; sans cette clé, elles sont sautées. Tout s'écoute dans `essais/sortie/unite/a1_manger_dehors/index.html`.
-Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 4 fois
-sur 5, options mélangées).
+Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 7 fois
+sur 10, options mélangées).
+
+Premier passage (2026-12-29, 5 essais, seuil 4) : avec le texte, 36 réponses justes sur 36 ;
+sans le texte, 15 questions devinées, réécrites depuis. Pour qu'une question ne se devine pas :
+- la bonne réponse n'est pas la plus banale (payer par carte, un menu du lundi au vendredi) ;
+- elle ne se trouve pas par recoupement : « carne con verdura », entre « carne con ensalada »
+  et « pescado con verdura », partage un mot avec chacune ;
+- les deux autres sont crédibles, et de la même longueur.
