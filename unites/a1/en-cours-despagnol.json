@@ -20,36 +20,37 @@
     {"es": "En parejas.", "fr": "Par deux."}
   ],
   "words": [
-    {"es": "la clase", "fr": "le cours, la classe"},
-    {"es": "la universidad", "fr": "l'université"},
-    {"es": "la biblioteca", "fr": "la bibliothèque"},
-    {"es": "el compañero, la compañera", "fr": "le, la camarade"},
-    {"es": "el libro", "fr": "le livre"},
-    {"es": "la página", "fr": "la page"},
-    {"es": "el ejercicio", "fr": "l'exercice"},
-    {"es": "los deberes", "fr": "les devoirs"},
-    {"es": "el examen", "fr": "l'examen"},
-    {"es": "la pregunta", "fr": "la question"},
-    {"es": "la palabra", "fr": "le mot"},
-    {"es": "el texto", "fr": "le texte"},
-    {"es": "el diccionario", "fr": "le dictionnaire"},
-    {"es": "el bolígrafo", "fr": "le stylo"},
-    {"es": "el ordenador", "fr": "l'ordinateur"},
-    {"es": "el minuto", "fr": "la minute"},
-    {"es": "hablar", "fr": "parler"},
-    {"es": "escuchar", "fr": "écouter"},
-    {"es": "estudiar", "fr": "étudier"},
-    {"es": "practicar", "fr": "pratiquer, s'entraîner"},
-    {"es": "necesitar", "fr": "avoir besoin de"},
-    {"es": "preguntar", "fr": "demander"},
-    {"es": "leer", "fr": "lire"},
-    {"es": "escribir", "fr": "écrire"},
-    {"es": "entender", "fr": "comprendre", "note": "entiendo, entiendes, entiende"},
-    {"es": "fácil", "fr": "facile"},
-    {"es": "difícil", "fr": "difficile"},
-    {"es": "largo, corto", "fr": "long, court"},
-    {"es": "despacio", "fr": "lentement"},
-    {"es": "un poco", "fr": "un peu"}
+    {"es": "la clase", "fr": "le cours, la classe", "example": {"es": "Hoy tenemos clase de español.", "form": "clase", "fr": "Aujourd'hui, nous avons cours d'espagnol."}},
+    {"es": "la universidad", "fr": "l'université", "example": {"es": "Nora estudia en la universidad.", "form": "universidad", "fr": "Nora étudie à l'université."}},
+    {"es": "la biblioteca", "fr": "la bibliothèque", "example": {"es": "Los libros están en la biblioteca.", "form": "biblioteca", "fr": "Les livres sont à la bibliothèque."}},
+    {"es": "el compañero, la compañera", "fr": "le, la camarade", "example": {"es": "Practico con una compañera.", "form": "compañera", "fr": "Je m'entraîne avec une camarade."}},
+    {"es": "el libro", "fr": "le livre", "example": {"es": "No tengo el libro.", "form": "libro", "fr": "Je n'ai pas le livre."}},
+    {"es": "la página", "fr": "la page", "example": {"es": "¿Qué página es?", "form": "página", "fr": "C'est quelle page ?"}},
+    {"es": "el ejercicio", "fr": "l'exercice", "example": {"es": "No entiendo el ejercicio siete.", "form": "ejercicio", "fr": "Je ne comprends pas l'exercice sept."}},
+    {"es": "los deberes", "fr": "les devoirs", "example": {"es": "¿Tenemos deberes para mañana?", "form": "deberes", "fr": "Nous avons des devoirs pour demain ?"}},
+    {"es": "el examen", "fr": "l'examen", "example": {"es": "El examen es difícil.", "form": "examen", "fr": "L'examen est difficile."}},
+    {"es": "la pregunta", "fr": "la question", "example": {"es": "Tengo una pregunta.", "form": "pregunta", "fr": "J'ai une question."}},
+    {"es": "la palabra", "fr": "le mot", "example": {"es": "¿Qué significa esta palabra?", "form": "palabra", "fr": "Que signifie ce mot ?"}},
+    {"es": "el texto", "fr": "le texte", "example": {"es": "El texto está en la página diez.", "form": "texto", "fr": "Le texte est à la page dix."}},
+    {"es": "el diccionario", "fr": "le dictionnaire", "example": {"es": "Necesito un diccionario.", "form": "diccionario", "fr": "J'ai besoin d'un dictionnaire."}},
+    {"es": "el bolígrafo", "fr": "le stylo", "example": {"es": "¿Tienes un bolígrafo?", "form": "bolígrafo", "fr": "Tu as un stylo ?"}},
+    {"es": "el ordenador", "fr": "l'ordinateur", "example": {"es": "Estudio con el ordenador.", "form": "ordenador", "fr": "J'étudie avec l'ordinateur."}},
+    {"es": "el minuto", "fr": "la minute", "example": {"es": "El ejercicio es de cinco minutos.", "form": "minutos", "fr": "L'exercice dure cinq minutes."}},
+    {"es": "hablar", "fr": "parler", "example": {"es": "Hablo francés y un poco de español.", "form": "Hablo", "fr": "Je parle français et un peu espagnol."}},
+    {"es": "escuchar", "fr": "écouter", "example": {"es": "Escuchamos al profesor.", "form": "Escuchamos", "fr": "Nous écoutons le professeur."}},
+    {"es": "estudiar", "fr": "étudier", "example": {"es": "¿Dónde estudias español?", "form": "estudias", "fr": "Où étudies-tu l'espagnol ?"}},
+    {"es": "practicar", "fr": "pratiquer, s'entraîner", "example": {"es": "Practico con un amigo mexicano.", "form": "Practico", "fr": "Je m'entraîne avec un ami mexicain."}},
+    {"es": "necesitar", "fr": "avoir besoin de", "example": {"es": "¿Necesitas el libro?", "form": "Necesitas", "fr": "Tu as besoin du livre ?"}},
+    {"es": "preguntar", "fr": "demander", "example": {"es": "Leo pregunta a la profesora.", "form": "pregunta", "fr": "Leo demande à la professeure."}},
+    {"es": "leer", "fr": "lire", "example": {"es": "Hoy leemos un texto fácil.", "form": "leemos", "fr": "Aujourd'hui, nous lisons un texte facile."}},
+    {"es": "escribir", "fr": "écrire", "example": {"es": "¿Cómo se escribe esta palabra?", "form": "escribe", "fr": "Comment s'écrit ce mot ?"}},
+    {"es": "entender", "fr": "comprendre", "note": "entiendo, entiendes, entiende", "example": {"es": "Perdón, no entiendo.", "form": "entiendo", "fr": "Pardon, je ne comprends pas."}},
+    {"es": "fácil", "fr": "facile", "example": {"es": "El ejercicio es fácil.", "form": "fácil", "fr": "L'exercice est facile."}},
+    {"es": "difícil", "fr": "difficile", "example": {"es": "Es una pregunta difícil.", "form": "difícil", "fr": "C'est une question difficile."}},
+    {"es": "largo", "fr": "long", "example": {"es": "El texto es muy largo.", "form": "largo", "fr": "Le texte est très long."}},
+    {"es": "corto", "fr": "court", "example": {"es": "Es un ejercicio corto.", "form": "corto", "fr": "C'est un exercice court."}},
+    {"es": "despacio", "fr": "lentement", "example": {"es": "Más despacio, por favor.", "form": "despacio", "fr": "Plus lentement, s'il vous plaît."}},
+    {"es": "un poco", "fr": "un peu", "example": {"es": "Hablo un poco de español.", "form": "un poco", "fr": "Je parle un peu espagnol."}}
   ],
   "grammar": [
     {
@@ -135,7 +136,7 @@
         ["Profesor", "No, es fácil, pero es muy largo."]
       ],
       "questions": [
-        {"q": "¿Qué palabra no entiende Mei?", "options": ["Examen", "Deberes", "Página"], "answer": 1, "why": "Elle demande « ¿qué significa «deberes»? »."},
+        {"q": "¿Para dónde es el ejercicio?", "options": ["Para la clase", "Para casa", "Para el examen"], "answer": 1, "why": "« Son los ejercicios para casa. »"},
         {"q": "¿Qué ejercicio tienen?", "options": ["El dos", "El doce", "El once"], "answer": 2, "why": "« Sí, el ejercicio once. »"},
         {"q": "¿Cómo es el ejercicio?", "options": ["Largo", "Corto", "Difícil"], "answer": 0, "why": "« Es fácil, pero es muy largo. »"}
       ]
@@ -158,16 +159,16 @@
     },
     {
       "id": "co4", "role": "reserve", "title": "L'examen",
-      "speakers": {"Javier": "m"},
+      "speakers": {"Daniel": "m"},
       "lines": [
-        ["Javier", "Hola, soy Javier, el profesor."],
-        ["Javier", "El examen es en la clase dos."],
-        ["Javier", "Necesitas un ordenador."],
-        ["Javier", "No necesitas el bolígrafo ni el diccionario."],
-        ["Javier", "¡Hasta mañana!"]
+        ["Daniel", "Hola, soy Daniel, el profesor."],
+        ["Daniel", "El examen es en la clase dos."],
+        ["Daniel", "Necesitas un ordenador."],
+        ["Daniel", "No necesitas el bolígrafo ni el diccionario."],
+        ["Daniel", "¡Hasta mañana!"]
       ],
       "questions": [
-        {"q": "¿Cómo se llama el profesor?", "options": ["Daniel", "Javier", "Miguel"], "answer": 1, "why": "« Hola, soy Javier, el profesor. »"},
+        {"q": "¿Cómo se llama el profesor?", "options": ["Javier", "Daniel", "Miguel"], "answer": 1, "why": "« Hola, soy Daniel, el profesor. »"},
         {"q": "¿Dónde es el examen?", "options": ["En la clase once", "En la clase doce", "En la clase dos"], "answer": 2, "why": "« En la clase dos. »"},
         {"q": "¿Qué necesitas?", "options": ["Un ordenador", "Un bolígrafo", "Un diccionario"], "answer": 0, "why": "« Necesitas un ordenador. » Le reste, non."}
       ]

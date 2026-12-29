@@ -30,8 +30,12 @@ import html
 import json
 import os
 import random
+import re
 import sys
+import threading
+import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -40,6 +44,8 @@ sys.path.insert(0, str(ICI.parent))
 
 UNITES = RACINE / "unites"
 SORTIE = ICI / "sortie" / "unite"
+# L'audio embarqué dans l'app : un fichier par réplique, `<id>/co1-01.m4a`.
+AUDIO = UNITES / "audio"
 # Le service, le nom de la voix chez lui, et son genre.
 VOIX = {
     "elena": ("mistral", "voice_483", "f"),      # espagnole
@@ -60,6 +66,10 @@ ROLES = {"core": 2, "reserve": 3, "final": 1}
 ROLES_FR = {"core": "pour tout le monde", "reserve": "en réserve", "final": "test final"}
 # Au hasard, une question est devinée 7 fois sur 10 dans 2 % des cas.
 ESSAIS_SANS_TEXTE = 10
+# Les essais d'un même texte ne dépendent pas les uns des autres.
+APPELS_EN_MEME_TEMPS = 5
+# Mistral en accepte 100 (vu le 2026-12-29) : il en reste pour le serveur, qui a la même clé.
+APPELS_PAR_MINUTE = 80
 DEVINEE = 7
 PHRASES = [
     "Buenos días. ¿Qué quiere?",
@@ -108,6 +118,11 @@ def verifier(unite: dict) -> list[str]:
                 genres = list(item["speakers"].values())
                 if inconnus or len(set(genres)) != len(genres) or set(genres) - {"f", "m"}:
                     defauts.append(f"{item['id']} : locuteurs inconnus, ou deux de la même voix")
+    for mot in unite["words"]:
+        # La carte de révision cache la forme dans la phrase : elle doit y être, en mot entier.
+        exemple = mot.get("example", {})
+        if not exemple.get("fr") or not re.search(rf"\b{re.escape(exemple.get('form') or '?')}\b", exemple.get("es", "")):
+            defauts.append(f"« {mot['es']} » : exemple absent, sans traduction, ou sans le mot")
     ids = [i["id"] for i in unite["co"] + unite["ce"]]
     if len(set(ids)) != len(ids):
         defauts.append("deux textes portent le même id")
@@ -161,6 +176,16 @@ def ecrire_wav(morceaux: list[bytes], chemin: Path) -> float:
     return len(donnees) / 2 / FREQUENCE
 
 
+def ecrire_m4a(morceau: bytes, chemin: Path) -> None:
+    """Une réplique seule, au format de l'app."""
+    import subprocess
+
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(FREQUENCE), "-ac", "1", "-i", "pipe:0",
+         "-c:a", "aac", "-b:a", "64k", str(chemin)], input=morceau, check=True)
+
+
 def cle_manquante(voix: str) -> str | None:
     cle = CLES[VOIX[voix][0]]
     return None if os.environ.get(cle) else cle
@@ -181,12 +206,32 @@ def dire_les_co(unite: dict, femme: str, homme: str, dossier: Path) -> None:
             raise SystemExit(f"La voix {voix} demande sa clé : export {cle}=…")
     for item in unite["co"]:
         voix = {qui: femme if g == "f" else homme for qui, g in item["speakers"].items()}
-        duree = ecrire_wav([dire(voix[qui], dit) for qui, dit in item["lines"]],
-                           dossier / "co" / f"{item['id']}.wav")
+        repliques = [dire(voix[qui], dit) for qui, dit in item["lines"]]
+        duree = ecrire_wav(repliques, dossier / "co" / f"{item['id']}.wav")
+        for ancien in (AUDIO / unite["id"]).glob(f"{item['id']}-*.m4a"):
+            ancien.unlink()
+        for n, replique in enumerate(repliques, 1):
+            ecrire_m4a(replique, AUDIO / unite["id"] / f"{item['id']}-{n:02}.m4a")
         print(f"{item['id']} {duree:5.1f} s  {item['title']}")
 
 
 # --- Les questions ----------------------------------------------------------------------
+
+class Rythme:
+    """Espace les appels, tous fils confondus, pour rester sous la limite du service."""
+
+    def __init__(self, par_minute: int):
+        self.ecart, self.prochain, self.verrou = 60 / par_minute, 0.0, threading.Lock()
+
+    def attendre(self) -> None:
+        with self.verrou:
+            depart = max(self.prochain, time.monotonic())
+            self.prochain = depart + self.ecart
+        time.sleep(max(0.0, depart - time.monotonic()))
+
+
+RYTHME = Rythme(APPELS_PAR_MINUTE)
+
 
 def verifier_questions(unite: dict) -> int:
     """Avec le texte, l'IA doit trouver la bonne réponse et aucune autre. Sans le texte,
@@ -215,18 +260,26 @@ def verifier_questions(unite: dict) -> int:
     for item in unite["co"] + unite["ce"]:
         questions = item["questions"]
         droit = [[0, 1, 2]] * len(questions)
+        # Tirés avant les appels : le hasard reste le même d'un passage à l'autre.
+        # Mêmes options pour A, B, C d'un panneau : mélangées aussi, l'ordre ne doit rien dire.
+        tirages = [[hasard.sample(range(3), 3) for _ in questions] for _ in range(ESSAIS_SANS_TEXTE)]
+
+        def deviner(ordres):
+            RYTHME.attendre()
+            return llm.structured([
+                {"role": "system", "content": "Tu passes un examen d'espagnol, mais le texte manque. Pour chaque "
+                 "question, choisis quand même l'option la plus probable : donne son numéro."},
+                {"role": "user", "content": enonce(questions, ordres)}], Choix, temperature=0.7).reponses
+
+        with ThreadPoolExecutor(APPELS_EN_MEME_TEMPS) as pool:
+            sans_texte = list(pool.map(deviner, tirages))
+        RYTHME.attendre()
         avec = llm.structured([
             {"role": "system", "content": "Tu relis un exercice d'espagnol. Pour chaque question, donne les "
              "numéros de TOUTES les options que le texte rend vraies (liste vide si aucune). Ne te sers que du texte."},
             {"role": "user", "content": f"Texte :\n{texte(item)}\n\n{enonce(questions, droit)}"}], Justes).reponses
         devinees = [0] * len(questions)
-        for _ in range(ESSAIS_SANS_TEXTE):
-            # Mêmes options pour A, B, C d'un panneau : mélangées aussi, l'ordre ne doit rien dire.
-            ordres = [hasard.sample(range(3), 3) for _ in questions]
-            sans = llm.structured([
-                {"role": "system", "content": "Tu passes un examen d'espagnol, mais le texte manque. Pour chaque "
-                 "question, choisis quand même l'option la plus probable : donne son numéro."},
-                {"role": "user", "content": enonce(questions, ordres)}], Choix, temperature=0.7).reponses
+        for ordres, sans in zip(tirages, sans_texte):
             for n, (q, ordre) in enumerate(zip(questions, ordres)):
                 devinees[n] += n < len(sans) and sans[n] in range(3) and ordre[sans[n]] == q["answer"]
         for n, q in enumerate(questions):
@@ -235,7 +288,7 @@ def verifier_questions(unite: dict) -> int:
             a_revoir += not trouve or devinable
             print(f"{'✓' if trouve and not devinable else '✗'} {item['id']} {q['q']}"
                   + ("" if trouve else f"  avec le texte : {avec[n] if n < len(avec) else 'rien'}, attendu [{q['answer']}]")
-                  + (f"  devinée {devinees[n]}/{ESSAIS_SANS_TEXTE} sans le texte" if devinable else ""))
+                  + (f"  devinée {devinees[n]}/{ESSAIS_SANS_TEXTE} sans le texte" if devinable else ""), flush=True)
     return a_revoir
 
 
@@ -282,7 +335,8 @@ def page(unite: dict, dossier: Path) -> Path:
             f"<i>{e(x['es'])}</i> {e(x['fr'])}" for x in unite["to_recognise"]),
         f"<h2>{len(unite['words'])} mots</h2><table>" + "".join(
             f"<tr><td><b>{e(m['es'])}</b></td><td>{e(m['fr'])}"
-            + (f"<br><span class=gris>{e(m['note'])}</span>" if "note" in m else "") + "</td></tr>"
+            + (f"<br><span class=gris>{e(m['note'])}</span>" if "note" in m else "")
+            + f"<br><i>{e(m['example']['es'])}</i> <span class=gris>{e(m['example']['fr'])}</span></td></tr>"
             for m in unite["words"]) + "</table>",
         "<h2>Grammaire</h2>" + "".join(
             f"<h3>{e(g['title'])}</h3>" + liste(map(e, g["lines"]))

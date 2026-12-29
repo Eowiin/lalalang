@@ -31,3 +31,13 @@ def test_les_defauts_sont_vus():
     unite["ce"].pop()
     unite["co"][1]["speakers"] = {"Camarero": "m", "Laura": "m"}
     assert len(verifier(unite)) >= 3
+
+
+@pytest.mark.parametrize("exemple", [None, {"es": "Soy Ana.", "form": "hola", "fr": "Je suis Ana."},
+                                     {"es": "¡Hola!", "form": "Hola", "fr": ""}])
+def test_un_mot_sans_bon_exemple_est_vu(exemple):
+    unite = copy.deepcopy(lire(UNITES[0]))
+    unite["words"][0].pop("example")
+    if exemple:
+        unite["words"][0]["example"] = exemple
+    assert len(verifier(unite)) == 1

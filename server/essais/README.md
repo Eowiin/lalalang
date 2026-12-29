@@ -405,7 +405,11 @@ uv run python essais/unite.py --voix                             # comparer des 
 
 Les dialogues sont dits par Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`), qui a de vraies voix
 d'Espagne : Kore et Charon, choisies par Ethan le 2026-12-29. Voxtral 3.1 n'a qu'une voix
-espagnole, Elena. Tout s'écoute dans `essais/sortie/unite/<id>/index.html`.
+espagnole, Elena. Tout s'écoute dans `essais/sortie/unite/<id>/index.html`. `--audio` écrit aussi
+chaque réplique seule, pour l'app : `unites/audio/<id>/co1-01.m4a`.
+
+Chaque mot porte un exemple (`example`) : une phrase, sa traduction, et la forme du mot dans la
+phrase (`form`), que la carte à trou cachera.
 
 Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 7 fois
 sur 10, options mélangées). Au premier passage de l'unité pilote, 15 questions sur 36 se

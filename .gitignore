@@ -6,6 +6,8 @@ scans/
 content/
 *.mp3
 *.m4a
+# L'audio des unités est à nous : il part dans l'app.
+!unites/audio/**/*.m4a
 
 # Le texte des leçons. L001 à L005 sont saisies à la main et ne se régénèrent pas.
 Resources/text/

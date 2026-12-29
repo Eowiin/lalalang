@@ -23,28 +23,28 @@
     {"es": "Muy bien, gracias.", "fr": "Très bien, merci."}
   ],
   "words": [
-    {"es": "hola", "fr": "salut, bonjour"},
-    {"es": "buenos días", "fr": "bonjour", "note": "jusqu'au déjeuner, vers 14 h"},
-    {"es": "buenas tardes", "fr": "bonjour, bonsoir", "note": "de l'après-midi jusqu'à la nuit"},
-    {"es": "buenas noches", "fr": "bonsoir, bonne nuit"},
-    {"es": "adiós", "fr": "au revoir"},
-    {"es": "hasta mañana", "fr": "à demain"},
-    {"es": "gracias", "fr": "merci"},
-    {"es": "por favor", "fr": "s'il te plaît, s'il vous plaît"},
-    {"es": "perdón", "fr": "pardon"},
-    {"es": "sí", "fr": "oui"},
-    {"es": "no", "fr": "non, ne… pas"},
-    {"es": "bien", "fr": "bien"},
-    {"es": "muy", "fr": "très"},
-    {"es": "el señor, la señora", "fr": "monsieur, madame"},
-    {"es": "el nombre", "fr": "le prénom, le nom"},
-    {"es": "el apellido", "fr": "le nom de famille"},
-    {"es": "el amigo, la amiga", "fr": "l'ami, l'amie"},
-    {"es": "el profesor, la profesora", "fr": "le professeur, la professeure"},
-    {"es": "el estudiante, la estudiante", "fr": "l'étudiant, l'étudiante"},
-    {"es": "el director, la directora", "fr": "le directeur, la directrice"},
-    {"es": "la letra", "fr": "la lettre"},
-    {"es": "el español", "fr": "l'espagnol"}
+    {"es": "hola", "fr": "salut, bonjour", "example": {"es": "¡Hola! Soy Ana.", "form": "Hola", "fr": "Salut ! Je suis Ana."}},
+    {"es": "buenos días", "fr": "bonjour", "note": "jusqu'au déjeuner, vers 14 h", "example": {"es": "Buenos días, señora Mora.", "form": "Buenos días", "fr": "Bonjour, madame Mora."}},
+    {"es": "buenas tardes", "fr": "bonjour, bonsoir", "note": "de l'après-midi jusqu'à la nuit", "example": {"es": "Buenas tardes, soy el profesor.", "form": "Buenas tardes", "fr": "Bonjour, je suis le professeur."}},
+    {"es": "buenas noches", "fr": "bonsoir, bonne nuit", "example": {"es": "Buenas noches, Hugo. ¡Hasta mañana!", "form": "Buenas noches", "fr": "Bonne nuit, Hugo. À demain !"}},
+    {"es": "adiós", "fr": "au revoir", "example": {"es": "Gracias, Leo. ¡Adiós!", "form": "Adiós", "fr": "Merci, Leo. Au revoir !"}},
+    {"es": "hasta mañana", "fr": "à demain", "example": {"es": "Adiós, Marta. ¡Hasta mañana!", "form": "Hasta mañana", "fr": "Au revoir, Marta. À demain !"}},
+    {"es": "gracias", "fr": "merci", "example": {"es": "Muy bien, gracias. ¿Y tú?", "form": "gracias", "fr": "Très bien, merci. Et toi ?"}},
+    {"es": "por favor", "fr": "s'il te plaît, s'il vous plaît", "example": {"es": "¿El nombre, por favor?", "form": "por favor", "fr": "Le prénom, s'il vous plaît ?"}},
+    {"es": "perdón", "fr": "pardon", "example": {"es": "Perdón, ¿es usted la directora?", "form": "Perdón", "fr": "Pardon, vous êtes la directrice ?"}},
+    {"es": "sí", "fr": "oui", "example": {"es": "Sí, soy Clara.", "form": "Sí", "fr": "Oui, je suis Clara."}},
+    {"es": "no", "fr": "non, ne… pas", "example": {"es": "No soy profesor, soy estudiante.", "form": "No", "fr": "Je ne suis pas professeur, je suis étudiant."}},
+    {"es": "bien", "fr": "bien", "example": {"es": "Estoy bien, gracias.", "form": "bien", "fr": "Je vais bien, merci."}},
+    {"es": "muy", "fr": "très", "example": {"es": "Estoy muy bien.", "form": "muy", "fr": "Je vais très bien."}},
+    {"es": "el señor, la señora", "fr": "monsieur, madame", "example": {"es": "El señor Costa es el profesor.", "form": "señor", "fr": "Monsieur Costa est le professeur."}},
+    {"es": "el nombre", "fr": "le prénom, le nom", "example": {"es": "Mi nombre es Lucía.", "form": "nombre", "fr": "Mon prénom est Lucía."}},
+    {"es": "el apellido", "fr": "le nom de famille", "example": {"es": "¿Cómo se escribe el apellido?", "form": "apellido", "fr": "Comment s'écrit le nom de famille ?"}},
+    {"es": "el amigo, la amiga", "fr": "l'ami, l'amie", "example": {"es": "Tom es un amigo de Lucía.", "form": "amigo", "fr": "Tom est un ami de Lucía."}},
+    {"es": "el profesor, la profesora", "fr": "le professeur, la professeure", "example": {"es": "Soy profesora de español.", "form": "profesora", "fr": "Je suis professeure d'espagnol."}},
+    {"es": "el estudiante, la estudiante", "fr": "l'étudiant, l'étudiante", "example": {"es": "Eva es estudiante.", "form": "estudiante", "fr": "Eva est étudiante."}},
+    {"es": "el director, la directora", "fr": "le directeur, la directrice", "example": {"es": "La directora se llama Luisa.", "form": "directora", "fr": "La directrice s'appelle Luisa."}},
+    {"es": "la letra", "fr": "la lettre", "example": {"es": "La eñe es una letra del español.", "form": "letra", "fr": "Le « ñ » est une lettre de l'espagnol."}},
+    {"es": "el español", "fr": "l'espagnol", "example": {"es": "El profesor de español se llama Omar.", "form": "español", "fr": "Le professeur d'espagnol s'appelle Omar."}}
   ],
   "grammar": [
     {
@@ -225,7 +225,7 @@
       "questions": [
         {"q": "¿Quién es Anna?", "options": ["Una estudiante", "La profesora", "La directora"], "answer": 1, "why": "« Profesora: Anna Weber »."},
         {"q": "¿Cuál es el apellido de Leo?", "options": ["Rossi", "Martin", "Ríos"], "answer": 0, "why": "Sur la liste : « Leo Rossi »."},
-        {"q": "¿Quién es Marta?", "options": ["La profesora", "La amiga de Paul", "Una estudiante"], "answer": 2, "why": "Marta Ríos est dans la liste « Estudiantes »."}
+        {"q": "¿Quién es estudiante?", "options": ["Anna Weber", "Anna Rossi", "Marta Ríos"], "answer": 2, "why": "Marta Ríos est dans la liste « Estudiantes »."}
       ]
     },
     {
@@ -239,10 +239,10 @@
     },
     {
       "id": "ce3", "role": "reserve", "title": "Mauvaise personne", "kind": "chat",
-      "text": "Eva: ¡Hola! ¿Eres Luis?\nLuisa: No, soy Luisa.\nEva: ¡Perdón! Soy Eva, una estudiante.\nLuisa: Encantada, Eva. Yo soy la directora.",
+      "text": "Eva: ¡Hola! ¿Eres Luis?\nLuisa: No, soy Luisa.\nEva: ¡Perdón! Soy Eva, una profesora.\nLuisa: Encantada, Eva. Yo soy la directora.",
       "questions": [
         {"q": "¿Quién es Luisa?", "options": ["Una estudiante", "La directora", "Una profesora"], "answer": 1, "why": "Luisa écrit « yo soy la directora »."},
-        {"q": "¿Quién es Eva?", "options": ["Una estudiante", "La directora", "Una profesora"], "answer": 0, "why": "« Soy Eva, una estudiante. »"},
+        {"q": "¿Quién es Eva?", "options": ["Una profesora", "Una estudiante", "La directora"], "answer": 0, "why": "« Soy Eva, una profesora. »"},
         {"q": "¿Quién escribe «perdón»?", "options": ["Luis", "Luisa", "Eva"], "answer": 2, "why": "Eva s'est trompée de personne : « ¡perdón! »."}
       ]
     },
