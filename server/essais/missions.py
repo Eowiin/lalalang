@@ -1,7 +1,7 @@
 """Les missions des leçons, avec la vraie IA : les cases se cochent-elles juste, la scène
 se ferme-t-elle seule, et la correction d'un texte voit-elle ce qui manque ?
 
-Le moteur est `mission_moteur.py` ; les missions sont des données : celles des leçons, et
+Le moteur est `app/missions.py`, la correction `app/ecrits.py` ; les missions sont des données : celles des leçons, et
 deux témoins d'autres unités (`missions_temoins.json`), pour voir s'il sert partout.
 
     uv run python essais/missions.py --juge       # 16 conversations écrites, cases attendues
@@ -29,17 +29,14 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
-from pydantic import BaseModel
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 sys.path.insert(0, str(ICI))
 
-from app.conversation import (CorrectionEcrite, messages_ecrit, texte_corrige, une_par_phrase,  # noqa: E402
-                              vraies_corrections)
-from app.llm import LLMIndisponible, MistralLLM, choisir_llm  # noqa: E402
-from mission_moteur import Etat, Jugement, decider, dire, lire, montants  # noqa: E402
+from app.ecrits import corriger, elements_presents  # noqa: E402
+from app.llm import LLMIndisponible, MistralFlash, MistralLLM, choisir_llm  # noqa: E402
+from app.missions import Etat, Jugement, decider, dire, lire, montants  # noqa: E402
 from unite import lire_unites  # noqa: E402
 
 SORTIE = ICI / "sortie" / "missions"
@@ -72,22 +69,6 @@ RYTHMES = {"small": RythmePartage(60, SORTIE / "rythme-small"), "flash": RythmeP
            "medium": RythmePartage(40, SORTIE / "rythme-medium")}
 # Le temps passé à attendre les modèles, sans le plafond : ce que vivrait l'apprenant.
 ATTENTE = threading.local()
-
-
-class Flash(MistralLLM):
-    """Mistral 5 Flash : il raisonne, refuse la température, et rend son texte en morceaux."""
-
-    def _appel(self, messages, temperature, **extra) -> str:
-        try:
-            reponse = self.client.post("/v1/chat/completions", json={
-                "model": self.modele, "messages": messages, "reasoning_effort": "low", **extra})
-            reponse.raise_for_status()
-        except httpx.HTTPError as erreur:
-            raise LLMIndisponible(f"{self.nom} : {erreur!r}") from erreur
-        contenu = reponse.json()["choices"][0]["message"]["content"]
-        if isinstance(contenu, str):
-            return contenu.strip()
-        return "".join(m.get("text", "") for m in contenu if m.get("type") == "text").strip()
 
 
 def compter(reponse) -> None:
@@ -382,30 +363,6 @@ def partie_dialogues(flash, joueur, missions: dict, fois: int, profils: list[str
 
 # --- Les textes ---------------------------------------------------------------------------
 
-class Element(BaseModel):
-    numero: int
-    preuve: str
-    present: bool
-
-
-class Elements(BaseModel):
-    elements: list[Element]
-
-
-CONSIGNE_ELEMENTS = """Un apprenant d'espagnol débutant (A1) a écrit un texte. Tu vérifies seulement si \
-ce qu'on lui demandait y est. Tu ne corriges rien.
-
-La demande : « {brief} »
-{contexte}
-Les éléments attendus :
-{elements}
-
-Pour chaque élément, donne "numero", "preuve" (les mots du texte qui le remplissent, recopiés ; "" s'il \
-n'y en a pas) et "present". Un élément est présent si un Espagnol le comprend, même avec des fautes. Il \
-est absent si le texte n'en parle pas, ou parle d'autre chose. Quand la demande renvoie à une carte ou à \
-un choix, seul ce qui y figure compte, et c'est la carte qui dit ce qui est une entrée ou un plat, pas \
-l'habitude. Si la carte cite une famille sans la détailler (« bebida »), tout ce qui en est compte."""
-
 # Leçon, sorte, texte, éléments absents (numéros depuis 0), fautes glissées (extrait fautif, extrait juste).
 TEXTES = [
     # Écrits après la mesure 1 : l'ajustement ne les a pas vus.
@@ -553,107 +510,32 @@ def demande(lecon: dict, unite: dict) -> tuple[str, list[str], str]:
     return lecon["writing"]["brief"], lecon["writing"]["checks"], vu
 
 
-def phrases_apprises(unite: dict) -> str:
+def phrases_apprises(unite: dict) -> list[str]:
     phrases = [p for l in unite["lessons"] for q in l["phrases"] for p in (q["es"], q["swap"]["es"])]
-    return "\n".join(f"- {p}" for p in phrases + [x["es"] for g in unite["grammar"] for x in g["examples"]])
-
-
-CONSIGNE_CONTEXTE = """
-
-Lis le texte entier avant de juger une phrase. L'élève répond à cette demande : « {brief} »
-Il est débutant et a appris ces phrases, toutes justes :
-{phrases}
-Tout ce qui est construit comme elles est juste. Les noms propres, la salutation, la signature et la \
-mise en page ne se corrigent pas. Garde ce que l'élève a voulu dire : ne change ni le sens, ni un mot \
-juste pour un autre."""
-
-CONSIGNE_VERIFIER = """Tu es espagnol, de Madrid, et tu relis des corrections faites par un professeur \
-trop sévère. Voici le texte d'un élève débutant, puis des phrases que le professeur a corrigées.
-
-Pour chaque correction, regarde seulement la phrase de l'ÉLÈVE. "fautive" est true si elle contient une \
-vraie faute : une forme qui n'existe pas, un mauvais accord, un mauvais genre, un mauvais verbe, une mauvaise préposition, un \
-mot employé à tort, un accent faux. "fautive" est false si un Espagnol pourrait l'écrire ou la dire \
-telle quelle dans cette situation, même si la version du professeur est aussi possible ou plus élégante \
-(un article en plus ou en moins, une phrase sans verbe pour commander, un point oublié à la fin).
-"explication_juste" est false si l'explication du professeur dit quelque chose de faux ou se contredit."""
-
-
-class Verdict(BaseModel):
-    numero: int
-    raison: str
-    fautive: bool
-    explication_juste: bool
-
-
-class Verdicts(BaseModel):
-    verdicts: list[Verdict]
-
-
-class Lecture(BaseModel):
-    # Obligatoire : `CorrectionsEcrit` la dit facultative, et Flash rendait alors un texte
-    # fautif sans aucune correction (12 fautes sur 56, mesure 3).
-    corrections: list[CorrectionEcrite]
-
-
-def corriger(llm, texte: str, brief: str, phrases: str, verifier: bool):
-    """Le texte entier d'un coup, puis chaque correction contrôlée à part."""
-    systeme, eleve = messages_ecrit(texte, None, NIVEAU)
-    systeme = {**systeme, "content": systeme["content"] + CONSIGNE_CONTEXTE.format(brief=brief, phrases=phrases)}
-    # Deux lectures : une seule laissait parfois passer tout un texte (essai du 2026-12-30).
-    with ThreadPoolExecutor(2) as pool:
-        lectures = list(pool.map(lambda _: patient(llm, lambda: llm.structured([systeme, eleve], Lecture)),
-                                 range(2)))
-    relevees, seconde = (une_par_phrase(l.corrections) for l in lectures)
-    # Pour une même phrase, la correction la plus complète : mêlées, les deux explications se
-    # contredisaient parfois.
-    change = lambda c: len(set(c.corrected.lower().split()) - set(c.said.lower().split()))  # noqa: E731
-    par_phrase = {}
-    for c in relevees + seconde:
-        cle = " ".join(c.said.lower().split())
-        if cle not in par_phrase or change(c) > change(par_phrase[cle]):
-            par_phrase[cle] = c
-    relevees = list(par_phrase.values())
-    # À ce niveau, une ponctuation ou une majuscule seule n'est pas montrée ; un accent, si.
-    nu = lambda t: " ".join(re.sub(r"[^\w\s]", " ", t.lower()).split())  # noqa: E731
-    gardees = [c for c in vraies_corrections(relevees, ecrit=True) if nu(c.said) != nu(c.corrected)]
-    ecartees = []
-    if verifier and gardees:
-        liste = "\n".join(f"{n}. Élève : « {c.said} » ; professeur : « {c.corrected} » ; "
-                          f"son explication : {c.explanation}" for n, c in enumerate(gardees, 1))
-        rendu = patient(llm, lambda: llm.structured([
-            {"role": "system", "content": CONSIGNE_VERIFIER},
-            {"role": "user", "content": f"Demande faite à l'élève : {brief}\n\nTexte :\n{texte}\n\nCorrections :\n{liste}"}],
-            Verdicts))
-        justes = {v.numero - 1 for v in rendu.verdicts if not v.fautive}
-        ecartees = [c for n, c in enumerate(gardees) if n in justes]
-        faux = {v.numero - 1 for v in rendu.verdicts if not v.explication_juste}
-        gardees = [c.model_copy(update={"explanation": ""}) if n in faux else c
-                   for n, c in enumerate(gardees) if n not in justes]
-    return gardees, texte_corrige(texte, gardees) or texte, ecartees
+    return phrases + [x["es"] for g in unite["grammar"] for x in g["examples"]]
 
 
 def partie_textes(llm, unite: dict, lecons: dict, fois: int, verifier: bool, neufs: bool) -> None:
     phrases = phrases_apprises(unite)
+
+    def structurer(messages, modele):
+        return patient(llm, lambda: llm.structured(messages, modele))
 
     def un(args):
         (ident, sorte, texte, absents, fautes), passage = args
         if ident not in lecons:  # un texte d'une autre unité : la correction seule
             debut = time.monotonic()
             return ident, sorte, passage, texte, absents, fautes, [], set(), *corriger(
-                llm, texte, "Écris quelques phrases sur toi.", phrases, verifier), time.monotonic() - debut
+                structurer, texte, "Écris quelques phrases sur toi.", phrases, NIVEAU, verifier), time.monotonic() - debut
         brief, elements, vu = demande(lecons[ident], unite)
         juges = [e for e in elements if "mots" not in e]
-        rendu = patient(llm, lambda: llm.structured([
-            {"role": "system", "content": CONSIGNE_ELEMENTS.format(
-                brief=brief, contexte=f"Ce qu'il a sous les yeux :\n{vu}\n" if vu else "",
-                elements="\n".join(f"{n}. {e}" for n, e in enumerate(juges, 1)))},
-            {"role": "user", "content": texte}], Elements))
-        manque = set(range(len(juges))) - {e.numero - 1 for e in rendu.elements if e.present}
+        presents = elements_presents(structurer, texte, brief, juges, vu, NIVEAU)
+        manque = {n for n, la in enumerate(presents) if not la}
         if len(juges) < len(elements) and not 30 <= len(texte.split()) <= 40:
             manque.add(len(juges))
         debut = time.monotonic()
         return ident, sorte, passage, texte, absents, fautes, elements, manque, *corriger(
-            llm, texte, brief, phrases, verifier), time.monotonic() - debut
+            structurer, texte, brief, phrases, NIVEAU, verifier), time.monotonic() - debut
 
     travaux = [(t, p) for p in range(fois) for t in (TEXTES_NEUFS if neufs else TEXTES)
                if t[0] in lecons or t[0] == "autre"]
@@ -705,7 +587,7 @@ def main() -> None:
                  if not args.lecons or i in args.lecons}
     try:
         llm = choisir_llm()
-        flash = Flash(os.environ.get("MISTRAL_API_KEY", ""), "mistral-5-flash")
+        flash = MistralFlash(os.environ.get("MISTRAL_API_KEY", ""), "mistral-5-flash")
         joueur = MistralLLM(os.environ.get("MISTRAL_API_KEY", ""), "mistral-medium-latest")
     except ValueError as erreur:
         sys.exit(str(erreur))

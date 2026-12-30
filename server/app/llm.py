@@ -10,6 +10,7 @@ pour Mistral, deux fois plus vite). Le protocole reste, pour une autre IA un jou
 from __future__ import annotations
 
 import os
+import time
 from typing import Protocol, TypeVar
 
 import httpx
@@ -59,10 +60,12 @@ class MistralLLM:
         self.client.headers["Authorization"] = f"Bearer {cle}"
         self.nom = f"mistral {modele}"
 
+    def _corps(self, messages: list[dict], temperature: float) -> dict:
+        return {"model": self.modele, "messages": messages, "temperature": temperature}
+
     def _appel(self, messages: list[dict], temperature: float, **extra) -> str:
-        corps = {"model": self.modele, "messages": messages, "temperature": temperature, **extra}
         try:
-            reponse = self.client.post("/v1/chat/completions", json=corps)
+            reponse = self.client.post("/v1/chat/completions", json={**self._corps(messages, temperature), **extra})
             reponse.raise_for_status()
         except httpx.HTTPStatusError as erreur:
             if erreur.response.status_code in (401, 403):
@@ -70,7 +73,11 @@ class MistralLLM:
             raise LLMIndisponible(f"Mistral répond {erreur.response.status_code}.") from erreur
         except httpx.HTTPError as erreur:
             raise LLMIndisponible("Mistral ne répond pas : le PC a-t-il accès à internet ?") from erreur
-        return reponse.json()["choices"][0]["message"]["content"].strip()
+        contenu = reponse.json()["choices"][0]["message"]["content"]
+        if isinstance(contenu, str):
+            return contenu.strip()
+        # Un modèle qui raisonne rend des morceaux : on ne garde que le texte.
+        return "".join(m.get("text", "") for m in contenu if m.get("type") == "text").strip()
 
     def chat(self, messages: list[dict], temperature: float = 0.7) -> str:
         return self._appel(messages, temperature)
@@ -85,6 +92,33 @@ class MistralLLM:
     def prechauffer(self) -> None:
         # Rien à charger : le modèle tourne chez Mistral.
         pass
+
+
+class MistralFlash(MistralLLM):
+    """Mistral 5 Flash, pour les leçons (`missions.py`, `ecrits.py`) : il raisonne et refuse la
+    température. Sa limite est basse (41 appels par minute, vu le 2026-12-30) : un refus passager
+    est redemandé une fois."""
+
+    PAUSE = 2.0
+
+    def _corps(self, messages: list[dict], temperature: float) -> dict:
+        return {"model": self.modele, "messages": messages, "reasoning_effort": "low"}
+
+    def _appel(self, messages: list[dict], temperature: float, **extra) -> str:
+        try:
+            return super()._appel(messages, temperature, **extra)
+        except LLMIndisponible as erreur:
+            cause = erreur.__cause__
+            if not isinstance(cause, httpx.HTTPStatusError) or cause.response.status_code not in (429, 500, 502, 503):
+                raise
+        time.sleep(self.PAUSE)
+        return super()._appel(messages, temperature, **extra)
+
+
+def choisir_llm_lecons(env=os.environ) -> LLM:
+    """L'IA des leçons : la même clé, un modèle à part (`ASSIMIL_MISTRAL_LECONS`)."""
+    return MistralFlash(cle=env.get("MISTRAL_API_KEY", ""),
+                        modele=env.get("ASSIMIL_MISTRAL_LECONS", "mistral-5-flash"))
 
 
 def choisir_llm(env=os.environ) -> LLM:

@@ -19,16 +19,20 @@ La mission est décrite par ses données ; rien ici ne connaît une unité ni un
 puis le code décide : cases, imprévus, montants, question suivante, fin. Quand la scène avance,
 tout est écrit d'avance. L'IA ne parle que si elle n'avance pas (question, blocage, hors sujet),
 et le code vérifie ce qu'elle écrit.
+
+Mesuré par `essais/missions.py`. La route est `POST /mission/turn` : l'app envoie la mission et
+l'état à chaque tour, le serveur ne garde rien.
 """
 
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 BLOQUE_APRES = 2
 MOTS_AU_PLUS = 25
@@ -43,6 +47,69 @@ def plat(texte: str) -> str:
     """Sans casse, accents ni ponctuation."""
     sans = "".join(c for c in unicodedata.normalize("NFD", texte.lower()) if not unicodedata.combining(c))
     return " ".join("".join(c if c.isalnum() else " " for c in sans).split())
+
+
+def _en_mots(texte: str) -> list[str]:
+    """Les mots, les nombres en lettres : la reconnaissance vocale les écrit souvent en chiffres."""
+    return [MOTS.get(m, m) for m in plat(texte).split()]
+
+
+def mots_manquants(attendue: str, entendue: str) -> list[str]:
+    """Les mots d'une phrase attendue qu'on n'a pas entendus, dans l'ordre, tels qu'écrits."""
+    ecrits = [m for m in re.findall(r"\w+", attendue)]
+    attendus, dits = [_en_mots(m)[0] for m in ecrits], _en_mots(entendue)
+    trouves = {i + k for i, _, taille in difflib.SequenceMatcher(None, attendus, dits, autojunk=False)
+               .get_matching_blocks() for k in range(taille)}
+    return [m for n, m in enumerate(ecrits) if n not in trouves]
+
+
+# --- La mission, telle que l'app l'envoie --------------------------------------------------
+
+class Refus(BaseModel):
+    say: str
+    ask: str
+
+
+class Case(BaseModel):
+    label: str
+    hint: str
+    model: str
+    counts: str | None = None
+    ask: str | None = None
+    initiative: bool = False
+    choices: dict[str, int | None] | None = None
+    reply: str | None = None
+    after_all: bool = False
+    refuse_first: Refus | None = None
+    last_call: str | None = None
+
+
+class Montre(BaseModel):
+    after: int
+    text: str
+
+
+class Mission(BaseModel):
+    """Vérifie la forme ; le moteur lit le dictionnaire (`donnees`)."""
+    brief: str
+    scene: str
+    opening: str
+    closing: str
+    idle: str
+    boxes: list[Case] = Field(min_length=1)
+    formal: bool = True
+    shown: Montre | None = None
+    total: int | str | None = None
+
+    @model_validator(mode="after")
+    def _coherente(self) -> "Mission":
+        if self.shown and not 0 <= self.shown.after < len(self.boxes):
+            raise ValueError("shown.after ne désigne aucune case")
+        return self
+
+    def donnees(self) -> dict:
+        # `exclude_unset`, pas `exclude_none` : un choix sans prix vaut null.
+        return self.model_dump(exclude_unset=True)
 
 
 # --- Le juge ------------------------------------------------------------------------------
@@ -109,8 +176,7 @@ FRANCAIS = re.compile(r"\b(je|j|voudrais|veux|vous|plait|merci|avec|bonjour|et|l
 
 def _choix_dits(texte: str, choix: dict) -> list[str]:
     """Les choix de la carte que contient `texte`, dans l'ordre où il les dit."""
-    # La reconnaissance vocale écrit souvent les nombres en chiffres.
-    dit = " ".join(MOTS.get(m, m) for m in plat(texte).split())
+    dit = " ".join(_en_mots(texte))
     lieux = {c: re.search(rf"\b{re.escape(plat(c))}s?\b", dit) for c in choix}
     return sorted((c for c, lieu in lieux.items() if lieu), key=lambda c: lieux[c].start())
 
@@ -125,6 +191,11 @@ class Etat:
     relances: int = 0
     immobile: int = 0
 
+    def convient(self, mission: dict) -> bool:
+        """L'état ne parle que de cases de cette mission."""
+        cases = range(len(mission["boxes"]))
+        return all(n in cases for n in [*self.remplies, *self.refusees, *self.differees])
+
     def vides(self, mission: dict) -> list[int]:
         return [n for n in range(len(mission["boxes"])) if n not in self.remplies]
 
@@ -133,6 +204,14 @@ class Etat:
         montre = mission.get("shown")
         return [n for n in self.vides(mission) if not (
             mission["boxes"][n].get("last_call") and montre and montre["after"] not in self.remplies)]
+
+
+def vocabulaire(mission: dict) -> str | None:
+    """Les réponses possibles, pour Whisper : « Té » seul devenait « T ». Un choix par phrase ;
+    la carte telle quelle lui faisait répéter ou ajouter des mots (essai du 2026-12-30, 160
+    prises : 149 justes sans rien, 141 avec la carte, 152 avec les choix)."""
+    choix = dict.fromkeys(c for box in mission["boxes"] for c in box.get("choices") or {})
+    return " ".join(f"{c[0].upper()}{c[1:]}." for c in choix) or None
 
 
 def directes(mission: dict, etat: Etat, phrase: str) -> dict[int, str]:

@@ -692,3 +692,22 @@ seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement l
   leçons qui le faisait, et sans elle la voix se tairait en mode silencieux.
 - Les documents d'avant (`cadrage-app.md`, `module-vocabulaire.md`,
   `refonte-modele-donnees.md`) restent tels quels, pour l'historique.
+
+## Les leçons des unités (2026-12-30, dans la β)
+
+Une unité (`unites/<niveau>/<nom>.json`) est embarquée telle quelle, avec ses voix
+(`unites/audio/`). Rien dans l'app ni dans le serveur ne connaît une unité : les écrans et le
+moteur lisent ses données. L'accueil de la β liste les leçons que l'app sait jouer
+(`Lesson.isPlayable` : un dialogue et une mission orale) ; les autres attendent leurs écrans
+(lecture, mission écrite).
+
+- **Cinq étapes**, dans `LessonView` : écouter, comprendre, dire, écrire, mission. Elles s'ouvrent
+  dans n'importe quel ordre ; chaque étape finie est gardée (`UnitLessonProgress`). Une étape
+  quittée au milieu recommence à son début, sauf le brouillon du texte. Ni le niveau, ni la séance,
+  ni le temps d'étude n'en dépendent.
+- **Sans le PC** : écouter, comprendre et les phrases à compléter.
+- **Dire** (`PhraseDrill`) : répéter, redire de mémoire, changer un élément. Deux essais au plus,
+  « Passer » toujours possible. Un conseil de prononciation, sur les sons prévus par la phrase.
+- **La mission** (`MissionSession`) : le serveur juge les cases et décide de la fin. L'app garde
+  l'état et le renvoie. « Ce n'est pas ce que j'ai dit » reprend le dernier tour, car Whisper se
+  trompe parfois sur un mot très court. L'aide donne l'indice, puis le modèle.

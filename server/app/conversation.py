@@ -336,13 +336,15 @@ def _alterner(messages: list[dict]) -> list[dict]:
 
 class Moteurs(Protocol):
     """Ce que le serveur attend des modèles. `moteurs.Reels` les charge vraiment ;
-    les tests en passent un faux."""
+    les tests en passent un faux. `lecons` (facultatif) : l'IA des leçons, un `llm.LLM`."""
 
-    def ecouter(self, audio: bytes, contexte: str | None = None, langue: str = "es") -> str:
+    def ecouter(self, audio: bytes, contexte: str | None = None, langue: str = "es",
+                vocabulaire: str | None = None) -> str:
         """La transcription d'un enregistrement (n'importe quel format lu par ffmpeg).
         `contexte` : la dernière réplique de l'IA, que Whisper peut recevoir pour
         mieux reconnaître les mots qu'elle vient d'employer. `langue` : `es` (imposé) ou
-        `fr` (une demande « Je ne sais pas le dire »)."""
+        `fr` (une demande « Je ne sais pas le dire »). `vocabulaire` : les réponses
+        possibles d'une mission, toujours données à Whisper."""
         ...
 
     def repondre(self, messages: list[dict]) -> str:

@@ -6,6 +6,7 @@ pour le test final (`final`). Trois étapes, chacune se lance seule :
 
     uv run python essais/unite.py --voix                  # les voix candidates, mêmes phrases
     uv run python essais/unite.py --audio --femme kore --homme charon   # les 6 CO
+    uv run python essais/unite.py --phrases manger-dehors # les mots et les phrases des leçons
     uv run python essais/unite.py --questions             # l'IA répond avec, puis sans le texte
 
 Le script prend toutes les unités, ou celles qu'on nomme (`qui-es-tu ma-famille`).
@@ -44,7 +45,8 @@ sys.path.insert(0, str(ICI.parent))
 
 UNITES = RACINE / "unites"
 SORTIE = ICI / "sortie" / "unite"
-# L'audio embarqué dans l'app : un fichier par réplique, `<id>/co1-01.m4a`.
+# L'audio embarqué dans l'app : un fichier par réplique, `<id>/co1-01.m4a`, et par phrase de
+# leçon, `<id>/phrases/un-te-por-favor.m4a`.
 AUDIO = UNITES / "audio"
 # Le service, le nom de la voix chez lui, et son genre.
 VOIX = {
@@ -215,6 +217,48 @@ def dire_les_co(unite: dict, femme: str, homme: str, dossier: Path) -> None:
         print(f"{item['id']} {duree:5.1f} s  {item['title']}")
 
 
+def nom_audio(phrase: str) -> str:
+    """Le fichier d'une phrase, d'après ses lettres. L'app calcule le même (`UnitAudio.name`)."""
+    import unicodedata
+
+    sans = "".join(c for c in unicodedata.normalize("NFD", phrase.lower()) if not unicodedata.combining(c))
+    return "-".join(re.findall(r"[a-z0-9]+", sans))
+
+
+def phrases_a_dire(unite: dict) -> list[str]:
+    """Tout ce qu'une leçon fait entendre hors des dialogues, une fois chacun : mots et exemples,
+    grammaire, phrases et variantes, phrases à reconnaître, textes à compléter, secours."""
+    lecons = unite.get("lessons", [])
+    mots = {m for l in lecons for m in l["words"]}
+    textes = [t for m in unite["words"] if m["es"] in mots for t in (m["es"], m["example"]["es"])]
+    textes += [x["es"] for g in unite["grammar"] if any(l["grammar"] == g["title"] for l in lecons)
+               for x in g["examples"]]
+    for l in lecons:
+        textes += [t for p in l["phrases"] for t in (p["es"], p["swap"]["es"])]
+        textes += [r["es"] for r in l["recognise"]]
+        textes += [c["prompt"].replace("___", c["answer"]) for c in l["writing"]["complete"]]
+        textes += [b["model"] for b in l["mission"]["boxes"]]
+    textes += [r["es"] for r in unite["rescue"]] if lecons else []
+    uniques = {}
+    for t in textes:
+        uniques.setdefault(nom_audio(t), t)
+    return list(uniques.values())
+
+
+def dire_les_phrases(unite: dict, voix: str) -> None:
+    """Ne refait que ce qui manque : effacer un fichier le fait redire."""
+    if cle := cle_manquante(voix):
+        raise SystemExit(f"La voix {voix} demande sa clé : export {cle}=…")
+    textes = phrases_a_dire(unite)
+    faits = 0
+    for t in textes:
+        chemin = AUDIO / unite["id"] / "phrases" / f"{nom_audio(t)}.m4a"
+        if not chemin.exists():
+            ecrire_m4a(dire(voix, t), chemin)
+            faits += 1
+    print(f"{faits} phrase(s) dite(s), {len(textes)} en tout")
+
+
 # --- Les questions ----------------------------------------------------------------------
 
 class Rythme:
@@ -361,6 +405,7 @@ def main() -> None:
     options.add_argument("unites", nargs="*", help="les noms des fichiers, sans .json ; toutes par défaut")
     options.add_argument("--voix", action="store_true", help="comparer les voix candidates")
     options.add_argument("--audio", action="store_true", help="dire les CO")
+    options.add_argument("--phrases", action="store_true", help="dire les mots et les phrases des leçons")
     options.add_argument("--femme", choices=[v for v in VOIX if VOIX[v][2] == "f"], default="kore")
     options.add_argument("--homme", choices=[v for v in VOIX if VOIX[v][2] == "m"], default="charon")
     options.add_argument("--questions", action="store_true", help="faire répondre l'IA")
@@ -378,6 +423,8 @@ def main() -> None:
         dossier = SORTIE / unite["id"]
         if choix.audio:
             dire_les_co(unite, choix.femme, choix.homme, dossier)
+        if choix.phrases:
+            dire_les_phrases(unite, choix.femme)
         if choix.questions:
             a_revoir += verifier_questions(unite)
         print(f"Page de relecture : {page(unite, dossier)}")

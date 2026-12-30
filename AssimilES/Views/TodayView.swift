@@ -18,6 +18,8 @@ struct TodayView: View {
     @Query(sort: \StudySession.day, order: .reverse) private var studySessions: [StudySession]
     @Query private var events: [StudyEvent]
     @State private var openedBlock: OpenedBlock?
+    @State private var openedLesson: UnitCatalog.Entry?
+    @Query private var lessonProgress: [UnitLessonProgress]
     @State private var showPlacement = false
     @State private var showSettings = false
 
@@ -60,6 +62,8 @@ struct TodayView: View {
                                 .frame(maxWidth: 600)
                                 .frame(maxWidth: .infinity)
                         }
+                        lessons
+                            .padding(.horizontal, 24)
                         program
                             .padding(.horizontal, 24)
                             .padding(.top, 20)
@@ -115,6 +119,7 @@ struct TodayView: View {
                         .toolbar(.hidden, for: .tabBar)
                 }
             }
+            .navigationDestination(item: $openedLesson) { LessonView(entry: $0) }
             .navigationDestination(isPresented: $showPlacement) {
                 if let pack { PlacementView(pack: pack) }
             }
@@ -293,6 +298,36 @@ struct TodayView: View {
                                       voices: voices, in: context)
         }
         openedBlock = OpenedBlock(block: block, session: session)
+    }
+
+    // MARK: - Leçons
+
+    /// Les leçons des unités, à l'essai : dans la β seulement, même avant le test de niveau.
+    private var lessonEntries: [UnitCatalog.Entry] {
+        AppVariant.isBeta || AppEnvironment.fakeServer ? UnitCatalog.playable() : []
+    }
+
+    @ViewBuilder
+    private var lessons: some View {
+        if !lessonEntries.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                SectionCaption("Leçons")
+                    .padding(.bottom, 4)
+                ForEach(lessonEntries) { entry in
+                    if entry != lessonEntries.first { Hairline() }
+                    let progress = lessonProgress.first { $0.key == entry.id }
+                    Button { openedLesson = entry } label: {
+                        ProgramRow(dot: progress?.completedAt != nil ? StudyStyle.sage : StudyStyle.accent,
+                                   title: entry.lesson.title, detail: "\(entry.unit.title) · leçon \(entry.position)",
+                                   meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.allCases.count)" }, chevron: true)
+                    }
+                    .buttonStyle(ProgramRowStyle())
+                    .accessibilityIdentifier("lesson-\(entry.id)")
+                }
+                Hairline()
+            }
+            .padding(.top, 20)
+        }
     }
 
     // MARK: - Au programme

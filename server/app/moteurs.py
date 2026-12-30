@@ -15,7 +15,7 @@ from typing import Literal, TypeVar
 
 from pydantic import BaseModel
 
-from .llm import LLM, choisir_llm
+from .llm import LLM, choisir_llm, choisir_llm_lecons
 from .voix import TTS, choisir_tts, en_m4a
 
 M = TypeVar("M", bound=BaseModel)
@@ -80,11 +80,13 @@ class Reels:
     """Les moteurs du serveur, tels que `conversation.Moteurs` les attend. Une seule IA
     écrit les répliques et le texte du bloc 2, et rend les jugements."""
 
-    def __init__(self, reglages: Reglages, whisper, llm: LLM, tts: TTS):
+    def __init__(self, reglages: Reglages, whisper, llm: LLM, tts: TTS, lecons: LLM | None = None):
         self.reglages = reglages
         self.whisper = whisper
         self.llm = llm
         self.tts = tts
+        # L'IA des leçons : elle juge les missions et corrige les textes.
+        self.lecons = lecons
 
     @classmethod
     def charger(cls, reglages: Reglages, env=os.environ) -> "Reels":
@@ -92,13 +94,15 @@ class Reels:
 
         calcul = "float16" if reglages.appareil == "cuda" else "int8"
         whisper = WhisperModel(reglages.whisper, device=reglages.appareil, compute_type=calcul)
-        return cls(reglages, whisper, choisir_llm(env), choisir_tts(reglages.appareil, env))
+        return cls(reglages, whisper, choisir_llm(env), choisir_tts(reglages.appareil, env),
+                   choisir_llm_lecons(env))
 
     # --- Écouter --------------------------------------------------------------
 
-    def ecouter(self, audio: bytes, contexte: str | None = None, langue: Ecoute = "es") -> str:
+    def ecouter(self, audio: bytes, contexte: str | None = None, langue: Ecoute = "es",
+                vocabulaire: str | None = None) -> str:
         echantillons = decoder_16k(audio)
-        amorce = contexte if self.reglages.whisper_contexte and contexte else None
+        amorce = vocabulaire or (contexte if self.reglages.whisper_contexte else None) or None
         if langue == "fr":
             segments, _ = self.whisper.transcribe(echantillons, language="fr", beam_size=5,
                                                   vad_filter=True)

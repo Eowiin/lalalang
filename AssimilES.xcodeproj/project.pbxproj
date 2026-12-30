@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		AA0000000000000000000041 /* curriculum in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000040 /* curriculum */; };
+		AA0000000000000000000043 /* unites in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000042 /* unites */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -30,6 +31,7 @@
 /* Begin PBXFileReference section */
 		AA0000000000000000000005 /* AssimilES.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AssimilES.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000040 /* curriculum */ = {isa = PBXFileReference; lastKnownFileType = folder; name = curriculum; path = Resources/curriculum; sourceTree = "<group>"; };
+		AA0000000000000000000042 /* unites */ = {isa = PBXFileReference; lastKnownFileType = folder; name = unites; path = unites; sourceTree = "<group>"; };
 		BB0000000000000000000001 /* AssimilESTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC0000000000000000000001 /* AssimilESUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssimilESUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000030 /* AssimilES.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AssimilES.xcconfig; sourceTree = "<group>"; };
@@ -74,6 +76,7 @@
 				BB0000000000000000000002 /* AssimilESTests */,
 				CC0000000000000000000002 /* AssimilESUITests */,
 				AA0000000000000000000040 /* curriculum */,
+				AA0000000000000000000042 /* unites */,
 				AA0000000000000000000030 /* AssimilES.xcconfig */,
 				AA0000000000000000000031 /* AssimilES-beta.xcconfig */,
 				AA0000000000000000000003 /* Products */,
@@ -205,6 +208,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000000000000000000041 /* curriculum in Resources */,
+				AA0000000000000000000043 /* unites in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

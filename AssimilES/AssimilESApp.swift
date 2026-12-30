@@ -84,6 +84,8 @@ struct AssimilESApp: App {
         // Le moteur adaptatif.
         ObjectiveProgress.self, ObjectiveEvidence.self, LexemeState.self, PlacementResult.self,
         StudySession.self, WritingRecord.self, TaskEvidence.self,
+        // Les leçons des unités.
+        UnitLessonProgress.self,
     ]
 
     private static func makeContainer() -> ModelContainer {

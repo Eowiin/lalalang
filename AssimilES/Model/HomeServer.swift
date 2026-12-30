@@ -15,6 +15,7 @@ struct ServerHealth: Decodable, Equatable {
     static let placement = "placement"
     static let sessionInput = "session_input"
     static let tts = "tts"
+    static let lessons = "lessons"
 
     func has(_ module: String) -> Bool { modules?.contains(module) == true }
 }
@@ -115,6 +116,16 @@ final class ServerStatus {
         #endif
         guard let baseURL = base(for: ServerHealth.pronunciation) else { return nil }
         return PronunciationClient(baseURL: baseURL, session: session)
+    }
+
+    /// Les leçons des unités : la mission, les phrases redites, le petit texte. Nil si le PC
+    /// ne répond pas, ou si son serveur est d'avant les leçons.
+    var lessons: (any LessonService)? {
+        #if DEBUG
+        if fake { return FakeLessonService() }
+        #endif
+        guard let baseURL = base(for: ServerHealth.lessons) else { return nil }
+        return LessonClient(baseURL: baseURL, session: session)
     }
 
     /// Le juge des défis du placement, si le serveur est en ligne et l'a chargé. Nil
