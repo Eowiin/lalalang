@@ -111,6 +111,16 @@ def test_une_reponse_refusee_puis_acceptee():
     assert p.dire("Nueve")["filled"] == [1]
 
 
+@pytest.mark.parametrize("ask, attendu", [
+    ("¿{others}?", "¿Diez o doce?"), ("¿A las {others}?", "¿A las diez o doce?")])
+def test_la_majuscule_ne_va_qu_au_debut(ask, attendu):
+    heure = {"label": "Ton heure", "hint": "Choisis.", "model": "A las nueve.", "counts": "Une heure.", "ask": "¿A qué hora?",
+             "choices": {"nueve": None, "diez": None, "doce": None},
+             "refuse_first": {"say": "A las {value} está completo.", "ask": ask}}
+    p = Partie(client(IA()), BAR | {"boxes": [heure], "total": None})
+    assert p.dire("Nueve")["reply"] == f"A las nueve está completo. {attendu}"
+
+
 @pytest.mark.parametrize("change", [
     {"mission": "{}"}, {"state": '{"remplies": {"9": "x"}}'}, {"history": "[]"}, {"text": " "},
     {"history": '[{"role": "user", "content": "Hola"}]'}])

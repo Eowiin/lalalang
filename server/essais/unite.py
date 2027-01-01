@@ -72,6 +72,9 @@ ESSAIS_SANS_TEXTE = 10
 APPELS_EN_MEME_TEMPS = 5
 # Mistral en accepte 100 (vu le 2026-12-29) : il en reste pour le serveur, qui a la même clé.
 APPELS_PAR_MINUTE = 80
+# Google refuse au-delà d'un quota par minute : on reste dessous, et on attend s'il refuse quand même.
+VOIX_PAR_MINUTE = 120
+ATTENTES_QUOTA = 5
 DEVINEE = 7
 PHRASES = [
     "Buenos días. ¿Qué quiere?",
@@ -183,8 +186,36 @@ def verifier_lecons(unite: dict) -> list[str]:
 
 # --- Les voix ---------------------------------------------------------------------------
 
+class Rythme:
+    """Espace les appels, tous fils confondus, pour rester sous la limite du service."""
+
+    def __init__(self, par_minute: int):
+        self.ecart, self.prochain, self.verrou = 60 / par_minute, 0.0, threading.Lock()
+
+    def attendre(self) -> None:
+        with self.verrou:
+            depart = max(self.prochain, time.monotonic())
+            self.prochain = depart + self.ecart
+        time.sleep(max(0.0, depart - time.monotonic()))
+
+
+RYTHME_VOIX = Rythme(VOIX_PAR_MINUTE)
+
+
 def demander(voix: str, phrase: str) -> bytes:
     """Le WAV que rend le service de cette voix, à sa vitesse propre."""
+    for attente in range(ATTENTES_QUOTA + 1):
+        RYTHME_VOIX.attendre()
+        reponse, champ = appeler(voix, phrase)
+        if reponse.status_code != 429 or attente == ATTENTES_QUOTA:
+            break
+        time.sleep(20 * (attente + 1))
+    if reponse.is_error:
+        raise SystemExit(f"{VOIX[voix][0]} refuse la voix {voix} ({reponse.status_code}) : {reponse.text[:300]}")
+    return base64.b64decode(reponse.json()[champ])
+
+
+def appeler(voix: str, phrase: str):
     import httpx
 
     service, nom, _ = VOIX[voix]
@@ -201,9 +232,7 @@ def demander(voix: str, phrase: str) -> bytes:
                              json={"input": {"text": phrase}, "voice": {"languageCode": "es-ES", "name": nom},
                                    "audioConfig": {"audioEncoding": "LINEAR16"}})
         champ = "audioContent"
-    if reponse.is_error:
-        raise SystemExit(f"{service} refuse la voix {voix} ({reponse.status_code}) : {reponse.text[:300]}")
-    return base64.b64decode(reponse.json()[champ])
+    return reponse, champ
 
 
 def dire(voix: str, phrase: str) -> bytes:
@@ -300,29 +329,14 @@ def dire_les_phrases(unite: dict, voix: str) -> None:
     if cle := cle_manquante(voix):
         raise SystemExit(f"La voix {voix} demande sa clé : export {cle}=…")
     textes = phrases_a_dire(unite)
-    faits = 0
-    for t in textes:
-        chemin = AUDIO / unite["id"] / "phrases" / f"{nom_audio(t)}.m4a"
-        if not chemin.exists():
-            ecrire_m4a(dire(voix, t), chemin)
-            faits += 1
-    print(f"{faits} phrase(s) dite(s), {len(textes)} en tout")
+    dossier = AUDIO / unite["id"] / "phrases"
+    manquent = [t for t in textes if not (dossier / f"{nom_audio(t)}.m4a").exists()]
+    with ThreadPoolExecutor(APPELS_EN_MEME_TEMPS) as pool:
+        list(pool.map(lambda t: ecrire_m4a(dire(voix, t), dossier / f"{nom_audio(t)}.m4a"), manquent))
+    print(f"{len(manquent)} phrase(s) dite(s), {len(textes)} en tout")
 
 
 # --- Les questions ----------------------------------------------------------------------
-
-class Rythme:
-    """Espace les appels, tous fils confondus, pour rester sous la limite du service."""
-
-    def __init__(self, par_minute: int):
-        self.ecart, self.prochain, self.verrou = 60 / par_minute, 0.0, threading.Lock()
-
-    def attendre(self) -> None:
-        with self.verrou:
-            depart = max(self.prochain, time.monotonic())
-            self.prochain = depart + self.ecart
-        time.sleep(max(0.0, depart - time.monotonic()))
-
 
 RYTHME = Rythme(APPELS_PAR_MINUTE)
 

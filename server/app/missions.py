@@ -309,8 +309,11 @@ def decider(mission: dict, etat: Etat, neuves: list[int], refus: int | None, his
         box = boxes[refus]
         autres = [c for c in box.get("choices", {}) if c != etat.refusees[refus]]
         autres = " o ".join([", ".join(autres[:-1]), autres[-1]] if len(autres) > 1 else autres)
-        valeurs = {"value": etat.refusees[refus], "others": autres[:1].upper() + autres[1:]}
-        return Suite(" ".join([*debut, *(box["refuse_first"][c].format(**valeurs) for c in ("say", "ask"))]))
+        valeurs = {"value": etat.refusees[refus], "others": autres}
+        dits = [box["refuse_first"][c].format(**valeurs) for c in ("say", "ask")]
+        # « ¿Negro o gris? », mais « ¿A las diez o cuatro? ».
+        dits = [re.sub(r"^¿?[^\W\d_]", lambda m: m[0].upper(), d) for d in dits]
+        return Suite(" ".join([*debut, *dits]))
     if neuves and not debut:
         debut = [_accord(mission, etat, neuves)]
     if not vides:

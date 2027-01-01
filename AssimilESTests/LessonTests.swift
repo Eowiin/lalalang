@@ -44,7 +44,7 @@ struct LessonTests {
 
     @Test("Les unités embarquées se lisent toutes ; la leçon du bar est la première jouable")
     func catalog() throws {
-        #expect(UnitCatalog.all.count == 6)
+        #expect(UnitCatalog.all.count == 14)
         #expect(UnitCatalog.playable().filter { $0.unit.id == "a1_manger_dehors" }.map(\.lesson.id) == ["l1", "l2", "l3", "l4", "l5"])
         let lesson = entry.lesson
         #expect(entry.unit.words(of: lesson).count == lesson.words.count)

@@ -697,12 +697,13 @@ seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement l
 
 Une unité (`unites/<niveau>/<nom>.json`) est embarquée telle quelle, avec ses voix
 (`unites/audio/`). Rien dans l'app ni dans le serveur ne connaît une unité : les écrans et le
-moteur lisent ses données. L'accueil de la β liste les leçons que l'app sait jouer
-(`Lesson.isPlayable` : un dialogue et une mission orale) ; les autres attendent l'écran de la
-mission écrite. `hidden` cache une leçon pas encore relue (la 4, le 2027-01-01).
+moteur lisent ses données. Une leçon se joue dès que ses données se tiennent (`Lesson.isPlayable`) ;
+`hidden` en cache une pas encore relue (aucune au 2027-01-01). Le A1 entier est écrit : 14 unités,
+58 leçons.
 
-- **Les étapes**, dans `LessonView` : écouter, comprendre, lire (si la leçon a un `ce`), dire, écrire, mission. Elles s'ouvrent
-  dans n'importe quel ordre ; chaque étape finie est gardée (`UnitLessonProgress`). Une étape
+- **Les étapes**, dans `LessonView`, viennent des données (`LessonStep.steps(of:)`) : écouter,
+  comprendre, lire, dire, écrire, mission, test ; une leçon sans dialogue ne montre pas « écouter ».
+  Elles s'ouvrent dans n'importe quel ordre ; chaque étape finie est gardée (`UnitLessonProgress`). Une étape
   quittée au milieu recommence à son début, sauf le brouillon du texte. Le niveau n'en dépend pas.
 - **Sans le PC** : écouter, comprendre et les phrases à compléter.
 - **Dire** (`PhraseDrill`) : répéter, redire de mémoire, changer un élément. Deux essais au plus,
@@ -719,3 +720,15 @@ mission écrite. `hidden` cache une leçon pas encore relue (la 4, le 2027-01-01
   gestes, deux minutes au plus par silence. Les étapes d'avant comptent par `UnitLessonProgress`.
 - **L'accueil de la β** (`AppVariant.learnsByLessons`) : le bandeau propose la prochaine leçon ;
   « Au programme » est caché et la séance n'est plus préparée. La prod garde la séance.
+- **La mission écrite** (`LessonWriteView(mission:)`) : un message à lire, trois choses à dire dans la
+  réponse, puis la correction. Une par unité environ ; l'exemple et la traduction viennent des données.
+- **Le test final** : la dernière leçon porte `test`, un dialogue et un texte jamais montrés avant.
+  « Passer le test », sur la page de l'unité, l'ouvre sans faire les leçons ; réussi, il marque
+  l'unité sue (`LessonPath.knownKey`) et l'accueil passe à la suivante.
+- **Parcours** (`UnitPathView`) : dans la β, la liste des unités remplace celle des objectifs.
+  L'accueil ne montre que l'unité en cours (`LessonPath.next`).
+- **Les mots en révision** (`LessonWords`) : « Comprendre » finie, les mots de la leçon deviennent des
+  cartes, avec leur phrase d'exemple. Un mot déjà connu garde sa carte.
+- **Vérifier une unité** : `server/essais/unite.py` (forme, `--questions`, `--audio`, `--phrases`),
+  puis `server/essais/missions.py --unite NOM --dialogues --exemples` : l'IA y joue huit sortes
+  d'élèves. C'est une simulation : ni la vraie voix, ni l'intérêt d'une scène n'y sont mesurés.
