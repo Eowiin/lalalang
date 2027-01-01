@@ -711,3 +711,4 @@ moteur lisent ses données. L'accueil de la β liste les leçons que l'app sait 
 - **La mission** (`MissionSession`) : le serveur juge les cases et décide de la fin. L'app garde
   l'état et le renvoie. « Ce n'est pas ce que j'ai dit » reprend le dernier tour, car Whisper se
   trompe parfois sur un mot très court. L'aide donne l'indice, puis le modèle.
+  Le « ? » rouvre la consigne en pleine scène (carte, cases, phrases de secours).

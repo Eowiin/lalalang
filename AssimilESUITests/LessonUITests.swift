@@ -127,6 +127,13 @@ final class LessonUITests: XCTestCase {
         tap(app.buttons["lesson-mic"]); tap(app.buttons["lesson-mic"])
         XCTAssertTrue(app.buttons["mission-undo"].waitForExistence(timeout: 5))
         snapshot("17-scene")
+        // Relire la consigne en pleine scène, puis reprendre là où on en était.
+        tap(app.buttons["mission-brief"])
+        XCTAssertTrue(app.buttons["mission-resume"].waitForExistence(timeout: 5))
+        snapshot("19-consigne")
+        tap(app.buttons["mission-resume"])
+        XCTAssertTrue(app.buttons["mission-undo"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["mission-resume"].exists)
         for _ in 0..<2 {
             XCTAssertTrue(app.buttons["Parler"].waitForExistence(timeout: 5))
             tap(app.buttons["lesson-mic"]); tap(app.buttons["lesson-mic"])

@@ -182,6 +182,8 @@ struct LessonMissionView: View {
     @State private var session: MissionSession
     @State private var sound: any ConversationSound
     @State private var started = false
+    /// La consigne rouverte pendant la scène.
+    @State private var showsBrief = false
     @State private var player = LessonPlayer()
     @State private var translations: [ConversationLine.ID: String] = [:]
     @State private var translating: ConversationLine?
@@ -202,7 +204,13 @@ struct LessonMissionView: View {
 
     var body: some View {
         Group {
-            if !started { intro }
+            if !started {
+                brief {
+                    Button("Commencer la scène") { start() }
+                        .buttonStyle(StudyPrimaryButtonStyle())
+                        .accessibilityIdentifier("mission-start")
+                }
+            }
             else if case .ended(let end) = session.phase { outcome(end) }
             else { scene }
         }
@@ -214,9 +222,9 @@ struct LessonMissionView: View {
         }
     }
 
-    // MARK: Avant
+    // MARK: La consigne, avant la scène et pendant
 
-    private var intro: some View {
+    private func brief(@ViewBuilder action: () -> some View) -> some View {
         LessonPage {
             LessonInstruction(title: "Ta mission", detail: mission.brief)
             card
@@ -242,10 +250,15 @@ struct LessonMissionView: View {
             Text("La scène se termine toute seule quand tout est coché.")
                 .font(.sans(.subheadline)).foregroundStyle(StudyStyle.secondary)
         } action: {
-            Button("Commencer la scène") { start() }
-                .buttonStyle(StudyPrimaryButtonStyle())
-                .accessibilityIdentifier("mission-start")
+            action()
         }
+    }
+
+    /// Relire la consigne sans perdre la scène : la prise en cours est oubliée, rien d'autre.
+    private func openBrief() {
+        session.cancelRecording()
+        session.stopPlayback()
+        showsBrief = true
     }
 
     private func start() {
@@ -300,6 +313,23 @@ struct LessonMissionView: View {
                 .onChange(of: session.phase) { if session.phase == .waiting { withAnimation { proxy.scrollTo("wait", anchor: .bottom) } } }
             }
             controls
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { openBrief() } label: { Image(systemName: "questionmark.circle") }
+                    .disabled(session.phase == .waiting || session.phase == .opening)
+                    .accessibilityLabel("Revoir la mission")
+                    .accessibilityIdentifier("mission-brief")
+            }
+        }
+        .sheet(isPresented: $showsBrief, onDismiss: { player.stop() }) {
+            brief {
+                Button("Reprendre la scène") { showsBrief = false }
+                    .buttonStyle(StudyPrimaryButtonStyle())
+                    .accessibilityIdentifier("mission-resume")
+            }
+            .background(StudyStyle.canvas)
+            .presentationDragIndicator(.visible)
         }
         .translationTask(translation) { translator in
             guard let line = translating else { return }
