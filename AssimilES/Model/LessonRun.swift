@@ -5,11 +5,19 @@ import SwiftData
 /// Les étapes d'une leçon. Le numéro est celui qu'on garde (`UnitLessonProgress`), pas
 /// l'ordre à l'écran : lire est arrivé après les autres, et se place au milieu.
 enum LessonStep: Int, CaseIterable, Identifiable {
-    case listen = 0, understand, say, write, mission, read
+    case listen = 0, understand, say, write, mission, read, test
 
-    /// Celles de cette leçon, dans l'ordre. On ne lit que s'il y a un texte, une fois les mots vus.
+    /// Celles de cette leçon, dans l'ordre : seulement ce que ses données contiennent.
     static func steps(of lesson: LearningUnit.Lesson) -> [LessonStep] {
-        [.listen, .understand] + (lesson.ce == nil ? [] : [.read]) + [.say, .write, .mission]
+        var steps: [LessonStep] = []
+        if lesson.co != nil { steps.append(.listen) }
+        if !lesson.words.isEmpty || lesson.grammar != nil { steps.append(.understand) }
+        if lesson.ce != nil { steps.append(.read) }
+        if !lesson.phrases.isEmpty { steps.append(.say) }
+        if !lesson.writing.complete.isEmpty || !lesson.writing.brief.isEmpty { steps.append(.write) }
+        steps.append(.mission)
+        if lesson.test?.isEmpty == false { steps.append(.test) }
+        return steps
     }
 
     var id: Int { rawValue }
@@ -22,22 +30,25 @@ enum LessonStep: Int, CaseIterable, Identifiable {
         case .say: "Dire"
         case .write: "Écrire"
         case .mission: "Mission"
+        case .test: "Test final"
         }
     }
 
-    var summary: String {
+    func summary(of lesson: LearningUnit.Lesson) -> String {
         switch self {
         case .listen: "Le dialogue, puis quelques questions"
         case .understand: "Les mots et un point de grammaire"
         case .read: "Un texte, puis quelques questions"
         case .say: "Répéter, puis parler de mémoire"
-        case .write: "Compléter, puis écrire un petit texte"
-        case .mission: "Parler pour de vrai"
+        case .write: lesson.writing.brief.isEmpty ? "Compléter des phrases"
+            : lesson.writing.complete.isEmpty ? "Écrire un petit texte" : "Compléter, puis écrire un petit texte"
+        case .mission: lesson.mission.isWritten ? "Répondre à un message" : "Parler pour de vrai"
+        case .test: "Un dialogue et un texte nouveaux"
         }
     }
 
     /// L'étape demande le PC. Écrire commence sans lui : seule la correction en a besoin.
-    var needsServer: Bool { self == .say || self == .mission }
+    func needsServer(in lesson: LearningUnit.Lesson) -> Bool { self == .say || self == .mission && !lesson.mission.isWritten }
 }
 
 /// Où l'on en est d'une leçon. Le niveau n'en dépend pas. Pas « LessonProgress » : une table d'Assimil portait ce nom.

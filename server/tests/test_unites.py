@@ -41,3 +41,13 @@ def test_un_mot_sans_bon_exemple_est_vu(exemple):
     if exemple:
         unite["words"][0]["example"] = exemple
     assert len(verifier(unite)) == 1
+
+
+def test_les_defauts_des_lecons_sont_vus():
+    unite = lire(RACINE / "unites" / "a1" / "manger-dehors.json")
+    unite["lessons"][0]["words"].pop()
+    unite["lessons"][1]["grammar"] = "Inconnue"
+    unite["lessons"][-1].pop("test")
+    defauts = " ; ".join(verifier(unite))
+    for quoi in ("dans aucune leçon", "règle inconnue", "test final"):
+        assert quoi in defauts

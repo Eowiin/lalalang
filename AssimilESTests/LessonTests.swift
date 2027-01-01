@@ -40,12 +40,12 @@ private struct StubPronunciation: PronunciationService {
 struct LessonTests {
     private let entry: UnitCatalog.Entry
 
-    init() throws { entry = try #require(UnitCatalog.playable().first) }
+    init() throws { entry = try #require(UnitCatalog.playable().first { $0.id == "a1_manger_dehors/l1" }) }
 
     @Test("Les unités embarquées se lisent toutes ; la leçon du bar est la première jouable")
     func catalog() throws {
         #expect(UnitCatalog.all.count == 6)
-        #expect(UnitCatalog.playable().map(\.id) == ["a1_manger_dehors/l1", "a1_manger_dehors/l2"])
+        #expect(UnitCatalog.playable().filter { $0.unit.id == "a1_manger_dehors" }.map(\.lesson.id) == ["l1", "l2", "l3", "l4", "l5"])
         let lesson = entry.lesson
         #expect(entry.unit.words(of: lesson).count == lesson.words.count)
         #expect(entry.unit.dialogue(lesson.co) != nil && entry.unit.grammar(lesson.grammar) != nil)
@@ -63,9 +63,11 @@ struct LessonTests {
         texts += lesson.writing.complete.map(\.full) + (entry.unit.rescue ?? []).map(\.es)
         texts += entry.unit.grammar(lesson.grammar)?.examples.map(\.es) ?? []
         #expect(texts.filter { audio.phrase($0) == nil } == [])
-        let dialogue = try #require(entry.unit.dialogue(lesson.co))
-        #expect(dialogue.lines.indices.allSatisfy { audio.line(dialogue.id, $0) != nil })
-        #expect(dialogue.linesFR?.count == dialogue.lines.count)
+        for id in [lesson.co].compactMap({ $0 }) + (lesson.test ?? []) {
+            guard let dialogue = entry.unit.dialogue(id) else { #expect(entry.unit.reading(id) != nil); continue }
+            #expect(dialogue.lines.indices.allSatisfy { audio.line(dialogue.id, $0) != nil })
+            if id == lesson.co { #expect(dialogue.linesFR?.count == dialogue.lines.count) }
+        }
     }
 
     @Test("Le nom d'un fichier est celui du script")
@@ -188,12 +190,58 @@ struct LessonTests {
 
     @Test("Le menu du jour : on lit après avoir compris, et la carte sert aussi à écrire")
     func readingStep() throws {
-        let menu = try #require(UnitCatalog.playable().first { $0.lesson.id == "l2" })
+        let menu = try #require(UnitCatalog.playable().first { $0.id == "a1_manger_dehors/l2" })
         #expect(LessonStep.steps(of: menu.lesson) == [.listen, .understand, .read, .say, .write, .mission])
         let reading = try #require(menu.unit.reading(menu.lesson.ce))
         #expect(reading.questions.count == 3 && reading.textFR != nil)
         #expect(menu.unit.reading(menu.lesson.writing.source)?.text == reading.text)
         #expect(menu.unit.words(of: menu.lesson).count == 14)
+    }
+
+    private func lesson(_ id: String) throws -> UnitCatalog.Entry {
+        try #require(UnitCatalog.playable().first { $0.id == "a1_manger_dehors/" + id })
+    }
+
+    @Test("Les étapes suivent les données : sans petit texte, sans dialogue, avec le test final")
+    func stepsFollowTheData() throws {
+        let tastes = try lesson("l3").lesson, meal = try lesson("l5").lesson
+        #expect(LessonStep.steps(of: tastes) == [.listen, .understand, .read, .say, .write, .mission])
+        #expect(LessonStep.steps(of: meal) == [.read, .write, .mission, .test])
+        #expect(!LessonStep.mission.needsServer(in: tastes) && LessonStep.mission.needsServer(in: meal))
+        let writing = LearningUnit.Writing(mission: tastes.mission)
+        #expect(writing.checks.count == 3 && writing.checks[1] == "Un restaurant : Choisis Casa Rosa ou El Mar.")
+        #expect(tastes.mission.reading?.textFR != nil && !writing.model.isEmpty)
+    }
+
+    @Test("La suite : l'unité travaillée en dernier, puis l'ordre de la carte ; une unité sue est finie")
+    func path() throws {
+        let entries = UnitCatalog.playable(), first = try #require(entries.first)
+        #expect(LessonPath.next(in: entries, progress: [])?.id == first.id)
+        let done = UnitLessonProgress(key: entry.id)
+        done.completedAt = .now
+        #expect(LessonPath.next(in: entries, progress: [done])?.id == "a1_manger_dehors/l2")
+        let known = UnitLessonProgress(key: LessonPath.knownKey(entry.unit.id))
+        known.completedAt = .now
+        #expect(LessonPath.next(in: entries, progress: [known])?.unit.id != entry.unit.id)
+        #expect(LessonPath.passes(5, of: 6) && !LessonPath.passes(4, of: 6) && !LessonPath.passes(0, of: 0))
+    }
+
+    @Test("Les mots d'une leçon finie entrent en révision, une seule fois, avec leur phrase")
+    func wordsBecomeCards() throws {
+        #expect(LessonWords.lemma("el camarero, la camarera") == "camarero" && LessonWords.lemma("hola") == "hola")
+        let container = try Fixture.container(at: Fixture.storeURL())
+        let context = container.mainContext
+        let progress = UnitLessonProgress.of(entry.id, in: context)
+        LessonWords.recordFinished([progress], in: context)
+        #expect(try context.fetch(FetchDescriptor<LexemeState>()).isEmpty)
+        progress.finish(.understand, of: LessonStep.steps(of: entry.lesson))
+        LessonWords.recordFinished([progress], in: context)
+        LessonWords.recordFinished([progress], in: context)
+        let states = try context.fetch(FetchDescriptor<LexemeState>())
+        #expect(states.count == entry.lesson.words.count && states.allSatisfy { $0.hasContext && $0.seenCount == 1 })
+        let lexicon = LexiconWords(states: states)
+        #expect(lexicon.words.allSatisfy { $0.fromLesson && $0.cloze != nil })
+        #expect(VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 50).count == states.count)
     }
 
     @Test("Le temps d'une étape : un long silence compte deux minutes, l'arrêt ne compte plus rien")

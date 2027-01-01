@@ -128,6 +128,56 @@ def verifier(unite: dict) -> list[str]:
     ids = [i["id"] for i in unite["co"] + unite["ce"]]
     if len(set(ids)) != len(ids):
         defauts.append("deux textes portent le même id")
+    return defauts + verifier_lecons(unite)
+
+
+def verifier_lecons(unite: dict) -> list[str]:
+    """Les défauts du découpage : ce qu'une leçon cite existe, est traduit, et rien n'est oublié."""
+    from app.missions import Mission
+
+    lecons, defauts = unite.get("lessons") or [], []
+    if not lecons:
+        return []
+    textes = {i["id"]: i for i in unite["co"] + unite["ce"]}
+    mots, regles = [m["es"] for m in unite["words"]], [g["title"] for g in unite["grammar"]]
+    cites = [m for l in lecons for m in l["words"]]
+    defauts += [f"mot appris deux fois ou inconnu : « {m} »" for m in set(cites) if cites.count(m) > 1 or m not in mots]
+    defauts += [f"mot dans aucune leçon : « {m} »" for m in mots if m not in cites]
+    defauts += [f"règle dans aucune leçon : « {r} »" for r in regles if r not in [l["grammar"] for l in lecons]]
+    if not unite.get("rescue"):
+        defauts.append("il manque les phrases de secours")
+    for l in lecons:
+        def note(quoi, l=l):
+            defauts.append(f"{l['id']} : {quoi}")
+        if l["grammar"] is not None and l["grammar"] not in regles:
+            note(f"règle inconnue, « {l['grammar']} »")
+        if (l["co"] is None) != (l["gist"] is None):
+            note("un dialogue va avec sa question générale")
+        if l["co"] and len(textes[l["co"]].get("lines_fr") or []) != len(textes[l["co"]]["lines"]):
+            note(f"{l['co']} mal traduit")
+        if l.get("ce") and not textes[l["ce"]].get("text_fr"):
+            note(f"{l['ce']} sans traduction")
+        if any(n not in range(len(unite["culture"])) for n in l["culture"]):
+            note("note de culture inconnue")
+        for q in [*l["recognise"], *([l["gist"]] if l["gist"] else [])]:
+            if len(set(q["options"])) != 3 or q["answer"] not in range(3):
+                note("question mal formée")
+        if len(l["recognise"]) > 2 and len({r["answer"] for r in l["recognise"]}) == 1:
+            note("la bonne réponse revient à la même place")
+        for c in l["writing"]["complete"]:
+            if c["prompt"].count("___") != 1 or " " in c["answer"]:
+                note(f"un seul mot à compléter, « {c['prompt']} »")
+        mission = l["mission"]
+        if mission["kind"] == "oral":
+            # Le serveur refuserait la mission : mieux vaut le voir ici.
+            Mission.model_validate(mission)
+        elif not mission.get("model") or not mission.get("visible_fr"):
+            note("mission écrite sans exemple ou sans traduction")
+    finaux = {i["id"] for i in unite["co"] + unite["ce"] if i["role"] == "final"}
+    if set(lecons[-1].get("test") or []) != finaux:
+        defauts.append("la dernière leçon ne porte pas le test final")
+    if any(set(finaux) & {l["co"], l.get("ce")} for l in lecons):
+        defauts.append("un texte du test final est déjà montré dans une leçon")
     return defauts
 
 

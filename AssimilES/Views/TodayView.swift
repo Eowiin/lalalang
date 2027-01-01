@@ -135,6 +135,7 @@ struct TodayView: View {
                 showPlacement = true
             }
             .task(id: "\(clock.today.timeIntervalSince1970)-\(placements.filter(\.isCompleted).count)") {
+                LessonWords.recordFinished(lessonProgress, in: context)
                 guard !AppVariant.learnsByLessons, let pack else { return }
                 _ = try? DailyPlanner.today(pack: pack, now: DayClock.systemNow(), in: context)
             }
@@ -199,9 +200,9 @@ struct TodayView: View {
         }
     }
 
-    /// La prochaine leçon à faire, dans l'ordre de la carte.
+    /// La prochaine leçon à faire.
     private var nextLesson: UnitCatalog.Entry? {
-        lessonEntries.first { progress(of: $0)?.completedAt == nil }
+        LessonPath.next(in: lessonEntries, progress: lessonProgress)
     }
 
     @ViewBuilder
@@ -333,16 +334,18 @@ struct TodayView: View {
 
     @ViewBuilder
     private var lessons: some View {
-        if !lessonEntries.isEmpty {
+        if let unit = (nextLesson ?? lessonEntries.last)?.unit {
+            let entries = lessonEntries.filter { $0.unit.id == unit.id }
             VStack(alignment: .leading, spacing: 0) {
-                SectionCaption("Leçons")
+                // Une unité à la fois : toutes sont dans Parcours.
+                SectionCaption(unit.title)
                     .padding(.bottom, 4)
-                ForEach(lessonEntries) { entry in
-                    if entry != lessonEntries.first { Hairline() }
+                ForEach(entries) { entry in
+                    if entry != entries.first { Hairline() }
                     let progress = progress(of: entry)
                     Button { openedLesson = entry } label: {
-                        ProgramRow(dot: progress?.completedAt != nil ? StudyStyle.sage : StudyStyle.accent,
-                                   title: entry.lesson.title, detail: "\(entry.unit.title) · leçon \(entry.position)",
+                        ProgramRow(dot: LessonPath.isDone(entry, progress: lessonProgress) ? StudyStyle.sage : StudyStyle.accent,
+                                   title: entry.lesson.title, detail: "Leçon \(entry.position)",
                                    meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.steps(of: entry.lesson).count)" }, chevron: true)
                     }
                     .buttonStyle(ProgramRowStyle())

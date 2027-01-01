@@ -7,6 +7,8 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     let number: Int
     let level: String
     let title: String
+    /// « Je peux… » : ce qu'on sait faire à la fin.
+    let canDo: String
     let words: [Word]
     let grammar: [Grammar]
     let culture: [String]
@@ -15,6 +17,10 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     let lessons: [Lesson]?
     let co: [Dialogue]
     let ce: [Reading]
+
+    private enum CodingKeys: String, CodingKey {
+        case id, number, level, title, canDo = "can_do", words, grammar, culture, rescue, lessons, co, ce
+    }
 
     struct Phrase: Decodable, Equatable, Sendable {
         let es: String
@@ -25,7 +31,14 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let es: String
         let fr: String
         let note: String?
-        let example: Phrase
+        let example: Example
+    }
+
+    /// La phrase d'un mot ; `form` : le mot tel qu'il y est écrit.
+    struct Example: Decodable, Equatable, Sendable {
+        let es: String
+        let form: String
+        let fr: String
     }
 
     struct Grammar: Decodable, Sendable {
@@ -80,13 +93,14 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let writing: Writing
         let culture: [Int]
         let mission: Mission
+        /// Les textes du test final de l'unité, dans sa dernière leçon.
+        let test: [String]?
         /// Pas encore relue ni essayée : elle ne se montre pas, même si l'app sait la jouer.
         let hidden: Bool?
 
-        /// L'app sait jouer toute la leçon : un dialogue et une mission orale. Celles qui
-        /// demandent une mission écrite attendent leur écran.
+        /// L'app sait jouer toute la leçon.
         var isPlayable: Bool {
-            hidden != true && co != nil && gist != nil && mission.kind == "oral" && !writing.brief.isEmpty
+            hidden != true && ["oral", "written"].contains(mission.kind) && (co == nil) == (gist == nil)
         }
     }
 
@@ -114,6 +128,15 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let source: String?
 
         private enum CodingKeys: String, CodingKey { case complete, brief, checks, model, source }
+
+        /// La mission écrite se corrige comme le petit texte d'une leçon.
+        init(mission: Mission) {
+            complete = []
+            brief = mission.brief
+            checks = mission.boxes.map { "\($0.label) : \($0.hint)" }
+            model = mission.model ?? ""
+            source = nil
+        }
 
         init(from decoder: any Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -144,21 +167,32 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let kind: String
         let brief: String
         let visible: String
+        let visibleFR: String?
         let shown: Shown?
         let boxes: [Box]
         let opening: String?
+        /// Un exemple de réponse, pour une mission écrite.
+        let model: String?
         let raw: JSONValue
+
+        var isWritten: Bool { kind == "written" }
+        /// Le message auquel on répond.
+        var reading: Reading? {
+            visible.isEmpty ? nil : Reading(id: "mission", title: "À lire", text: visible, textFR: visibleFR, questions: [])
+        }
 
         struct Shown: Decodable, Sendable { let after: Int; let text: String }
         struct Box: Decodable, Sendable { let label: String; let hint: String; let model: String }
 
-        private enum CodingKeys: String, CodingKey { case kind, brief, visible, shown, boxes, opening }
+        private enum CodingKeys: String, CodingKey { case kind, brief, visible, visibleFR = "visible_fr", shown, boxes, opening, model }
 
         init(from decoder: any Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
             kind = try values.decode(String.self, forKey: .kind)
             brief = try values.decode(String.self, forKey: .brief)
             visible = try values.decode(String.self, forKey: .visible)
+            visibleFR = try values.decodeIfPresent(String.self, forKey: .visibleFR)
+            model = try values.decodeIfPresent(String.self, forKey: .model)
             shown = try values.decodeIfPresent(Shown.self, forKey: .shown)
             boxes = try values.decode([Box].self, forKey: .boxes)
             opening = try values.decodeIfPresent(String.self, forKey: .opening)

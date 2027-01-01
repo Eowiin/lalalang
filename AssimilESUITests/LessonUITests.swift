@@ -1,12 +1,13 @@
 import XCTest
 
-/// La première leçon, étape par étape, sur un faux serveur. Chaque écran laisse une capture.
-final class LessonUITests: XCTestCase {
-    private var app: XCUIApplication!
+/// Les leçons, étape par étape, sur un faux serveur. Chaque écran laisse une capture. Deux
+/// suites : Xcode répartit les classes entre les simulateurs, pas les tests d'une classe.
+class LessonUITestCase: XCTestCase {
+    fileprivate var app: XCUIApplication!
 
     override func setUp() { continueAfterFailure = false }
 
-    private func snapshot(_ name: String) {
+    fileprivate func snapshot(_ name: String) {
         Thread.sleep(forTimeInterval: 0.6)  // la fin de l'animation
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
@@ -14,33 +15,37 @@ final class LessonUITests: XCTestCase {
         add(attachment)
     }
 
-    private func tap(_ element: XCUIElement, line: UInt = #line) {
+    fileprivate func tap(_ element: XCUIElement, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 6), "absent : \(element)", line: line)
         var swipes = 0
-        // Sous l'action du bas, un élément à demi caché passe pour « touchable ».
-        let bar = app.buttons["reading-again"]
-        func covered() -> Bool { element.identifier.hasPrefix("choice") && bar.exists && element.frame.maxY > bar.frame.minY }
+        // Sous la bande du bas, même vide, un élément caché passe pour « touchable ».
+        let bottom = app.windows.firstMatch.frame.maxY - 120
+        func covered() -> Bool { element.identifier.hasPrefix("choice") && element.frame.maxY > bottom }
         while !element.isHittable || covered(), swipes < 8 { app.swipeUp(velocity: .slow); swipes += 1 }
         element.tap()
     }
 
-    private func next() { tap(app.buttons["lesson-next"]) }
+    fileprivate func next() { tap(app.buttons["lesson-next"]) }
 
     /// La première bonne réponse encore à donner.
-    private func answerAll(_ count: Int) {
+    fileprivate func answerAll(_ count: Int) {
         for n in 0..<count { tap(app.buttons.matching(identifier: "choice-right").element(boundBy: n)) }
     }
 
-    /// Une app neuve, la leçon ouverte à cette étape.
-    private func open(step: Int, lesson: String = "l1", home: Bool = false) {
+    /// Une app neuve, la leçon ouverte à cette étape, depuis Parcours.
+    fileprivate func open(step: Int, lesson: String = "l1", home: Bool = false) {
         app = XCUIApplication()
         app.launchArguments += ["-welcomeDone", "YES"]
         app.launchEnvironment["ASSIMIL_FAKE_SERVER"] = "1"
         app.launchEnvironment["ASSIMIL_STORE"] = FileManager.default.temporaryDirectory
             .appendingPathComponent("lesson-ui-\(UUID().uuidString).store").path
-        if home { app.launchEnvironment["ASSIMIL_LESSON_HOME"] = "1" }
+        app.launchEnvironment["ASSIMIL_LESSON_HOME"] = "1"
         app.launch()
         if home { snapshot("00-accueil") }
+        app.tabBars.buttons["Parcours"].tap()
+        if home { snapshot("00-parcours") }
+        tap(app.buttons["unit-a1_manger_dehors"])
+        if home { snapshot("00-unite") }
         tap(app.buttons["lesson-a1_manger_dehors/\(lesson)"])
         if step == 0 {
             snapshot("01-lecon")
@@ -50,13 +55,16 @@ final class LessonUITests: XCTestCase {
         }
     }
 
-    private func assertDone(_ step: Int) {
+    fileprivate func assertDone(_ step: Int) {
         let row = app.buttons["lesson-step-\(step)"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertEqual(row.value as? String, "Fait")
         snapshot("2\(step)-retour")
     }
+}
 
+/// Écouter, comprendre, lire, et le test final.
+final class LessonUITests: LessonUITestCase {
     func testListen() {
         open(step: 0)
         snapshot("02-ecouter")
@@ -113,12 +121,57 @@ final class LessonUITests: XCTestCase {
         tap(app.textViews["lesson-text"])
         app.textViews["lesson-text"].typeText("De primero, una sopa.")
         snapshot("24-ecrire-clavier")
-        for _ in 0..<2 { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 1) }
+        for _ in 0..<3 { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 1) }
+        app.tabBars.buttons["Aujourd'hui"].tap()
         XCTAssertEqual(app.staticTexts["streak"].value as? String, "1 jour de suite")
         XCTAssertFalse(app.buttons["block-surgery"].exists)
         snapshot("25-accueil-apres")
     }
 
+    /// La mission écrite de la leçon 3 : un message, sa traduction, une réponse corrigée.
+    func testWrittenMission() {
+        open(step: 4, lesson: "l3")
+        snapshot("30-mission-ecrite")
+        tap(app.buttons["writing-translate"])
+        tap(app.textViews["lesson-text"])
+        app.textViews["lesson-text"].typeText("Prefiero la carne. Casa Rosa, a las dos.")
+        app.buttons["OK"].tap()
+        next()
+        XCTAssertTrue(app.staticTexts["Mission réussie"].waitForExistence(timeout: 5))
+        snapshot("31-mission-ecrite-finie")
+        next()
+        assertDone(4)
+    }
+
+    /// Le test final de l'unité, puis l'unité déjà sue depuis Parcours.
+    func testFinalTest() {
+        open(step: 6, lesson: "l5")
+        passTest()
+        assertDone(6)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["unit-test"])
+        passTest()
+        XCTAssertTrue(app.buttons["lesson-a1_manger_dehors/l1"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["unit-test"].exists)
+        snapshot("42-unite-sue")
+    }
+
+    private func passTest() {
+        tap(app.buttons["lesson-play"])
+        answerAll(3)
+        next()
+        XCTAssertTrue(app.staticTexts["reading-text"].waitForExistence(timeout: 5))
+        answerAll(3)
+        snapshot("40-test-lecture")
+        next()
+        XCTAssertEqual(app.staticTexts["test-score"].label, "6 sur 6")
+        snapshot("41-test-reussi")
+        next()
+    }
+}
+
+/// Dire, écrire et la mission orale.
+final class LessonOutputUITests: LessonUITestCase {
     func testSay() {
         open(step: 2)
         snapshot("10-dire")

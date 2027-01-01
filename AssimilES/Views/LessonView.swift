@@ -14,7 +14,7 @@ struct LessonView: View {
     /// Pas de filtre dans la requête : recréée avec la vue, elle la redessinait sans fin.
     private var progress: UnitLessonProgress? { stored.first { $0.key == entry.id } }
     private var steps: [LessonStep] { LessonStep.steps(of: entry.lesson) }
-    private var next: LessonStep? { progress.map { $0.next(in: steps) } ?? .listen }
+    private var next: LessonStep? { progress.map { $0.next(in: steps) } ?? steps.first }
     private func isDone(_ step: LessonStep) -> Bool { progress?.isDone(step) == true }
 
     var body: some View {
@@ -39,7 +39,7 @@ struct LessonView: View {
                     Hairline()
                 }
                 if let next {
-                    Button(next == .listen ? "Commencer" : "Continuer : \(next.title)") { step = next }
+                    Button(next == steps.first ? "Commencer" : "Continuer : \(next.title)") { step = next }
                         .buttonStyle(StudyPrimaryButtonStyle())
                         .accessibilityIdentifier("lesson-continue")
                 }
@@ -63,7 +63,8 @@ struct LessonView: View {
                     Text(item.title)
                         .font(.sans(.subheadline, .semibold))
                         .foregroundStyle(StudyStyle.ink)
-                    Text(item.needsServer && server.lessons == nil ? "Demande le PC, qui ne répond pas" : item.summary)
+                    Text(item.needsServer(in: entry.lesson) && server.lessons == nil ? "Demande le PC, qui ne répond pas"
+                         : item.summary(of: entry.lesson))
                         .font(.sans(.footnote))
                         .foregroundStyle(StudyStyle.secondary)
                 }
@@ -80,6 +81,7 @@ struct LessonView: View {
 
     private func finish(_ done: LessonStep) {
         UnitLessonProgress.of(entry.id, in: context).finish(done, of: steps, at: DayClock.systemNow())
+        if done == .understand { LessonWords.record(entry, at: DayClock.systemNow(), in: context) }
         try? context.save()
         // Retour à la leçon : on voit ce qui est coché, et ce qui vient.
         step = nil
@@ -114,7 +116,12 @@ private struct LessonStepView: View {
                 } else { noServer }
             case .write: LessonWriteView(entry: entry, onType: { clock.touch() }) { finish() }
             case .mission:
-                if let service { LessonMissionView(entry: entry, service: service) { finish() } } else { noServer }
+                if entry.lesson.mission.isWritten {
+                    LessonWriteView(entry: entry, mission: true, onType: { clock.touch() }) { finish() }
+                } else if let service {
+                    LessonMissionView(entry: entry, service: service) { finish() }
+                } else { noServer }
+            case .test: UnitTestView(unit: entry.unit, parts: entry.lesson.test ?? []) { _ in finish() }
             }
         }
         .frame(maxWidth: 600)

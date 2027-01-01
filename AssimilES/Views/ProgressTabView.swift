@@ -401,6 +401,10 @@ struct ParcoursView: View {
     @Query private var objectives: [ObjectiveProgress]
 
     var body: some View {
+        if AppVariant.learnsByLessons { UnitPathView() } else { objectivePath }
+    }
+
+    private var objectivePath: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

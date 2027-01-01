@@ -250,6 +250,8 @@ struct LexiconWords {
         let translation: String
         /// Cherché en conversation (étape 6c), plutôt que lu dans le texte du jour.
         var searched = false
+        /// Appris dans une leçon d'une unité.
+        var fromLesson = false
 
         /// Le recto de la carte à trou : la phrase, le mot remplacé par un blanc. Nil si
         /// la forme ne s'y retrouve pas : pas de carte à trou pour ce mot.
@@ -278,7 +280,8 @@ struct LexiconWords {
             .filter { $0.language == language && $0.hasContext }
             .sorted { $0.firstSeenAt == $1.firstSeenAt ? $0.lemma < $1.lemma : $0.firstSeenAt < $1.firstSeenAt }
             .map { Word(lemma: $0.lemma, sentence: $0.contextES ?? "", form: $0.contextForm,
-                        translation: $0.contextFR ?? "", searched: $0.source == SearchedWords.source) })
+                        translation: $0.contextFR ?? "", searched: $0.source == SearchedWords.source,
+                        fromLesson: $0.source == LessonWords.source) })
     }
 
     func word(_ lemma: String) -> Word? { byLemma[lemma] }

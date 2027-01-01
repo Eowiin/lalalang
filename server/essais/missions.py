@@ -7,6 +7,7 @@ deux témoins d'autres unités (`missions_temoins.json`), pour voir s'il sert pa
     uv run python essais/missions.py --juge       # 16 conversations écrites, cases attendues
     uv run python essais/missions.py --rejeu      # le juge sur des dialogues déjà joués et relus
     uv run python essais/missions.py --dialogues  # les missions jouées par un apprenant simulé
+    uv run python essais/missions.py --exemples --unite qui-es-tu   # les modèles donnés à l'élève
     uv run python essais/missions.py --textes     # ce qui manque dans un texte, et les corrections
 
 `--fois 1 --lecons l1` réduit l'essai. Tout est écrit dans `essais/sortie/missions/`. Les
@@ -506,7 +507,7 @@ def demande(lecon: dict, unite: dict) -> tuple[str, list[str], str]:
     mission = lecon["mission"]
     if mission["kind"] == "written":
         return mission["brief"], [f"{b['label']} : {b['hint']}" for b in mission["boxes"]], mission["visible"]
-    vu = next(i["text"] for i in unite["ce"] if i["id"] == "ce1") if lecon["id"] == "l2" else ""
+    vu = next((i["text"] for i in unite["ce"] if i["id"] == lecon["writing"].get("source")), "")
     return lecon["writing"]["brief"], lecon["writing"]["checks"], vu
 
 
@@ -570,21 +571,51 @@ def partie_textes(llm, unite: dict, lecons: dict, fois: int, verifier: bool, neu
           f"{durees[len(durees) // 2]:.1f} s, attente du plafond comprise")
 
 
+def partie_exemples(llm, unite: dict, lecons: dict, fois: int) -> None:
+    """Les textes donnés en exemple à l'élève : tout y est, et rien n'y est corrigé."""
+    phrases = phrases_apprises(unite)
+
+    def structurer(messages, modele):
+        return patient(llm, lambda: llm.structured(messages, modele))
+
+    def un(args):
+        ident, _ = args
+        lecon = lecons[ident]
+        brief, elements, vu = demande(lecon, unite)
+        texte = lecon["mission"].get("model") if lecon["mission"]["kind"] == "written" else lecon["writing"]["model"]
+        elements = [e for e in elements if "mots" not in e]
+        return ident, texte, elements, elements_presents(structurer, texte, brief, elements, vu, NIVEAU), \
+            corriger(structurer, texte, brief, phrases, NIVEAU)[0]
+
+    ecrits = [i for i, l in lecons.items() if l["mission"]["kind"] == "written" or l["writing"]["brief"]]
+    with ThreadPoolExecutor(6) as pool:
+        rendus = list(pool.map(un, [(i, p) for p in range(fois) for i in ecrits]))
+    rates = 0
+    for ident, texte, elements, presents, corrections in rendus:
+        manque = [e for e, la in zip(elements, presents) if not la]
+        if manque or corrections:
+            rates += 1
+            print(f"✗ {ident} {texte!r}\n  manque : {manque}\n  corrigé : "
+                  + " ; ".join(f"« {c.said} » → « {c.corrected} » ({c.explanation})" for c in corrections))
+    print(f"\nEXEMPLES : {len(rendus) - rates}/{len(rendus)} passent sans reproche")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for partie in ("juge", "rejeu", "dialogues", "textes"):
+    for partie in ("juge", "rejeu", "dialogues", "textes", "exemples"):
         p.add_argument(f"--{partie}", action="store_true")
     p.add_argument("--fois", type=int, default=2)
     p.add_argument("--lecons", nargs="+")
+    p.add_argument("--unite", default="manger-dehors", help="le nom du fichier, sans .json")
     p.add_argument("--profils", nargs="+", choices=PROFILS, default=list(PROFILS))
     p.add_argument("--sans-verifier", action="store_true", help="les corrections sans le contrôle")
     p.add_argument("--neufs", action="store_true", help="les textes gardés pour la mesure finale")
     args = p.parse_args()
-    unite = lire_unites(["manger-dehors"])[0]
+    unite = lire_unites([args.unite])[0]
     lecons = {l["id"]: l for l in unite["lessons"] if not args.lecons or l["id"] in args.lecons}
     missions = {i: {**l["mission"], "id": i} for i, l in lecons.items() if l["mission"]["kind"] == "oral"}
     missions |= {i: m for i, m in json.loads((ICI / "missions_temoins.json").read_text(encoding="utf-8")).items()
-                 if not args.lecons or i in args.lecons}
+                 if args.unite == "manger-dehors" and (not args.lecons or i in args.lecons)}
     try:
         llm = choisir_llm()
         flash = MistralFlash(os.environ.get("MISTRAL_API_KEY", ""), "mistral-5-flash")
@@ -602,6 +633,8 @@ def main() -> None:
         partie_rejeu(flash, missions)
     if args.dialogues:
         partie_dialogues(flash, joueur, missions, args.fois, args.profils)
+    if args.exemples:
+        partie_exemples(flash, unite, lecons, args.fois)
     if args.textes:
         partie_textes(flash, unite, lecons, args.fois, not args.sans_verifier, args.neufs)
     print(f"\n{COMPTE}, {(time.monotonic() - debut) / 60:.1f} min")

@@ -98,7 +98,7 @@ struct VocabReviewView: View {
                     }
                     if case .new = entry {
                         Text(recall ? "Nouveau · à retrouver"
-                             : word.searched ? "Nouveau · mot cherché" : "Nouveau · texte du jour")
+                             : word.searched ? "Nouveau · mot cherché" : word.fromLesson ? "Nouveau · leçon" : "Nouveau · texte du jour")
                             .font(.sans(.caption, .semibold))
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(StudyStyle.surface, in: Capsule())

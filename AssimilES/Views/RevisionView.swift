@@ -67,7 +67,8 @@ struct RevisionView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Vocabulaire à jour")
                         .font(.custom("Fraunces-SemiBold", size: 24, relativeTo: .title2))
-                    Text("Les mots des textes lus et ceux cherchés en conversation arrivent ici.")
+                    Text(AppVariant.learnsByLessons ? "Les mots des leçons et ceux cherchés en conversation arrivent ici."
+                         : "Les mots des textes lus et ceux cherchés en conversation arrivent ici.")
                         .font(.sans(.footnote))
                         .foregroundStyle(StudyStyle.secondary)
                 }
@@ -113,13 +114,16 @@ struct RevisionView: View {
         return VStack(alignment: .leading, spacing: 0) {
             SectionCaption("Catégories actives")
                 .padding(.bottom, 4)
-            categoryRow(title: "Mots des textes",
+            categoryRow(title: AppVariant.learnsByLessons ? "Mots des leçons" : "Mots des textes",
                         count: "\(total) carte\(total > 1 ? "s" : "")" + (due > 0 ? " · \(due) dues" : ""),
                         retention: retention)
-            Hairline()
-            categoryRow(title: "Objectifs à reprendre",
-                        count: "\(reinject) objectif\(reinject > 1 ? "s" : "")", retention: nil,
-                        note: reinject == 0 ? "Aucun pour l'instant" : "Repris dans l'écrit de la séance")
+            // Les objectifs se reprennent dans l'écrit de la séance, que la β n'a plus.
+            if !AppVariant.learnsByLessons {
+                Hairline()
+                categoryRow(title: "Objectifs à reprendre",
+                            count: "\(reinject) objectif\(reinject > 1 ? "s" : "")", retention: nil,
+                            note: reinject == 0 ? "Aucun pour l'instant" : "Repris dans l'écrit de la séance")
+            }
         }
     }
 

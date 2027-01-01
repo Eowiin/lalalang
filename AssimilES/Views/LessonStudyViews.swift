@@ -130,7 +130,9 @@ struct LessonUnderstandView: View {
     init(entry: UnitCatalog.Entry, onDone: @escaping () -> Void) {
         self.entry = entry
         self.onDone = onDone
-        _quiz = State(initialValue: WordQuiz(words: entry.unit.words(of: entry.lesson)))
+        let words = entry.unit.words(of: entry.lesson)
+        _quiz = State(initialValue: WordQuiz(words: words))
+        _part = State(initialValue: words.isEmpty ? .grammar : .words)
     }
 
     private var audio: UnitAudio { UnitAudio(unitID: entry.unit.id) }
@@ -145,10 +147,13 @@ struct LessonUnderstandView: View {
             }
         } action: {
             switch part {
-            case .words: next("Je les ai lus et écoutés") { part = .quiz }
+            // Un seul mot ne se retrouve pas parmi d'autres.
+            case .words: next("Je les ai lus et écoutés") { part = quiz.count < 2 ? .grammar : .quiz }
             case .quiz:
                 if quiz.answered { next("Suivant") { advanceQuiz() } }
-            case .grammar: next("Continuer") { part = .recognise }
+            case .grammar: next(entry.lesson.recognise.isEmpty ? "J'ai fini" : "Continuer") {
+                if entry.lesson.recognise.isEmpty { onDone() } else { part = .recognise }
+            }
             case .recognise:
                 if answers.count == entry.lesson.recognise.count { next("J'ai fini", action: onDone) }
             }
@@ -183,8 +188,9 @@ struct LessonUnderstandView: View {
     @ViewBuilder
     private var words: some View {
         let words = entry.unit.words(of: entry.lesson)
-        LessonInstruction(title: "Les \(words.count) mots de la leçon",
-                          detail: "Écoute chaque mot et répète-le à voix haute. Juste après, tu devras les retrouver.")
+        LessonInstruction(title: words.count > 1 ? "Les \(words.count) mots de la leçon" : "Le mot de la leçon",
+                          detail: words.count > 1 ? "Écoute chaque mot et répète-le à voix haute. Juste après, tu devras les retrouver."
+                              : "Écoute-le et répète-le à voix haute.")
         ForEach(words, id: \.es) { word in
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
@@ -198,7 +204,7 @@ struct LessonUnderstandView: View {
                 if let note = word.note {
                     Text(note).font(.sans(.footnote)).marginNote()
                 }
-                phrase(word.example)
+                phrase(.init(es: word.example.es, fr: word.example.fr))
             }
             .studySection()
         }
@@ -352,9 +358,11 @@ struct LessonReadView: View {
     }
 }
 
-/// Compléter, puis écrire un petit texte, corrigé par le PC et repris une fois.
+/// Compléter, puis écrire un petit texte, corrigé par le PC et repris une fois. La mission
+/// écrite est le même écran, sans rien à compléter.
 struct LessonWriteView: View {
     let entry: UnitCatalog.Entry
+    let isMission: Bool
     /// À chaque frappe : écrire longtemps n'est pas un silence.
     let onType: () -> Void
     let onDone: () -> Void
@@ -362,7 +370,8 @@ struct LessonWriteView: View {
     @Environment(ServerStatus.self) private var server
     @State private var typed: [Int: String] = [:]
     @State private var checked: Set<Int> = []
-    @State private var writing = false
+    @State private var writing: Bool
+    @State private var translated = false
     @State private var sending = false
     @State private var error: String?
     /// Une correction par version du texte : la première, puis la reprise.
@@ -373,15 +382,19 @@ struct LessonWriteView: View {
     /// Le brouillon survit à la fermeture de l'écran.
     @AppStorage private var text: String
 
-    init(entry: UnitCatalog.Entry, onType: @escaping () -> Void, onDone: @escaping () -> Void) {
+    init(entry: UnitCatalog.Entry, mission: Bool = false, onType: @escaping () -> Void, onDone: @escaping () -> Void) {
         self.entry = entry
+        isMission = mission
+        _writing = State(initialValue: mission || entry.lesson.writing.complete.isEmpty)
         self.onType = onType
         self.onDone = onDone
-        _text = AppStorage(wrappedValue: "", "lesson-draft.\(entry.id)")
+        _text = AppStorage(wrappedValue: "", "lesson-draft.\(entry.id)" + (mission ? ".mission" : ""))
     }
 
-    private var content: LearningUnit.Writing { entry.lesson.writing }
-    private var source: LearningUnit.Reading? { entry.unit.reading(content.source) }
+    private var content: LearningUnit.Writing { isMission ? .init(mission: entry.lesson.mission) : entry.lesson.writing }
+    private var source: LearningUnit.Reading? {
+        isMission ? entry.lesson.mission.reading : entry.unit.reading(content.source)
+    }
     private var isFinished: Bool { reviews.last?.isClean == true || reviews.count >= 2 }
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -391,7 +404,11 @@ struct LessonWriteView: View {
         } action: {
             if !writing {
                 if checked.count == content.complete.count {
-                    primary("Continuer") { focused = false; withAnimation { writing = true } }
+                    if content.brief.isEmpty {
+                        primary("J'ai fini", action: onDone)
+                    } else {
+                        primary("Continuer") { focused = false; withAnimation { writing = true } }
+                    }
                 }
             } else if isFinished {
                 primary("J'ai fini") { text = ""; onDone() }
@@ -480,10 +497,19 @@ struct LessonWriteView: View {
 
     @ViewBuilder
     private var compose: some View {
-        LessonInstruction(title: isFinished ? "Ton texte" : reviews.isEmpty ? content.brief : "Reprends ton texte",
-                          detail: isFinished ? nil : reviews.isEmpty ? "Avec tes mots, sans modèle. La correction vient après."
+        LessonInstruction(title: isFinished ? finishedTitle : !reviews.isEmpty ? "Reprends ton texte" : isMission ? "Ta mission" : content.brief,
+                          detail: isFinished ? nil : reviews.isEmpty ? (isMission ? content.brief : "Avec tes mots, sans modèle. La correction vient après.")
                               : "Corrige toi-même ce qui est signalé plus bas, puis renvoie-le.")
-        if let source { LessonTextCard(text: source.text) }
+        if let source {
+            LessonTextCard(text: source.text)
+            // À un vrai message, on ne répond que si on l'a compris.
+            if isMission, let french = source.textFR {
+                if translated { Text(french).font(.sans(.subheadline)).foregroundStyle(StudyStyle.secondary).marginNote() }
+                Button(translated ? "Cacher la traduction" : "Voir la traduction") { withAnimation { translated.toggle() } }
+                    .buttonStyle(StudySecondaryButtonStyle())
+                    .accessibilityIdentifier("writing-translate")
+            }
+        }
         if isFinished {
             Text(reviews.last?.correctedText ?? text).font(.serif(.title3)).accessibilityIdentifier("writing-final")
             if reviews.last?.isClean == true {
@@ -518,11 +544,16 @@ struct LessonWriteView: View {
         }
     }
 
+    private var finishedTitle: String {
+        guard isMission else { return "Ton texte" }
+        return reviews.last?.present.allSatisfy { $0 } == true ? "Mission réussie" : "Presque !"
+    }
+
     private var checks: some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(content.checks.indices, id: \.self) { n in
                 let present = reviews.last.map { n < $0.present.count && $0.present[n] }
-                Label(content.checks[n] + (present == false ? " : il manque" : ""),
+                Label(content.checks[n] + (present == false ? " (il manque)" : ""),
                       systemImage: present == true ? "checkmark.circle.fill" : "circle")
                     .font(.sans(.subheadline))
                     .foregroundStyle(present == true ? StudyStyle.sage : present == false ? StudyStyle.accent : StudyStyle.secondary)
