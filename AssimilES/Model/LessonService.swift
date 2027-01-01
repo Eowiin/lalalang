@@ -36,7 +36,7 @@ protocol LessonService: Sendable {
     func turn(audio: Data, mission: JSONValue, state: JSONValue, history: [ConversationMessage],
               level: String) async throws -> MissionReply
     func listen(audio: Data, text: String) async throws -> Listened
-    func review(text: String, writing: LearningUnit.Writing, phrases: [String],
+    func review(text: String, writing: LearningUnit.Writing, visible: String, phrases: [String],
                 level: String) async throws -> LessonWritingReview
     /// Une réplique, avec la voix de la conversation (`POST /tts`).
     func say(_ text: String) async throws -> Data
@@ -52,6 +52,8 @@ struct LessonClient: LessonService {
         let text: String
         let brief: String
         let checks: [String]
+        /// Ce que l'élève a sous les yeux.
+        let visible: String
         let phrases: [String]
         let level: String
     }
@@ -80,10 +82,10 @@ struct LessonClient: LessonService {
         return try await post("lesson/listen", form.finished())
     }
 
-    func review(text: String, writing: LearningUnit.Writing, phrases: [String],
+    func review(text: String, writing: LearningUnit.Writing, visible: String, phrases: [String],
                 level: String) async throws -> LessonWritingReview {
         try await post("lesson/writing", json(WritingBody(text: text, brief: writing.brief, checks: writing.checks,
-                                                          phrases: phrases, level: level)))
+                                                          visible: visible, phrases: phrases, level: level)))
     }
 
     func say(_ text: String) async throws -> Data {
@@ -118,7 +120,7 @@ struct FakeLessonService: LessonService {
 
     func listen(audio: Data, text: String) async throws -> Listened { Listened(heard: text, missing: []) }
 
-    func review(text: String, writing: LearningUnit.Writing, phrases: [String],
+    func review(text: String, writing: LearningUnit.Writing, visible: String, phrases: [String],
                 level: String) async throws -> LessonWritingReview {
         // Un premier texte avec « una té » : une faute ; le texte repris : rien.
         let wrong = text.lowercased().contains("una té")

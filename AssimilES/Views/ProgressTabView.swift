@@ -10,6 +10,7 @@ struct ProgressTabView: View {
     @EnvironmentObject private var clock: DayClock
     @Query private var studySessions: [StudySession]
     @Query private var events: [StudyEvent]
+    @Query private var lessons: [UnitLessonProgress]
     @Query private var lexemes: [LexemeState]
     @Query private var objectives: [ObjectiveProgress]
     @Query private var pronunciations: [PronunciationRecord]
@@ -29,7 +30,7 @@ struct ProgressTabView: View {
     }
 
     /// Les mêmes jours que la série de l'accueil.
-    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events) }
+    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events, lessons: lessons) }
 
     var body: some View {
         NavigationStack {

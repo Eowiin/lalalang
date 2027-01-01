@@ -3,6 +3,7 @@ import SwiftData
 
 /// L'accueil de la maquette « Cadence » : le bandeau terracotta de la séance du jour,
 /// puis « Au programme », la liste ouverte des quatre blocs, séparés par des filets.
+/// Dans la β (`AppVariant.learnsByLessons`), les leçons prennent la place de la séance.
 struct TodayView: View {
     /// L'accueil vient de se refermer : ouvrir le test de niveau.
     @Binding var openPlacement: Bool
@@ -45,8 +46,8 @@ struct TodayView: View {
         return placements.contains { $0.language == pack.language && $0.isCompleted }
     }
 
-    /// Un jour compte dans la série si un cycle de la séance y a été fini.
-    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events) }
+    /// Un jour compte dans la série si une étape de leçon ou un cycle de la séance y a été fini.
+    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events, lessons: lessonProgress) }
     private var streak: Int { Streak.current(validatedOn: validatedDates, today: clock.today) }
 
     var body: some View {
@@ -134,7 +135,7 @@ struct TodayView: View {
                 showPlacement = true
             }
             .task(id: "\(clock.today.timeIntervalSince1970)-\(placements.filter(\.isCompleted).count)") {
-                guard let pack else { return }
+                guard !AppVariant.learnsByLessons, let pack else { return }
                 _ = try? DailyPlanner.today(pack: pack, now: DayClock.systemNow(), in: context)
             }
         }
@@ -172,6 +173,8 @@ struct TodayView: View {
             heroButton(title, id: "start-placement", accessibility: title + ", " + placementDetail) {
                 showPlacement = true
             }
+        } else if AppVariant.learnsByLessons {
+            lessonHero
         } else if let session = todaySession, let pack {
             let blocks = session.blocks
             if blocks.isDone {
@@ -193,6 +196,22 @@ struct TodayView: View {
             }
         } else {
             heroTitle("Séance du jour", subtitle: "En préparation…")
+        }
+    }
+
+    /// La prochaine leçon à faire, dans l'ordre de la carte.
+    private var nextLesson: UnitCatalog.Entry? {
+        lessonEntries.first { progress(of: $0)?.completedAt == nil }
+    }
+
+    @ViewBuilder
+    private var lessonHero: some View {
+        if let entry = nextLesson {
+            heroTitle(entry.lesson.title, subtitle: entry.lesson.goal)
+            let started = progress(of: entry)?.doneSteps.isEmpty == false
+            heroButton(started ? "Continuer la leçon" : "Commencer la leçon", id: "start-lesson") { openedLesson = entry }
+        } else {
+            heroTitle("Leçons finies", subtitle: "Les suivantes arrivent. Tu peux refaire celles que tu veux.")
         }
     }
 
@@ -246,9 +265,10 @@ struct TodayView: View {
 
     // MARK: - PC éteint
 
-    /// Il reste à faire aujourd'hui : le test, ou une séance pas finie.
+    /// Il reste à faire : le test, une leçon, ou la séance du jour.
     private var workLeft: Bool {
-        !placementDone || todaySession?.blocks.isDone != true
+        if !placementDone { return true }
+        return AppVariant.learnsByLessons ? nextLesson != nil : todaySession?.blocks.isDone != true
     }
 
     private var serverLine: ServerLine? {
@@ -304,7 +324,11 @@ struct TodayView: View {
 
     /// Les leçons des unités, à l'essai : dans la β seulement, même avant le test de niveau.
     private var lessonEntries: [UnitCatalog.Entry] {
-        AppVariant.isBeta || AppEnvironment.fakeServer ? UnitCatalog.playable() : []
+        AppVariant.learnsByLessons || AppEnvironment.fakeServer ? UnitCatalog.playable() : []
+    }
+
+    private func progress(of entry: UnitCatalog.Entry) -> UnitLessonProgress? {
+        lessonProgress.first { $0.key == entry.id }
     }
 
     @ViewBuilder
@@ -315,11 +339,11 @@ struct TodayView: View {
                     .padding(.bottom, 4)
                 ForEach(lessonEntries) { entry in
                     if entry != lessonEntries.first { Hairline() }
-                    let progress = lessonProgress.first { $0.key == entry.id }
+                    let progress = progress(of: entry)
                     Button { openedLesson = entry } label: {
                         ProgramRow(dot: progress?.completedAt != nil ? StudyStyle.sage : StudyStyle.accent,
                                    title: entry.lesson.title, detail: "\(entry.unit.title) · leçon \(entry.position)",
-                                   meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.allCases.count)" }, chevron: true)
+                                   meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.steps(of: entry.lesson).count)" }, chevron: true)
                     }
                     .buttonStyle(ProgramRowStyle())
                     .accessibilityIdentifier("lesson-\(entry.id)")
@@ -336,7 +360,7 @@ struct TodayView: View {
     /// Rien avant le placement : le bandeau propose le test.
     @ViewBuilder
     private var program: some View {
-        if placementDone, let session = todaySession {
+        if !AppVariant.learnsByLessons, placementDone, let session = todaySession {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     SectionCaption("Au programme"

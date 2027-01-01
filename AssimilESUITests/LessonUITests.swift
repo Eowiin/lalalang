@@ -17,7 +17,10 @@ final class LessonUITests: XCTestCase {
     private func tap(_ element: XCUIElement, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 6), "absent : \(element)", line: line)
         var swipes = 0
-        while !element.isHittable, swipes < 8 { app.swipeUp(velocity: .slow); swipes += 1 }
+        // Sous l'action du bas, un élément à demi caché passe pour « touchable ».
+        let bar = app.buttons["reading-again"]
+        func covered() -> Bool { element.identifier.hasPrefix("choice") && bar.exists && element.frame.maxY > bar.frame.minY }
+        while !element.isHittable || covered(), swipes < 8 { app.swipeUp(velocity: .slow); swipes += 1 }
         element.tap()
     }
 
@@ -29,14 +32,16 @@ final class LessonUITests: XCTestCase {
     }
 
     /// Une app neuve, la leçon ouverte à cette étape.
-    private func open(step: Int) {
+    private func open(step: Int, lesson: String = "l1", home: Bool = false) {
         app = XCUIApplication()
         app.launchArguments += ["-welcomeDone", "YES"]
         app.launchEnvironment["ASSIMIL_FAKE_SERVER"] = "1"
         app.launchEnvironment["ASSIMIL_STORE"] = FileManager.default.temporaryDirectory
             .appendingPathComponent("lesson-ui-\(UUID().uuidString).store").path
+        if home { app.launchEnvironment["ASSIMIL_LESSON_HOME"] = "1" }
         app.launch()
-        tap(app.buttons["lesson-a1_manger_dehors/l1"])
+        if home { snapshot("00-accueil") }
+        tap(app.buttons["lesson-a1_manger_dehors/\(lesson)"])
         if step == 0 {
             snapshot("01-lecon")
             tap(app.buttons["lesson-continue"])
@@ -79,6 +84,39 @@ final class LessonUITests: XCTestCase {
         snapshot("09-reconnaitre")
         next()
         assertDone(1)
+    }
+
+    /// La leçon 2, depuis l'accueil de la β : lire la carte, puis l'avoir sous les yeux pour
+    /// écrire. L'étape finie compte dans la série.
+    func testReadAndHome() {
+        open(step: 5, lesson: "l2", home: true)
+        snapshot("20-lire")
+        tap(app.buttons["reading-again"])
+        tap(app.buttons["reading-close"])
+        XCTAssertFalse(app.buttons["reading-translate"].exists)
+        answerAll(3)
+        snapshot("21-lu")
+        app.swipeDown(velocity: .fast)
+        tap(app.buttons["reading-translate"])
+        XCTAssertTrue(app.staticTexts["reading-french"].waitForExistence(timeout: 5))
+        snapshot("22-traduction")
+        next()
+        assertDone(5)
+        tap(app.buttons["lesson-step-3"])
+        for (n, word) in ["hay", "hay", "segundo"].enumerated() {
+            tap(app.textFields["blank-\(n)"])
+            app.textFields["blank-\(n)"].typeText(word + "\n")
+        }
+        next()
+        XCTAssertTrue(app.staticTexts["reading-text"].waitForExistence(timeout: 5))
+        snapshot("23-ecrire-carte")
+        tap(app.textViews["lesson-text"])
+        app.textViews["lesson-text"].typeText("De primero, una sopa.")
+        snapshot("24-ecrire-clavier")
+        for _ in 0..<2 { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 1) }
+        XCTAssertEqual(app.staticTexts["streak"].value as? String, "1 jour de suite")
+        XCTAssertFalse(app.buttons["block-surgery"].exists)
+        snapshot("25-accueil-apres")
     }
 
     func testSay() {

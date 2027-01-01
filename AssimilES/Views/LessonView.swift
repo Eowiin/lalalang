@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Une leçon d'une unité : ce qu'on saura faire, les cinq étapes, et l'étape suivante. On
+/// Une leçon d'une unité : ce qu'on saura faire, les étapes, et l'étape suivante. On
 /// s'arrête où l'on veut : chaque étape finie est gardée.
 struct LessonView: View {
     let entry: UnitCatalog.Entry
@@ -13,7 +13,8 @@ struct LessonView: View {
 
     /// Pas de filtre dans la requête : recréée avec la vue, elle la redessinait sans fin.
     private var progress: UnitLessonProgress? { stored.first { $0.key == entry.id } }
-    private var next: LessonStep? { progress.map(\.next) ?? .listen }
+    private var steps: [LessonStep] { LessonStep.steps(of: entry.lesson) }
+    private var next: LessonStep? { progress.map { $0.next(in: steps) } ?? .listen }
     private func isDone(_ step: LessonStep) -> Bool { progress?.isDone(step) == true }
 
     var body: some View {
@@ -31,9 +32,9 @@ struct LessonView: View {
                         .accessibilityIdentifier("lesson-goal")
                 }
                 VStack(spacing: 0) {
-                    ForEach(LessonStep.allCases) { item in
+                    ForEach(Array(steps.enumerated()), id: \.element) { index, item in
                         Hairline()
-                        row(item)
+                        row(item, number: index + 1)
                     }
                     Hairline()
                 }
@@ -52,10 +53,10 @@ struct LessonView: View {
         .navigationDestination(item: $step) { LessonStepView(entry: entry, step: $0) { finish($0) } }
     }
 
-    private func row(_ item: LessonStep) -> some View {
+    private func row(_ item: LessonStep, number: Int) -> some View {
         Button { step = item } label: {
             HStack(spacing: 14) {
-                Image(systemName: isDone(item) ? "checkmark.circle.fill" : "\(item.rawValue + 1).circle")
+                Image(systemName: isDone(item) ? "checkmark.circle.fill" : "\(number).circle")
                     .font(.system(size: 22))
                     .foregroundStyle(isDone(item) ? StudyStyle.sage : next == item ? StudyStyle.accent : StudyStyle.secondary)
                 VStack(alignment: .leading, spacing: 2) {
@@ -78,7 +79,7 @@ struct LessonView: View {
     }
 
     private func finish(_ done: LessonStep) {
-        UnitLessonProgress.of(entry.id, in: context).finish(done)
+        UnitLessonProgress.of(entry.id, in: context).finish(done, of: steps, at: DayClock.systemNow())
         try? context.save()
         // Retour à la leçon : on voit ce qui est coché, et ce qui vient.
         step = nil
@@ -92,29 +93,54 @@ private struct LessonStepView: View {
     let onDone: (LessonStep) -> Void
 
     @Environment(ServerStatus.self) private var server
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var clock = LessonClock()
     /// Le service au moment où l'étape s'ouvre : le PC peut s'éteindre en route, l'étape
     /// reste à l'écran et l'échec se dit au tour suivant.
     @State private var service: (any LessonService)?
 
+    private var steps: [LessonStep] { LessonStep.steps(of: entry.lesson) }
+
     var body: some View {
         Group {
             switch step {
-            case .listen: LessonListenView(entry: entry) { onDone(step) }
-            case .understand: LessonUnderstandView(entry: entry) { onDone(step) }
+            case .listen: LessonListenView(entry: entry) { finish() }
+            case .understand: LessonUnderstandView(entry: entry) { finish() }
+            case .read: LessonReadView(entry: entry) { finish() }
             case .say:
                 if let service {
-                    LessonSayView(entry: entry, service: service, pronunciation: server.pronunciation) { onDone(step) }
+                    LessonSayView(entry: entry, service: service, pronunciation: server.pronunciation) { finish() }
                 } else { noServer }
-            case .write: LessonWriteView(entry: entry) { onDone(step) }
+            case .write: LessonWriteView(entry: entry, onType: { clock.touch() }) { finish() }
             case .mission:
-                if let service { LessonMissionView(entry: entry, service: service) { onDone(step) } } else { noServer }
+                if let service { LessonMissionView(entry: entry, service: service) { finish() } } else { noServer }
             }
         }
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(StudyStyle.canvas)
-        .sessionChrome(step.title, step: (step.rawValue + 1, LessonStep.allCases.count))
+        .sessionChrome(step.title, step: ((steps.firstIndex(of: step) ?? 0) + 1, steps.count))
         .onChange(of: server.isOnline, initial: true) { if service == nil { service = server.lessons } }
+        // Le temps se compte entre deux gestes.
+        .simultaneousGesture(TapGesture().onEnded { clock.touch() })
+        .onAppear { clock.touch() }
+        .onDisappear { record(clock.stop(), as: .lesson) }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { clock.touch() } else { record(clock.stop(), as: .lesson) }
+        }
+    }
+
+    /// Une étape finie s'inscrit toujours, même sans temps : c'est elle qui fait la série.
+    private func finish() {
+        record(max(1, clock.stop()), as: .lessonDone)
+        onDone(step)
+    }
+
+    private func record(_ seconds: Double, as activity: StudyActivity) {
+        guard seconds >= 1 else { return }
+        StudyTime.record(seconds, as: activity, in: context, now: DayClock.systemNow())
+        try? context.save()
     }
 
     private var noServer: some View { LessonNoServer().padding(24) }

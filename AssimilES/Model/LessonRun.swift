@@ -2,15 +2,23 @@ import Foundation
 import Observation
 import SwiftData
 
-/// Les cinq étapes d'une leçon, toujours dans cet ordre.
+/// Les étapes d'une leçon. Le numéro est celui qu'on garde (`UnitLessonProgress`), pas
+/// l'ordre à l'écran : lire est arrivé après les autres, et se place au milieu.
 enum LessonStep: Int, CaseIterable, Identifiable {
-    case listen, understand, say, write, mission
+    case listen = 0, understand, say, write, mission, read
+
+    /// Celles de cette leçon, dans l'ordre. On ne lit que s'il y a un texte, une fois les mots vus.
+    static func steps(of lesson: LearningUnit.Lesson) -> [LessonStep] {
+        [.listen, .understand] + (lesson.ce == nil ? [] : [.read]) + [.say, .write, .mission]
+    }
+
     var id: Int { rawValue }
 
     var title: String {
         switch self {
         case .listen: "Écouter"
         case .understand: "Comprendre"
+        case .read: "Lire"
         case .say: "Dire"
         case .write: "Écrire"
         case .mission: "Mission"
@@ -21,6 +29,7 @@ enum LessonStep: Int, CaseIterable, Identifiable {
         switch self {
         case .listen: "Le dialogue, puis quelques questions"
         case .understand: "Les mots et un point de grammaire"
+        case .read: "Un texte, puis quelques questions"
         case .say: "Répéter, puis parler de mémoire"
         case .write: "Compléter, puis écrire un petit texte"
         case .mission: "Parler pour de vrai"
@@ -31,8 +40,7 @@ enum LessonStep: Int, CaseIterable, Identifiable {
     var needsServer: Bool { self == .say || self == .mission }
 }
 
-/// Où l'on en est d'une leçon. Rien d'autre n'en dépend : ni le niveau, ni la séance du
-/// jour. Pas « LessonProgress » : une table d'Assimil portait ce nom.
+/// Où l'on en est d'une leçon. Le niveau n'en dépend pas. Pas « LessonProgress » : une table d'Assimil portait ce nom.
 @Model
 final class UnitLessonProgress {
     /// « a1_manger_dehors/l1 ».
@@ -44,12 +52,12 @@ final class UnitLessonProgress {
     init(key: String) { self.key = key }
 
     func isDone(_ step: LessonStep) -> Bool { doneSteps.contains(step.rawValue) }
-    var next: LessonStep? { LessonStep.allCases.first { !isDone($0) } }
+    func next(in steps: [LessonStep]) -> LessonStep? { steps.first { !isDone($0) } }
 
-    func finish(_ step: LessonStep, at now: Date = .now) {
+    func finish(_ step: LessonStep, of steps: [LessonStep], at now: Date = .now) {
         if !isDone(step) { doneSteps.append(step.rawValue) }
         updatedAt = now
-        if next == nil, completedAt == nil { completedAt = now }
+        if next(in: steps) == nil, completedAt == nil { completedAt = now }
     }
 
     @MainActor
@@ -59,6 +67,31 @@ final class UnitLessonProgress {
         let new = UnitLessonProgress(key: key)
         context.insert(new)
         return new
+    }
+}
+
+/// Le temps passé dans une étape, mesuré entre deux gestes. Une classe : la faire avancer ne
+/// redessine pas l'étape.
+final class LessonClock {
+    /// Un silence plus long ne compte que pour deux minutes : le téléphone posé ne fait pas
+    /// du temps d'étude.
+    static let maxGap: Double = 120
+
+    private var last: Date?
+    private var banked: Double = 0
+
+    /// L'apprenant est là : l'étape s'ouvre, il touche l'écran, il écrit.
+    func touch(at now: Date = .now) {
+        if let last { banked += min(max(0, now.timeIntervalSince(last)), Self.maxGap) }
+        last = now
+    }
+
+    /// Le temps pas encore inscrit. L'horloge s'arrête jusqu'au prochain geste.
+    func stop(at now: Date = .now) -> Double {
+        if last != nil { touch(at: now) }
+        last = nil
+        defer { banked = 0 }
+        return banked
     }
 }
 

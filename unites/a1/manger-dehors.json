@@ -138,6 +138,7 @@
       ],
       "writing": {
         "complete": [{"prompt": "De primero ___ sopa o ensalada.", "answer": "hay", "fr": "En entrée, il y a de la soupe ou de la salade."}, {"prompt": "Hoy no ___ paella.", "answer": "hay", "fr": "Aujourd'hui, il n'y a pas de paella."}, {"prompt": "De ___, quiero el pescado.", "answer": "segundo", "fr": "En plat, je veux le poisson."}],
+        "source": "ce1",
         "brief": "Regarde la carte de Casa Pepe et écris ta commande en trois phrases : l'entrée, le plat, la boisson.",
         "checks": ["une entrée de la carte", "un plat de la carte", "une boisson"],
         "model": "De primero, quiero una ensalada con huevo. De segundo, la carne con patatas. Para beber, un agua, por favor."
@@ -190,6 +191,7 @@
     },
     {
       "id": "l4",
+      "hidden": true,
       "title": "Payer et corriger une erreur",
       "goal": "Tu sauras demander l'addition, signaler une erreur et payer.",
       "co": "co3",

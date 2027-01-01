@@ -698,13 +698,12 @@ seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement l
 Une unité (`unites/<niveau>/<nom>.json`) est embarquée telle quelle, avec ses voix
 (`unites/audio/`). Rien dans l'app ni dans le serveur ne connaît une unité : les écrans et le
 moteur lisent ses données. L'accueil de la β liste les leçons que l'app sait jouer
-(`Lesson.isPlayable` : un dialogue et une mission orale) ; les autres attendent leurs écrans
-(lecture, mission écrite).
+(`Lesson.isPlayable` : un dialogue et une mission orale) ; les autres attendent l'écran de la
+mission écrite. `hidden` cache une leçon pas encore relue (la 4, le 2027-01-01).
 
-- **Cinq étapes**, dans `LessonView` : écouter, comprendre, dire, écrire, mission. Elles s'ouvrent
+- **Les étapes**, dans `LessonView` : écouter, comprendre, lire (si la leçon a un `ce`), dire, écrire, mission. Elles s'ouvrent
   dans n'importe quel ordre ; chaque étape finie est gardée (`UnitLessonProgress`). Une étape
-  quittée au milieu recommence à son début, sauf le brouillon du texte. Ni le niveau, ni la séance,
-  ni le temps d'étude n'en dépendent.
+  quittée au milieu recommence à son début, sauf le brouillon du texte. Le niveau n'en dépend pas.
 - **Sans le PC** : écouter, comprendre et les phrases à compléter.
 - **Dire** (`PhraseDrill`) : répéter, redire de mémoire, changer un élément. Deux essais au plus,
   « Passer » toujours possible. Un conseil de prononciation, sur les sons prévus par la phrase.
@@ -712,3 +711,11 @@ moteur lisent ses données. L'accueil de la β liste les leçons que l'app sait 
   l'état et le renvoie. « Ce n'est pas ce que j'ai dit » reprend le dernier tour, car Whisper se
   trompe parfois sur un mot très court. L'aide donne l'indice, puis le modèle.
   Le « ? » rouvre la consigne en pleine scène (carte, cases, phrases de secours).
+- **Lire** (`LessonReadView`, 2027-01-01) : le texte et ses questions, puis la traduction sur
+  demande. Marche sans le PC. `writing.source` désigne le texte à garder sous les yeux pour écrire ;
+  il part au correcteur (`visible`).
+- **Série et temps** (2027-01-01) : une étape finie inscrit un `StudyEvent` « lesson.done », qui fait
+  compter le jour ; une étape quittée, « lesson », du temps seulement. `LessonClock` compte entre deux
+  gestes, deux minutes au plus par silence. Les étapes d'avant comptent par `UnitLessonProgress`.
+- **L'accueil de la β** (`AppVariant.learnsByLessons`) : le bandeau propose la prochaine leçon ;
+  « Au programme » est caché et la séance n'est plus préparée. La prod garde la séance.

@@ -53,7 +53,7 @@ struct MigrationTests {
         #expect(hablar?.status == LexemeState.Status.recognized)
         let events = try context.fetch(FetchDescriptor<StudyEvent>())
         #expect(StudyTime.total(events) == 600)
-        #expect(Streak.current(validatedOn: Streak.dates(sessions: [], events: events),
+        #expect(Streak.current(validatedOn: Streak.dates(sessions: [], events: events, lessons: []),
                                today: Fixture.date(day: 9, hour: 22), calendar: Fixture.calendar) == 1)
     }
 

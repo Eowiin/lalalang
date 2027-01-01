@@ -17,7 +17,7 @@ private final class StubLessons: LessonService, @unchecked Sendable {
         return try turns.removeFirst().get()
     }
     func listen(audio: Data, text: String) async throws -> Listened { try listened.removeFirst().get() }
-    func review(text: String, writing: LearningUnit.Writing, phrases: [String],
+    func review(text: String, writing: LearningUnit.Writing, visible: String, phrases: [String],
                 level: String) async throws -> LessonWritingReview { throw ServerError.server("inutile ici") }
     func say(_ text: String) async throws -> Data { Data() }
 }
@@ -45,7 +45,7 @@ struct LessonTests {
     @Test("Les unités embarquées se lisent toutes ; la leçon du bar est la première jouable")
     func catalog() throws {
         #expect(UnitCatalog.all.count == 6)
-        #expect(UnitCatalog.playable().map(\.id) == ["a1_manger_dehors/l1"])
+        #expect(UnitCatalog.playable().map(\.id) == ["a1_manger_dehors/l1", "a1_manger_dehors/l2"])
         let lesson = entry.lesson
         #expect(entry.unit.words(of: lesson).count == lesson.words.count)
         #expect(entry.unit.dialogue(lesson.co) != nil && entry.unit.grammar(lesson.grammar) != nil)
@@ -53,6 +53,10 @@ struct LessonTests {
 
     @Test("Chaque mot, phrase et réplique de la leçon a sa voix")
     func everyVoiceIsThere() throws {
+        for entry in UnitCatalog.playable() { try checkVoices(entry) }
+    }
+
+    private func checkVoices(_ entry: UnitCatalog.Entry) throws {
         let audio = UnitAudio(unitID: entry.unit.id), lesson = entry.lesson
         var texts = entry.unit.words(of: lesson).flatMap { [$0.es, $0.example.es] }
         texts += lesson.phrases.flatMap { [$0.es, $0.swap.es] } + lesson.recognise.map(\.es)
@@ -172,12 +176,48 @@ struct LessonTests {
         let container = try Fixture.container(at: Fixture.storeURL())
         let context = container.mainContext
         let progress = UnitLessonProgress.of(entry.id, in: context)
-        progress.finish(.listen)
-        progress.finish(.listen)
-        #expect(progress.doneSteps == [0] && progress.next == .understand)
+        let steps = LessonStep.steps(of: entry.lesson)
+        #expect(steps == [.listen, .understand, .say, .write, .mission])
+        progress.finish(.listen, of: steps)
+        progress.finish(.listen, of: steps)
+        #expect(progress.doneSteps == [0] && progress.next(in: steps) == .understand)
         #expect(UnitLessonProgress.of(entry.id, in: context) === progress)
-        LessonStep.allCases.forEach { progress.finish($0) }
-        #expect(progress.next == nil && progress.completedAt != nil)
+        steps.forEach { progress.finish($0, of: steps) }
+        #expect(progress.next(in: steps) == nil && progress.completedAt != nil)
+    }
+
+    @Test("Le menu du jour : on lit après avoir compris, et la carte sert aussi à écrire")
+    func readingStep() throws {
+        let menu = try #require(UnitCatalog.playable().first { $0.lesson.id == "l2" })
+        #expect(LessonStep.steps(of: menu.lesson) == [.listen, .understand, .read, .say, .write, .mission])
+        let reading = try #require(menu.unit.reading(menu.lesson.ce))
+        #expect(reading.questions.count == 3 && reading.textFR != nil)
+        #expect(menu.unit.reading(menu.lesson.writing.source)?.text == reading.text)
+        #expect(menu.unit.words(of: menu.lesson).count == 14)
+    }
+
+    @Test("Le temps d'une étape : un long silence compte deux minutes, l'arrêt ne compte plus rien")
+    func lessonClock() {
+        let clock = LessonClock(), start = Date(timeIntervalSince1970: 0)
+        clock.touch(at: start)
+        clock.touch(at: start + 30)
+        #expect(clock.stop(at: start + 1_030) == 150)
+        #expect(clock.stop(at: start + 2_000) == 0)
+        clock.touch(at: start + 3_000)
+        #expect(clock.stop(at: start + 3_010) == 10)
+    }
+
+    @Test("Le client envoie au correcteur ce que l'élève a sous les yeux")
+    func reviewSendsTheCard() async throws {
+        let session = StubProtocol.session(host: "ecrits.test") { request in
+            let body = String(decoding: request.httpBody ?? Data(), as: UTF8.self)
+            #expect(body.contains(#""visible":"CASA PEPE""#))
+            return (200, Data(#"{"corrections":[],"corrected_text":"Una sopa.","present":[true]}"#.utf8))
+        }
+        let client = LessonClient(baseURL: try #require(URL(string: "https://ecrits.test")), session: session)
+        let review = try await client.review(text: "Una sopa.", writing: entry.lesson.writing, visible: "CASA PEPE",
+                                             phrases: [], level: "A1")
+        #expect(review.isClean)
     }
 
     @Test("Le client : le formulaire d'un tour, et la réponse lue")

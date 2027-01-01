@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Les étapes qui marchent sans le PC : écouter, comprendre, et le début d'écrire.
+// Les étapes qui marchent sans le PC : écouter, comprendre, lire, et le début d'écrire.
 
 /// Écouter sans texte, répondre, réécouter, répondre, et seulement ensuite lire.
 struct LessonListenView: View {
@@ -262,9 +262,101 @@ struct LessonUnderstandView: View {
     }
 }
 
+/// Un texte tel qu'on le voit dans la vraie vie, ligne par ligne.
+struct LessonTextCard: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.serif(.body, .medium))
+            .lineSpacing(4)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(StudyStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityIdentifier("reading-text")
+    }
+}
+
+/// Le texte rouvert par-dessus l'étape, sans perdre sa place.
+private struct LessonTextSheet: View {
+    let reading: LearningUnit.Reading
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        LessonPage {
+            LessonInstruction(title: reading.title)
+            LessonTextCard(text: reading.text)
+        } action: {
+            Button("Fermer") { dismiss() }
+                .buttonStyle(StudyPrimaryButtonStyle())
+                .accessibilityIdentifier("reading-close")
+        }
+        .background(StudyStyle.canvas)
+        .presentationDragIndicator(.visible)
+    }
+}
+
+/// Lire sans traduction, répondre, et seulement ensuite voir le français.
+struct LessonReadView: View {
+    let entry: UnitCatalog.Entry
+    let onDone: () -> Void
+
+    @State private var answers: [Int: Int] = [:]
+    @State private var translated = false
+    @State private var showsText = false
+
+    private var reading: LearningUnit.Reading? { entry.unit.reading(entry.lesson.ce) }
+    private var answered: Bool { answers.count == reading?.questions.count }
+
+    var body: some View {
+        LessonPage {
+            if let reading {
+                LessonInstruction(title: reading.title,
+                                  detail: "Lis, puis réponds. Tu n'as pas besoin de comprendre chaque mot.")
+                LessonTextCard(text: reading.text)
+                if translated, let french = reading.textFR {
+                    Text(french)
+                        .font(.sans(.subheadline))
+                        .foregroundStyle(StudyStyle.secondary)
+                        .lineSpacing(4)
+                        .marginNote()
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("reading-french")
+                }
+                if answered, reading.textFR != nil {
+                    Button(translated ? "Cacher la traduction" : "Voir la traduction") {
+                        withAnimation { translated.toggle() }
+                    }
+                    .buttonStyle(StudySecondaryButtonStyle(fullWidth: true))
+                    .accessibilityIdentifier("reading-translate")
+                }
+                ForEach(reading.questions.indices, id: \.self) { n in
+                    let question = reading.questions[n]
+                    LessonChoice(question: question.q, options: question.options, answer: question.answer,
+                                 why: question.why, chosen: $answers[n])
+                }
+            }
+        } action: {
+            if answered {
+                Button("J'ai fini", action: onDone)
+                    .buttonStyle(StudyPrimaryButtonStyle())
+                    .accessibilityIdentifier("lesson-next")
+            } else {
+                Button("Revoir le texte") { showsText = true }
+                    .buttonStyle(StudySecondaryButtonStyle(fullWidth: true))
+                    .accessibilityIdentifier("reading-again")
+            }
+        }
+        .sheet(isPresented: $showsText) { if let reading { LessonTextSheet(reading: reading) } }
+    }
+}
+
 /// Compléter, puis écrire un petit texte, corrigé par le PC et repris une fois.
 struct LessonWriteView: View {
     let entry: UnitCatalog.Entry
+    /// À chaque frappe : écrire longtemps n'est pas un silence.
+    let onType: () -> Void
     let onDone: () -> Void
 
     @Environment(ServerStatus.self) private var server
@@ -276,17 +368,20 @@ struct LessonWriteView: View {
     /// Une correction par version du texte : la première, puis la reprise.
     @State private var reviews: [LessonWritingReview] = []
     @State private var player = LessonPlayer()
+    @State private var showsSource = false
     @FocusState private var focused: Bool
     /// Le brouillon survit à la fermeture de l'écran.
     @AppStorage private var text: String
 
-    init(entry: UnitCatalog.Entry, onDone: @escaping () -> Void) {
+    init(entry: UnitCatalog.Entry, onType: @escaping () -> Void, onDone: @escaping () -> Void) {
         self.entry = entry
+        self.onType = onType
         self.onDone = onDone
         _text = AppStorage(wrappedValue: "", "lesson-draft.\(entry.id)")
     }
 
     private var content: LearningUnit.Writing { entry.lesson.writing }
+    private var source: LearningUnit.Reading? { entry.unit.reading(content.source) }
     private var isFinished: Bool { reviews.last?.isClean == true || reviews.count >= 2 }
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -310,10 +405,17 @@ struct LessonWriteView: View {
         .id(writing)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
+                // Le clavier cache le texte d'où l'on part.
+                if writing, source != nil {
+                    Button("Revoir le texte") { showsSource = true }.accessibilityIdentifier("writing-source")
+                }
                 Spacer()
                 Button("OK") { focused = false }
             }
         }
+        .sheet(isPresented: $showsSource) { if let source { LessonTextSheet(reading: source) } }
+        .onChange(of: text) { onType() }
+        .onChange(of: typed) { onType() }
         .onDisappear { player.stop() }
     }
 
@@ -381,6 +483,7 @@ struct LessonWriteView: View {
         LessonInstruction(title: isFinished ? "Ton texte" : reviews.isEmpty ? content.brief : "Reprends ton texte",
                           detail: isFinished ? nil : reviews.isEmpty ? "Avec tes mots, sans modèle. La correction vient après."
                               : "Corrige toi-même ce qui est signalé plus bas, puis renvoie-le.")
+        if let source { LessonTextCard(text: source.text) }
         if isFinished {
             Text(reviews.last?.correctedText ?? text).font(.serif(.title3)).accessibilityIdentifier("writing-final")
             if reviews.last?.isClean == true {
@@ -452,8 +555,8 @@ struct LessonWriteView: View {
         error = nil
         defer { sending = false }
         do {
-            let review = try await service.review(text: trimmed, writing: content, phrases: entry.unit.taughtPhrases,
-                                                  level: entry.unit.level)
+            let review = try await service.review(text: trimmed, writing: content, visible: source?.text ?? "",
+                                                  phrases: entry.unit.taughtPhrases, level: entry.unit.level)
             withAnimation { reviews.append(review) }
         } catch {
             self.error = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription

@@ -25,12 +25,18 @@ enum Streak {
         return count
     }
 
-    /// Les dates qui comptent : les cycles finis de la séance adaptative, et les jours
+    /// Les dates qui comptent : les étapes de leçon finies, les cycles finis de la séance
+    /// adaptative, et les jours
     /// d'avant, faits sur les leçons d'Assimil (retirées de l'app). De ceux-là, il ne
     /// reste que le temps d'étude : c'est lui qui les garde dans la série.
-    static func dates(sessions: [StudySession], events: [StudyEvent]) -> [Date] {
+    ///
+    /// `lessons` : les étapes finies avant le 2027-01-02 n'ont pas inscrit de temps ; leur
+    /// dernier jour est dans l'avancement.
+    static func dates(sessions: [StudySession], events: [StudyEvent], lessons: [UnitLessonProgress]) -> [Date] {
         sessions.compactMap(\.completedAt)
             + events.filter { $0.activity == StudyEvent.Activity.assimilDaily }.map(\.startedAt)
+            + events.filter { $0.activity == StudyEvent.Activity.lessonDone }.map(\.day)
+            + lessons.filter { !$0.doneSteps.isEmpty }.flatMap { [$0.updatedAt] + [$0.completedAt].compactMap(\.self) }
     }
 
     /// Les jours où une séance a été validée, ramenés à leur début.

@@ -14,6 +14,7 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     let rescue: [Phrase]?
     let lessons: [Lesson]?
     let co: [Dialogue]
+    let ce: [Reading]
 
     struct Phrase: Decodable, Equatable, Sendable {
         let es: String
@@ -53,6 +54,18 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         private enum CodingKeys: String, CodingKey { case id, title, lines, linesFR = "lines_fr", questions }
     }
 
+    /// Un texte à lire : une carte, un message, des avis… Tous passent par le même écran.
+    struct Reading: Decodable, Sendable {
+        let id: String
+        let title: String
+        let text: String
+        /// Absent tant que l'unité n'est pas découpée.
+        let textFR: String?
+        let questions: [Question]
+
+        private enum CodingKeys: String, CodingKey { case id, title, text, textFR = "text_fr", questions }
+    }
+
     struct Lesson: Decodable, Identifiable, Sendable {
         let id: String
         let title: String
@@ -67,10 +80,14 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let writing: Writing
         let culture: [Int]
         let mission: Mission
+        /// Pas encore relue ni essayée : elle ne se montre pas, même si l'app sait la jouer.
+        let hidden: Bool?
 
         /// L'app sait jouer toute la leçon : un dialogue et une mission orale. Celles qui
-        /// demandent une lecture ou une mission écrite attendent leurs écrans.
-        var isPlayable: Bool { co != nil && gist != nil && ce == nil && mission.kind == "oral" && !writing.brief.isEmpty }
+        /// demandent une mission écrite attendent leur écran.
+        var isPlayable: Bool {
+            hidden != true && co != nil && gist != nil && mission.kind == "oral" && !writing.brief.isEmpty
+        }
     }
 
     /// Une phrase à dire, et sa variante. `sounds` : les sons à faire juger.
@@ -93,8 +110,10 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
         let brief: String
         let checks: [String]
         let model: String
+        /// Le texte à garder sous les yeux pour écrire (la carte où l'on choisit).
+        let source: String?
 
-        private enum CodingKeys: String, CodingKey { case complete, brief, checks, model }
+        private enum CodingKeys: String, CodingKey { case complete, brief, checks, model, source }
 
         init(from decoder: any Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -102,6 +121,7 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
             brief = try values.decodeIfPresent(String.self, forKey: .brief) ?? ""
             checks = try values.decodeIfPresent([String].self, forKey: .checks) ?? []
             model = try values.decodeIfPresent(String.self, forKey: .model) ?? ""
+            source = try values.decodeIfPresent(String.self, forKey: .source)
         }
     }
 
@@ -147,6 +167,7 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     }
 
     func dialogue(_ id: String?) -> Dialogue? { co.first { $0.id == id } }
+    func reading(_ id: String?) -> Reading? { ce.first { $0.id == id } }
     func grammar(_ title: String?) -> Grammar? { grammar.first { $0.title == title } }
     /// Les mots d'une leçon, dans son ordre.
     func words(of lesson: Lesson) -> [Word] { lesson.words.compactMap { es in words.first { $0.es == es } } }

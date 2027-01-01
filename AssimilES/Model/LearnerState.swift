@@ -166,6 +166,10 @@ final class StudyEvent {
         static let pronunciation = "pronunciation"
         /// La séance adaptative du moteur (`StudySession`), tous blocs confondus.
         static let adaptive = "adaptive"
+        /// Une étape de leçon quittée en route, et une étape menée au bout : seule la seconde
+        /// compte dans la série (`Streak.dates`), refaite ou non.
+        static let lesson = "lesson"
+        static let lessonDone = "lesson.done"
     }
 }
 
@@ -178,6 +182,8 @@ struct StudyActivity: Equatable {
     static let pronunciation = StudyActivity(name: StudyEvent.Activity.pronunciation)
     /// La séance adaptative, tous blocs confondus.
     static let adaptive = StudyActivity(name: StudyEvent.Activity.adaptive)
+    static let lesson = StudyActivity(name: StudyEvent.Activity.lesson)
+    static let lessonDone = StudyActivity(name: StudyEvent.Activity.lessonDone)
 }
 
 enum StudyTime {

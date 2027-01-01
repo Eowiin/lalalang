@@ -43,7 +43,22 @@ struct StreakTests {
         session.completedAt = day(0)
         let unfinished = StudySession(language: "es", day: day(-3), objectiveID: nil, startedAt: day(-3))
         let dates = Streak.dates(sessions: [session, unfinished],
-                                 events: [event(-1, "assimil.daily"), event(-2, "vocab")])
+                                 events: [event(-1, "assimil.daily"), event(-2, "vocab")], lessons: [])
         #expect(Streak.current(validatedOn: dates, today: day(0, hour: 22), calendar: calendar) == 2)
+    }
+
+    @Test("Une étape de leçon finie compte, une étape quittée non ; les étapes d'avant comptent par l'avancement")
+    func lessonSteps() {
+        func event(_ offset: Int, _ activity: StudyActivity) -> StudyEvent {
+            StudyEvent(day: calendar.startOfDay(for: day(offset)), startedAt: day(offset), seconds: 60,
+                       language: "es", activity: activity.name, courseID: nil)
+        }
+        let before = UnitLessonProgress(key: "a/l1")
+        before.finish(.listen, of: [.listen, .say], at: day(-2))
+        let opened = UnitLessonProgress(key: "a/l2")
+        opened.updatedAt = day(-3)
+        let dates = Streak.dates(sessions: [], events: [event(0, .lessonDone), event(-1, .lessonDone), event(-3, .lesson)],
+                                 lessons: [before, opened])
+        #expect(Streak.current(validatedOn: dates, today: day(0, hour: 22), calendar: calendar) == 3)
     }
 }

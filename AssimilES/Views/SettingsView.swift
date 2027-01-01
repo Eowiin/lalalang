@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var confirmShutdown = false
     @Query private var events: [StudyEvent]
     @Query private var sessions: [StudySession]
+    @Query private var lessons: [UnitLessonProgress]
     @Query(sort: \PlacementResult.takenAt, order: .reverse) private var placements: [PlacementResult]
     @State private var backupFolder: URL?
     @State private var showBackupMover = false
@@ -22,7 +23,7 @@ struct SettingsView: View {
             Form {
                 Section("Progression") {
                     LabeledContent("Série") {
-                        let streak = Streak.current(validatedOn: Streak.dates(sessions: sessions, events: events),
+                        let streak = Streak.current(validatedOn: Streak.dates(sessions: sessions, events: events, lessons: lessons),
                                                     today: clock.today)
                         Text("\(streak) \(streak > 1 ? "jours" : "jour")")
                     }
