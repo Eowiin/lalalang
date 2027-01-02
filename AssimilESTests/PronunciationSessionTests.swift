@@ -85,7 +85,9 @@ private final class FakeSound: PronunciationSound {
     func end() {}
     func startRecording() async -> Bool { micGranted }
     func stopRecording() -> Data? { Data("prise".utf8) }
-    func playNative(_ url: URL, onFinish: @escaping @MainActor () -> Void) { played.append("natif \(url.lastPathComponent)") }
+    func playNative(_ url: URL, rate: Float, onFinish: @escaping @MainActor () -> Void) {
+        played.append("natif \(url.lastPathComponent) à \(rate)")
+    }
     func playTake(range: ClosedRange<Double>?, onFinish: @escaping @MainActor () -> Void) {
         played.append(range.map { String(format: "mot %.2f-%.2f", $0.lowerBound, $0.upperBound) } ?? "prise")
     }
@@ -97,9 +99,9 @@ private final class FakeSound: PronunciationSound {
 struct PronunciationSessionTests {
 
     private let sentences = [
-        DrillSentence(lesson: 1, n: 2, text: "Una jarra, por favor.", clip: AudioClip(file: "S02.m4a", duration: 2, n: 2),
+        DrillSentence(index: 1, text: "Una jarra, por favor.", audio: URL(fileURLWithPath: "/absorption/s/01.m4a"),
                       targets: [.jota, .r, .v]),
-        DrillSentence(lesson: 2, n: 1, text: "La cena.", clip: AudioClip(file: "S01.m4a", duration: 2, n: 1),
+        DrillSentence(index: 4, text: "La cena.", audio: URL(fileURLWithPath: "/absorption/s/04.m4a"),
                       targets: [.theta]),
     ]
 
@@ -115,7 +117,7 @@ struct PronunciationSessionTests {
 
     private func session(_ judge: ScriptedJudge, sound: FakeSound? = nil) -> PronunciationSession {
         PronunciationSession(sentences: sentences, service: judge, sound: sound ?? FakeSound(),
-                             nativeURL: { URL(fileURLWithPath: "/audio/L00\($0.lesson)/\($0.clip.file)") })
+                             nativeRate: 0.9)
     }
 
     private func read(_ s: PronunciationSession) async {
@@ -257,7 +259,7 @@ struct PronunciationSessionTests {
         await read(s)
         s.playTake()
         s.playFocusWord()
-        #expect(sound.played == ["natif S02.m4a", "prise", "mot 0.42-0.78"])
+        #expect(sound.played == ["natif 01.m4a à 0.9", "prise", "mot 0.42-0.78"])
         #expect(s.playing == .word)
     }
 
@@ -265,9 +267,8 @@ struct PronunciationSessionTests {
     func judgedTakesAreHandedOver() async {
         let judge = ScriptedJudge()
         judge.results = [faulty, clean]
-        var kept: [(String, Int, Bool)] = []
+        var kept: [(Int, Int, Bool)] = []
         let s = PronunciationSession(sentences: sentences, service: judge, sound: FakeSound(),
-                                     nativeURL: { _ in nil },
                                      onJudged: { sentence, attempt, result in
                                          kept.append((sentence.id, attempt, result.hasFault))
                                      })
@@ -276,14 +277,14 @@ struct PronunciationSessionTests {
         // Une prise qui échoue n'est pas gardée.
         judge.failNext = .network("Pas de réseau")
         await read(s)
-        #expect(kept.map(\.0) == ["1-2", "1-2"])
+        #expect(kept.map(\.0) == [1, 1])
         #expect(kept.map(\.1) == [1, 2])
         #expect(kept.map(\.2) == [true, false])
     }
 
     @Test("Aucune phrase : la séance est finie d'emblée")
     func empty() {
-        let s = PronunciationSession(sentences: [], service: ScriptedJudge(), sound: FakeSound(), nativeURL: { _ in nil })
+        let s = PronunciationSession(sentences: [], service: ScriptedJudge(), sound: FakeSound())
         #expect(s.phase == .finished)
         #expect(s.summary.isEmpty)
     }

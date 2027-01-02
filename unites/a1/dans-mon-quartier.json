@@ -1,0 +1,1671 @@
+{
+  "version": 1,
+  "id": "a1_dans_mon_quartier",
+  "number": 8,
+  "level": "A1",
+  "theme": "Ville",
+  "title": "Dans mon quartier",
+  "can_do": "Je peux demander mon chemin et comprendre la réponse.",
+  "functions": [
+    {
+      "fr": "Demander où c'est",
+      "es": [
+        "¿Dónde está la farmacia?",
+        "¿Hay un banco por aquí?"
+      ]
+    },
+    {
+      "fr": "Dire où c'est",
+      "es": [
+        "Está al lado del cine.",
+        "Está lejos."
+      ]
+    },
+    {
+      "fr": "Indiquer un chemin",
+      "es": [
+        "Todo recto y a la derecha."
+      ]
+    },
+    {
+      "fr": "Vérifier",
+      "es": [
+        "¿A la izquierda?"
+      ]
+    },
+    {
+      "fr": "Décrire son quartier",
+      "es": [
+        "En mi barrio hay un parque."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "Todo recto.",
+      "fr": "Tout droit."
+    },
+    {
+      "es": "La segunda calle a la derecha.",
+      "fr": "La deuxième rue à droite."
+    },
+    {
+      "es": "Está a cinco minutos.",
+      "fr": "C'est à cinq minutes."
+    },
+    {
+      "es": "No soy de aquí.",
+      "fr": "Je ne suis pas d'ici."
+    }
+  ],
+  "words": [
+    {
+      "es": "el barrio",
+      "fr": "le quartier",
+      "example": {
+        "es": "Mi barrio es tranquilo.",
+        "form": "barrio",
+        "fr": "Mon quartier est calme."
+      }
+    },
+    {
+      "es": "el centro",
+      "fr": "le centre",
+      "example": {
+        "es": "Vivo lejos del centro.",
+        "form": "centro",
+        "fr": "J'habite loin du centre."
+      }
+    },
+    {
+      "es": "la plaza",
+      "fr": "la place",
+      "example": {
+        "es": "Hay un mercado en la plaza.",
+        "form": "plaza",
+        "fr": "Il y a un marché sur la place."
+      }
+    },
+    {
+      "es": "la avenida",
+      "fr": "l'avenue",
+      "example": {
+        "es": "El hotel está en esta avenida.",
+        "form": "avenida",
+        "fr": "L'hôtel est dans cette avenue."
+      }
+    },
+    {
+      "es": "la esquina",
+      "fr": "le coin (de la rue)",
+      "example": {
+        "es": "Hay un bar en la esquina.",
+        "form": "esquina",
+        "fr": "Il y a un bar au coin."
+      }
+    },
+    {
+      "es": "el semáforo",
+      "fr": "le feu",
+      "example": {
+        "es": "En el semáforo, a la derecha.",
+        "form": "semáforo",
+        "fr": "Au feu, à droite."
+      }
+    },
+    {
+      "es": "el parque",
+      "fr": "le parc",
+      "example": {
+        "es": "Los niños juegan en el parque.",
+        "form": "parque",
+        "fr": "Les enfants jouent dans le parc."
+      }
+    },
+    {
+      "es": "la farmacia",
+      "fr": "la pharmacie",
+      "example": {
+        "es": "La farmacia abre a las nueve.",
+        "form": "farmacia",
+        "fr": "La pharmacie ouvre à neuf heures."
+      }
+    },
+    {
+      "es": "el banco",
+      "fr": "la banque",
+      "note": "veut aussi dire « le banc »",
+      "example": {
+        "es": "El banco cierra a las dos.",
+        "form": "banco",
+        "fr": "La banque ferme à deux heures."
+      }
+    },
+    {
+      "es": "el supermercado",
+      "fr": "le supermarché",
+      "example": {
+        "es": "El supermercado está cerca.",
+        "form": "supermercado",
+        "fr": "Le supermarché est près d'ici."
+      }
+    },
+    {
+      "es": "el mercado",
+      "fr": "le marché",
+      "example": {
+        "es": "Los jueves hay mercado.",
+        "form": "mercado",
+        "fr": "Le jeudi, il y a marché."
+      }
+    },
+    {
+      "es": "la panadería",
+      "fr": "la boulangerie",
+      "example": {
+        "es": "La panadería está al lado.",
+        "form": "panadería",
+        "fr": "La boulangerie est à côté."
+      }
+    },
+    {
+      "es": "la iglesia",
+      "fr": "l'église",
+      "example": {
+        "es": "La iglesia es muy antigua.",
+        "form": "iglesia",
+        "fr": "L'église est très ancienne."
+      }
+    },
+    {
+      "es": "el colegio",
+      "fr": "l'école",
+      "note": "pour les enfants",
+      "example": {
+        "es": "Mis hijos van al colegio.",
+        "form": "colegio",
+        "fr": "Mes enfants vont à l'école."
+      }
+    },
+    {
+      "es": "la estación",
+      "fr": "la gare, la station",
+      "example": {
+        "es": "La estación está lejos.",
+        "form": "estación",
+        "fr": "La gare est loin."
+      }
+    },
+    {
+      "es": "la parada",
+      "fr": "l'arrêt (de bus)",
+      "example": {
+        "es": "La parada está en la plaza.",
+        "form": "parada",
+        "fr": "L'arrêt est sur la place."
+      }
+    },
+    {
+      "es": "el río",
+      "fr": "la rivière, le fleuve",
+      "example": {
+        "es": "El parque está al lado del río.",
+        "form": "río",
+        "fr": "Le parc est à côté de la rivière."
+      }
+    },
+    {
+      "es": "el puente",
+      "fr": "le pont",
+      "example": {
+        "es": "Hay un puente muy antiguo.",
+        "form": "puente",
+        "fr": "Il y a un pont très ancien."
+      }
+    },
+    {
+      "es": "el plano",
+      "fr": "le plan",
+      "example": {
+        "es": "¿Tiene un plano de la ciudad?",
+        "form": "plano",
+        "fr": "Vous avez un plan de la ville ?"
+      }
+    },
+    {
+      "es": "cerca",
+      "fr": "près",
+      "example": {
+        "es": "El banco está cerca de aquí.",
+        "form": "cerca",
+        "fr": "La banque est près d'ici."
+      }
+    },
+    {
+      "es": "lejos",
+      "fr": "loin",
+      "example": {
+        "es": "¿Está lejos?",
+        "form": "lejos",
+        "fr": "C'est loin ?"
+      }
+    },
+    {
+      "es": "al lado de",
+      "fr": "à côté de",
+      "example": {
+        "es": "Está al lado de la iglesia.",
+        "form": "al lado de",
+        "fr": "C'est à côté de l'église."
+      }
+    },
+    {
+      "es": "enfrente de",
+      "fr": "en face de",
+      "example": {
+        "es": "Vivo enfrente de un colegio.",
+        "form": "enfrente de",
+        "fr": "J'habite en face d'une école."
+      }
+    },
+    {
+      "es": "entre",
+      "fr": "entre",
+      "example": {
+        "es": "Está entre el bar y el banco.",
+        "form": "entre",
+        "fr": "C'est entre le bar et la banque."
+      }
+    },
+    {
+      "es": "a la derecha",
+      "fr": "à droite",
+      "example": {
+        "es": "La farmacia está a la derecha.",
+        "form": "a la derecha",
+        "fr": "La pharmacie est à droite."
+      }
+    },
+    {
+      "es": "a la izquierda",
+      "fr": "à gauche",
+      "example": {
+        "es": "El hotel está a la izquierda.",
+        "form": "a la izquierda",
+        "fr": "L'hôtel est à gauche."
+      }
+    },
+    {
+      "es": "todo recto",
+      "fr": "tout droit",
+      "note": "à ne pas confondre avec « derecha »",
+      "example": {
+        "es": "Es todo recto, cinco minutos.",
+        "form": "todo recto",
+        "fr": "C'est tout droit, cinq minutes."
+      }
+    },
+    {
+      "es": "aquí",
+      "fr": "ici",
+      "example": {
+        "es": "Aquí hay muchos bares.",
+        "form": "Aquí",
+        "fr": "Ici, il y a beaucoup de bars."
+      }
+    },
+    {
+      "es": "allí",
+      "fr": "là-bas",
+      "example": {
+        "es": "La parada está allí.",
+        "form": "allí",
+        "fr": "L'arrêt est là-bas."
+      }
+    },
+    {
+      "es": "andando",
+      "fr": "à pied",
+      "example": {
+        "es": "Voy al trabajo andando.",
+        "form": "andando",
+        "fr": "Je vais au travail à pied."
+      }
+    },
+    {
+      "es": "tranquilo",
+      "fr": "calme",
+      "example": {
+        "es": "Es una calle tranquila.",
+        "form": "tranquila",
+        "fr": "C'est une rue calme."
+      }
+    },
+    {
+      "es": "antiguo",
+      "fr": "ancien",
+      "example": {
+        "es": "Vivo en una casa antigua.",
+        "form": "antigua",
+        "fr": "J'habite dans une maison ancienne."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Hay ou está",
+      "lines": [
+        "« Hay » : on ne sait pas si ça existe. « ¿Hay una farmacia? », « hay dos bancos ».",
+        "« Está » : on parle d'une chose précise et on la situe. « La farmacia está en la plaza ».",
+        "Le repère : hay + un, una, dos ; está + el, la."
+      ],
+      "examples": [
+        {
+          "es": "¿Hay un supermercado por aquí?",
+          "fr": "Il y a un supermarché par ici ?"
+        },
+        {
+          "es": "El supermercado está en la plaza.",
+          "fr": "Le supermarché est sur la place."
+        }
+      ]
+    },
+    {
+      "title": "Situer",
+      "lines": [
+        "al lado de, enfrente de, cerca de, lejos de : toujours avec « de ».",
+        "de + el donne « del » : « al lado del banco ». Mais « al lado de la iglesia ».",
+        "« Entre » s'emploie sans « de » : « entre el bar y el banco »."
+      ],
+      "examples": [
+        {
+          "es": "Está enfrente del parque.",
+          "fr": "C'est en face du parc."
+        },
+        {
+          "es": "Está cerca de la estación.",
+          "fr": "C'est près de la gare."
+        }
+      ]
+    },
+    {
+      "title": "La première, la deuxième",
+      "lines": [
+        "primero, segundo, tercero s'accordent : « la primera calle », « la segunda calle », « la tercera calle ».",
+        "Avec un nom masculin au singulier, primero et tercero perdent leur -o : « el primer semáforo ».",
+        "Pour tourner : « la primera a la derecha »."
+      ],
+      "examples": [
+        {
+          "es": "Es la segunda calle a la izquierda.",
+          "fr": "C'est la deuxième rue à gauche."
+        },
+        {
+          "es": "En el primer semáforo, a la derecha.",
+          "fr": "Au premier feu, à droite."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "La pharmacie se repère à sa croix verte. Il y en a toujours une ouverte la nuit : « la farmacia de guardia ».",
+    "Beaucoup de villes ont une « plaza mayor » : la grande place, avec ses terrasses.",
+    "« ¿Está lejos? — A cinco minutos » : les Espagnols donnent souvent la distance en temps de marche."
+  ],
+  "task": {
+    "can_do": "Je peux trouver mon chemin en demandant à un passant.",
+    "brief": "Tu cherches la gare. Demande ton chemin à un passant.",
+    "scene": "Tu es une passante à Cordoue. La gare est tout droit, puis à droite, à dix minutes à pied.",
+    "obstacles": [
+      "Tu indiques d'abord une direction trop vite : si l'apprenant fait répéter, parle plus lentement.",
+      "L'apprenant confond droite et gauche : corrige-le."
+    ],
+    "success": "L'apprenant a demandé le chemin et redit la direction.",
+    "formal": true
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Il y a une pharmacie ?",
+      "goal": "Tu sauras demander s'il y a un lieu près d'ici, et si c'est loin.",
+      "co": "co1",
+      "gist": {
+        "q": "Que veut la fille ?",
+        "options": [
+          "Acheter un billet",
+          "Trouver une pharmacie",
+          "Trouver un taxi"
+        ],
+        "answer": 1,
+        "why": "« ¿Hay una farmacia por aquí? »"
+      },
+      "words": [
+        "la farmacia",
+        "el banco",
+        "el supermercado",
+        "el mercado",
+        "la panadería",
+        "la plaza",
+        "cerca",
+        "lejos",
+        "aquí",
+        "allí",
+        "andando",
+        "todo recto"
+      ],
+      "grammar": "Hay ou está",
+      "phrases": [
+        {
+          "es": "¿Hay una farmacia por aquí?",
+          "fr": "Il y a une pharmacie par ici ?",
+          "swap": {
+            "es": "¿Hay un banco por aquí?",
+            "fr": "Il y a une banque par ici ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿Dónde está el mercado?",
+          "fr": "Où est le marché ?",
+          "swap": {
+            "es": "¿Dónde está la plaza?",
+            "fr": "Où est la place ?"
+          }
+        },
+        {
+          "es": "¿Está lejos?",
+          "fr": "C'est loin ?",
+          "swap": {
+            "es": "¿Está cerca?",
+            "fr": "C'est près ?"
+          },
+          "sounds": [
+            "jota",
+            "θ"
+          ]
+        },
+        {
+          "es": "Perdón, no soy de aquí.",
+          "fr": "Pardon, je ne suis pas d'ici.",
+          "swap": {
+            "es": "Perdón, no entiendo.",
+            "fr": "Pardon, je ne comprends pas."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Todo recto.",
+          "options": [
+            "À droite.",
+            "Tout de suite.",
+            "Tout droit."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Está a diez minutos.",
+          "options": [
+            "C'est à dix minutes.",
+            "C'est au numéro dix.",
+            "C'est à dix heures."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Hay una en la plaza.",
+          "options": [
+            "Il n'y a pas de place.",
+            "Il y en a une sur la place.",
+            "C'est la première place."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "¿___ un banco por aquí?",
+            "answer": "Hay",
+            "fr": "Il y a une banque par ici ?"
+          },
+          {
+            "prompt": "¿Dónde ___ la farmacia?",
+            "answer": "está",
+            "fr": "Où est la pharmacie ?"
+          },
+          {
+            "prompt": "No está lejos, está ___.",
+            "answer": "cerca",
+            "fr": "Ce n'est pas loin, c'est près."
+          }
+        ],
+        "brief": "Tu cherches un supermarché. Écris un message à ta voisine : demande s'il y en a un, où il est, et s'il est loin.",
+        "checks": [
+          "s'il y a un supermarché",
+          "où il est",
+          "s'il est loin"
+        ],
+        "model": "¡Hola! ¿Hay un supermercado en el barrio? ¿Dónde está? ¿Está lejos?"
+      },
+      "ce": "ce3",
+      "culture": [
+        0,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu es dans la rue, à Cordoue. Demande à une passante s'il y a une pharmacie, où elle est, et si c'est loin.",
+        "visible": "Tu cherches : una farmacia",
+        "boxes": [
+          {
+            "label": "Une pharmacie",
+            "hint": "Demande s'il y a une pharmacie.",
+            "model": "¿Hay una farmacia por aquí?",
+            "ask": "¿Necesita algo?",
+            "counts": "Il demande une pharmacie, ou dit qu'il la cherche ou en a besoin ; « ¿farmacia? » suffit.",
+            "reply": "Sí, hay una en la plaza."
+          },
+          {
+            "label": "Où",
+            "hint": "Demande où c'est, ou par où aller.",
+            "model": "¿Dónde está la plaza?",
+            "ask": "¿Sabe dónde está la plaza?",
+            "initiative": true,
+            "counts": "Il demande où c'est ou par où aller, ou dit qu'il ne sait pas où est la place. Demander s'il y a une pharmacie ne suffit pas.",
+            "reply": "La plaza está todo recto."
+          },
+          {
+            "label": "La distance",
+            "hint": "Demande si c'est loin.",
+            "model": "¿Está lejos?",
+            "ask": "¿Va andando?",
+            "initiative": true,
+            "counts": "Il demande si c'est loin, près, ou combien de minutes il faut ; ou répond à « ¿va andando? ».",
+            "reply": "Está cerca, a cinco minutos andando."
+          }
+        ],
+        "opening": "Hola, buenos días.",
+        "idle": "¿Algo más?",
+        "closing": "¡Hasta luego!",
+        "scene": "Tu es une passante à Cordoue. Il y a une pharmacie sur la place, tout droit, à cinq minutes à pied. Tu as un peu de temps."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "À droite, à gauche",
+      "goal": "Tu sauras suivre un chemin et vérifier que tu as bien compris.",
+      "co": "co2",
+      "gist": {
+        "q": "Que fait Marco ?",
+        "options": [
+          "Il réserve une chambre",
+          "Il achète une place de cinéma",
+          "Il demande son chemin"
+        ],
+        "answer": 2,
+        "why": "« ¿Dónde está el Hotel Sol? »"
+      },
+      "words": [
+        "a la derecha",
+        "a la izquierda",
+        "la avenida",
+        "la esquina",
+        "el semáforo",
+        "la estación",
+        "la parada",
+        "el plano"
+      ],
+      "grammar": "La première, la deuxième",
+      "phrases": [
+        {
+          "es": "¿Es a la derecha?",
+          "fr": "C'est à droite ?",
+          "swap": {
+            "es": "¿Es a la izquierda?",
+            "fr": "C'est à gauche ?"
+          },
+          "sounds": [
+            "r",
+            "θ"
+          ]
+        },
+        {
+          "es": "Es la segunda calle a la derecha.",
+          "fr": "C'est la deuxième rue à droite.",
+          "swap": {
+            "es": "Es la primera calle a la izquierda.",
+            "fr": "C'est la première rue à gauche."
+          },
+          "sounds": [
+            "r",
+            "θ"
+          ]
+        },
+        {
+          "es": "En el semáforo, todo recto.",
+          "fr": "Au feu, tout droit.",
+          "swap": {
+            "es": "En la esquina, a la derecha.",
+            "fr": "Au coin, à droite."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿Dónde está la parada?",
+          "fr": "Où est l'arrêt ?",
+          "swap": {
+            "es": "¿Dónde está la estación?",
+            "fr": "Où est la gare ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "La tercera a la izquierda.",
+          "options": [
+            "La troisième à droite.",
+            "La treizième à gauche.",
+            "La troisième à gauche."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "En el primer semáforo.",
+          "options": [
+            "Au premier feu.",
+            "Au prochain arrêt.",
+            "Dans la première rue."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "No, a la derecha.",
+          "options": [
+            "Non, tout droit.",
+            "Non, à droite.",
+            "Non, à gauche."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Es la ___ calle a la derecha.",
+            "answer": "primera",
+            "fr": "C'est la première rue à droite."
+          },
+          {
+            "prompt": "Todo ___ y a la izquierda.",
+            "answer": "recto",
+            "fr": "Tout droit et à gauche."
+          },
+          {
+            "prompt": "El hotel está a ___ derecha.",
+            "answer": "la",
+            "fr": "L'hôtel est à droite."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce1",
+      "culture": [],
+      "mission": {
+        "kind": "written",
+        "brief": "Dani vient chez toi et ne connaît pas le chemin. Réponds-lui en trois phrases : depuis la gare, dis par où aller, où tourner, et combien de minutes il faut.",
+        "visible": "¡Hola! Estoy en la estación. ¿Dónde está tu casa? ¿Está lejos? ¿Voy andando?\nDani",
+        "visible_fr": "Salut ! Je suis à la gare. Où est ta maison ? C'est loin ? J'y vais à pied ?\nDani",
+        "boxes": [
+          {
+            "label": "Le chemin",
+            "hint": "Dis par où commencer : tout droit, l'avenue, une rue…",
+            "model": "Es todo recto por la avenida."
+          },
+          {
+            "label": "Où tourner",
+            "hint": "Dis s'il va à droite ou à gauche.",
+            "model": "En el semáforo, a la derecha."
+          },
+          {
+            "label": "La distance",
+            "hint": "Dis si c'est loin, ou combien de minutes il faut.",
+            "model": "Está a diez minutos andando."
+          }
+        ],
+        "model": "¡Hola, Dani! Es todo recto por la avenida. En el segundo semáforo, a la derecha. Mi casa está a diez minutos andando.\n¡Hasta luego!"
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Mon quartier",
+      "goal": "Tu sauras décrire ton quartier et dire où sont les choses.",
+      "co": "co3",
+      "gist": {
+        "q": "De quoi parle Nuria ?",
+        "options": [
+          "De son quartier",
+          "De ses vacances",
+          "De son travail"
+        ],
+        "answer": 0,
+        "why": "« ¿Te gusta tu barrio, Nuria? »"
+      },
+      "words": [
+        "el barrio",
+        "el centro",
+        "el parque",
+        "la iglesia",
+        "el colegio",
+        "el río",
+        "el puente",
+        "al lado de",
+        "enfrente de",
+        "entre",
+        "tranquilo",
+        "antiguo"
+      ],
+      "grammar": "Situer",
+      "phrases": [
+        {
+          "es": "Mi barrio es muy tranquilo.",
+          "fr": "Mon quartier est très calme.",
+          "swap": {
+            "es": "Mi barrio es muy antiguo.",
+            "fr": "Mon quartier est très ancien."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Hay un parque al lado de mi casa.",
+          "fr": "Il y a un parc à côté de chez moi.",
+          "swap": {
+            "es": "Hay un colegio enfrente de mi casa.",
+            "fr": "Il y a une école en face de chez moi."
+          }
+        },
+        {
+          "es": "Está entre el río y la iglesia.",
+          "fr": "C'est entre la rivière et l'église.",
+          "swap": {
+            "es": "Está entre el puente y el parque.",
+            "fr": "C'est entre le pont et le parc."
+          }
+        },
+        {
+          "es": "Vivo lejos del centro.",
+          "fr": "J'habite loin du centre.",
+          "swap": {
+            "es": "Vivo cerca del centro.",
+            "fr": "J'habite près du centre."
+          },
+          "sounds": [
+            "jota",
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Cómo es tu barrio?",
+          "options": [
+            "Où est ton quartier ?",
+            "Tu changes de quartier ?",
+            "Comment est ton quartier ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Hay de todo.",
+          "options": [
+            "Il y a de tout.",
+            "Il n'y a rien.",
+            "C'est partout."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Está enfrente del banco.",
+          "options": [
+            "C'est à l'intérieur de la banque.",
+            "C'est en face de la banque.",
+            "C'est derrière la banque."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "El bar está al lado ___ banco.",
+            "answer": "del",
+            "fr": "Le bar est à côté de la banque."
+          },
+          {
+            "prompt": "En mi barrio ___ dos parques.",
+            "answer": "hay",
+            "fr": "Dans mon quartier, il y a deux parcs."
+          },
+          {
+            "prompt": "Vivo ___ de la iglesia.",
+            "answer": "enfrente",
+            "fr": "J'habite en face de l'église."
+          }
+        ],
+        "brief": "Décris ton quartier en trois phrases : comment il est, ce qu'il y a, et où est un lieu.",
+        "checks": [
+          "comment est ton quartier",
+          "ce qu'il y a",
+          "où est un lieu"
+        ],
+        "model": "Mi barrio es tranquilo y está lejos del centro. Hay un parque y dos bares. La panadería está al lado de mi casa."
+      },
+      "ce": "ce5",
+      "culture": [
+        1
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Leo cherche un appartement et pense à ton quartier. Dis-lui comment il est, ce qu'il y a, et s'il est loin du centre.",
+        "visible": "TU BARRIO\nCalme · un parc, une boulangerie\nPrès du centre",
+        "boxes": [
+          {
+            "label": "Comment il est",
+            "hint": "Décris ton quartier.",
+            "model": "Es muy tranquilo.",
+            "ask": "¿Es tranquilo?",
+            "counts": "Il décrit son quartier par un adjectif, ou répond à « ¿es tranquilo? »."
+          },
+          {
+            "label": "Ce qu'il y a",
+            "hint": "Dis ce qu'il y a dans ton quartier.",
+            "model": "Hay un parque y una panadería.",
+            "ask": "¿Qué hay en tu barrio?",
+            "counts": "Il nomme au moins un lieu ou un magasin du quartier."
+          },
+          {
+            "label": "Le centre",
+            "hint": "Dis s'il est près ou loin du centre.",
+            "model": "Está cerca del centro.",
+            "ask": "¿Está lejos del centro?",
+            "counts": "Il dit si le quartier est près ou loin du centre, ou répond à la question."
+          }
+        ],
+        "opening": "¡Hola! ¿Cómo es tu barrio?",
+        "idle": "¿Y qué más?",
+        "closing": "Muchas gracias. ¡Hasta luego!",
+        "scene": "Tu es Leo, un ami de l'apprenant. Tu cherches un appartement et son quartier t'intéresse. Tu veux savoir comment il est, quels magasins il y a, et s'il est loin du centre."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Perdu en ville",
+      "goal": "Tu sauras trouver ton chemin jusqu'au bout, même si on te répond trop vite.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Un ami vient te voir. Écris-lui en 30 à 40 mots : où est ta maison, le chemin depuis la gare ou l'arrêt, un repère à côté de chez toi, et la distance.",
+        "checks": [
+          "où est ta maison",
+          "le chemin",
+          "un repère",
+          "la distance",
+          "30 à 40 mots"
+        ],
+        "model": "¡Hola, Dani! Mi casa está en la calle Mayor. Desde la estación, es todo recto y la segunda calle a la izquierda. Vivo enfrente de una farmacia, en el número doce. No está lejos: son diez minutos andando."
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu cherches la gare, à Cordoue, et ton train part bientôt. Demande le chemin, fais préciser la direction, et vérifie que tu as bien compris.",
+        "visible": "Tu cherches : la estación",
+        "boxes": [
+          {
+            "label": "La gare",
+            "hint": "Demande où est la gare.",
+            "model": "Perdón, ¿dónde está la estación?",
+            "ask": "¿Busca algo?",
+            "counts": "Il demande où est la gare, ou dit qu'il la cherche.",
+            "reply": "¿La estación? Todo recto, y la segunda calle a la derecha."
+          },
+          {
+            "label": "La distance",
+            "hint": "Demande si c'est loin.",
+            "model": "¿Está lejos?",
+            "ask": "¿Va andando?",
+            "initiative": true,
+            "counts": "Il demande si c'est loin ou combien de minutes il faut, ou répond à « ¿va andando? ».",
+            "reply": "Está a diez minutos andando."
+          },
+          {
+            "label": "Vérifier",
+            "hint": "On se trompe de côté : redis la bonne direction.",
+            "model": "No, a la derecha, ¿no?",
+            "last_call": "Entonces, la segunda a la izquierda, ¿no?",
+            "counts": "Après « la segunda a la izquierda », il dit que c'est à droite, ou répond non. Répéter « a la derecha » avant cette erreur ne compte pas.",
+            "reply": "¡Ay, sí, perdón! A la derecha."
+          }
+        ],
+        "opening": "Hola, ¿sí?",
+        "idle": "¿Algo más?",
+        "closing": "¡Buen viaje! ¡Hasta luego!",
+        "scene": "Tu es une passante pressée, à Cordoue. La gare est tout droit, puis la deuxième rue à droite, à dix minutes à pied. Tu parles vite, mais tu es gentille.",
+        "shown": {
+          "after": 0,
+          "text": "Tu as noté : todo recto, 2.ª calle a la derecha"
+        }
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Une pharmacie, vite",
+      "speakers": {
+        "Chica": "f",
+        "Señor": "m"
+      },
+      "lines": [
+        [
+          "Chica",
+          "Perdón, señor. ¿Hay una farmacia por aquí?"
+        ],
+        [
+          "Señor",
+          "Sí, hay una en la plaza."
+        ],
+        [
+          "Chica",
+          "¿Está lejos?"
+        ],
+        [
+          "Señor",
+          "No, a cinco minutos andando. Todo recto."
+        ],
+        [
+          "Chica",
+          "¿Todo recto? Muchas gracias."
+        ]
+      ],
+      "lines_fr": [
+        "Pardon, monsieur. Il y a une pharmacie par ici ?",
+        "Oui, il y en a une sur la place.",
+        "C'est loin ?",
+        "Non, à cinq minutes à pied. Tout droit.",
+        "Tout droit ? Merci beaucoup."
+      ],
+      "questions": [
+        {
+          "q": "¿Por dónde va la chica?",
+          "options": [
+            "A la derecha",
+            "A la izquierda",
+            "Todo recto"
+          ],
+          "answer": 2,
+          "why": "« A cinco minutos andando. Todo recto. »"
+        },
+        {
+          "q": "¿Dónde está?",
+          "options": [
+            "Al lado del hotel",
+            "En la plaza",
+            "En la esquina"
+          ],
+          "answer": 1,
+          "why": "« Hay una en la plaza. »"
+        },
+        {
+          "q": "¿A cuántos minutos está?",
+          "options": [
+            "A cinco",
+            "A quince",
+            "A dos"
+          ],
+          "answer": 0,
+          "why": "« A cinco minutos andando. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "L'hôtel Sol",
+      "speakers": {
+        "Marco": "m",
+        "Señora": "f"
+      },
+      "lines": [
+        [
+          "Marco",
+          "Buenas tardes. ¿Dónde está el Hotel Sol?"
+        ],
+        [
+          "Señora",
+          "Es la segunda calle a la izquierda."
+        ],
+        [
+          "Marco",
+          "¿La segunda a la derecha?"
+        ],
+        [
+          "Señora",
+          "No, a la izquierda. Está enfrente del cine."
+        ],
+        [
+          "Marco",
+          "Vale, a la izquierda. ¡Gracias!"
+        ]
+      ],
+      "lines_fr": [
+        "Bonsoir. Où est l'hôtel Sol ?",
+        "C'est la deuxième rue à gauche.",
+        "La deuxième à droite ?",
+        "Non, à gauche. Il est en face du cinéma.",
+        "D'accord, à gauche. Merci !"
+      ],
+      "questions": [
+        {
+          "q": "¿Qué busca Marco?",
+          "options": [
+            "El cine",
+            "La estación",
+            "El hotel"
+          ],
+          "answer": 2,
+          "why": "« ¿Dónde está el Hotel Sol? »"
+        },
+        {
+          "q": "¿Qué calle es?",
+          "options": [
+            "La segunda a la derecha",
+            "La segunda a la izquierda",
+            "La primera a la derecha"
+          ],
+          "answer": 1,
+          "why": "La dame corrige : « no, a la izquierda »."
+        },
+        {
+          "q": "¿Qué hay enfrente del hotel?",
+          "options": [
+            "Un cine",
+            "Un banco",
+            "Un parque"
+          ],
+          "answer": 0,
+          "why": "« Está enfrente del cine. »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Mon quartier",
+      "speakers": {
+        "Leo": "m",
+        "Nuria": "f"
+      },
+      "lines": [
+        [
+          "Leo",
+          "¿Te gusta tu barrio, Nuria?"
+        ],
+        [
+          "Nuria",
+          "Sí, es muy tranquilo. Hay un parque y un río."
+        ],
+        [
+          "Leo",
+          "¿Y hay tiendas?"
+        ],
+        [
+          "Nuria",
+          "Pocas: una panadería y un supermercado."
+        ],
+        [
+          "Leo",
+          "¿Está cerca del centro?"
+        ],
+        [
+          "Nuria",
+          "No, está lejos. Pero hay una parada enfrente de mi casa."
+        ]
+      ],
+      "lines_fr": [
+        "Tu aimes ton quartier, Nuria ?",
+        "Oui, il est très calme. Il y a un parc et une rivière.",
+        "Et il y a des magasins ?",
+        "Peu : une boulangerie et un supermarché.",
+        "C'est près du centre ?",
+        "Non, c'est loin. Mais il y a un arrêt en face de chez moi."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde está el barrio de Nuria?",
+          "options": [
+            "Lejos del centro",
+            "Cerca del centro",
+            "En el centro"
+          ],
+          "answer": 0,
+          "why": "« ¿Está cerca del centro? — No, está lejos. »"
+        },
+        {
+          "q": "¿Qué tiendas hay?",
+          "options": [
+            "Una farmacia y un supermercado",
+            "Una farmacia y un mercado",
+            "Una panadería y un supermercado"
+          ],
+          "answer": 2,
+          "why": "« Pocas: una panadería y un supermercado. »"
+        },
+        {
+          "q": "Además del parque, ¿qué hay en el barrio?",
+          "options": [
+            "Un museo",
+            "Un río",
+            "Un cine"
+          ],
+          "answer": 1,
+          "why": "« Hay un parque y un río. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "L'office de tourisme",
+      "speakers": {
+        "Empleado": "m"
+      },
+      "lines": [
+        [
+          "Empleado",
+          "Estamos en la plaza, aquí, en el plano."
+        ],
+        [
+          "Empleado",
+          "El museo está a la derecha, al lado del banco."
+        ],
+        [
+          "Empleado",
+          "La iglesia antigua está lejos, a treinta minutos."
+        ],
+        [
+          "Empleado",
+          "El mercado está muy cerca, entre el río y el parque."
+        ],
+        [
+          "Empleado",
+          "Hoy es lunes: el museo está cerrado."
+        ]
+      ],
+      "lines_fr": [
+        "Nous sommes sur la place, ici, sur le plan.",
+        "Le musée est à droite, à côté de la banque.",
+        "La vieille église est loin, à trente minutes.",
+        "Le marché est tout près, entre la rivière et le parc.",
+        "Aujourd'hui, c'est lundi : le musée est fermé."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué está entre el río y el parque?",
+          "options": [
+            "El museo",
+            "La iglesia",
+            "El mercado"
+          ],
+          "answer": 2,
+          "why": "« El mercado está muy cerca, entre el río y el parque. »"
+        },
+        {
+          "q": "¿Qué está lejos?",
+          "options": [
+            "El mercado",
+            "La iglesia",
+            "El museo"
+          ],
+          "answer": 1,
+          "why": "« La iglesia antigua está lejos. »"
+        },
+        {
+          "q": "¿Qué día es?",
+          "options": [
+            "Lunes",
+            "Domingo",
+            "Martes"
+          ],
+          "answer": 0,
+          "why": "« Hoy es lunes: el museo está cerrado. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Je ne suis pas d'ici",
+      "speakers": {
+        "Turista": "f",
+        "Chico": "m"
+      },
+      "lines": [
+        [
+          "Turista",
+          "Perdón, ¿dónde está la estación?"
+        ],
+        [
+          "Chico",
+          "Lo siento, no soy de aquí. Pero tengo un plano."
+        ],
+        [
+          "Turista",
+          "¡Qué bien! ¿Dónde estamos?"
+        ],
+        [
+          "Chico",
+          "En la avenida de Goya, al lado del puente."
+        ],
+        [
+          "Turista",
+          "Ah, sí. Y la estación está aquí, a la izquierda."
+        ]
+      ],
+      "lines_fr": [
+        "Pardon, où est la gare ?",
+        "Désolé, je ne suis pas d'ici. Mais j'ai un plan.",
+        "Super ! Où sommes-nous ?",
+        "Avenue de Goya, à côté du pont.",
+        "Ah oui. Et la gare est ici, à gauche."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué tiene el chico?",
+          "options": [
+            "Un coche",
+            "Un libro",
+            "Un plano"
+          ],
+          "answer": 2,
+          "why": "« No soy de aquí. Pero tengo un plano. »"
+        },
+        {
+          "q": "¿Dónde están?",
+          "options": [
+            "En la estación",
+            "Al lado del puente",
+            "En la plaza"
+          ],
+          "answer": 1,
+          "why": "« En la avenida de Goya, al lado del puente. »"
+        },
+        {
+          "q": "¿Dónde está la estación?",
+          "options": [
+            "A la izquierda",
+            "A la derecha",
+            "Todo recto"
+          ],
+          "answer": 0,
+          "why": "« La estación está aquí, a la izquierda. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Le rendez-vous",
+      "speakers": {
+        "Julia": "f",
+        "Dani": "m"
+      },
+      "lines": [
+        [
+          "Julia",
+          "¿Dónde estás, Dani?"
+        ],
+        [
+          "Dani",
+          "En la plaza, enfrente de la iglesia. ¿Y tú?"
+        ],
+        [
+          "Julia",
+          "En la parada, al lado del mercado."
+        ],
+        [
+          "Dani",
+          "Está muy cerca. Es la primera calle a la derecha."
+        ],
+        [
+          "Julia",
+          "Vale. ¿Hay un bar en la plaza?"
+        ],
+        [
+          "Dani",
+          "Hay tres, pero están cerrados."
+        ]
+      ],
+      "lines_fr": [
+        "Où es-tu, Dani ?",
+        "Sur la place, en face de l'église. Et toi ?",
+        "À l'arrêt, à côté du marché.",
+        "C'est tout près. C'est la première rue à droite.",
+        "D'accord. Il y a un bar sur la place ?",
+        "Il y en a trois, mais ils sont fermés."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde está Dani?",
+          "options": [
+            "Al lado del mercado",
+            "En un bar",
+            "Enfrente de la iglesia"
+          ],
+          "answer": 2,
+          "why": "« En la plaza, enfrente de la iglesia. »"
+        },
+        {
+          "q": "¿Por dónde va Julia?",
+          "options": [
+            "La primera calle a la izquierda",
+            "La primera calle a la derecha",
+            "Todo recto"
+          ],
+          "answer": 1,
+          "why": "« Es la primera calle a la derecha. »"
+        },
+        {
+          "q": "¿Cómo están los bares?",
+          "options": [
+            "Cerrados",
+            "Abiertos",
+            "Muy lejos"
+          ],
+          "answer": 0,
+          "why": "« Hay tres, pero están cerrados. »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Comment venir",
+      "kind": "message",
+      "text": "¡Hola!\n\nMi casa está cerca de la estación. Es todo recto por la avenida. En el segundo semáforo, a la derecha. Hay una panadería en la esquina: yo vivo enfrente, en el número 8.\n\nSon diez minutos andando. ¡Hasta luego!\nPilar",
+      "text_fr": "Salut !\n\nMa maison est près de la gare. C'est tout droit dans l'avenue. Au deuxième feu, à droite. Il y a une boulangerie au coin : j'habite en face, au numéro 8.\n\nC'est à dix minutes à pied. À tout à l'heure !\nPilar",
+      "questions": [
+        {
+          "q": "¿Qué hay en la esquina?",
+          "options": [
+            "Un bar",
+            "Una farmacia",
+            "Una panadería"
+          ],
+          "answer": 2,
+          "why": "« Hay una panadería en la esquina. »"
+        },
+        {
+          "q": "En el segundo semáforo, ¿adónde vas?",
+          "options": [
+            "A la izquierda",
+            "A la derecha",
+            "Todo recto"
+          ],
+          "answer": 1,
+          "why": "« En el segundo semáforo, a la derecha. »"
+        },
+        {
+          "q": "¿Cómo va el amigo de Pilar?",
+          "options": [
+            "Andando",
+            "En taxi",
+            "En bicicleta"
+          ],
+          "answer": 0,
+          "why": "« Son diez minutos andando. »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "À louer",
+      "kind": "web",
+      "text": "APARTAMENTO EN EL BARRIO DE SANTA ANA\n\nCalle tranquila, a dos minutos de la parada de autobús. Enfrente hay un parque y al lado, un colegio. El supermercado y la farmacia están en la misma plaza.\n\nEl centro está a quince minutos andando.",
+      "text_fr": "APPARTEMENT DANS LE QUARTIER DE SANTA ANA\n\nRue calme, à deux minutes de l'arrêt de bus. En face, il y a un parc et à côté, une école. Le supermarché et la pharmacie sont sur la même place.\n\nLe centre est à quinze minutes à pied.",
+      "questions": [
+        {
+          "q": "¿Qué hay enfrente?",
+          "options": [
+            "Un colegio",
+            "Un parque",
+            "Una farmacia"
+          ],
+          "answer": 1,
+          "why": "« Enfrente hay un parque. » L'école est à côté."
+        },
+        {
+          "q": "¿Qué hay al lado?",
+          "options": [
+            "Un colegio",
+            "Un supermercado",
+            "Un parque"
+          ],
+          "answer": 0,
+          "why": "« Al lado, un colegio. » Le parc est en face."
+        },
+        {
+          "q": "¿A cuántos minutos está la parada?",
+          "options": [
+            "A cinco",
+            "A quince",
+            "A dos"
+          ],
+          "answer": 2,
+          "why": "« A dos minutos de la parada. » Quinze, c'est pour le centre."
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Panneaux en ville",
+      "kind": "signs",
+      "text": "A. ESTACIÓN DE TREN\nTodo recto, 200 m\n\nB. FARMACIA MORA\nAbierta de noche\nCalle del Río, 3 (al lado del puente)\n\nC. MERCADO DE SAN JUAN\nMartes y viernes, de 8:00 a 14:00\nPlaza Mayor",
+      "text_fr": "A. GARE\nTout droit, 200 m\n\nB. PHARMACIE MORA\nOuverte la nuit\n3, rue del Río (à côté du pont)\n\nC. MARCHÉ DE SAN JUAN\nMardi et vendredi, de 8 h à 14 h\nPlaza Mayor",
+      "questions": [
+        {
+          "q": "¿A cuántos metros está la estación?",
+          "options": [
+            "A 100",
+            "A 800",
+            "A 200"
+          ],
+          "answer": 2,
+          "why": "« Todo recto, 200 m. »"
+        },
+        {
+          "q": "¿Cuándo hay mercado?",
+          "options": [
+            "Los sábados y los domingos",
+            "Los martes y los viernes",
+            "Los lunes y los jueves"
+          ],
+          "answer": 1,
+          "why": "Panneau C : « martes y viernes »."
+        },
+        {
+          "q": "¿Qué hay al lado del puente?",
+          "options": [
+            "La farmacia",
+            "La estación",
+            "La plaza"
+          ],
+          "answer": 0,
+          "why": "« Calle del Río, 3 (al lado del puente) »."
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Je suis perdu",
+      "kind": "chat",
+      "text": "Álex: ¡No encuentro el bar! Estoy en una plaza con una iglesia.\nRita: Vale. ¿Hay un banco enfrente de la iglesia?\nÁlex: Sí, y un supermercado.\nRita: El bar está en la calle del supermercado.\nÁlex: ¿A la izquierda del supermercado?\nRita: No, a la derecha. ¡Estoy en la esquina!",
+      "text_fr": "Álex : Je ne trouve pas le bar ! Je suis sur une place avec une église.\nRita : D'accord. Il y a une banque en face de l'église ?\nÁlex : Oui, et un supermarché.\nRita : Le bar est dans la rue du supermarché.\nÁlex : À gauche du supermarché ?\nRita : Non, à droite. Je suis au coin !",
+      "questions": [
+        {
+          "q": "¿Dónde está Álex?",
+          "options": [
+            "En el bar",
+            "En el supermercado",
+            "En una plaza"
+          ],
+          "answer": 2,
+          "why": "« Estoy en una plaza con una iglesia. »"
+        },
+        {
+          "q": "¿Qué hay enfrente de la iglesia?",
+          "options": [
+            "El bar",
+            "Un banco",
+            "Una parada"
+          ],
+          "answer": 1,
+          "why": "Rita demande s'il y a une banque en face, et Álex dit oui."
+        },
+        {
+          "q": "¿Dónde está el bar?",
+          "options": [
+            "A la derecha del supermercado",
+            "A la izquierda del supermercado",
+            "Al lado de la iglesia"
+          ],
+          "answer": 0,
+          "why": "« No, a la derecha. »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Deux quartiers",
+      "kind": "web",
+      "text": "Tomás, 30 años: Vivo en el centro. Hay bares, cines y muchas tiendas. Voy andando a todos los sitios, pero no es tranquilo: hay gente toda la noche.\n\nCarmen, 62 años: Mi barrio está lejos del centro. Hay un parque muy bonito y conozco a todos. Pero no hay farmacia ni banco.",
+      "text_fr": "Tomás, 30 ans : J'habite dans le centre. Il y a des bars, des cinémas et beaucoup de magasins. Je vais partout à pied, mais ce n'est pas calme : il y a du monde toute la nuit.\n\nCarmen, 62 ans : Mon quartier est loin du centre. Il y a un très joli parc et je connais tout le monde. Mais il n'y a ni pharmacie ni banque.",
+      "questions": [
+        {
+          "q": "¿Cómo va Tomás a los sitios?",
+          "options": [
+            "Andando",
+            "En autobús",
+            "En bicicleta"
+          ],
+          "answer": 0,
+          "why": "« Voy andando a todos los sitios. »"
+        },
+        {
+          "q": "¿Cuántos años tiene Carmen?",
+          "options": [
+            "52",
+            "30",
+            "62"
+          ],
+          "answer": 2,
+          "why": "« Carmen, 62 años. » Trente ans, c'est Tomás."
+        },
+        {
+          "q": "¿Dónde está el barrio de Carmen?",
+          "options": [
+            "En el centro",
+            "Lejos del centro",
+            "Al lado del centro"
+          ],
+          "answer": 1,
+          "why": "« Mi barrio está lejos del centro. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Visiter le village",
+      "kind": "web",
+      "text": "UN DÍA EN ALMAGRO\n\nLa estación está a diez minutos del centro. En la Plaza Mayor hay un teatro muy antiguo y muchos bares. El museo está enfrente del teatro.\n\nPara comer: el restaurante Casa Lola, en la calle de la iglesia, a la izquierda de la plaza.\n\nLos lunes, el teatro está cerrado.",
+      "text_fr": "UNE JOURNÉE À ALMAGRO\n\nLa gare est à dix minutes du centre. Sur la Plaza Mayor, il y a un théâtre très ancien et beaucoup de bars. Le musée est en face du théâtre.\n\nPour manger : le restaurant Casa Lola, dans la rue de l'église, à gauche de la place.\n\nLe lundi, le théâtre est fermé.",
+      "questions": [
+        {
+          "q": "¿Dónde está el museo?",
+          "options": [
+            "En la estación",
+            "Enfrente del teatro",
+            "Al lado de la iglesia"
+          ],
+          "answer": 1,
+          "why": "« El museo está enfrente del teatro. »"
+        },
+        {
+          "q": "¿Qué está en la calle de la iglesia?",
+          "options": [
+            "El restaurante",
+            "El teatro",
+            "La estación"
+          ],
+          "answer": 0,
+          "why": "« Casa Lola, en la calle de la iglesia. »"
+        },
+        {
+          "q": "¿Qué no abre los lunes?",
+          "options": [
+            "El museo",
+            "El restaurante",
+            "El teatro"
+          ],
+          "answer": 2,
+          "why": "« Los lunes, el teatro está cerrado. »"
+        }
+      ]
+    }
+  ]
+}

@@ -51,7 +51,6 @@ struct ConversationView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject private var player: SessionPlayer
     @EnvironmentObject private var settings: AppSettings
 
     @State private var session: ConversationSession
@@ -131,7 +130,6 @@ struct ConversationView: View {
             }
         }
         .task {
-            player.pause()
             lastTick = DayClock.systemNow()
             if let setup {
                 session.profile = setup.profile
@@ -503,7 +501,7 @@ struct ConversationView: View {
         case .opening, .waiting:
             hint(" ")
         case .micDenied:
-            hint("Le micro est refusé : autorise-le dans Réglages › Assimil")
+            hint("Le micro est refusé : autorise-le dans Réglages › lalalang")
         case .failed(let reason):
             VStack(spacing: 8) {
                 Text(reason)

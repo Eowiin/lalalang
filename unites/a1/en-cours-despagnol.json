@@ -1,0 +1,1603 @@
+{
+  "version": 1,
+  "id": "a1_en_cours_despagnol",
+  "number": 3,
+  "level": "A1",
+  "theme": "Éducation",
+  "title": "En cours d'espagnol",
+  "can_do": "Je peux dire que je ne comprends pas, faire répéter et demander un mot.",
+  "functions": [
+    {
+      "fr": "Dire qu'on ne comprend pas",
+      "es": [
+        "No entiendo.",
+        "No sé."
+      ]
+    },
+    {
+      "fr": "Faire répéter",
+      "es": [
+        "¿Puede repetir, por favor?",
+        "Más despacio, por favor."
+      ]
+    },
+    {
+      "fr": "Demander un mot",
+      "es": [
+        "¿Cómo se dice «merci» en español?"
+      ]
+    },
+    {
+      "fr": "Demander un sens",
+      "es": [
+        "¿Qué significa «deberes»?"
+      ]
+    },
+    {
+      "fr": "Dire ce qu'on étudie",
+      "es": [
+        "Estudio español.",
+        "Hablo un poco de español."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "Escuchad.",
+      "fr": "Écoutez."
+    },
+    {
+      "es": "Página diez, por favor.",
+      "fr": "Page dix, s'il vous plaît."
+    },
+    {
+      "es": "¿Entiendes?",
+      "fr": "Tu comprends ?"
+    },
+    {
+      "es": "En parejas.",
+      "fr": "Par deux."
+    }
+  ],
+  "words": [
+    {
+      "es": "la clase",
+      "fr": "le cours, la classe",
+      "example": {
+        "es": "Hoy tenemos clase de español.",
+        "form": "clase",
+        "fr": "Aujourd'hui, nous avons cours d'espagnol."
+      }
+    },
+    {
+      "es": "la universidad",
+      "fr": "l'université",
+      "example": {
+        "es": "Nora estudia en la universidad.",
+        "form": "universidad",
+        "fr": "Nora étudie à l'université."
+      }
+    },
+    {
+      "es": "la biblioteca",
+      "fr": "la bibliothèque",
+      "example": {
+        "es": "Los libros están en la biblioteca.",
+        "form": "biblioteca",
+        "fr": "Les livres sont à la bibliothèque."
+      }
+    },
+    {
+      "es": "el compañero, la compañera",
+      "fr": "le, la camarade",
+      "example": {
+        "es": "Practico con una compañera.",
+        "form": "compañera",
+        "fr": "Je m'entraîne avec une camarade."
+      }
+    },
+    {
+      "es": "el libro",
+      "fr": "le livre",
+      "example": {
+        "es": "No tengo el libro.",
+        "form": "libro",
+        "fr": "Je n'ai pas le livre."
+      }
+    },
+    {
+      "es": "la página",
+      "fr": "la page",
+      "example": {
+        "es": "¿Qué página es?",
+        "form": "página",
+        "fr": "C'est quelle page ?"
+      }
+    },
+    {
+      "es": "el ejercicio",
+      "fr": "l'exercice",
+      "example": {
+        "es": "No entiendo el ejercicio siete.",
+        "form": "ejercicio",
+        "fr": "Je ne comprends pas l'exercice sept."
+      }
+    },
+    {
+      "es": "los deberes",
+      "fr": "les devoirs",
+      "example": {
+        "es": "¿Tenemos deberes para mañana?",
+        "form": "deberes",
+        "fr": "Nous avons des devoirs pour demain ?"
+      }
+    },
+    {
+      "es": "el examen",
+      "fr": "l'examen",
+      "example": {
+        "es": "El examen es difícil.",
+        "form": "examen",
+        "fr": "L'examen est difficile."
+      }
+    },
+    {
+      "es": "la pregunta",
+      "fr": "la question",
+      "example": {
+        "es": "Tengo una pregunta.",
+        "form": "pregunta",
+        "fr": "J'ai une question."
+      }
+    },
+    {
+      "es": "la palabra",
+      "fr": "le mot",
+      "example": {
+        "es": "¿Qué significa esta palabra?",
+        "form": "palabra",
+        "fr": "Que signifie ce mot ?"
+      }
+    },
+    {
+      "es": "el texto",
+      "fr": "le texte",
+      "example": {
+        "es": "El texto está en la página diez.",
+        "form": "texto",
+        "fr": "Le texte est à la page dix."
+      }
+    },
+    {
+      "es": "el diccionario",
+      "fr": "le dictionnaire",
+      "example": {
+        "es": "Necesito un diccionario.",
+        "form": "diccionario",
+        "fr": "J'ai besoin d'un dictionnaire."
+      }
+    },
+    {
+      "es": "el bolígrafo",
+      "fr": "le stylo",
+      "example": {
+        "es": "¿Tienes un bolígrafo?",
+        "form": "bolígrafo",
+        "fr": "Tu as un stylo ?"
+      }
+    },
+    {
+      "es": "el ordenador",
+      "fr": "l'ordinateur",
+      "example": {
+        "es": "Estudio con el ordenador.",
+        "form": "ordenador",
+        "fr": "J'étudie avec l'ordinateur."
+      }
+    },
+    {
+      "es": "el minuto",
+      "fr": "la minute",
+      "example": {
+        "es": "El ejercicio es de cinco minutos.",
+        "form": "minutos",
+        "fr": "L'exercice dure cinq minutes."
+      }
+    },
+    {
+      "es": "hablar",
+      "fr": "parler",
+      "example": {
+        "es": "Hablo francés y un poco de español.",
+        "form": "Hablo",
+        "fr": "Je parle français et un peu espagnol."
+      }
+    },
+    {
+      "es": "escuchar",
+      "fr": "écouter",
+      "example": {
+        "es": "Escuchamos al profesor.",
+        "form": "Escuchamos",
+        "fr": "Nous écoutons le professeur."
+      }
+    },
+    {
+      "es": "estudiar",
+      "fr": "étudier",
+      "example": {
+        "es": "¿Dónde estudias español?",
+        "form": "estudias",
+        "fr": "Où étudies-tu l'espagnol ?"
+      }
+    },
+    {
+      "es": "practicar",
+      "fr": "pratiquer, s'entraîner",
+      "example": {
+        "es": "Practico con un amigo mexicano.",
+        "form": "Practico",
+        "fr": "Je m'entraîne avec un ami mexicain."
+      }
+    },
+    {
+      "es": "necesitar",
+      "fr": "avoir besoin de",
+      "example": {
+        "es": "¿Necesitas el libro?",
+        "form": "Necesitas",
+        "fr": "Tu as besoin du livre ?"
+      }
+    },
+    {
+      "es": "preguntar",
+      "fr": "demander",
+      "example": {
+        "es": "Leo pregunta a la profesora.",
+        "form": "pregunta",
+        "fr": "Leo demande à la professeure."
+      }
+    },
+    {
+      "es": "leer",
+      "fr": "lire",
+      "example": {
+        "es": "Hoy leemos un texto fácil.",
+        "form": "leemos",
+        "fr": "Aujourd'hui, nous lisons un texte facile."
+      }
+    },
+    {
+      "es": "escribir",
+      "fr": "écrire",
+      "example": {
+        "es": "¿Cómo se escribe esta palabra?",
+        "form": "escribe",
+        "fr": "Comment s'écrit ce mot ?"
+      }
+    },
+    {
+      "es": "entender",
+      "fr": "comprendre",
+      "note": "entiendo, entiendes, entiende",
+      "example": {
+        "es": "Perdón, no entiendo.",
+        "form": "entiendo",
+        "fr": "Pardon, je ne comprends pas."
+      }
+    },
+    {
+      "es": "fácil",
+      "fr": "facile",
+      "example": {
+        "es": "El ejercicio es fácil.",
+        "form": "fácil",
+        "fr": "L'exercice est facile."
+      }
+    },
+    {
+      "es": "difícil",
+      "fr": "difficile",
+      "example": {
+        "es": "Es una pregunta difícil.",
+        "form": "difícil",
+        "fr": "C'est une question difficile."
+      }
+    },
+    {
+      "es": "largo",
+      "fr": "long",
+      "example": {
+        "es": "El texto es muy largo.",
+        "form": "largo",
+        "fr": "Le texte est très long."
+      }
+    },
+    {
+      "es": "corto",
+      "fr": "court",
+      "example": {
+        "es": "Es un ejercicio corto.",
+        "form": "corto",
+        "fr": "C'est un exercice court."
+      }
+    },
+    {
+      "es": "despacio",
+      "fr": "lentement",
+      "example": {
+        "es": "Más despacio, por favor.",
+        "form": "despacio",
+        "fr": "Plus lentement, s'il vous plaît."
+      }
+    },
+    {
+      "es": "un poco",
+      "fr": "un peu",
+      "example": {
+        "es": "Hablo un poco de español.",
+        "form": "un poco",
+        "fr": "Je parle un peu espagnol."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Les verbes en -ar",
+      "lines": [
+        "hablo, hablas, habla, hablamos, habláis, hablan.",
+        "Pareil pour estudiar, escuchar, practicar, necesitar, trabajar.",
+        "« Vosotros » (habláis) sert à tutoyer plusieurs personnes. C'est la forme normale en Espagne."
+      ],
+      "examples": [
+        {
+          "es": "Estudiamos en casa.",
+          "fr": "Nous étudions à la maison."
+        },
+        {
+          "es": "¿Habláis francés?",
+          "fr": "Vous parlez français ?"
+        }
+      ]
+    },
+    {
+      "title": "Dire non, poser une question",
+      "lines": [
+        "« No » se met juste avant le verbe, et il suffit : « no hablo inglés ».",
+        "Une question garde l'ordre de la phrase. C'est la voix qui monte, et on écrit ¿ au début.",
+        "Les mots de question portent un accent : qué, quién, cómo, dónde, cuánto."
+      ],
+      "examples": [
+        {
+          "es": "No entiendo la pregunta.",
+          "fr": "Je ne comprends pas la question."
+        },
+        {
+          "es": "¿Dónde estudias?",
+          "fr": "Où étudies-tu ?"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "En Espagne, on tutoie souvent son professeur et on l'appelle par son prénom.",
+    "Une note va en général de 0 à 10, et on réussit à partir de 5.",
+    "Le point d'interrogation à l'envers prévient dès le début qu'on lit une question."
+  ],
+  "task": {
+    "can_do": "Je peux demander de l'aide en cours.",
+    "brief": "Tu es en cours d'espagnol. La professeure donne les devoirs, mais tu n'as pas tout compris. Demande-lui ce qu'il te faut.",
+    "scene": "Tu es professeure d'espagnol. À la fin du cours, tu donnes les devoirs : lire le texte de la page 67 et écrire six mots nouveaux. Dis-le d'abord en une seule phrase.",
+    "obstacles": [
+      "Tu utilises le mot « deberes ». Si l'apprenant demande ce que ça veut dire, explique-le simplement en espagnol.",
+      "L'apprenant doit avoir la bonne page. S'il se trompe entre 67 et 77, répète plus lentement."
+    ],
+    "success": "L'apprenant a fait répéter ou expliquer quelque chose, et il a redit la bonne page ou le bon exercice.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Je ne comprends pas",
+      "goal": "Tu sauras dire que tu ne comprends pas et faire répéter.",
+      "co": "co1",
+      "gist": {
+        "q": "Quel est le problème d'Adam ?",
+        "options": [
+          "Il n'a pas de livre",
+          "Il ne comprend pas le numéro",
+          "Il arrive en retard"
+        ],
+        "answer": 1,
+        "why": "Il demande « ¿qué página? », puis « más despacio, por favor »."
+      },
+      "words": [
+        "la clase",
+        "el libro",
+        "la página",
+        "la pregunta",
+        "la palabra",
+        "entender",
+        "preguntar",
+        "despacio",
+        "un poco"
+      ],
+      "grammar": "Dire non, poser une question",
+      "phrases": [
+        {
+          "es": "Perdón, no entiendo.",
+          "fr": "Pardon, je ne comprends pas.",
+          "swap": {
+            "es": "Perdón, no entiendo la pregunta.",
+            "fr": "Pardon, je ne comprends pas la question."
+          }
+        },
+        {
+          "es": "¿Qué página?",
+          "fr": "Quelle page ?",
+          "swap": {
+            "es": "¿Qué libro?",
+            "fr": "Quel livre ?"
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "¿Qué significa «deberes»?",
+          "fr": "Que veut dire « deberes » ?",
+          "swap": {
+            "es": "¿Qué significa «largo»?",
+            "fr": "Que veut dire « largo » ?"
+          }
+        },
+        {
+          "es": "¿Cómo se dice «merci» en español?",
+          "fr": "Comment dit-on « merci » en espagnol ?",
+          "swap": {
+            "es": "¿Cómo se dice «livre» en español?",
+            "fr": "Comment dit-on « livre » en espagnol ?"
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Entiendes?",
+          "options": [
+            "Tu attends ?",
+            "Tu entends ?",
+            "Tu comprends ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Página quince, por favor.",
+          "options": [
+            "Page quinze, s'il vous plaît.",
+            "Page cinq, s'il vous plaît.",
+            "Quinze pages, s'il vous plaît."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Escuchad.",
+          "options": [
+            "Écrivez.",
+            "Écoutez.",
+            "Taisez-vous."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "No ___ la pregunta.",
+            "answer": "entiendo",
+            "fr": "Je ne comprends pas la question."
+          },
+          {
+            "prompt": "Más ___, por favor.",
+            "answer": "despacio",
+            "fr": "Plus lentement, s'il vous plaît."
+          },
+          {
+            "prompt": "¿___ se dice «page»?",
+            "answer": "Cómo",
+            "fr": "Comment dit-on « page » ?"
+          }
+        ],
+        "brief": "Écris deux phrases à ton professeur : tu ne comprends pas un mot, et tu demandes ce qu'il veut dire.",
+        "checks": [
+          "que tu ne comprends pas",
+          "ta question sur un mot"
+        ],
+        "model": "Perdón, no entiendo la página diez. ¿Qué significa «despacio»?"
+      },
+      "ce": "ce3",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "En cours, ton professeur parle trop vite. Dis que tu ne comprends pas, demande la page, puis demande ce que veut dire un mot.",
+        "visible": "Au tableau : deberes, página, largo",
+        "boxes": [
+          {
+            "label": "Tu ne comprends pas",
+            "hint": "Dis que tu ne comprends pas, ou demande de répéter.",
+            "model": "Perdón, no entiendo. ¿Puede repetir?",
+            "ask": "¿Entiendes?",
+            "counts": "Il dit qu'il ne comprend pas, demande de répéter ou de parler plus lentement. Ici, « no entiendo » remplit la case.",
+            "reply": "Claro, más despacio: hoy hablamos de la ciudad."
+          },
+          {
+            "label": "La page",
+            "hint": "Demande quelle page.",
+            "model": "¿Qué página, por favor?",
+            "ask": "¿Tienes la página?",
+            "counts": "Il demande la page, ou dit qu'il ne l'a pas (« no » après « ¿tienes la página? »).",
+            "reply": "La página treinta. Tres, cero."
+          },
+          {
+            "label": "Un mot",
+            "hint": "Demande ce que veut dire un mot du tableau.",
+            "model": "¿Qué significa «deberes»?",
+            "ask": "¿Qué palabra no entiendes?",
+            "counts": "Il demande le sens d'un mot, ou cite un mot qu'il ne comprend pas.",
+            "reply": "Buena pregunta: está en el libro, en la página diez."
+          }
+        ],
+        "opening": "¡Hola! Hoy hablamos de la ciudad, página treinta, ejercicio dos. ¿Sí?",
+        "idle": "¿Tienes otra pregunta?",
+        "closing": "Muy bien. ¡Empezamos!",
+        "scene": "Tu es professeure d'espagnol à Salamanque. Tu parles trop vite. Aujourd'hui, le cours est à la page trente. « Deberes » sont les exercices pour la maison, « largo » est le contraire de « corto ». Tu aides volontiers."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Les devoirs",
+      "goal": "Tu sauras parler des devoirs, et dire ce dont tu as besoin.",
+      "co": "co2",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "D'un examen raté",
+          "Du prix d'un livre",
+          "De ce qu'il faut faire à la maison"
+        ],
+        "answer": 2,
+        "why": "« Deberes » : les exercices pour la maison."
+      },
+      "words": [
+        "el ejercicio",
+        "los deberes",
+        "el texto",
+        "el diccionario",
+        "el bolígrafo",
+        "el ordenador",
+        "necesitar",
+        "leer",
+        "escribir",
+        "fácil",
+        "difícil",
+        "largo",
+        "corto"
+      ],
+      "grammar": "Les verbes en -ar",
+      "phrases": [
+        {
+          "es": "Necesito un bolígrafo.",
+          "fr": "J'ai besoin d'un stylo.",
+          "swap": {
+            "es": "Necesito el libro.",
+            "fr": "J'ai besoin du livre."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "¿Tenemos deberes?",
+          "fr": "On a des devoirs ?",
+          "swap": {
+            "es": "¿Tenemos examen?",
+            "fr": "On a un examen ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "El ejercicio es muy largo.",
+          "fr": "L'exercice est très long.",
+          "swap": {
+            "es": "El texto es muy corto.",
+            "fr": "Le texte est très court."
+          },
+          "sounds": [
+            "jota",
+            "r"
+          ]
+        },
+        {
+          "es": "No tengo el libro.",
+          "fr": "Je n'ai pas le livre.",
+          "swap": {
+            "es": "No tengo ordenador.",
+            "fr": "Je n'ai pas d'ordinateur."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Necesitas ayuda?",
+          "options": [
+            "Tu as des devoirs ?",
+            "Tu es en retard ?",
+            "Tu as besoin d'aide ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "En parejas, por favor.",
+          "options": [
+            "Par deux, s'il vous plaît.",
+            "En silence, s'il vous plaît.",
+            "En espagnol, s'il vous plaît."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Es para mañana.",
+          "options": [
+            "C'est le matin.",
+            "C'est pour demain.",
+            "C'est terminé."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "___ un diccionario.",
+            "answer": "Necesito",
+            "fr": "J'ai besoin d'un dictionnaire."
+          },
+          {
+            "prompt": "El texto no es largo, es ___.",
+            "answer": "corto",
+            "fr": "Le texte n'est pas long, il est court."
+          },
+          {
+            "prompt": "Nosotros ___ español en clase.",
+            "answer": "hablamos",
+            "fr": "Nous parlons espagnol en classe."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "written",
+        "brief": "Tu n'étais pas en cours. Leo t'écrit. Réponds-lui en trois phrases : remercie-le, dis si tu as le livre, et demande si c'est difficile.",
+        "visible": "¡Hola! Hoy no estás en clase. Tenemos deberes: leer el texto de la página doce y escribir cinco palabras. ¿Tienes el libro? ¿Necesitas el texto?\nLeo",
+        "visible_fr": "Salut ! Aujourd'hui, tu n'es pas en cours. On a des devoirs : lire le texte de la page douze et écrire cinq mots. Tu as le livre ? Tu as besoin du texte ?\nLeo",
+        "boxes": [
+          {
+            "label": "Merci",
+            "hint": "Remercie Leo.",
+            "model": "¡Gracias, Leo!"
+          },
+          {
+            "label": "Le livre",
+            "hint": "Dis si tu as le livre, ou ce dont tu as besoin.",
+            "model": "No tengo el libro. Necesito el texto."
+          },
+          {
+            "label": "Une question",
+            "hint": "Demande si l'exercice ou le texte est difficile.",
+            "model": "¿Es difícil?"
+          }
+        ],
+        "model": "¡Hola, Leo! Gracias. No tengo el libro, necesito el texto, por favor. ¿Es difícil?\n¡Hasta mañana!"
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Les langues que je parle",
+      "goal": "Tu sauras dire quelles langues tu parles et comment tu étudies.",
+      "co": "co5",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "Des langues",
+          "D'un voyage",
+          "D'un professeur"
+        ],
+        "answer": 0,
+        "why": "« ¿Hablas inglés? » : árabe, francés, español…"
+      },
+      "words": [
+        "hablar",
+        "escuchar",
+        "estudiar",
+        "practicar",
+        "la universidad",
+        "la biblioteca",
+        "el compañero, la compañera",
+        "el examen",
+        "el minuto"
+      ],
+      "grammar": "Les verbes en -ar",
+      "phrases": [
+        {
+          "es": "Hablo francés y un poco de español.",
+          "fr": "Je parle français et un peu espagnol.",
+          "swap": {
+            "es": "Hablo inglés y un poco de italiano.",
+            "fr": "Je parle anglais et un peu italien."
+          }
+        },
+        {
+          "es": "Estudio en casa.",
+          "fr": "J'étudie à la maison.",
+          "swap": {
+            "es": "Estudio en la biblioteca.",
+            "fr": "J'étudie à la bibliothèque."
+          }
+        },
+        {
+          "es": "¿Hablas inglés?",
+          "fr": "Tu parles anglais ?",
+          "swap": {
+            "es": "¿Hablas alemán?",
+            "fr": "Tu parles allemand ?"
+          }
+        },
+        {
+          "es": "Practico con un compañero.",
+          "fr": "Je m'entraîne avec un camarade.",
+          "swap": {
+            "es": "Practico con mi profesora.",
+            "fr": "Je m'entraîne avec ma professeure."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Dónde estudias?",
+          "options": [
+            "Quand étudies-tu ?",
+            "Qu'étudies-tu ?",
+            "Où étudies-tu ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Hablar es fácil.",
+          "options": [
+            "Parler, c'est facile.",
+            "Parle facilement.",
+            "Il parle mal."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Practicas mucho?",
+          "options": [
+            "Tu es pratiquant ?",
+            "Tu t'entraînes beaucoup ?",
+            "Tu payes beaucoup ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Yo ___ francés.",
+            "answer": "hablo",
+            "fr": "Je parle français."
+          },
+          {
+            "prompt": "¿Tú ___ en casa?",
+            "answer": "estudias",
+            "fr": "Tu étudies à la maison ?"
+          },
+          {
+            "prompt": "Escribir es ___.",
+            "answer": "difícil",
+            "fr": "Écrire, c'est difficile."
+          }
+        ],
+        "brief": "Écris trois phrases : les langues que tu parles, où tu étudies, et ce qui est facile ou difficile pour toi.",
+        "checks": [
+          "tes langues",
+          "où tu étudies",
+          "ce qui est facile ou difficile"
+        ],
+        "model": "Hablo francés y un poco de español. Estudio en casa con el ordenador. Leer es fácil, pero hablar es difícil."
+      },
+      "ce": "ce4",
+      "culture": [
+        1,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "À la bibliothèque, Vera cherche quelqu'un pour pratiquer. Dis tes langues, où tu étudies, et propose de pratiquer avec elle.",
+        "visible": "INTERCAMBIO\nVera: español ↔ francés",
+        "boxes": [
+          {
+            "label": "Tes langues",
+            "hint": "Dis quelles langues tu parles.",
+            "model": "Hablo francés y un poco de español.",
+            "ask": "¿Hablas francés?",
+            "counts": "Il dit au moins une langue qu'il parle, ou répond oui à « ¿hablas francés? »."
+          },
+          {
+            "label": "Où tu étudies",
+            "hint": "Dis où tu étudies.",
+            "model": "Estudio en casa.",
+            "ask": "¿Y dónde estudias?",
+            "counts": "Il dit où il étudie : un lieu (maison, bibliothèque, école, internet)."
+          },
+          {
+            "label": "Pratiquer",
+            "hint": "Propose de pratiquer ensemble.",
+            "model": "¿Practicamos en la biblioteca?",
+            "ask": "¿Practicamos mañana?",
+            "initiative": true,
+            "counts": "Il propose de pratiquer ou de parler ensemble, ou accepte quand elle le propose.",
+            "reply": "Sí, practicamos mañana en la biblioteca."
+          }
+        ],
+        "opening": "¡Hola! Soy Vera. ¿Qué idiomas hablas?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Muy bien! ¡Hasta mañana!",
+        "scene": "Tu es Vera, une étudiante espagnole de Grenade. Tu cherches quelqu'un pour pratiquer le français ; en échange, tu aides en espagnol. Tu étudies à la bibliothèque."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Un cours sans livre",
+      "goal": "Tu sauras suivre un cours : demander, faire répéter et expliquer un problème.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Écris à une école d'espagnol, en trois ou quatre phrases : qui tu es, les langues que tu parles, ce qui est difficile pour toi, et une question sur le cours.",
+        "checks": [
+          "qui tu es",
+          "tes langues",
+          "ce qui est difficile",
+          "une question sur le cours"
+        ],
+        "model": "Buenos días: Me llamo Paul y hablo francés e inglés. Leo bien en español, pero escuchar es difícil. ¿Necesito un libro para la clase?"
+      },
+      "ce": "ce1",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu arrives en cours sans ton livre. Dis-le, demande quel exercice on fait, puis demande si vous avez des devoirs. Attention aux numéros.",
+        "visible": "Tu n'as pas ton livre.\nEjercicios de hoy: ???",
+        "boxes": [
+          {
+            "label": "Le livre",
+            "hint": "Dis que tu n'as pas ton livre.",
+            "model": "Perdón, no tengo el libro.",
+            "ask": "¿Tienes el libro?",
+            "counts": "Il dit qu'il n'a pas le livre ; « no » suffit après « ¿tienes el libro? ».",
+            "reply": "Bueno, hoy trabajas con Sonia."
+          },
+          {
+            "label": "L'exercice",
+            "hint": "Demande quel exercice ou quelle page.",
+            "model": "¿Qué ejercicio es?",
+            "ask": "¿Sabes qué ejercicio es?",
+            "initiative": true,
+            "counts": "Il demande l'exercice ou la page, ou dit qu'il ne sait pas quel exercice c'est (« no », « no sé »).",
+            "reply": "El ejercicio seis, página cuarenta."
+          },
+          {
+            "label": "Les devoirs",
+            "hint": "Demande s'il y a des devoirs.",
+            "model": "¿Tenemos deberes?",
+            "ask": "¿Necesitas los deberes?",
+            "initiative": true,
+            "counts": "Il demande s'il y a des devoirs ou lesquels, ou accepte qu'on les lui donne.",
+            "reply": "Los deberes: leer un texto corto."
+          }
+        ],
+        "opening": "Hola. Empezamos. ¿Tienes el libro?",
+        "idle": "¿Tienes una pregunta?",
+        "closing": "Perfecto. ¡Empezamos!",
+        "scene": "Tu es professeur d'espagnol à Salamanque. Le cours commence. On fait l'exercice six, à la page quarante. Les devoirs : lire un texte court. L'apprenant peut travailler avec Sonia, une camarade."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Quelle page ?",
+      "speakers": {
+        "Profesora": "f",
+        "Adam": "m"
+      },
+      "lines": [
+        [
+          "Profesora",
+          "Hoy hablamos de la ciudad. Página treinta."
+        ],
+        [
+          "Adam",
+          "Perdón, no entiendo. ¿Qué página?"
+        ],
+        [
+          "Profesora",
+          "La treinta."
+        ],
+        [
+          "Adam",
+          "Más despacio, por favor."
+        ],
+        [
+          "Profesora",
+          "Treinta. Tres, cero."
+        ],
+        [
+          "Adam",
+          "¡Ah! Gracias."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué no entiende Adam?",
+          "options": [
+            "La página",
+            "Una pregunta",
+            "El ejercicio"
+          ],
+          "answer": 0,
+          "why": "Il demande « ¿qué página? »."
+        },
+        {
+          "q": "¿Qué página es?",
+          "options": [
+            "La 13",
+            "La 30",
+            "La 3"
+          ],
+          "answer": 1,
+          "why": "« Treinta. Tres, cero. » : 30."
+        },
+        {
+          "q": "¿De qué hablan hoy?",
+          "options": [
+            "Del trabajo",
+            "De los países",
+            "De la ciudad"
+          ],
+          "answer": 2,
+          "why": "« Hoy hablamos de la ciudad. »"
+        }
+      ],
+      "lines_fr": [
+        "Aujourd'hui, nous parlons de la ville. Page trente.",
+        "Pardon, je ne comprends pas. Quelle page ?",
+        "La trente.",
+        "Plus lentement, s'il vous plaît.",
+        "Trente. Trois, zéro.",
+        "Ah ! Merci."
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Les devoirs",
+      "speakers": {
+        "Mei": "f",
+        "Profesor": "m"
+      },
+      "lines": [
+        [
+          "Mei",
+          "Perdón, ¿qué significa «deberes»?"
+        ],
+        [
+          "Profesor",
+          "Son los ejercicios para casa."
+        ],
+        [
+          "Mei",
+          "¿Y hoy tenemos deberes?"
+        ],
+        [
+          "Profesor",
+          "Sí, el ejercicio once."
+        ],
+        [
+          "Mei",
+          "¿Es difícil?"
+        ],
+        [
+          "Profesor",
+          "No, es fácil, pero es muy largo."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Para dónde es el ejercicio?",
+          "options": [
+            "Para la clase",
+            "Para casa",
+            "Para el examen"
+          ],
+          "answer": 1,
+          "why": "« Son los ejercicios para casa. »"
+        },
+        {
+          "q": "¿Qué ejercicio tienen?",
+          "options": [
+            "El dos",
+            "El doce",
+            "El once"
+          ],
+          "answer": 2,
+          "why": "« Sí, el ejercicio once. »"
+        },
+        {
+          "q": "¿Cómo es el ejercicio?",
+          "options": [
+            "Largo",
+            "Corto",
+            "Difícil"
+          ],
+          "answer": 0,
+          "why": "« Es fácil, pero es muy largo. »"
+        }
+      ],
+      "lines_fr": [
+        "Pardon, que veut dire « deberes » ?",
+        "Ce sont les exercices à faire à la maison.",
+        "Et aujourd'hui, on a des devoirs ?",
+        "Oui, l'exercice onze.",
+        "C'est difficile ?",
+        "Non, c'est facile, mais c'est très long."
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Tu étudies où ?",
+      "speakers": {
+        "Leo": "m",
+        "Nora": "f"
+      },
+      "lines": [
+        [
+          "Leo",
+          "¿Estudias español, Nora?"
+        ],
+        [
+          "Nora",
+          "Sí, en la biblioteca. ¿Y tú?"
+        ],
+        [
+          "Leo",
+          "Yo estudio en casa, con un libro."
+        ],
+        [
+          "Nora",
+          "¿Y practicas?"
+        ],
+        [
+          "Leo",
+          "Sí, hablo con un amigo mexicano."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde estudia Nora?",
+          "options": [
+            "En casa",
+            "En la biblioteca",
+            "En la universidad"
+          ],
+          "answer": 1,
+          "why": "« Sí, en la biblioteca. »"
+        },
+        {
+          "q": "¿Con qué estudia Leo?",
+          "options": [
+            "Con un libro",
+            "Con un ordenador",
+            "Con un diccionario"
+          ],
+          "answer": 0,
+          "why": "« Estudio en casa, con un libro. »"
+        },
+        {
+          "q": "¿Con quién habla Leo?",
+          "options": [
+            "Con una profesora",
+            "Con una compañera",
+            "Con un amigo"
+          ],
+          "answer": 2,
+          "why": "« Hablo con un amigo mexicano. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "L'examen",
+      "speakers": {
+        "Daniel": "m"
+      },
+      "lines": [
+        [
+          "Daniel",
+          "Hola, soy Daniel, el profesor."
+        ],
+        [
+          "Daniel",
+          "El examen es en la clase dos."
+        ],
+        [
+          "Daniel",
+          "Necesitas un ordenador."
+        ],
+        [
+          "Daniel",
+          "No necesitas el bolígrafo ni el diccionario."
+        ],
+        [
+          "Daniel",
+          "¡Hasta mañana!"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Cómo se llama el profesor?",
+          "options": [
+            "Javier",
+            "Daniel",
+            "Miguel"
+          ],
+          "answer": 1,
+          "why": "« Hola, soy Daniel, el profesor. »"
+        },
+        {
+          "q": "¿Dónde es el examen?",
+          "options": [
+            "En la clase once",
+            "En la clase doce",
+            "En la clase dos"
+          ],
+          "answer": 2,
+          "why": "« En la clase dos. »"
+        },
+        {
+          "q": "¿Qué necesitas?",
+          "options": [
+            "Un ordenador",
+            "Un bolígrafo",
+            "Un diccionario"
+          ],
+          "answer": 0,
+          "why": "« Necesitas un ordenador. » Le reste, non."
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Parler ou écrire",
+      "speakers": {
+        "Vera": "f",
+        "Hassan": "m"
+      },
+      "lines": [
+        [
+          "Vera",
+          "¿Hablas inglés, Hassan?"
+        ],
+        [
+          "Hassan",
+          "No. Hablo árabe y francés, y un poco de español."
+        ],
+        [
+          "Vera",
+          "¿Es difícil el español?"
+        ],
+        [
+          "Hassan",
+          "Hablar es fácil. Escribir es difícil."
+        ],
+        [
+          "Vera",
+          "Yo escribo bien, pero no hablo mucho."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué no habla Hassan?",
+          "options": [
+            "Francés",
+            "Inglés",
+            "Árabe"
+          ],
+          "answer": 1,
+          "why": "À « ¿hablas inglés? », il répond « no »."
+        },
+        {
+          "q": "¿Qué es difícil para Hassan?",
+          "options": [
+            "Hablar",
+            "Escuchar",
+            "Escribir"
+          ],
+          "answer": 2,
+          "why": "« Escribir es difícil. »"
+        },
+        {
+          "q": "¿Quién escribe bien?",
+          "options": [
+            "Vera",
+            "Hassan",
+            "Los dos"
+          ],
+          "answer": 0,
+          "why": "Vera dit « yo escribo bien »."
+        }
+      ],
+      "lines_fr": [
+        "Tu parles anglais, Hassan ?",
+        "Non. Je parle arabe et français, et un peu espagnol.",
+        "L'espagnol, c'est difficile ?",
+        "Parler, c'est facile. Écrire, c'est difficile.",
+        "Moi, j'écris bien, mais je ne parle pas beaucoup."
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Sans le livre",
+      "speakers": {
+        "Profesora": "f",
+        "Tim": "m"
+      },
+      "lines": [
+        [
+          "Profesora",
+          "Tim, la pregunta dos, por favor."
+        ],
+        [
+          "Tim",
+          "Perdón, no tengo el libro."
+        ],
+        [
+          "Profesora",
+          "Bueno, trabajas con Sonia. Página catorce."
+        ],
+        [
+          "Tim",
+          "¿Cuarenta?"
+        ],
+        [
+          "Profesora",
+          "No, catorce."
+        ],
+        [
+          "Tim",
+          "Ah, sí. Gracias."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué no tiene Tim?",
+          "options": [
+            "El bolígrafo",
+            "El diccionario",
+            "El libro"
+          ],
+          "answer": 2,
+          "why": "« No tengo el libro. »"
+        },
+        {
+          "q": "¿Con quién trabaja Tim?",
+          "options": [
+            "Con Sonia",
+            "Con la profesora",
+            "Con Leo"
+          ],
+          "answer": 0,
+          "why": "« Trabajas con Sonia. »"
+        },
+        {
+          "q": "¿Qué página es?",
+          "options": [
+            "La 4",
+            "La 14",
+            "La 40"
+          ],
+          "answer": 1,
+          "why": "Tim comprend 40, la professeure corrige : « no, catorce »."
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Une école en ligne",
+      "kind": "web",
+      "text": "ESCUELA LINGUA\n\nClases de español en internet\nGrupos de seis estudiantes\n\nNecesitas: un ordenador y un diccionario.\nNo necesitas libro.\n\nProfesores de España y de México",
+      "questions": [
+        {
+          "q": "¿Cuántos estudiantes hay en un grupo?",
+          "options": [
+            "Diez",
+            "Seis",
+            "Doce"
+          ],
+          "answer": 1,
+          "why": "« Grupos de seis estudiantes »."
+        },
+        {
+          "q": "¿Dónde son las clases?",
+          "options": [
+            "En internet",
+            "En la escuela",
+            "En la universidad"
+          ],
+          "answer": 0,
+          "why": "« Clases de español en internet »."
+        },
+        {
+          "q": "¿Qué necesitas?",
+          "options": [
+            "Un libro",
+            "Un bolígrafo",
+            "Un diccionario"
+          ],
+          "answer": 2,
+          "why": "« Un ordenador y un diccionario. No necesitas libro. »"
+        }
+      ],
+      "text_fr": "ÉCOLE LINGUA\n\nCours d'espagnol sur internet\nGroupes de six étudiants\n\nIl te faut : un ordinateur et un dictionnaire.\nPas besoin de livre.\n\nProfesseurs d'Espagne et du Mexique"
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Un message de Pilar",
+      "kind": "message",
+      "text": "Hola, Adam:\n\nHoy no estás en clase. Estos son los deberes: leer un texto y escribir diez palabras. No necesitas el libro, el texto está en internet.\n\nEl examen es en la biblioteca.\n\nHasta mañana,\nPilar",
+      "questions": [
+        {
+          "q": "¿Qué escribe Adam para los deberes?",
+          "options": [
+            "Un texto",
+            "Diez palabras",
+            "Dos preguntas"
+          ],
+          "answer": 1,
+          "why": "« Leer un texto y escribir diez palabras. »"
+        },
+        {
+          "q": "¿Dónde está el texto?",
+          "options": [
+            "En el libro",
+            "En la biblioteca",
+            "En internet"
+          ],
+          "answer": 2,
+          "why": "« El texto está en internet. »"
+        },
+        {
+          "q": "¿Dónde es el examen?",
+          "options": [
+            "En la biblioteca",
+            "En la clase",
+            "En la universidad"
+          ],
+          "answer": 0,
+          "why": "« El examen es en la biblioteca. »"
+        }
+      ],
+      "text_fr": "Salut Adam,\n\nAujourd'hui, tu n'es pas en cours. Voici les devoirs : lire un texte et écrire dix mots. Tu n'as pas besoin du livre, le texte est sur internet.\n\nL'examen est à la bibliothèque.\n\nÀ demain,\nPilar"
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Les règles du cours",
+      "kind": "signs",
+      "text": "EN CLASE\n\n1. Hablamos español. Cinco minutos al final hablamos francés.\n2. No necesitamos el diccionario.\n3. ¿No entiendes? Pregunta a un compañero.",
+      "questions": [
+        {
+          "q": "No entiendes una palabra. ¿A quién preguntas?",
+          "options": [
+            "A un compañero",
+            "Al profesor",
+            "Al director"
+          ],
+          "answer": 0,
+          "why": "Règle 3 : « pregunta a un compañero »."
+        },
+        {
+          "q": "¿Qué no necesitas en clase?",
+          "options": [
+            "El móvil",
+            "El diccionario",
+            "El bolígrafo"
+          ],
+          "answer": 1,
+          "why": "Règle 2 : « no necesitamos el diccionario »."
+        },
+        {
+          "q": "¿Cuántos minutos hablan francés?",
+          "options": [
+            "Diez",
+            "Quince",
+            "Cinco"
+          ],
+          "answer": 2,
+          "why": "Règle 1 : « cinco minutos al final »."
+        }
+      ],
+      "text_fr": "EN COURS\n\n1. Nous parlons espagnol. Cinq minutes à la fin, nous parlons français.\n2. Nous n'avons pas besoin du dictionnaire.\n3. Tu ne comprends pas ? Demande à un camarade."
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Entre camarades",
+      "kind": "chat",
+      "text": "Nora: ¿Tienes los deberes?\nLeo: Sí, los ejercicios seis y siete.\nNora: El seis es fácil, pero no entiendo el siete.\nLeo: Yo entiendo el siete, pero no el seis.\nNora: ¿Preguntamos a Sonia?\nLeo: ¡Sí!",
+      "questions": [
+        {
+          "q": "¿Qué ejercicio no entiende Nora?",
+          "options": [
+            "El cinco",
+            "El seis",
+            "El siete"
+          ],
+          "answer": 2,
+          "why": "« No entiendo el siete. »"
+        },
+        {
+          "q": "¿Qué ejercicio no entiende Leo?",
+          "options": [
+            "El seis",
+            "El siete",
+            "Los dos"
+          ],
+          "answer": 0,
+          "why": "« Entiendo el siete, pero no el seis. »"
+        },
+        {
+          "q": "¿A quién preguntan?",
+          "options": [
+            "Al profesor",
+            "A Sonia",
+            "A un amigo"
+          ],
+          "answer": 1,
+          "why": "« ¿Preguntamos a Sonia? — ¡Sí! »"
+        }
+      ],
+      "text_fr": "Nora : Tu as les devoirs ?\nLeo : Oui, les exercices six et sept.\nNora : Le six est facile, mais je ne comprends pas le sept.\nLeo : Moi, je comprends le sept, mais pas le six.\nNora : On demande à Sonia ?\nLeo : Oui !"
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Trois livres",
+      "kind": "signs",
+      "text": "A. DICCIONARIO\nEspañol-francés. 50 000 palabras.\n\nB. ESPAÑOL EN CASA\nPara escuchar. 30 textos con audio.\n\nC. ESCRIBIR BIEN\n200 ejercicios cortos.",
+      "questions": [
+        {
+          "q": "No entiendes una palabra. ¿Qué libro necesitas?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 0,
+          "why": "Le dictionnaire donne le sens des mots."
+        },
+        {
+          "q": "Necesitas escuchar español. ¿Qué libro necesitas?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 1,
+          "why": "Livre B : « para escuchar », avec de l'audio."
+        },
+        {
+          "q": "Escribes muy mal. ¿Qué libro necesitas?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 2,
+          "why": "Livre C : « escribir bien »."
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Le blog d'Ola",
+      "kind": "web",
+      "text": "Me llamo Ola y estudio español en Berlín. Somos quince en clase. El profesor es de Argentina y habla despacio.\n\nLeer es fácil para mí, pero escuchar es difícil. En casa practico con la radio.",
+      "questions": [
+        {
+          "q": "¿Cuántos son en clase?",
+          "options": [
+            "Cinco",
+            "Quince",
+            "Cincuenta"
+          ],
+          "answer": 1,
+          "why": "« Somos quince en clase. »"
+        },
+        {
+          "q": "¿Qué es difícil para Ola?",
+          "options": [
+            "Leer",
+            "Escribir",
+            "Escuchar"
+          ],
+          "answer": 2,
+          "why": "« Escuchar es difícil. »"
+        },
+        {
+          "q": "¿Con qué practica en casa?",
+          "options": [
+            "Con la radio",
+            "Con un libro",
+            "Con el ordenador"
+          ],
+          "answer": 0,
+          "why": "« En casa practico con la radio. »"
+        }
+      ]
+    }
+  ]
+}

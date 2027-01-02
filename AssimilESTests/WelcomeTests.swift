@@ -1,6 +1,5 @@
 import AVFAudio
 import Foundation
-import Speech
 import Testing
 @testable import AssimilES
 
@@ -16,13 +15,11 @@ struct WelcomeTests {
         #expect(!WelcomeView.isNeeded(done: false, hasPlacement: true))
     }
 
-    @Test("Le micro et la reconnaissance vont ensemble")
+    @Test("L'accès au micro")
     func voiceAccess() {
-        #expect(VoiceAccess.combine(mic: .granted, speech: .authorized) == .granted)
-        #expect(VoiceAccess.combine(mic: .undetermined, speech: .notDetermined) == .undetermined)
-        #expect(VoiceAccess.combine(mic: .granted, speech: .notDetermined) == .undetermined)
-        #expect(VoiceAccess.combine(mic: .denied, speech: .authorized) == .denied)
-        #expect(VoiceAccess.combine(mic: .granted, speech: .restricted) == .denied)
+        #expect(VoiceAccess(.granted) == .granted)
+        #expect(VoiceAccess(.undetermined) == .undetermined)
+        #expect(VoiceAccess(.denied) == .denied)
     }
 
     private let offline = ServerStatus.State.offline("injoignable")

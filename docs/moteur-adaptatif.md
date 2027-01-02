@@ -4,8 +4,8 @@
 progression ne suit plus des leçons ni des unités, mais 125 micro-objectifs du CECRL
 (A0 à C2), un lexique de fréquence et les sons faibles de l'apprenant. La séance est
 un cycle d'un quart d'heure en 4 blocs, qu'on enchaîne autant qu'on a de temps (étape
-5 ; jusque-là, une séance de 60 minutes par jour). La séance Assimil reste sur
-l'accueil à côté, tant que la nouvelle n'a pas fait ses preuves.
+5 ; jusque-là, une séance de 60 minutes par jour). La séance Assimil,
+restée un temps sur l'accueil à côté, est retirée depuis le 2026-12-28.
 
 ## Décisions
 
@@ -163,7 +163,8 @@ verdict.
    - **4b, Chirurgie** (`SurgeryBlockContent`, `MicroLessonView`) : trois parties à
      ouvrir, cochées quand elles sont finies (depuis la 4d) : les révisions quand la file
      du jour est vide (ou qu'il n'y a rien à revoir), les sons à la dernière phrase jugée,
-     la micro-leçon quand on la referme. Les révisions reprennent celles du vocabulaire (les mots
+     la micro-leçon quand on la referme. Depuis le 2026-12-17, les sons sont passés au
+     bloc 2 (shadowing, plus bas) : le bloc 1 n'a plus que deux parties. Les révisions reprennent celles du vocabulaire (les mots
      du lexique les rejoignent en 4c) ; la micro-leçon de l'objectif (lignes, exemples à
      traduction cachée) ; la séance de prononciation centrée sur les sons faibles. Le
      temps du bloc compte les écrans ouverts ; le temps d'étude, lui, n'est pas compté
@@ -242,7 +243,8 @@ verdict.
        bloc 1 (celles en apprentissage qui reviennent, puis les dues, puis les
        nouvelles ; la partie se coche à la dernière, ou quand rien n'est à revoir ; la
        révision ouverte depuis l'accueil reste sans plafond) ; les sons faibles au
-       premier cycle seulement ; rafale de 3 minutes ; 5 minutes affichées par bloc.
+       premier cycle seulement (jusqu'au 2026-12-17 : le shadowing du bloc 2 revient
+       à chaque cycle, sur le texte du cycle) ; rafale de 3 minutes ; 5 minutes affichées par bloc.
      - L'écrit et le bilan de conversation d'un cycle se lisent depuis son début
        (`startedAt`), plus depuis minuit. La rafale prend le thème du cycle d'avant
        (celui du même jour compte).
@@ -574,6 +576,33 @@ débutant. Essais : `server/essais/syntaxe.py`, `server/essais/debit.py`.
   | Vitesse d'Elena (× 0,9 du serveur) | 0,72 | 0,77 | 0,81 | 0,86 | 0,9 | 1,04 | 1,13 |
   | Syllabes par seconde entendues | 4,9 | 5,2 | 5,5 | 5,8 | 6,1 | 7,0 | 7,7 |
 
+## Le shadowing au bloc 2 (2026-12-17)
+
+Décidé le 2026-12-16 : les sons faibles se travaillent sur le texte du jour, plus sur les
+phrases d'Assimil. Écarté : répéter les phrases dites en conversation (une phrase fautive
+n'a pas de voix de référence).
+
+- **Le bloc 2 en deux temps.** Écouter (le lecteur du texte, inchangé), puis « Répéter » :
+  une ligne sous le texte, qui ouvre la séance de prononciation (`ShadowingEntry`,
+  `PronunciationView`, `PronunciationSession`). Elle se coche à la dernière phrase jugée
+  (`absorption.shadowing`) ; elle n'apparaît pas sans le PC ; elle se refait. Le bloc
+  compte fait dès que le texte est là, comme avant.
+- **Les phrases** (`PronunciationDrill.shadowing`) : cinq au plus. Deux de l'objectif
+  (`objective_hits`), avec ou sans son à travailler ; puis celles qui contiennent les sons
+  les plus ratés du dernier mois (`PhonemeStats.weakest`, chacun au moins une fois s'il le
+  peut) ; puis, jusqu'à cinq, les sons absents d'abord, puis n'importe quel son. De 4 à
+  12 mots, avec leur voix, sans doublon ; montrées dans l'ordre du texte. Un texte qui en
+  a moins en propose moins. Une phrase de l'objectif est marquée « Objectif du jour ».
+- **Une phrase** : la voix d'Elena du texte (`absorption/<séance>/NN.m4a`, déjà sur
+  l'iPhone) à la vitesse du niveau (`LearnerLevel.voiceRate`), la prise, le jugement son
+  par son, la réécoute (son mot, sa prise) et un nouvel essai, comme avant. Les prises
+  vont dans `PronunciationRecord` (`lesson` = -1, `absorptionLesson`, phrase numérotée à
+  partir de 1) et nourrissent `PhonemeStats`.
+- **Retirés** : « Tes sons faibles » du bloc 1, l'entrée Prononciation de l'onglet
+  Révision, le tirage dans le dialogue d'Assimil (`PronunciationDrill.candidates`,
+  `PronunciationEntry`), et du projet Xcode `Resources/text` et `Resources/audio` : un
+  clone propre compile. Le reste d'Assimil est parti le 2026-12-28 (voir plus bas).
+
 ## Les tâches « je peux… » (chantier 5 de la revue du 2026-12-07)
 
 Le niveau se lit aux tâches de communication réussies, plus à l'objectif de grammaire actif.
@@ -647,3 +676,60 @@ Plan validé le 2026-12-17, en quatre étapes : l'essai, le contenu, le serveur,
     niveau de `LearnerLevel`, une section « Je peux… » (niveaux validés, puis le niveau de
     travail tâche par tâche).
 
+## La fin d'Assimil (2026-12-28)
+
+L'app ne contient plus rien des leçons : lecteur, séance Assimil de l'accueil, exercices,
+essai de prononciation du lecteur (reconnaissance d'Apple, courbe d'intonation), `manifest.json`
+et outils de préparation. L'accueil ne montre que la séance du jour, et avant le placement le
+seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement le micro.
+
+- **Données** : cinq tables retirées du schéma. Les mots appris, les cartes du lexique, le
+  temps d'étude et la série restent (README, « Ce qui reste d'Assimil dans les données »).
+  Un jour d'Assimil se reconnaît désormais à son temps d'étude, plus à sa validation.
+- **`LegacyCopy` est retirée** : elle est dans `main` depuis le 2026-11-06. Les autres
+  reprises restent, car la prod n'a pas encore reçu `AssimilCardsRemoval`.
+- **La catégorie audio** (`.playback`) se pose au lancement de l'app : c'était le lecteur de
+  leçons qui le faisait, et sans elle la voix se tairait en mode silencieux.
+- Les documents d'avant (`cadrage-app.md`, `module-vocabulaire.md`,
+  `refonte-modele-donnees.md`) restent tels quels, pour l'historique.
+
+## Les leçons des unités (2026-12-30 dans la β, 2027-01-02 en prod)
+
+Une unité (`unites/<niveau>/<nom>.json`) est embarquée telle quelle, avec ses voix
+(`unites/audio/`). Rien dans l'app ni dans le serveur ne connaît une unité : les écrans et le
+moteur lisent ses données. Une leçon se joue dès que ses données se tiennent (`Lesson.isPlayable`) ;
+`hidden` en cache une pas encore relue (aucune au 2027-01-01). Le A1 entier est écrit : 14 unités,
+58 leçons.
+
+- **Les étapes**, dans `LessonView`, viennent des données (`LessonStep.steps(of:)`) : écouter,
+  comprendre, lire, dire, écrire, mission, test ; une leçon sans dialogue ne montre pas « écouter ».
+  Elles s'ouvrent dans n'importe quel ordre ; chaque étape finie est gardée (`UnitLessonProgress`). Une étape
+  quittée au milieu recommence à son début, sauf le brouillon du texte. Le niveau n'en dépend pas.
+- **Sans le PC** : écouter, comprendre et les phrases à compléter.
+- **Dire** (`PhraseDrill`) : répéter, redire de mémoire, changer un élément. Deux essais au plus,
+  « Passer » toujours possible. Un conseil de prononciation, sur les sons prévus par la phrase.
+- **La mission** (`MissionSession`) : le serveur juge les cases et décide de la fin. L'app garde
+  l'état et le renvoie. « Ce n'est pas ce que j'ai dit » reprend le dernier tour, car Whisper se
+  trompe parfois sur un mot très court. L'aide donne l'indice, puis le modèle.
+  Le « ? » rouvre la consigne en pleine scène (carte, cases, phrases de secours).
+- **Lire** (`LessonReadView`, 2027-01-01) : le texte et ses questions, puis la traduction sur
+  demande. Marche sans le PC. `writing.source` désigne le texte à garder sous les yeux pour écrire ;
+  il part au correcteur (`visible`).
+- **Série et temps** (2027-01-01) : une étape finie inscrit un `StudyEvent` « lesson.done », qui fait
+  compter le jour ; une étape quittée, « lesson », du temps seulement. `LessonClock` compte entre deux
+  gestes, deux minutes au plus par silence. Les étapes d'avant comptent par `UnitLessonProgress`.
+- **L'accueil** (`AppVariant.learnsByLessons`, dans la β puis en prod le 2027-01-02) : le bandeau propose la prochaine leçon ;
+  « Au programme » est caché et la séance n'est plus préparée. Son code reste, et ses tests la
+  rouvrent par `ASSIMIL_OLD_SESSION` (Debug).
+- **La mission écrite** (`LessonWriteView(mission:)`) : un message à lire, trois choses à dire dans la
+  réponse, puis la correction. Une par unité environ ; l'exemple et la traduction viennent des données.
+- **Le test final** : la dernière leçon porte `test`, un dialogue et un texte jamais montrés avant.
+  « Passer le test », sur la page de l'unité, l'ouvre sans faire les leçons ; réussi, il marque
+  l'unité sue (`LessonPath.knownKey`) et l'accueil passe à la suivante.
+- **Parcours** (`UnitPathView`) : la liste des unités remplace celle des objectifs.
+  L'accueil ne montre que l'unité en cours (`LessonPath.next`).
+- **Les mots en révision** (`LessonWords`) : « Comprendre » finie, les mots de la leçon deviennent des
+  cartes, avec leur phrase d'exemple. Un mot déjà connu garde sa carte.
+- **Vérifier une unité** : `server/essais/unite.py` (forme, `--questions`, `--audio`, `--phrases`),
+  puis `server/essais/missions.py --unite NOM --dialogues --exemples` : l'IA y joue huit sortes
+  d'élèves. C'est une simulation : ni la vraie voix, ni l'intérêt d'une scène n'y sont mesurés.

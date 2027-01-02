@@ -1,20 +1,18 @@
-# Contenu Assimil — usage strictement personnel, jamais versionné ni distribué
+# Contenu Assimil : retiré de l'app le 2026-12-28, mais encore sur ce Mac. Ces lignes
+# restent tant que les fichiers y sont : le dépôt est public.
 audio-source/
 Resources/audio/
 scans/
 content/
 *.mp3
 *.m4a
+# L'audio des unités est à nous : il part dans l'app.
+!unites/audio/**/*.m4a
 
-# Le texte espagnol des 100 leçons. Régénérable en ~3 min pour les leçons
-# transcrites (transcribe.swift puis asr-to-text.py) ; L001 à L005 sont saisies à
-# la main depuis le livre et ne se régénèrent pas — les sauvegarder hors dépôt.
-# Resources/manifest.json reste versionné : durées et noms de fichiers seulement,
-# aucun texte Assimil.
+# Le texte des leçons. L001 à L005 sont saisies à la main et ne se régénèrent pas.
 Resources/text/
 
-# L'icône Assimil (marque d'Assimil) et le réglage qui la choisit : sur ce Mac
-# seulement, le dépôt public garde l'icône « ñ ».
+# L'icône Assimil (marque d'Assimil) et le réglage local d'Xcode.
 AssimilES/Assets.xcassets/AppIconAssimil.appiconset/
 Local.xcconfig
 
@@ -36,3 +34,6 @@ server/.pytest_cache/
 
 # Les sources téléchargées par server/scripts/build_lexicon.py
 server/scripts/.cache/
+
+# Les clés des services (Mistral, Google), sur le PC.
+*.env

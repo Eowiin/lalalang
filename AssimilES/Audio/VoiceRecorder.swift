@@ -1,15 +1,10 @@
 import Foundation
 import AVFoundation
 
-/// Enregistre la voix d'Ethan sur une phrase, et rejoue au choix le natif ou sa
-/// propre prise.
+/// Le micro et l'écoute de la conversation et de la prononciation.
 ///
-/// **Pourquoi c'est un moment à part, et pas une greffe sur la pause de
-/// répétition.** Enregistrer impose la catégorie `.playAndRecord`, alors que toute
-/// la séance repose sur `.playback` et sur un flux qui ne s'interrompt jamais (voir
-/// SessionPlayer). Changer de catégorie au milieu d'une leçon, c'est risquer
-/// exactement la suspension que le silence diffusé évite. L'essai de prononciation
-/// se fait donc à l'arrêt, écran en main — ce qu'il suppose de toute façon.
+/// Enregistrer impose la catégorie `.playAndRecord`, alors que l'app est en `.playback` :
+/// l'écran prend la main (`takeOver`) et la rend (`handBack`).
 @MainActor
 final class VoiceRecorder: NSObject, ObservableObject {
 
@@ -18,35 +13,16 @@ final class VoiceRecorder: NSObject, ObservableObject {
     @Published private(set) var isRecording = false
     @Published private(set) var playing: Playing = .none
     @Published private(set) var micDenied = false
-    /// Durée de la dernière prise, pour la comparer au débit du natif.
-    @Published private(set) var lastDuration: Double = 0
 
     /// Appelé quand une lecture va à son terme (pas quand on l'arrête).
     var onPlaybackFinished: (() -> Void)?
 
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
-    private var startedAt: Date?
     /// La fin d'un passage joué seul.
     private var segmentEnd: Task<Void, Never>?
     /// L'écoute des niveaux du micro, jusqu'à l'arrivée de la voix.
     private var metering: Task<Void, Never>?
-
-    // MARK: - Fichiers
-
-    /// Une prise par phrase, nommée par `SessionStep.recordingKey` (`L012-S04`,
-    /// l'ancienne clé de phrase marquée, gardée pour ne renommer aucun fichier) ;
-    /// une seule prise à la fois — c'est la dernière qui vaut.
-    static func url(for key: String) -> URL {
-        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("voice", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("\(key).m4a")
-    }
-
-    static func exists(for key: String) -> Bool {
-        FileManager.default.fileExists(atPath: url(for: key).path)
-    }
 
     // MARK: - Session audio
 
@@ -60,8 +36,7 @@ final class VoiceRecorder: NSObject, ObservableObject {
         try? session.setActive(true)
     }
 
-    /// Rend la sortie à la séance. Le moteur de lecture se reconnecte tout seul au
-    /// prochain démarrage.
+    /// Rend la sortie à l'app.
     func handBack() {
         stopPlayback()
         if isRecording { _ = stopRecording() }
@@ -78,12 +53,7 @@ final class VoiceRecorder: NSObject, ObservableObject {
         return granted
     }
 
-    func startRecording(key: String) async {
-        await startRecording(at: Self.url(for: key))
-    }
-
-    /// Enregistre vers un fichier choisi : une réponse d'exercice n'a pas à
-    /// remplacer la prise gardée pour l'essai de prononciation.
+    /// Enregistre vers un fichier choisi.
     /// `onVoice` : appelé une fois, au début de la voix dans la prise (`VoiceOnsetDetector`).
     func startRecording(at target: URL, onVoice: (@MainActor (Date) -> Void)? = nil) async {
         guard await requestPermission() else { return }
@@ -104,7 +74,6 @@ final class VoiceRecorder: NSObject, ObservableObject {
         self.recorder = recorder
         recorder.isMeteringEnabled = onVoice != nil
         recorder.record()
-        startedAt = .now
         isRecording = true
         if let onVoice { listen(to: recorder, onVoice: onVoice) }
     }
@@ -131,7 +100,6 @@ final class VoiceRecorder: NSObject, ObservableObject {
         metering = nil
         recorder.stop()
         isRecording = false
-        lastDuration = startedAt.map { Date.now.timeIntervalSince($0) } ?? 0
         self.recorder = nil
         return recorder.url
     }

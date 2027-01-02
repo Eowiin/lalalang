@@ -11,14 +11,15 @@ protocol PronunciationSound: AnyObject {
     /// Faux si le micro est refusé.
     func startRecording() async -> Bool
     func stopRecording() -> Data?
-    func playNative(_ url: URL, onFinish: @escaping @MainActor () -> Void)
+    /// `rate` : la vitesse de la voix au niveau de l'apprenant (`LearnerLevel.voiceRate`).
+    func playNative(_ url: URL, rate: Float, onFinish: @escaping @MainActor () -> Void)
     /// La dernière prise, ou un passage seulement (un mot), en secondes.
     func playTake(range: ClosedRange<Double>?, onFinish: @escaping @MainActor () -> Void)
     func stopPlayback()
 }
 
-/// Une séance de prononciation : cinq phrases, une faute détaillée à la fois
-/// (`docs/module-prononciation.md`). La règle est ici, l'écran affiche.
+/// Le shadowing du bloc 2 : cinq phrases du texte du jour au plus, une faute détaillée
+/// à la fois (`docs/module-prononciation.md`). La règle est ici, l'écran affiche.
 @Observable
 @MainActor
 final class PronunciationSession {
@@ -61,21 +62,22 @@ final class PronunciationSession {
 
     private let service: any PronunciationService
     private let sound: any PronunciationSound
-    private let nativeURL: (DrillSentence) -> URL?
+    /// La vitesse de la voix d'Elena, celle du niveau.
+    private let nativeRate: Float
     /// Appelé à chaque prise jugée : l'écran la garde (`PronunciationRecord`).
     private let onJudged: (DrillSentence, Int, PronunciationResult) -> Void
     /// La prise qui a échoué, à renvoyer telle quelle.
     private var pendingTake: Data?
 
     init(sentences: [DrillSentence], service: any PronunciationService, sound: any PronunciationSound,
-         nativeURL: @escaping (DrillSentence) -> URL?,
+         nativeRate: Float = 1,
          onJudged: @escaping (DrillSentence, Int, PronunciationResult) -> Void = { _, _, _ in },
          startedAt: Date = .now) {
         self.onJudged = onJudged
         self.sentences = sentences
         self.service = service
         self.sound = sound
-        self.nativeURL = nativeURL
+        self.nativeRate = nativeRate
         self.startedAt = startedAt
         if sentences.isEmpty { phase = .finished }
         showSentence()
@@ -182,8 +184,8 @@ final class PronunciationSession {
     // MARK: - L'écoute
 
     func playNative() {
-        guard let current, let url = nativeURL(current), phase != .recording else { return }
-        toggle(.native) { sound.playNative(url, onFinish: $0) }
+        guard let url = current?.audio, phase != .recording else { return }
+        toggle(.native) { [nativeRate] in sound.playNative(url, rate: nativeRate, onFinish: $0) }
     }
 
     func playTake() {

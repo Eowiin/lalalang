@@ -10,7 +10,7 @@ private final class Mic: PronunciationSound {
     func end() { began = false }
     func startRecording() async -> Bool { true }
     func stopRecording() -> Data? { Data("prise".utf8) }
-    func playNative(_ url: URL, onFinish: @escaping @MainActor () -> Void) {}
+    func playNative(_ url: URL, rate: Float, onFinish: @escaping @MainActor () -> Void) {}
     func playTake(range: ClosedRange<Double>?, onFinish: @escaping @MainActor () -> Void) {}
     func stopPlayback() {}
 }

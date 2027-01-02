@@ -8,9 +8,9 @@ import SwiftData
 /// pilier sans mesure n'apparaît pas.
 struct ProgressTabView: View {
     @EnvironmentObject private var clock: DayClock
-    @Query private var sessions: [DailySession]
     @Query private var studySessions: [StudySession]
     @Query private var events: [StudyEvent]
+    @Query private var lessons: [UnitLessonProgress]
     @Query private var lexemes: [LexemeState]
     @Query private var objectives: [ObjectiveProgress]
     @Query private var pronunciations: [PronunciationRecord]
@@ -30,9 +30,7 @@ struct ProgressTabView: View {
     }
 
     /// Les mêmes jours que la série de l'accueil.
-    private var validatedDates: [Date] {
-        sessions.compactMap(\.completedAt) + studySessions.compactMap(\.completedAt)
-    }
+    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events, lessons: lessons) }
 
     var body: some View {
         NavigationStack {
@@ -403,6 +401,10 @@ struct ParcoursView: View {
     @Query private var objectives: [ObjectiveProgress]
 
     var body: some View {
+        if AppVariant.learnsByLessons { UnitPathView() } else { objectivePath }
+    }
+
+    private var objectivePath: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

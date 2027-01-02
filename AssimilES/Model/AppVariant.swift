@@ -17,6 +17,11 @@ enum AppVariant {
     /// la prod, au port HTTPS ordinaire. « pc.ts.net:443 » ou un autre port restent possibles.
     nonisolated static let defaultServerPort: Int? = isBeta ? 8443 : nil
 
+    /// On apprend par les leçons des unités, dans la β comme en prod (depuis le 2027-01-02) :
+    /// l'ancienne séance du jour ne se montre plus et ne se prépare plus. Son code reste, et
+    /// ses tests d'interface la rouvrent, en Debug seulement.
+    static var learnsByLessons: Bool { !AppEnvironment.oldSession }
+
     /// Le lanceur du PC ne pilote que le serveur de prod : la β ne l'allume ni ne l'éteint.
     nonisolated static let controlsServerPower = !isBeta
 

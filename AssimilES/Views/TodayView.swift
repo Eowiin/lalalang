@@ -3,7 +3,7 @@ import SwiftData
 
 /// L'accueil de la maquette « Cadence » : le bandeau terracotta de la séance du jour,
 /// puis « Au programme », la liste ouverte des quatre blocs, séparés par des filets.
-/// La leçon Assimil, la conversation libre et la prononciation suivent sous « En plus ».
+/// Les leçons ont pris la place de la séance (`AppVariant.learnsByLessons`).
 struct TodayView: View {
     /// L'accueil vient de se refermer : ouvrir le test de niveau.
     @Binding var openPlacement: Bool
@@ -15,13 +15,12 @@ struct TodayView: View {
     @Environment(AbsorptionPreparer.self) private var absorption
     @Environment(VoicePreparer.self) private var voices
     @Environment(\.modelContext) private var context
-    @Environment(\.manifest) private var manifest
-    @Query private var sessions: [DailySession]
-    @Query private var anchors: [CourseAnchor]
     @Query(sort: \PlacementResult.takenAt, order: .reverse) private var placements: [PlacementResult]
     @Query(sort: \StudySession.day, order: .reverse) private var studySessions: [StudySession]
-    @State private var openedSession: DailySession?
+    @Query private var events: [StudyEvent]
     @State private var openedBlock: OpenedBlock?
+    @State private var openedLesson: UnitCatalog.Entry?
+    @Query private var lessonProgress: [UnitLessonProgress]
     @State private var showPlacement = false
     @State private var showSettings = false
 
@@ -32,16 +31,7 @@ struct TodayView: View {
         var id: String { session.key + "/" + block.rawValue }
     }
 
-    private var store: DailyCourseStore { DailyCourseStore(context: context, manifest: manifest) }
     private var pack: CurriculumPack? { CurriculumStore.spanish }
-
-    /// Recalculé à chaque changement de jour publié par l'horloge, même app ouverte.
-    private var status: DayStatus {
-        DailyCourse.status(anchorUnit: anchors.first?.unit ?? min(max(1, settings.currentLesson), manifest.lessonCount),
-                           anchorSetAt: anchors.first?.setAt ?? .distantPast,
-                           sessions: sessions,
-                           now: clock.today, manifest: manifest)
-    }
 
     /// Le dernier cycle du jour de la séance adaptative.
     private var todaySession: StudySession? {
@@ -56,11 +46,8 @@ struct TodayView: View {
         return placements.contains { $0.language == pack.language && $0.isCompleted }
     }
 
-    /// Un jour compte dans la série si la leçon Assimil y a été validée ou si un cycle de
-    /// la séance adaptative y a été fini.
-    private var validatedDates: [Date] {
-        sessions.compactMap(\.completedAt) + studySessions.compactMap(\.completedAt)
-    }
+    /// Un jour compte dans la série si une étape de leçon ou un cycle de la séance y a été fini.
+    private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events, lessons: lessonProgress) }
     private var streak: Int { Streak.current(validatedOn: validatedDates, today: clock.today) }
 
     var body: some View {
@@ -76,6 +63,8 @@ struct TodayView: View {
                                 .frame(maxWidth: 600)
                                 .frame(maxWidth: .infinity)
                         }
+                        lessons
+                            .padding(.horizontal, 24)
                         program
                             .padding(.horizontal, 24)
                             .padding(.top, 20)
@@ -125,15 +114,13 @@ struct TodayView: View {
                         .accessibilityIdentifier("open-settings")
                 }
             }
-            .navigationDestination(item: $openedSession) { session in
-                DailySessionView(session: session)
-            }
             .navigationDestination(item: $openedBlock) { opened in
                 if let pack {
                     StudyBlockView(block: opened.block, session: opened.session, pack: pack)
                         .toolbar(.hidden, for: .tabBar)
                 }
             }
+            .navigationDestination(item: $openedLesson) { LessonView(entry: $0) }
             .navigationDestination(isPresented: $showPlacement) {
                 if let pack { PlacementView(pack: pack) }
             }
@@ -148,7 +135,8 @@ struct TodayView: View {
                 showPlacement = true
             }
             .task(id: "\(clock.today.timeIntervalSince1970)-\(placements.filter(\.isCompleted).count)") {
-                guard let pack else { return }
+                LessonWords.recordFinished(lessonProgress, in: context)
+                guard !AppVariant.learnsByLessons, let pack else { return }
                 _ = try? DailyPlanner.today(pack: pack, now: DayClock.systemNow(), in: context)
             }
         }
@@ -186,6 +174,8 @@ struct TodayView: View {
             heroButton(title, id: "start-placement", accessibility: title + ", " + placementDetail) {
                 showPlacement = true
             }
+        } else if AppVariant.learnsByLessons {
+            lessonHero
         } else if let session = todaySession, let pack {
             let blocks = session.blocks
             if blocks.isDone {
@@ -207,6 +197,22 @@ struct TodayView: View {
             }
         } else {
             heroTitle("Séance du jour", subtitle: "En préparation…")
+        }
+    }
+
+    /// La prochaine leçon à faire.
+    private var nextLesson: UnitCatalog.Entry? {
+        LessonPath.next(in: lessonEntries, progress: lessonProgress)
+    }
+
+    @ViewBuilder
+    private var lessonHero: some View {
+        if let entry = nextLesson {
+            heroTitle(entry.lesson.title, subtitle: entry.lesson.goal)
+            let started = progress(of: entry)?.doneSteps.isEmpty == false
+            heroButton(started ? "Continuer la leçon" : "Commencer la leçon", id: "start-lesson") { openedLesson = entry }
+        } else {
+            heroTitle("Leçons finies", subtitle: "Les suivantes arrivent. Tu peux refaire celles que tu veux.")
         }
     }
 
@@ -260,9 +266,10 @@ struct TodayView: View {
 
     // MARK: - PC éteint
 
-    /// Il reste à faire aujourd'hui : le test, ou une séance pas finie.
+    /// Il reste à faire : le test, une leçon, ou la séance du jour.
     private var workLeft: Bool {
-        !placementDone || todaySession?.blocks.isDone != true
+        if !placementDone { return true }
+        return AppVariant.learnsByLessons ? nextLesson != nil : todaySession?.blocks.isDone != true
     }
 
     private var serverLine: ServerLine? {
@@ -314,41 +321,67 @@ struct TodayView: View {
         openedBlock = OpenedBlock(block: block, session: session)
     }
 
+    // MARK: - Leçons
+
+    /// Les leçons des unités, montrées même avant le test de niveau.
+    private var lessonEntries: [UnitCatalog.Entry] {
+        AppVariant.learnsByLessons ? UnitCatalog.playable() : []
+    }
+
+    private func progress(of entry: UnitCatalog.Entry) -> UnitLessonProgress? {
+        lessonProgress.first { $0.key == entry.id }
+    }
+
+    @ViewBuilder
+    private var lessons: some View {
+        if let unit = (nextLesson ?? lessonEntries.last)?.unit {
+            let entries = lessonEntries.filter { $0.unit.id == unit.id }
+            VStack(alignment: .leading, spacing: 0) {
+                // Une unité à la fois : toutes sont dans Parcours.
+                SectionCaption(unit.title)
+                    .padding(.bottom, 4)
+                ForEach(entries) { entry in
+                    if entry != entries.first { Hairline() }
+                    let progress = progress(of: entry)
+                    Button { openedLesson = entry } label: {
+                        ProgramRow(dot: LessonPath.isDone(entry, progress: lessonProgress) ? StudyStyle.sage : StudyStyle.accent,
+                                   title: entry.lesson.title, detail: "Leçon \(entry.position)",
+                                   meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.steps(of: entry.lesson).count)" }, chevron: true)
+                    }
+                    .buttonStyle(ProgramRowStyle())
+                    .accessibilityIdentifier("lesson-\(entry.id)")
+                }
+                Hairline()
+            }
+            .padding(.top, 20)
+        }
+    }
+
     // MARK: - Au programme
 
-    /// La liste de la maquette : les quatre blocs, puis la leçon Assimil du jour, et le
-    /// rythme du jour sous un filet. Avant le placement, la leçon seule.
+    /// La liste de la maquette : les quatre blocs, et le rythme du jour sous un filet.
+    /// Rien avant le placement : le bandeau propose le test.
     @ViewBuilder
     private var program: some View {
-        let session = placementDone ? todaySession : nil
-        if session != nil || hasAssimilRow {
+        if !AppVariant.learnsByLessons, placementDone, let session = todaySession {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     SectionCaption("Au programme"
-                                   + (session?.objectiveID.flatMap { pack?.objective($0) }.map { " · \($0.level)" } ?? ""))
+                                   + (session.objectiveID.flatMap { pack?.objective($0) }.map { " · \($0.level)" } ?? ""))
                     Spacer()
-                    let count = (session == nil ? 0 : StudyBlock.allCases.count) + (hasAssimilRow ? 1 : 0)
-                    Text("\(count) étape\(count > 1 ? "s" : "")")
+                    Text("\(StudyBlock.allCases.count) étapes")
                         .font(.mono(.caption2))
                         .foregroundStyle(StudyStyle.secondary)
                 }
                 .padding(.bottom, 4)
-                if let session {
-                    ForEach(StudyBlock.allCases) { block in
-                        if block != StudyBlock.allCases.first { Hairline() }
-                        blockRow(block, blocks: session.blocks, session: session)
-                    }
+                ForEach(StudyBlock.allCases) { block in
+                    if block != StudyBlock.allCases.first { Hairline() }
+                    blockRow(block, blocks: session.blocks, session: session)
                 }
-                if hasAssimilRow {
-                    if session != nil { Hairline() }
-                    assimilRow
-                }
-                if let session {
-                    Hairline()
-                        .padding(.top, 4)
-                    rhythm(session.blocks)
-                        .padding(.top, 16)
-                }
+                Hairline()
+                    .padding(.top, 4)
+                rhythm(session.blocks)
+                    .padding(.top, 16)
             }
         }
     }
@@ -428,89 +461,6 @@ struct TodayView: View {
         if due > 0 { parts.append("\(due) à revoir") }
         if new > 0 { parts.append("\(new) nouveau\(new > 1 ? "x" : "")") }
         return parts.joined(separator: " · ")
-    }
-
-    // MARK: - La leçon Assimil
-
-    /// Le parcours Assimil fini, la ligne disparaît : le contenu est appelé à partir.
-    private var hasAssimilRow: Bool {
-        if case .courseComplete = status { return false }
-        return true
-    }
-
-    @ViewBuilder
-    private var assimilRow: some View {
-        switch status {
-        case .ready(let plan):
-            assimilButton(plan, action: "Commencer", progress: nil)
-        case .inProgress(let session, let plan):
-            assimilButton(plan, action: "Reprendre : \(session.progress.current.title.lowercased())",
-                          progress: session.progress)
-        case .doneToday(let session, let plan, let tomorrow):
-            HStack(spacing: 14) {
-                Circle().fill(StudyStyle.sage).frame(width: 10, height: 10)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Leçon du jour validée")
-                        .font(.sans(.subheadline, .semibold))
-                        .accessibilityIdentifier("today-done")
-                    Text(tomorrow.map { TomorrowText.describe($0, after: plan) }
-                         ?? "C’était la dernière séance du parcours.")
-                        .font(.sans(.footnote))
-                        .foregroundStyle(StudyStyle.secondary)
-                        .lineLimit(1)
-                        .accessibilityIdentifier("tomorrow")
-                }
-                Spacer(minLength: 8)
-                Menu {
-                    Button("Revoir la séance", systemImage: "arrow.counterclockwise") { openedSession = session }
-                    Toggle("Retravailler cette leçon demain", isOn: Binding(
-                        get: { session.repeatTomorrow },
-                        set: { store.setRepeatTomorrow(session, $0) }))
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(.sans(.footnote, .semibold))
-                        .foregroundStyle(StudyStyle.secondary)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .padding(.trailing, -12)
-                .accessibilityLabel("Options de la leçon")
-            }
-            .padding(.vertical, 6)
-        case .courseComplete:
-            EmptyView()
-        }
-    }
-
-    private func assimilButton(_ plan: DailyPlan, action: String, progress: DailyProgress?) -> some View {
-        let number = plan.headlineLesson
-        let title = LessonTextStore.text(for: number)?.titleES ?? "Leçon \(number)"
-        return Button {
-            openedSession = store.startOrResume(now: clock.now(), legacyLesson: settings.currentLesson)
-        } label: {
-            ProgramRow(dot: StudyStyle.secondary, title: "Assimil · " + title,
-                       detail: assimilCaption(plan) + " · " + action, meta: nil, chevron: true)
-        }
-        .buttonStyle(ProgramRowStyle())
-        .accessibilityValue(Self.stageLabel(plan, progress: progress))
-        .accessibilityIdentifier("start-session")
-    }
-
-    /// « Étape 2 sur 5 · Répétition » : dit à VoiceOver où en est la leçon.
-    static func stageLabel(_ plan: DailyPlan, progress: DailyProgress?) -> String {
-        let stages = plan.stages.filter { $0 != .finish }
-        let current = progress?.current ?? stages.first
-        return current.flatMap { stages.firstIndex(of: $0) }
-            .map { "Étape \($0 + 1) sur \(stages.count) · \(stages[$0].title)" }
-            ?? "Toutes les étapes sont faites · reste à valider"
-    }
-
-    private func assimilCaption(_ plan: DailyPlan) -> String {
-        guard let number = plan.newLesson else {
-            return "Deuxième vague · leçon \(plan.headlineLesson)"
-        }
-        let count = manifest.lesson(number)?.dialogue.count ?? 0
-        return "Leçon \(number) · \(count) phrases" + (plan.isWeeklyReview ? " · révision" : "")
     }
 }
 

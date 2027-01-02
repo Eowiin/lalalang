@@ -104,7 +104,7 @@ struct AdaptiveStateTests {
     // MARK: Lexique
 
     func vocabCard(_ lemma: String, _ angle: String, created: Int, known: Bool, in context: ModelContext) throws {
-        let item = try #require(VocabItem(lemma: lemma)).itemID()
+        let item = try #require(VocabItem(lemma: lemma)).itemID(pack: AssimilCardsRemoval.pack)
         let card = Card(item: item, angle: angle, language: "es", scheduler: Card.Scheduler.fsrs,
                         at: Fixture.date(day: created))
         if known {
@@ -124,8 +124,8 @@ struct AdaptiveStateTests {
         try vocabCard("aprovechar", Card.Angle.recognize, created: 3, known: false, in: context)
         try vocabCard("qué tal", Card.Angle.recognize, created: 3, known: false, in: context)
         // Une phrase désactivée n'est pas un mot.
-        let phrase = Card(item: AssimilItem(lesson: 1, isExercise: false, number: 1).itemID(), angle: Card.Angle.listen,
-                          language: "es", scheduler: Card.Scheduler.ladder, at: Fixture.date(day: 1))
+        let phrase = Card(item: ItemID(pack: AssimilCardsRemoval.pack, path: "L001:S01"), angle: "listen",
+                          language: "es", scheduler: "ladder", at: Fixture.date(day: 1))
         phrase.isActive = false
         context.insert(phrase)
         try context.save()

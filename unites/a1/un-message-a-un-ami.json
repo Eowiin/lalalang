@@ -1,0 +1,1675 @@
+{
+  "version": 1,
+  "id": "a1_un_message_a_un_ami",
+  "number": 14,
+  "level": "A1",
+  "theme": "Relations",
+  "title": "Un message à un ami",
+  "can_do": "Je peux écrire un message et répondre au téléphone pour organiser quelque chose.",
+  "functions": [
+    {
+      "fr": "Inviter",
+      "es": [
+        "¿Quieres venir a mi fiesta?",
+        "Te invito a cenar."
+      ]
+    },
+    {
+      "fr": "Accepter",
+      "es": [
+        "¡Claro que sí!",
+        "Me parece bien."
+      ]
+    },
+    {
+      "fr": "Refuser et expliquer",
+      "es": [
+        "No puedo, porque trabajo."
+      ]
+    },
+    {
+      "fr": "Répondre au téléphone",
+      "es": [
+        "¿Sí? ¿Quién es?",
+        "Soy Paul."
+      ]
+    },
+    {
+      "fr": "Se mettre d'accord",
+      "es": [
+        "¿Quedamos a las ocho?"
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Dígame?",
+      "fr": "Allô ?"
+    },
+    {
+      "es": "¿De parte de quién?",
+      "fr": "De la part de qui ?"
+    },
+    {
+      "es": "Ahora no se puede poner.",
+      "fr": "Il ne peut pas venir au téléphone maintenant."
+    },
+    {
+      "es": "¿Quedamos mañana?",
+      "fr": "On se voit demain ?"
+    }
+  ],
+  "words": [
+    {
+      "es": "el mensaje",
+      "fr": "le message",
+      "example": {
+        "es": "Te mando un mensaje.",
+        "form": "mensaje",
+        "fr": "Je t'envoie un message."
+      }
+    },
+    {
+      "es": "la llamada",
+      "fr": "l'appel",
+      "example": {
+        "es": "Tengo dos llamadas de Ana.",
+        "form": "llamadas",
+        "fr": "J'ai deux appels d'Ana."
+      }
+    },
+    {
+      "es": "el teléfono",
+      "fr": "le téléphone",
+      "example": {
+        "es": "Mi teléfono no funciona.",
+        "form": "teléfono",
+        "fr": "Mon téléphone ne marche pas."
+      }
+    },
+    {
+      "es": "el contestador",
+      "fr": "le répondeur",
+      "example": {
+        "es": "Siempre sale el contestador.",
+        "form": "contestador",
+        "fr": "Je tombe toujours sur le répondeur."
+      }
+    },
+    {
+      "es": "la fiesta",
+      "fr": "la fête",
+      "example": {
+        "es": "La fiesta es en mi casa.",
+        "form": "fiesta",
+        "fr": "La fête est chez moi."
+      }
+    },
+    {
+      "es": "el cumpleaños",
+      "fr": "l'anniversaire",
+      "example": {
+        "es": "Mañana es mi cumpleaños.",
+        "form": "cumpleaños",
+        "fr": "Demain, c'est mon anniversaire."
+      }
+    },
+    {
+      "es": "el regalo",
+      "fr": "le cadeau",
+      "example": {
+        "es": "Tengo un regalo para ti.",
+        "form": "regalo",
+        "fr": "J'ai un cadeau pour toi."
+      }
+    },
+    {
+      "es": "la invitación",
+      "fr": "l'invitation",
+      "example": {
+        "es": "Gracias por la invitación.",
+        "form": "invitación",
+        "fr": "Merci pour l'invitation."
+      }
+    },
+    {
+      "es": "la tarta",
+      "fr": "le gâteau",
+      "example": {
+        "es": "Yo hago la tarta.",
+        "form": "tarta",
+        "fr": "C'est moi qui fais le gâteau."
+      }
+    },
+    {
+      "es": "el plan",
+      "fr": "le projet",
+      "example": {
+        "es": "¿Tienes planes para hoy?",
+        "form": "planes",
+        "fr": "Tu as des projets pour aujourd'hui ?"
+      }
+    },
+    {
+      "es": "la idea",
+      "fr": "l'idée",
+      "example": {
+        "es": "¡Es una idea muy buena!",
+        "form": "idea",
+        "fr": "C'est une très bonne idée !"
+      }
+    },
+    {
+      "es": "el problema",
+      "fr": "le problème",
+      "note": "masculin, malgré le -a",
+      "example": {
+        "es": "No hay problema.",
+        "form": "problema",
+        "fr": "Il n'y a pas de problème."
+      }
+    },
+    {
+      "es": "la sorpresa",
+      "fr": "la surprise",
+      "example": {
+        "es": "¡Es una sorpresa!",
+        "form": "sorpresa",
+        "fr": "C'est une surprise !"
+      }
+    },
+    {
+      "es": "el invitado, la invitada",
+      "fr": "l'invité, l'invitée",
+      "example": {
+        "es": "Hay veinte invitados.",
+        "form": "invitados",
+        "fr": "Il y a vingt invités."
+      }
+    },
+    {
+      "es": "el abrazo",
+      "fr": "l'accolade, « je t'embrasse »",
+      "example": {
+        "es": "Un abrazo muy fuerte.",
+        "form": "abrazo",
+        "fr": "Je t'embrasse très fort."
+      }
+    },
+    {
+      "es": "llamar",
+      "fr": "appeler",
+      "example": {
+        "es": "Te llamo esta noche.",
+        "form": "llamo",
+        "fr": "Je t'appelle ce soir."
+      }
+    },
+    {
+      "es": "contestar",
+      "fr": "répondre",
+      "example": {
+        "es": "Lola no contesta.",
+        "form": "contesta",
+        "fr": "Lola ne répond pas."
+      }
+    },
+    {
+      "es": "mandar",
+      "fr": "envoyer",
+      "example": {
+        "es": "¿Me mandas la dirección?",
+        "form": "mandas",
+        "fr": "Tu m'envoies l'adresse ?"
+      }
+    },
+    {
+      "es": "invitar",
+      "fr": "inviter",
+      "example": {
+        "es": "Te invito a mi casa.",
+        "form": "invito",
+        "fr": "Je t'invite chez moi."
+      }
+    },
+    {
+      "es": "quedar",
+      "fr": "se donner rendez-vous",
+      "example": {
+        "es": "¿Quedamos en la plaza?",
+        "form": "Quedamos",
+        "fr": "On se retrouve sur la place ?"
+      }
+    },
+    {
+      "es": "poder",
+      "fr": "pouvoir",
+      "example": {
+        "es": "Hoy no puedo.",
+        "form": "puedo",
+        "fr": "Aujourd'hui, je ne peux pas."
+      }
+    },
+    {
+      "es": "saber",
+      "fr": "savoir",
+      "example": {
+        "es": "No sé la hora.",
+        "form": "sé",
+        "fr": "Je ne sais pas l'heure."
+      }
+    },
+    {
+      "es": "celebrar",
+      "fr": "fêter",
+      "example": {
+        "es": "Celebramos el cumpleaños de Eva.",
+        "form": "Celebramos",
+        "fr": "Nous fêtons l'anniversaire d'Eva."
+      }
+    },
+    {
+      "es": "porque",
+      "fr": "parce que",
+      "example": {
+        "es": "No voy porque trabajo.",
+        "form": "porque",
+        "fr": "Je n'y vais pas parce que je travaille."
+      }
+    },
+    {
+      "es": "pero",
+      "fr": "mais",
+      "example": {
+        "es": "Quiero ir, pero no puedo.",
+        "form": "pero",
+        "fr": "Je veux y aller, mais je ne peux pas."
+      }
+    },
+    {
+      "es": "entonces",
+      "fr": "alors, donc",
+      "example": {
+        "es": "Entonces, ¿a las nueve?",
+        "form": "Entonces",
+        "fr": "Alors, à neuf heures ?"
+      }
+    },
+    {
+      "es": "juntos",
+      "fr": "ensemble",
+      "example": {
+        "es": "Cenamos juntos mañana.",
+        "form": "juntos",
+        "fr": "Nous dînons ensemble demain."
+      }
+    },
+    {
+      "es": "libre",
+      "fr": "libre",
+      "example": {
+        "es": "El sábado estoy libre.",
+        "form": "libre",
+        "fr": "Samedi, je suis libre."
+      }
+    },
+    {
+      "es": "ocupado",
+      "fr": "occupé",
+      "example": {
+        "es": "Hoy estoy muy ocupado.",
+        "form": "ocupado",
+        "fr": "Aujourd'hui, je suis très occupé."
+      }
+    },
+    {
+      "es": "claro",
+      "fr": "bien sûr",
+      "example": {
+        "es": "¡Claro que sí!",
+        "form": "Claro",
+        "fr": "Bien sûr que oui !"
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Parce que, mais, alors",
+      "lines": [
+        "« ¿Por qué? » en deux mots pose la question. « Porque » en un mot donne la raison.",
+        "« Pero » oppose deux idées : « quiero ir, pero no puedo ».",
+        "« Entonces » tire la conclusion : « entonces, el domingo »."
+      ],
+      "examples": [
+        {
+          "es": "No voy porque estoy enfermo.",
+          "fr": "Je n'y vais pas parce que je suis malade."
+        },
+        {
+          "es": "Es tarde, pero llamo a Ana.",
+          "fr": "Il est tard, mais j'appelle Ana."
+        }
+      ]
+    },
+    {
+      "title": "Le présent pour demain",
+      "lines": [
+        "Pour un projet déjà décidé, le présent suffit : « mañana ceno con Eva ».",
+        "C'est le mot de temps qui montre le futur : mañana, el sábado, esta noche, el fin de semana.",
+        "Pour proposer, on pose une question au présent : « ¿quedamos el viernes? »."
+      ],
+      "examples": [
+        {
+          "es": "El sábado celebramos mi cumpleaños.",
+          "fr": "Samedi, nous fêtons mon anniversaire."
+        },
+        {
+          "es": "Te llamo mañana.",
+          "fr": "Je t'appelle demain."
+        }
+      ]
+    },
+    {
+      "title": "Pouvoir, savoir",
+      "lines": [
+        "« Poder » : puedo, puedes, puede, podemos, podéis, pueden. Il est suivi d'un infinitif : « no puedo ir ».",
+        "« Saber » : sé, sabes, sabe, sabemos, sabéis, saben.",
+        "« Conmigo » : avec moi. « Contigo » : avec toi."
+      ],
+      "examples": [
+        {
+          "es": "¿Puedes venir conmigo?",
+          "fr": "Tu peux venir avec moi ?"
+        },
+        {
+          "es": "No sé dónde es la fiesta.",
+          "fr": "Je ne sais pas où est la fête."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Au téléphone, on décroche avec « ¿sí? », « ¿diga? » ou « ¿dígame? ».",
+    "Entre amis, un message finit souvent par « un beso » ou « un abrazo ».",
+    "Pour un anniversaire, celui qui le fête invite souvent les autres. On chante « cumpleaños feliz »."
+  ],
+  "task": {
+    "can_do": "Je peux inviter quelqu'un et me mettre d'accord avec lui.",
+    "brief": "Tu invites un ami à ton anniversaire, par message puis au téléphone.",
+    "scene": "Tu es un ami de l'apprenant. Tu veux venir à sa fête, mais tu travailles samedi.",
+    "obstacles": [
+      "Tu n'es pas libre au premier horaire proposé.",
+      "Tu ne connais pas l'adresse."
+    ],
+    "success": "L'apprenant a invité, réglé l'heure et donné l'adresse.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Allô, c'est moi",
+      "goal": "Tu sauras répondre au téléphone et laisser un message simple.",
+      "co": "co1",
+      "gist": {
+        "q": "Pourquoi Adri appelle-t-il ?",
+        "options": [
+          "Pour parler à sa mère",
+          "Pour donner la bonne heure",
+          "Pour acheter un billet"
+        ],
+        "answer": 1,
+        "why": "« La fiesta es a las nueve, no a las ocho. »"
+      },
+      "words": [
+        "el mensaje",
+        "la llamada",
+        "el teléfono",
+        "el contestador",
+        "llamar",
+        "contestar",
+        "mandar",
+        "saber",
+        "poder"
+      ],
+      "grammar": "Pouvoir, savoir",
+      "phrases": [
+        {
+          "es": "Hola, soy Paul. ¿Está Lola?",
+          "fr": "Bonjour, c'est Paul. Lola est là ?",
+          "swap": {
+            "es": "Hola, soy Marie. ¿Está Adri?",
+            "fr": "Bonjour, c'est Marie. Adri est là ?"
+          }
+        },
+        {
+          "es": "Te llamo esta noche.",
+          "fr": "Je t'appelle ce soir.",
+          "swap": {
+            "es": "Te escribo mañana.",
+            "fr": "Je t'écris demain."
+          },
+          "sounds": [
+            "ll",
+            "ñ"
+          ]
+        },
+        {
+          "es": "¿Puedes hablar ahora?",
+          "fr": "Tu peux parler maintenant ?",
+          "swap": {
+            "es": "¿Puedes llamar mañana?",
+            "fr": "Tu peux appeler demain ?"
+          }
+        },
+        {
+          "es": "No sé la hora.",
+          "fr": "Je ne sais pas l'heure.",
+          "swap": {
+            "es": "No sé la dirección.",
+            "fr": "Je ne sais pas l'adresse."
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿De parte de quién?",
+          "options": [
+            "Vous partez avec qui ?",
+            "C'est à qui ?",
+            "De la part de qui ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Ahora no se puede poner.",
+          "options": [
+            "Il ne peut pas venir au téléphone maintenant.",
+            "Il ne peut pas le mettre.",
+            "Maintenant, il ne pleut plus."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Quiere dejar un mensaje?",
+          "options": [
+            "Vous voulez lire un message ?",
+            "Vous voulez laisser un message ?",
+            "Vous avez un message ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Hoy no ___ ir.",
+            "answer": "puedo",
+            "fr": "Aujourd'hui, je ne peux pas venir."
+          },
+          {
+            "prompt": "No ___ la dirección.",
+            "answer": "sé",
+            "fr": "Je ne sais pas l'adresse."
+          },
+          {
+            "prompt": "Te ___ mañana.",
+            "answer": "llamo",
+            "fr": "Je t'appelle demain."
+          }
+        ],
+        "brief": "Lola n'est pas là. Écris le message à lui laisser : qui a appelé, pourquoi, et quand rappeler.",
+        "checks": [
+          "qui a appelé",
+          "pourquoi",
+          "quand rappeler"
+        ],
+        "model": "Lola: Tienes una llamada de Adri. La fiesta es a las nueve. Puedes llamar esta noche."
+      },
+      "ce": "ce3",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu appelles Lola, mais c'est sa mère qui répond. Dis qui tu es, demande Lola, et laisse un message.",
+        "visible": "Ton message pour Lola :\nla fiesta es a las nueve",
+        "boxes": [
+          {
+            "label": "Qui tu es",
+            "hint": "Dis ton nom.",
+            "model": "Hola, soy Paul.",
+            "ask": "¿Quién eres?",
+            "counts": "Il dit son nom ou qu'il est un ami de Lola."
+          },
+          {
+            "label": "Lola",
+            "hint": "Demande si Lola est là.",
+            "model": "¿Está Lola?",
+            "ask": "¿Quieres hablar con Lola?",
+            "counts": "Il demande Lola, ou répond oui à « ¿quieres hablar con Lola? ».",
+            "reply": "Lola no está, está en la universidad."
+          },
+          {
+            "label": "Ton message",
+            "hint": "Laisse un message : l'heure de la fête.",
+            "model": "La fiesta es a las nueve.",
+            "ask": "¿Quieres dejar un mensaje?",
+            "counts": "Il donne un message à transmettre : l'heure, la fête, ou qu'elle le rappelle. Un simple « sí » ne suffit pas."
+          }
+        ],
+        "opening": "¿Dígame?",
+        "idle": "¿Y qué más?",
+        "closing": "Se lo digo. ¡Adiós!",
+        "scene": "Tu es la mère de Lola, à Valladolid. Tu réponds au téléphone. Lola est à l'université. Tu peux prendre un message. Tu tutoies l'apprenant."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Tu viens samedi ?",
+      "goal": "Tu sauras accepter ou refuser une invitation, et dire pourquoi.",
+      "co": "co2",
+      "gist": {
+        "q": "Que fait Carla ?",
+        "options": [
+          "Elle invite Mateo à dîner",
+          "Elle commande un gâteau",
+          "Elle cherche du travail"
+        ],
+        "answer": 0,
+        "why": "« ¿Quieres cenar en mi casa el sábado? »"
+      },
+      "words": [
+        "la fiesta",
+        "el cumpleaños",
+        "el regalo",
+        "la invitación",
+        "la tarta",
+        "invitar",
+        "celebrar",
+        "porque",
+        "pero",
+        "claro"
+      ],
+      "grammar": "Parce que, mais, alors",
+      "phrases": [
+        {
+          "es": "¿Quieres venir a mi fiesta?",
+          "fr": "Tu veux venir à ma fête ?",
+          "swap": {
+            "es": "¿Quieres cenar en mi casa?",
+            "fr": "Tu veux dîner chez moi ?"
+          }
+        },
+        {
+          "es": "No puedo, porque trabajo.",
+          "fr": "Je ne peux pas, parce que je travaille.",
+          "swap": {
+            "es": "No puedo, porque estoy enfermo.",
+            "fr": "Je ne peux pas, parce que je suis malade."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "¡Claro que sí!",
+          "fr": "Bien sûr que oui !",
+          "swap": {
+            "es": "¡Claro que no!",
+            "fr": "Bien sûr que non !"
+          }
+        },
+        {
+          "es": "Gracias por la invitación.",
+          "fr": "Merci pour l'invitation.",
+          "swap": {
+            "es": "Gracias por el regalo.",
+            "fr": "Merci pour le cadeau."
+          },
+          "sounds": [
+            "θ",
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Me parece bien.",
+          "options": [
+            "Il paraît que oui.",
+            "Il me ressemble.",
+            "Ça me va."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¡Qué pena!",
+          "options": [
+            "Quel dommage !",
+            "Quelle bonne idée !",
+            "Quelle chance !"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Qué llevo?",
+          "options": [
+            "Qu'est-ce que je lave ?",
+            "Qu'est-ce que j'apporte ?",
+            "Qui arrive ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "No voy ___ estoy enfermo.",
+            "answer": "porque",
+            "fr": "Je n'y vais pas parce que je suis malade."
+          },
+          {
+            "prompt": "Quiero ir, ___ no puedo.",
+            "answer": "pero",
+            "fr": "Je veux y aller, mais je ne peux pas."
+          },
+          {
+            "prompt": "Te ___ a mi fiesta.",
+            "answer": "invito",
+            "fr": "Je t'invite à ma fête."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce2",
+      "culture": [
+        2
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Eva t'invite à son anniversaire, mais tu n'es pas libre. Réponds-lui en trois phrases : remercie-la, refuse en disant pourquoi, et propose un autre jour.",
+        "visible": "¡Hola! El sábado es mi cumpleaños y hago una fiesta en mi casa a las nueve. ¿Quieres venir? ¡Hay tarta!\nEva",
+        "visible_fr": "Salut ! Samedi, c'est mon anniversaire et je fais une fête chez moi à neuf heures. Tu veux venir ? Il y a du gâteau !\nEva",
+        "boxes": [
+          {
+            "label": "Remercier",
+            "hint": "Remercie-la pour l'invitation.",
+            "model": "Gracias por la invitación."
+          },
+          {
+            "label": "Refuser",
+            "hint": "Dis que tu ne peux pas, et pourquoi.",
+            "model": "No puedo, porque trabajo."
+          },
+          {
+            "label": "Un autre jour",
+            "hint": "Propose de la voir un autre jour.",
+            "model": "¿Cenamos juntos el martes?"
+          }
+        ],
+        "model": "¡Hola, Eva! Gracias por la invitación. Lo siento, no puedo ir porque el sábado trabajo. ¿Cenamos juntos el martes?\n¡Un abrazo!"
+      }
+    },
+    {
+      "id": "l3",
+      "title": "On se retrouve où ?",
+      "goal": "Tu sauras fixer un rendez-vous : le jour, l'heure et le lieu.",
+      "co": "co3",
+      "gist": {
+        "q": "Que préparent-ils ?",
+        "options": [
+          "Un voyage",
+          "Un examen",
+          "Un cadeau pour Eva"
+        ],
+        "answer": 2,
+        "why": "« ¿Quedamos mañana para el regalo de Eva? »"
+      },
+      "words": [
+        "el plan",
+        "la idea",
+        "el problema",
+        "quedar",
+        "entonces",
+        "libre",
+        "ocupado"
+      ],
+      "grammar": "Le présent pour demain",
+      "phrases": [
+        {
+          "es": "¿Quedamos mañana?",
+          "fr": "On se voit demain ?",
+          "swap": {
+            "es": "¿Quedamos el domingo?",
+            "fr": "On se voit dimanche ?"
+          },
+          "sounds": [
+            "ñ"
+          ]
+        },
+        {
+          "es": "A las seis no puedo.",
+          "fr": "À six heures, je ne peux pas.",
+          "swap": {
+            "es": "El viernes no puedo.",
+            "fr": "Vendredi, je ne peux pas."
+          }
+        },
+        {
+          "es": "Entonces, a las siete.",
+          "fr": "Alors, à sept heures.",
+          "swap": {
+            "es": "Entonces, el martes.",
+            "fr": "Alors, mardi."
+          },
+          "sounds": [
+            "θ",
+            "r"
+          ]
+        },
+        {
+          "es": "El sábado estoy libre.",
+          "fr": "Samedi, je suis libre.",
+          "swap": {
+            "es": "Esta semana estoy ocupado.",
+            "fr": "Cette semaine, je suis occupé."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Dónde quedamos?",
+          "options": [
+            "On reste où ?",
+            "On est où ?",
+            "On se retrouve où ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Te va bien el jueves?",
+          "options": [
+            "Jeudi, ça te va ?",
+            "Tu vas bien depuis jeudi ?",
+            "Tu pars jeudi ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Esta semana, imposible.",
+          "options": [
+            "C'est possible cette semaine.",
+            "Cette semaine, c'est impossible.",
+            "La semaine est finie."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "¿___ mañana a las seis?",
+            "answer": "Quedamos",
+            "fr": "On se voit demain à six heures ?"
+          },
+          {
+            "prompt": "El sábado no estoy ___.",
+            "answer": "libre",
+            "fr": "Samedi, je ne suis pas libre."
+          },
+          {
+            "prompt": "Mañana ___ con Ana.",
+            "answer": "ceno",
+            "fr": "Demain, je dîne avec Ana."
+          }
+        ],
+        "brief": "Écris à un ami pour fixer un rendez-vous : le jour, l'heure, le lieu, et ce que vous faites.",
+        "checks": [
+          "le jour",
+          "l'heure",
+          "le lieu",
+          "ce que vous faites"
+        ],
+        "model": "¡Hola! ¿Quedamos el domingo a las seis? Delante del museo. Después cenamos juntos."
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Emma t'appelle pour acheter ensemble le cadeau d'Eva. Fixez le jour, l'heure et le lieu. Elle est très occupée…",
+        "visible": "REGALO PARA EVA\nViernes, sábado o domingo\n¿A qué hora? ¿Dónde?",
+        "boxes": [
+          {
+            "label": "Le jour",
+            "hint": "Choisis un jour. Si elle ne peut pas, choisis-en un autre.",
+            "model": "El viernes.",
+            "ask": "¿El viernes, el sábado o el domingo?",
+            "choices": {
+              "viernes": null,
+              "sábado": null,
+              "domingo": null
+            },
+            "counts": "Il choisit ou propose un jour.",
+            "refuse_first": {
+              "say": "Uf, el {value} no puedo, porque trabajo.",
+              "ask": "¿El {others}?"
+            }
+          },
+          {
+            "label": "L'heure",
+            "hint": "Propose une heure.",
+            "model": "A las seis.",
+            "ask": "¿A qué hora?",
+            "counts": "Il propose une heure ; une heure seule suffit en réponse."
+          },
+          {
+            "label": "Le lieu",
+            "hint": "Propose un lieu où vous retrouver.",
+            "model": "Delante del cine.",
+            "ask": "¿Dónde quedamos?",
+            "counts": "Il propose un lieu de rendez-vous ; un lieu seul suffit en réponse."
+          },
+          {
+            "label": "Une idée",
+            "hint": "Propose un cadeau.",
+            "model": "Un libro.",
+            "ask": "¿Tienes una idea para el regalo?",
+            "counts": "Il propose un cadeau, ou dit qu'il n'a pas d'idée ; un « sí » seul ne suffit pas."
+          }
+        ],
+        "opening": "¡Hola! Soy Emma. ¿Qué día quedamos para el regalo de Eva?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Hasta luego!",
+        "scene": "Tu es Emma, une amie de l'apprenant. Tu veux acheter avec lui le cadeau d'Eva. Les jours possibles sont vendredi, samedi et dimanche. L'après-midi, toutes les heures te vont."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Organiser une fête",
+      "goal": "Tu sauras inviter quelqu'un et tout régler avec lui, par écrit et au téléphone.",
+      "co": null,
+      "gist": null,
+      "words": [
+        "la sorpresa",
+        "el invitado, la invitada",
+        "el abrazo",
+        "juntos"
+      ],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Invite tes amis à une fête, en 30 à 40 mots : ce que tu fêtes, le jour et l'heure, l'adresse, et ce qu'il faut apporter.",
+        "checks": [
+          "ce que tu fêtes",
+          "le jour et l'heure",
+          "l'adresse",
+          "ce qu'il faut apporter",
+          "30 à 40 mots"
+        ],
+        "model": "¡Hola a todos! El viernes es mi cumpleaños y hago una fiesta en mi casa. Empieza a las nueve. Vivo en la calle Mayor, 12, segundo B. Yo hago la tarta, pero necesito música: ¿quién tiene una guitarra? ¡Un abrazo!"
+      },
+      "ce": "ce1",
+      "culture": [
+        1
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Mateo t'appelle au sujet de ta fête. Invite-le, donne l'heure et l'adresse, dis-lui quoi apporter, et vérifie qu'il a bien noté l'heure.",
+        "visible": "TU FIESTA\nSábado, a las nueve\nCalle Goya, 15",
+        "boxes": [
+          {
+            "label": "L'invitation",
+            "hint": "Dis oui et invite-le.",
+            "model": "Sí, ¿quieres venir?",
+            "ask": "¿Puedo ir a tu fiesta?",
+            "counts": "Il confirme la fête ou l'invite ; « sí » suffit en réponse."
+          },
+          {
+            "label": "L'heure",
+            "hint": "Donne l'heure de la fête.",
+            "model": "A las nueve.",
+            "ask": "¿A qué hora empieza?",
+            "counts": "Il donne l'heure de la fête ; une heure seule suffit en réponse."
+          },
+          {
+            "label": "L'adresse",
+            "hint": "Donne ton adresse.",
+            "model": "En la calle Goya, 15.",
+            "ask": "¿Cuál es tu dirección?",
+            "counts": "Il donne une adresse ou dit où est la fête."
+          },
+          {
+            "label": "Quoi apporter",
+            "hint": "Dis-lui quoi apporter.",
+            "model": "¿Puedes llevar la tarta?",
+            "ask": "¿Qué llevo?",
+            "counts": "Il dit quoi apporter, ou qu'il ne faut rien apporter ; un mot suffit en réponse."
+          },
+          {
+            "label": "Son erreur",
+            "hint": "Il a mal noté l'heure : corrige-le.",
+            "model": "No, a las nueve.",
+            "last_call": "Vale, entonces el sábado a las once, ¿no?",
+            "counts": "Après « el sábado a las once », il dit non ou redonne la bonne heure. Donner l'heure avant cette erreur ne compte pas.",
+            "reply": "¡Ay, sí, perdón! A las nueve."
+          }
+        ],
+        "opening": "¡Hola! Soy Mateo. ¿Haces una fiesta el sábado?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Genial! ¡Hasta el sábado!",
+        "scene": "Tu es Mateo, un ami de l'apprenant. Tu l'appelles parce que tu as vu sur son message qu'il fait une fête samedi, mais tu ne sais ni l'heure ni l'adresse. Tu veux venir."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Allô, c'est qui ?",
+      "speakers": {
+        "Mujer": "f",
+        "Adri": "m"
+      },
+      "lines": [
+        [
+          "Mujer",
+          "¿Dígame?"
+        ],
+        [
+          "Adri",
+          "Hola, soy Adri. ¿Está Lola?"
+        ],
+        [
+          "Mujer",
+          "No, está en la universidad. ¿Quieres dejar un mensaje?"
+        ],
+        [
+          "Adri",
+          "Sí. La fiesta es a las nueve, no a las ocho."
+        ],
+        [
+          "Mujer",
+          "Vale, a las nueve. Se lo digo."
+        ],
+        [
+          "Adri",
+          "Muchas gracias. ¡Adiós!"
+        ]
+      ],
+      "lines_fr": [
+        "Allô ?",
+        "Bonjour, c'est Adri. Lola est là ?",
+        "Non, elle est à l'université. Tu veux laisser un message ?",
+        "Oui. La fête est à neuf heures, pas à huit.",
+        "D'accord, à neuf heures. Je le lui dis.",
+        "Merci beaucoup. Au revoir !"
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde está Lola?",
+          "options": [
+            "En la fiesta",
+            "En casa",
+            "En la universidad"
+          ],
+          "answer": 2,
+          "why": "« No, está en la universidad. »"
+        },
+        {
+          "q": "¿A qué hora es la fiesta?",
+          "options": [
+            "A las ocho",
+            "A las nueve",
+            "A las siete"
+          ],
+          "answer": 1,
+          "why": "« A las nueve, no a las ocho. »"
+        },
+        {
+          "q": "¿Qué deja Adri?",
+          "options": [
+            "Un mensaje",
+            "Un regalo",
+            "Su teléfono"
+          ],
+          "answer": 0,
+          "why": "« ¿Quieres dejar un mensaje? — Sí. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Samedi, je ne peux pas",
+      "speakers": {
+        "Carla": "f",
+        "Mateo": "m"
+      },
+      "lines": [
+        [
+          "Carla",
+          "Mateo, ¿quieres cenar en mi casa el sábado?"
+        ],
+        [
+          "Mateo",
+          "El sábado no puedo, porque trabajo."
+        ],
+        [
+          "Carla",
+          "¿Y el domingo?"
+        ],
+        [
+          "Mateo",
+          "El domingo estoy libre. ¿A qué hora?"
+        ],
+        [
+          "Carla",
+          "A las nueve. Yo hago una tortilla."
+        ],
+        [
+          "Mateo",
+          "¡Genial! Yo llevo la tarta."
+        ]
+      ],
+      "lines_fr": [
+        "Mateo, tu veux dîner chez moi samedi ?",
+        "Samedi, je ne peux pas, parce que je travaille.",
+        "Et dimanche ?",
+        "Dimanche, je suis libre. À quelle heure ?",
+        "À neuf heures. Je fais une tortilla.",
+        "Génial ! J'apporte le gâteau."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué hace Carla para la cena?",
+          "options": [
+            "Una paella",
+            "Una sopa",
+            "Una tortilla"
+          ],
+          "answer": 2,
+          "why": "« Yo hago una tortilla. »"
+        },
+        {
+          "q": "¿Cuándo cenan?",
+          "options": [
+            "El sábado",
+            "El domingo",
+            "El viernes"
+          ],
+          "answer": 1,
+          "why": "« El domingo estoy libre. »"
+        },
+        {
+          "q": "¿Qué lleva Mateo?",
+          "options": [
+            "La tarta",
+            "La tortilla",
+            "El vino"
+          ],
+          "answer": 0,
+          "why": "« Yo llevo la tarta. »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "On se retrouve où ?",
+      "speakers": {
+        "Gonzalo": "m",
+        "Emma": "f"
+      },
+      "lines": [
+        [
+          "Gonzalo",
+          "¿Quedamos mañana para el regalo de Eva?"
+        ],
+        [
+          "Emma",
+          "Sí, claro. ¿Dónde?"
+        ],
+        [
+          "Gonzalo",
+          "Delante del cine, a las seis."
+        ],
+        [
+          "Emma",
+          "A las seis no puedo. ¿A las siete?"
+        ],
+        [
+          "Gonzalo",
+          "Vale. ¿Tienes una idea?"
+        ],
+        [
+          "Emma",
+          "Un libro, porque le gusta mucho leer."
+        ]
+      ],
+      "lines_fr": [
+        "On se voit demain pour le cadeau d'Eva ?",
+        "Oui, bien sûr. Où ?",
+        "Devant le cinéma, à six heures.",
+        "À six heures, je ne peux pas. À sept heures ?",
+        "D'accord. Tu as une idée ?",
+        "Un livre, parce qu'elle aime beaucoup lire."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde quedan?",
+          "options": [
+            "En la plaza",
+            "En casa de Eva",
+            "Delante del cine"
+          ],
+          "answer": 2,
+          "why": "« Delante del cine, a las seis. »"
+        },
+        {
+          "q": "¿A qué hora quedan?",
+          "options": [
+            "A las seis",
+            "A las siete",
+            "A las ocho"
+          ],
+          "answer": 1,
+          "why": "« A las seis no puedo. ¿A las siete? — Vale. »"
+        },
+        {
+          "q": "¿Qué regalo quiere comprar Emma?",
+          "options": [
+            "Un libro",
+            "Un bolso",
+            "Una camiseta"
+          ],
+          "answer": 0,
+          "why": "« Un libro, porque le gusta mucho leer. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Message sur le répondeur",
+      "speakers": {
+        "Tía": "f"
+      },
+      "lines": [
+        [
+          "Tía",
+          "Hola, cariño, soy tu tía Pilar."
+        ],
+        [
+          "Tía",
+          "El domingo celebramos el cumpleaños del abuelo."
+        ],
+        [
+          "Tía",
+          "Comemos a las dos en el restaurante de la plaza."
+        ],
+        [
+          "Tía",
+          "No compres regalo: ya tenemos uno, de todos."
+        ],
+        [
+          "Tía",
+          "Llámame esta noche, por favor. Un beso."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, mon chéri, c'est ta tante Pilar.",
+        "Dimanche, nous fêtons l'anniversaire de ton grand-père.",
+        "Nous déjeunons à deux heures au restaurant de la place.",
+        "N'achète pas de cadeau : nous en avons déjà un, de la part de tous.",
+        "Appelle-moi ce soir, s'il te plaît. Bises."
+      ],
+      "questions": [
+        {
+          "q": "¿De quién es el cumpleaños?",
+          "options": [
+            "De la tía",
+            "Del abuelo",
+            "Del padre"
+          ],
+          "answer": 1,
+          "why": "« El cumpleaños del abuelo. »"
+        },
+        {
+          "q": "¿Dónde comen?",
+          "options": [
+            "En un restaurante",
+            "En casa de la tía",
+            "En el parque"
+          ],
+          "answer": 0,
+          "why": "« En el restaurante de la plaza. »"
+        },
+        {
+          "q": "¿Qué hay que hacer esta noche?",
+          "options": [
+            "Comprar un regalo",
+            "Cenar con el abuelo",
+            "Llamar a la tía"
+          ],
+          "answer": 2,
+          "why": "« Llámame esta noche. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Un problème pour ce soir",
+      "speakers": {
+        "Diego": "m",
+        "Nerea": "f"
+      },
+      "lines": [
+        [
+          "Diego",
+          "Nerea, tengo un problema. No puedo ir esta noche."
+        ],
+        [
+          "Nerea",
+          "¿Por qué? ¿Estás enfermo?"
+        ],
+        [
+          "Diego",
+          "No, pero mi hijo tiene fiebre."
+        ],
+        [
+          "Nerea",
+          "No pasa nada. ¿Quedamos la próxima semana?"
+        ],
+        [
+          "Diego",
+          "Sí, el martes estoy libre."
+        ]
+      ],
+      "lines_fr": [
+        "Nerea, j'ai un problème. Je ne peux pas venir ce soir.",
+        "Pourquoi ? Tu es malade ?",
+        "Non, mais mon fils a de la fièvre.",
+        "Ce n'est pas grave. On se voit la semaine prochaine ?",
+        "Oui, mardi, je suis libre."
+      ],
+      "questions": [
+        {
+          "q": "¿Quién está enfermo?",
+          "options": [
+            "Diego",
+            "Nerea",
+            "El hijo de Diego"
+          ],
+          "answer": 2,
+          "why": "« Mi hijo tiene fiebre. »"
+        },
+        {
+          "q": "¿Cuándo quedan?",
+          "options": [
+            "Esta noche",
+            "El martes",
+            "El jueves"
+          ],
+          "answer": 1,
+          "why": "« El martes estoy libre. »"
+        },
+        {
+          "q": "¿Cómo contesta Nerea?",
+          "options": [
+            "Dice que no es grave",
+            "Dice que es un problema",
+            "No contesta"
+          ],
+          "answer": 0,
+          "why": "« No pasa nada. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Une fête surprise",
+      "speakers": {
+        "Rebeca": "f",
+        "Óscar": "m"
+      },
+      "lines": [
+        [
+          "Rebeca",
+          "Óscar, ¿puedes hablar? ¿Está Julia contigo?"
+        ],
+        [
+          "Óscar",
+          "No, está en la piscina. ¿Qué pasa?"
+        ],
+        [
+          "Rebeca",
+          "El viernes es su cumpleaños y hacemos una fiesta. ¡Ella no sabe nada!"
+        ],
+        [
+          "Óscar",
+          "¡Qué buena idea! ¿En tu casa?"
+        ],
+        [
+          "Rebeca",
+          "No, en el bar de mi hermano, a las diez."
+        ],
+        [
+          "Óscar",
+          "Vale. Yo llego con Julia a las diez y cuarto."
+        ]
+      ],
+      "lines_fr": [
+        "Óscar, tu peux parler ? Julia est avec toi ?",
+        "Non, elle est à la piscine. Qu'est-ce qui se passe ?",
+        "Vendredi, c'est son anniversaire et on fait une fête. Elle ne sait rien !",
+        "Quelle bonne idée ! Chez toi ?",
+        "Non, au bar de mon frère, à dix heures.",
+        "D'accord. J'arrive avec Julia à dix heures et quart."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué día es el cumpleaños de Julia?",
+          "options": [
+            "El sábado",
+            "El domingo",
+            "El viernes"
+          ],
+          "answer": 2,
+          "why": "« El viernes es su cumpleaños. »"
+        },
+        {
+          "q": "¿Dónde es la fiesta?",
+          "options": [
+            "En casa de Rebeca",
+            "En un bar",
+            "En la piscina"
+          ],
+          "answer": 1,
+          "why": "« En el bar de mi hermano. »"
+        },
+        {
+          "q": "¿A qué hora llega Julia?",
+          "options": [
+            "A las 10:15",
+            "A las 10:00",
+            "A las 9:45"
+          ],
+          "answer": 0,
+          "why": "« Yo llego con Julia a las diez y cuarto. »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "L'invitation d'Eva",
+      "kind": "message",
+      "text": "¡Hola a todos!\n\nEl sábado es mi cumpleaños y hago una fiesta en mi casa, a las nueve. Hay tortilla, tarta y mucha música.\n\nVivo en la calle Goya, 15, tercero A. El ascensor no funciona, ¡lo siento!\n\nNo quiero regalos, pero sí canciones: ¿quién tiene una guitarra?\n\nUn abrazo,\nEva",
+      "text_fr": "Salut à tous !\n\nSamedi, c'est mon anniversaire et je fais une fête chez moi, à neuf heures. Il y a de la tortilla, du gâteau et beaucoup de musique.\n\nJ'habite 15, rue Goya, troisième étage, porte A. L'ascenseur ne marche pas, désolée !\n\nJe ne veux pas de cadeaux, mais des chansons : qui a une guitare ?\n\nJe vous embrasse,\nEva",
+      "questions": [
+        {
+          "q": "¿En qué número vive?",
+          "options": [
+            "En el 13",
+            "En el 5",
+            "En el 15"
+          ],
+          "answer": 2,
+          "why": "« Vivo en la calle Goya, 15. »"
+        },
+        {
+          "q": "¿En qué piso vive?",
+          "options": [
+            "En el quinto",
+            "En el tercero",
+            "En el primero"
+          ],
+          "answer": 1,
+          "why": "« Calle Goya, 15, tercero A. »"
+        },
+        {
+          "q": "¿Qué busca Eva?",
+          "options": [
+            "Una guitarra",
+            "Un regalo",
+            "Una tarta"
+          ],
+          "answer": 0,
+          "why": "« ¿Quién tiene una guitarra? »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Trois réponses",
+      "kind": "chat",
+      "text": "Nacho: ¡Claro que voy! Yo llevo la guitarra.\nSira: Gracias por la invitación, Eva, pero no puedo: el sábado estoy en Cádiz con mis padres. ¡Un beso!\nTom: Yo trabajo hasta las diez. ¿Puedo llegar a las diez y media?\nEva: ¡Claro, Tom! Sira, ¿cenamos juntas el martes?",
+      "text_fr": "Nacho : Bien sûr que je viens ! J'apporte la guitare.\nSira : Merci pour l'invitation, Eva, mais je ne peux pas : samedi, je suis à Cadix avec mes parents. Bises !\nTom : Je travaille jusqu'à dix heures. Je peux arriver à dix heures et demie ?\nEva : Bien sûr, Tom ! Sira, on dîne ensemble mardi ?",
+      "questions": [
+        {
+          "q": "¿Dónde está Sira el sábado?",
+          "options": [
+            "En la fiesta",
+            "En Cádiz",
+            "En el trabajo"
+          ],
+          "answer": 1,
+          "why": "« El sábado estoy en Cádiz con mis padres. »"
+        },
+        {
+          "q": "¿Por qué llega tarde Tom?",
+          "options": [
+            "Porque trabaja",
+            "Porque vive lejos",
+            "Porque está en Cádiz"
+          ],
+          "answer": 0,
+          "why": "« Yo trabajo hasta las diez. »"
+        },
+        {
+          "q": "¿Qué lleva Nacho?",
+          "options": [
+            "La tarta",
+            "El vino",
+            "La guitarra"
+          ],
+          "answer": 2,
+          "why": "« Yo llevo la guitarra. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Le mot de la collègue",
+      "kind": "message",
+      "text": "Marcos:\n\nTienes dos llamadas. Una es de tu madre: llámala antes de las seis. La otra es del señor Vidal: no puede venir mañana, porque su tren sale muy tarde. Pregunta si estás libre el jueves.\n\nYo vuelvo a las cuatro.\n\nTere",
+      "text_fr": "Marcos,\n\nTu as deux appels. L'un est de ta mère : appelle-la avant six heures. L'autre est de M. Vidal : il ne peut pas venir demain, parce que son train part très tard. Il demande si tu es libre jeudi.\n\nJe reviens à quatre heures.\n\nTere",
+      "questions": [
+        {
+          "q": "¿A qué hora vuelve Tere?",
+          "options": [
+            "A las seis",
+            "A las cuatro",
+            "A las cinco"
+          ],
+          "answer": 1,
+          "why": "« Yo vuelvo a las cuatro. » Six heures, c'est pour l'appel."
+        },
+        {
+          "q": "¿Por qué no viene el señor Vidal?",
+          "options": [
+            "Su tren sale tarde",
+            "Está enfermo",
+            "Está ocupado"
+          ],
+          "answer": 0,
+          "why": "« Porque su tren sale muy tarde. »"
+        },
+        {
+          "q": "¿Qué día quiere venir?",
+          "options": [
+            "Mañana",
+            "El martes",
+            "El jueves"
+          ],
+          "answer": 2,
+          "why": "« Pregunta si estás libre el jueves. »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "On se voit quand ?",
+      "kind": "chat",
+      "text": "Lucía: ¡Hola! ¿Quedamos esta semana?\nPau: Estoy muy ocupado: tengo dos exámenes.\nLucía: ¿Y el fin de semana?\nPau: El sábado descanso. El domingo sí puedo.\nLucía: ¿Comemos en la playa?\nPau: Me parece bien, pero si llueve vamos a mi casa.",
+      "text_fr": "Lucía : Salut ! On se voit cette semaine ?\nPau : Je suis très occupé : j'ai deux examens.\nLucía : Et le week-end ?\nPau : Samedi, je me repose. Dimanche, là, je peux.\nLucía : On déjeune à la plage ?\nPau : Ça me va, mais s'il pleut, on va chez moi.",
+      "questions": [
+        {
+          "q": "¿Por qué está ocupado Pau?",
+          "options": [
+            "Trabaja mucho",
+            "Está de viaje",
+            "Tiene exámenes"
+          ],
+          "answer": 2,
+          "why": "« Tengo dos exámenes. »"
+        },
+        {
+          "q": "¿Qué día quedan?",
+          "options": [
+            "El sábado",
+            "El domingo",
+            "El viernes"
+          ],
+          "answer": 1,
+          "why": "« El domingo sí puedo. »"
+        },
+        {
+          "q": "¿Qué hace Pau el sábado?",
+          "options": [
+            "Descansa",
+            "Estudia",
+            "Trabaja"
+          ],
+          "answer": 0,
+          "why": "« El sábado descanso. »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Conseils de messagerie",
+      "kind": "web",
+      "text": "¿LLAMAR O ESCRIBIR?\n\nDiana, 21 años: Nunca llamo. Mando mensajes y fotos todo el día, también en clase.\n\nJacinto, 70 años: Me gusta llamar, porque quiero escuchar a mis nietos. Pero ellos no contestan: siempre sale el contestador.\n\nOmar, 40 años: En el trabajo escribo. A mis amigos los llamo por la noche.",
+      "text_fr": "APPELER OU ÉCRIRE ?\n\nDiana, 21 ans : Je n'appelle jamais. J'envoie des messages et des photos toute la journée, même en cours.\n\nJacinto, 70 ans : J'aime appeler, parce que je veux entendre mes petits-enfants. Mais ils ne répondent pas : je tombe toujours sur le répondeur.\n\nOmar, 40 ans : Au travail, j'écris. Mes amis, je les appelle le soir.",
+      "questions": [
+        {
+          "q": "¿Quién no llama nunca?",
+          "options": [
+            "Diana",
+            "Jacinto",
+            "Omar"
+          ],
+          "answer": 0,
+          "why": "« Nunca llamo. »"
+        },
+        {
+          "q": "¿Por qué llama Jacinto?",
+          "options": [
+            "No sabe escribir",
+            "Es más barato",
+            "Quiere escuchar a sus nietos"
+          ],
+          "answer": 2,
+          "why": "« Porque quiero escuchar a mis nietos. »"
+        },
+        {
+          "q": "¿Qué hace Omar en el trabajo?",
+          "options": [
+            "Llama a sus amigos",
+            "Escribe mensajes",
+            "Escucha el contestador"
+          ],
+          "answer": 1,
+          "why": "« En el trabajo escribo. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Le message d'Ainhoa",
+      "kind": "message",
+      "text": "Hola, Marie:\n\n¿Cómo estás? Yo, muy bien, pero un poco cansada, porque trabajo mucho.\n\nTengo una idea: el próximo fin de semana voy a Burdeos en tren. Llego el viernes a las seis de la tarde y vuelvo el domingo. ¿Estás libre? Podemos visitar el mercado y cenar juntas.\n\n¿Hay un hotel barato en tu barrio? ¿O puedo dormir en tu sofá?\n\nContesta pronto. ¡Un abrazo!\nAinhoa",
+      "text_fr": "Salut Marie,\n\nComment vas-tu ? Moi, très bien, mais un peu fatiguée, parce que je travaille beaucoup.\n\nJ'ai une idée : le week-end prochain, je vais à Bordeaux en train. J'arrive vendredi à six heures du soir et je repars dimanche. Tu es libre ? Nous pouvons visiter le marché et dîner ensemble.\n\nY a-t-il un hôtel pas cher dans ton quartier ? Ou je peux dormir sur ton canapé ?\n\nRéponds vite. Je t'embrasse !\nAinhoa",
+      "questions": [
+        {
+          "q": "¿Cómo viaja Ainhoa?",
+          "options": [
+            "En tren",
+            "En avión",
+            "En coche"
+          ],
+          "answer": 0,
+          "why": "« Voy a Burdeos en tren. »"
+        },
+        {
+          "q": "¿Cuándo llega a Burdeos?",
+          "options": [
+            "El sábado",
+            "El domingo",
+            "El viernes"
+          ],
+          "answer": 2,
+          "why": "« Llego el viernes a las seis de la tarde. »"
+        },
+        {
+          "q": "¿Qué quiere visitar?",
+          "options": [
+            "El museo",
+            "El mercado",
+            "La playa"
+          ],
+          "answer": 1,
+          "why": "« Podemos visitar el mercado. »"
+        }
+      ]
+    }
+  ]
+}

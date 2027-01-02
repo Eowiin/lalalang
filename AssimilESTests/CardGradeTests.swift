@@ -24,7 +24,6 @@ struct CardGradeTests {
         #expect(card.fsrsMemory == FSRS.Memory.new(at: Fixture.date(day: 1)))
         #expect(!card.isInReview && !card.isKnown())
         #expect(card.vocabItem?.lemma == "estar")
-        #expect(card.assimilItem == nil)
     }
 
     @Test("Noter une carte suit FSRS, compte la revue et l'inscrit au journal avec sa note")
@@ -51,7 +50,7 @@ struct CardGradeTests {
         let logs = try context.fetch(FetchDescriptor<ReviewLog>(sortBy: [SortDescriptor(\.reviewedAt)]))
         #expect(logs.map(\.rating) == [3, 3])
         #expect(logs.map(\.context) == [ReviewLog.Context.graded, ReviewLog.Context.graded])
-        #expect(logs.map(\.cardKey) == ["assimil-es:V:estar#recognize", "assimil-es:V:estar#recognize"])
+        #expect(logs.map(\.cardKey) == ["lexique-es:V:estar#recognize", "lexique-es:V:estar#recognize"])
         #expect(logs.first?.durationMs == 4200)
     }
 

@@ -390,3 +390,58 @@ fait vraiment le seseo). En mode français, les fautes visées sortent presque t
 sons signalés), plus fort que celui d'un apprenant. Common Voice n'a pas de francophones
 utilisables (un seul, d'accent mexicain) : la détection chez d'autres francophones
 reste à mesurer.
+
+## `unite.py` : les unités
+
+Une unité (`unites/a1/*.json`) réunit une situation, ses mots, sa grammaire, 6 compréhensions
+orales, 6 écrites et une tâche. Leur ordre est dans `unites/carte.md`. Sans nom, le script
+prend toutes les unités ; avec, seulement celles-là :
+
+```bash
+uv run python essais/unite.py --questions qui-es-tu ma-famille   # l'IA répond avec, puis sans le texte
+uv run python essais/unite.py --audio qui-es-tu ma-famille       # les dialogues, par Kore et Charon
+uv run python essais/unite.py --phrases manger-dehors            # les mots et phrases des leçons
+uv run python essais/unite.py --voix                             # comparer des voix
+```
+
+Les dialogues sont dits par Google (Chirp 3 HD, `GOOGLE_TTS_API_KEY`), qui a de vraies voix
+d'Espagne : Kore et Charon, choisies par Ethan le 2026-12-29. Voxtral 3.1 n'a qu'une voix
+espagnole, Elena. Tout s'écoute dans `essais/sortie/unite/<id>/index.html`. `--audio` écrit aussi
+chaque réplique seule, pour l'app : `unites/audio/<id>/co1-01.m4a`.
+
+Chaque mot porte un exemple (`example`) : une phrase, sa traduction, et la forme du mot dans la
+phrase (`form`), que la carte à trou cachera.
+
+Une question marquée ✗ a une réponse discutable, ou se devine sans le texte (au moins 7 fois
+sur 10, options mélangées). Au premier passage de l'unité pilote, 15 questions sur 36 se
+devinaient. Pour l'éviter :
+- la bonne réponse n'est pas la plus banale (payer par carte, un menu du lundi au vendredi) ;
+- elle ne se trouve pas par recoupement : « carne con verdura », entre « carne con ensalada »
+  et « pescado con verdura », partage un mot avec chacune ;
+- les deux autres sont crédibles, et de la même longueur ;
+- pour A, B, C, les bonnes réponses ne se suivent pas dans cet ordre.
+
+Mistral lit parfois mal un texte clair (une heure, un lien de famille) : relire la question
+avant de la changer, et la garder si elle est juste.
+
+## `missions.py` et `lecon.py` : les leçons
+
+`missions.py` mesure le moteur des missions (`app/missions.py`) et la correction des textes
+(`app/ecrits.py`) avec la vraie IA, sans voix. `lecon.py` passe par les routes d'un serveur lancé,
+avec une voix de synthèse à la place de l'élève : elle prononce bien, donc l'essai ne dit rien d'un
+débutant français.
+
+```bash
+uv run python essais/missions.py --juge --fois 2
+uv run python essais/lecon.py --ecoute --mission --texte --url http://127.0.0.1:6158
+```
+
+Résultats du 2026-12-30, moteur déplacé dans `app/` :
+- le juge : 140 tours, aucune case oubliée, une cochée à tort (une phrase toute en français) ;
+- les textes neufs : 17 fautes sur 18, 1 texte juste sur 10 corrigé à tort, lors d'un passage ;
+- un tour complet, voix comprise : 2,6 s en médiane, jusqu'à 12 s au pire quand l'IA doit parler ;
+- un texte corrigé : 6 s environ.
+
+Whisper et les mots très courts : « Té » seul devenait « T ». Les réponses possibles de la mission,
+données comme texte d'amorce (« Café. Té. Agua. »), aident un peu : 152 prises sur 160, contre 149
+sans rien. La carte de l'écran telle quelle fait pire (141). « Sí » seul reste parfois inaudible.

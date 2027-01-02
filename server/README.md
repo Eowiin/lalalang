@@ -14,6 +14,9 @@ l'apprenant : tout l'état reste sur l'iPhone.
 | `POST /writing/review` | un écrit corrigé (orthographe et accents comptés) : les phrases fautives, le texte corrigé, l'objectif jugé, les lemmes produits |
 | `POST /placement/evaluate` | les défis du placement, un verdict chacun : `shown` (l'objectif montré), `correct_not_shown` (juste, mais sans l'objectif), `wrong` |
 | `POST /session/generate-input` | le texte du bloc 2, phrase par phrase avec la traduction, mesuré par spaCy (95 % de mots connus visés, réécrit sous 92 %) |
+| `POST /mission/turn` | un tour d'une mission orale : la mission, l'état et l'historique viennent de l'app ; rend les cases remplies, la réplique, le nouvel état et la fin (`app/missions.py`) |
+| `POST /lesson/listen` | une phrase redite : ce qui a été entendu, et les mots attendus qui manquent |
+| `POST /lesson/writing` | le petit texte d'une leçon : ce qui manque, et les fautes, contrôlées une à une (`app/ecrits.py`) |
 | `POST /tts` | des phrases à voix haute, un .m4a par phrase |
 | `POST /pronunciation` | une phrase lue (l'audio et le texte attendu) : chaque son jugé, mot par mot, avec un conseil pour chaque faute |
 
@@ -101,6 +104,7 @@ PC n'entre dans le dépôt public :
 |---|---|---|
 | `MISTRAL_API_KEY` | aucune, obligatoire | la clé de l'API Mistral ; sans elle, le serveur ne démarre pas |
 | `ASSIMIL_MISTRAL_MODELE` | `mistral-small-latest` | le modèle de Mistral |
+| `ASSIMIL_MISTRAL_LECONS` | `mistral-5-flash` | le modèle des leçons (missions et petits textes) |
 | `ASSIMIL_TTS` | `voxtral` | la voix : `voxtral` (Mistral, avec Pocket en secours), `pocket` (en local seulement) ou `xtts` (la voix d'avant, sur la carte graphique) |
 | `ASSIMIL_TTS_SECOURS` | `pocket` | `aucun` : Voxtral sans secours. Après un échec, Voxtral est laissé de côté une minute |
 | `ASSIMIL_VOXTRAL_VOIX` | `voice_483` | la voix de Voxtral (Elena, espagnole) |

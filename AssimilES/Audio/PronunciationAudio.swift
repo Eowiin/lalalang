@@ -31,9 +31,9 @@ final class PronunciationAudio: PronunciationSound {
         recorder.stopRecording().flatMap { try? Data(contentsOf: $0) }
     }
 
-    func playNative(_ url: URL, onFinish: @escaping @MainActor () -> Void) {
+    func playNative(_ url: URL, rate: Float, onFinish: @escaping @MainActor () -> Void) {
         recorder.onPlaybackFinished = onFinish
-        recorder.play(url, as: .native)
+        recorder.play(url, as: .native, rate: rate)
     }
 
     func playTake(range: ClosedRange<Double>?, onFinish: @escaping @MainActor () -> Void) {
@@ -56,7 +56,7 @@ final class SilentPronunciationSound: PronunciationSound {
     func end() {}
     func startRecording() async -> Bool { true }
     func stopRecording() -> Data? { Data("silence".utf8) }
-    func playNative(_ url: URL, onFinish: @escaping @MainActor () -> Void) { onFinish() }
+    func playNative(_ url: URL, rate: Float, onFinish: @escaping @MainActor () -> Void) { onFinish() }
     func playTake(range: ClosedRange<Double>?, onFinish: @escaping @MainActor () -> Void) { onFinish() }
     func stopPlayback() {}
 }
