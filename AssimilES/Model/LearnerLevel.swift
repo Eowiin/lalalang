@@ -2,7 +2,8 @@ import Foundation
 import SwiftData
 
 /// Le niveau de l'apprenant (`docs/moteur-adaptatif.md`, étape 5b, chantier 5) : le plus
-/// haut niveau validé par les tâches « je peux… » (`TaskProgress`), jamais sous celui du
+/// haut niveau validé par les tâches « je peux… » (`TaskProgress`) ou dont toutes les
+/// unités sont finies (`LessonPath.validatedLevel`), jamais sous celui du
 /// dernier placement validé. Nil avant le placement.
 ///
 /// Les objectifs de grammaire ne le règlent plus depuis le chantier 5 : la grammaire est un
@@ -15,7 +16,9 @@ enum LearnerLevel {
     static func current(pack: CurriculumPack, in context: ModelContext) -> String? {
         let placement = PlacementStore.latestCompleted(language: pack.language, in: context)?.level
         return TaskProgress.level(placement: placement, pack: pack,
-                                  evidences: TaskProgress.evidences(language: pack.language, in: context))
+                                  evidences: TaskProgress.evidences(language: pack.language, in: context),
+                                  units: LessonPath.validatedLevel(
+                                      progress: (try? context.fetch(FetchDescriptor<UnitLessonProgress>())) ?? []))
     }
 
     /// A0 et A1 : les amorces sous chaque réplique, un écrit très court.

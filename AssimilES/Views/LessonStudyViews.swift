@@ -367,6 +367,7 @@ struct LessonWriteView: View {
     let onType: () -> Void
     let onDone: () -> Void
 
+    @Environment(\.modelContext) private var context
     @Environment(ServerStatus.self) private var server
     @State private var typed: [Int: String] = [:]
     @State private var checked: Set<Int> = []
@@ -411,7 +412,11 @@ struct LessonWriteView: View {
                     }
                 }
             } else if isFinished {
-                primary("J'ai fini") { text = ""; onDone() }
+                primary("J'ai fini") {
+                    LessonWords.recordProduced(text, unit: entry.unit, at: DayClock.systemNow(), in: context)
+                    text = ""
+                    onDone()
+                }
             } else if server.lessons != nil {
                 primary(sending ? "Correction…" : reviews.isEmpty ? "Faire corriger" : "Envoyer la nouvelle version") {
                     Task { await send() }

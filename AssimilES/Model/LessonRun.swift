@@ -51,7 +51,7 @@ enum LessonStep: Int, CaseIterable, Identifiable {
     func needsServer(in lesson: LearningUnit.Lesson) -> Bool { self == .say || self == .mission && !lesson.mission.isWritten }
 }
 
-/// Où l'on en est d'une leçon. Le niveau n'en dépend pas. Pas « LessonProgress » : une table d'Assimil portait ce nom.
+/// Où l'on en est d'une leçon. Pas « LessonProgress » : une table d'Assimil portait ce nom.
 @Model
 final class UnitLessonProgress {
     /// « a1_manger_dehors/l1 ».
@@ -169,7 +169,20 @@ final class PhraseDrill {
         var isGood: Bool { missing.isEmpty && tip == nil }
     }
 
+    /// Une phrase qui vient d'être jugée. `sounds` : le jugement de la prononciation, s'il y en a un.
+    struct Judged {
+        let stage: Stage
+        let index: Int
+        let text: String
+        let attempt: Int
+        let isComplete: Bool
+        let sounds: PronunciationResult?
+    }
+
     static let maxAttempts = 2
+
+    /// Prévenu de chaque phrase jugée, pour garder ce qui nourrit les Progrès.
+    var onJudged: ((Judged) -> Void)?
 
     let phrases: [LearningUnit.Drill]
     private(set) var index = 0
@@ -250,15 +263,18 @@ final class PhraseDrill {
         phase = .judging
         do {
             let listened = try await service.listen(audio: take, text: expected.es)
-            var tip: String?
+            var tip: String?, judgement: PronunciationResult?
             // Les sons ne se jugent que si les bons mots y sont, sur les phrases prévues, en répétant.
             if stage == .repeat, listened.missing.isEmpty, let sounds = phrase?.sounds, let pronunciation {
                 // Un conseil qui manque ne fait pas échouer la phrase.
-                tip = (try? await pronunciation.judge(audio: take, text: expected.es)).flatMap { Self.tip($0, sounds: sounds) }
+                judgement = try? await pronunciation.judge(audio: take, text: expected.es)
+                tip = judgement.flatMap { Self.tip($0, sounds: sounds) }
             }
             attempts += 1
             pending = nil
             phase = .judged(Feedback(heard: listened.heard, missing: listened.missing, tip: tip))
+            onJudged?(Judged(stage: stage, index: index, text: expected.es, attempt: attempts,
+                             isComplete: listened.missing.isEmpty, sounds: judgement))
         } catch {
             phase = .failed((error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
         }

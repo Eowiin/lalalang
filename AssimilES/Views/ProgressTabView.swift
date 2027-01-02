@@ -19,10 +19,13 @@ struct ProgressTabView: View {
     @Query(sort: \TaskEvidence.at) private var taskEvidences: [TaskEvidence]
     @State private var selectedDay: Date?
 
+    private let entries = UnitCatalog.playable()
+
     /// Le niveau de l'apprenant (`LearnerLevel`) : les tâches, jamais sous le placement.
     private func learnerLevel(_ pack: CurriculumPack) -> String? {
         let placement = placements.first { $0.isCompleted && $0.language == pack.language }?.level
-        return TaskProgress.level(placement: placement, pack: pack, evidences: evidences(pack))
+        return TaskProgress.level(placement: placement, pack: pack, evidences: evidences(pack),
+                                  units: LessonPath.validatedLevel(in: entries, progress: lessons))
     }
 
     private func evidences(_ pack: CurriculumPack) -> [TaskEvidence] {
@@ -49,7 +52,10 @@ struct ProgressTabView: View {
                         .padding(.top, 12)
                     week
                         .padding(.top, 24)
-                    if let pack = CurriculumStore.spanish, !pack.tasks.isEmpty {
+                    if AppVariant.learnsByLessons {
+                        canDoUnits
+                            .padding(.top, 28)
+                    } else if let pack = CurriculumStore.spanish, !pack.tasks.isEmpty {
                         canDo(pack)
                             .padding(.top, 28)
                     }
@@ -141,7 +147,66 @@ struct ProgressTabView: View {
         }
     }
 
-    // MARK: Les tâches « je peux… »
+    // MARK: « Je peux… », par les unités
+
+    /// Le premier niveau qui a encore une unité à finir, unité par unité ; les niveaux finis
+    /// en une ligne.
+    private var canDoUnits: some View {
+        let counts = CurriculumPack.levels.map { ($0, LessonPath.count(level: $0, in: entries, progress: lessons)) }
+            .filter { $0.1.total > 0 }
+        return VStack(alignment: .leading, spacing: 0) {
+            Hairline()
+            SectionCaption("Je peux…")
+                .padding(.top, 24)
+                .padding(.bottom, 16)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(counts.filter { $0.1.done == $0.1.total }, id: \.0) { level, count in
+                    Label("\(level) validé · \(count.total) unités sur \(count.total)", systemImage: "checkmark.seal.fill")
+                        .font(.sans(.subheadline, .medium))
+                        .foregroundStyle(StudyStyle.sage)
+                }
+                if let (level, count) = counts.first(where: { $0.1.done < $0.1.total }) {
+                    toward(level, done: count.done, needed: count.total, note: "Une unité finie, et sa phrase est acquise.")
+                    ForEach(UnitCatalog.all.filter { unit in unit.level == level && entries.contains { $0.unit.id == unit.id } }) {
+                        unitRow($0)
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("progress-can-do")
+    }
+
+    private func unitRow(_ unit: LearningUnit) -> some View {
+        let own = entries.filter { $0.unit.id == unit.id }
+        let done = own.filter { LessonPath.isDone($0, progress: lessons) }.count
+        return if done == own.count {
+            canDoRow(unit.canDo, icon: "checkmark.circle.fill", color: StudyStyle.sage, label: "acquise")
+        } else if LessonPath.isStarted(unit, progress: lessons) {
+            canDoRow(unit.canDo, icon: "circle.lefthalf.filled", color: StudyStyle.accent,
+                     label: "en cours, \(done) leçon\(done > 1 ? "s" : "") sur \(own.count)")
+        } else {
+            canDoRow(unit.canDo, icon: "circle", color: StudyStyle.secondary, label: "à faire")
+        }
+    }
+
+    private func toward(_ level: String, done: Int, needed: Int, note: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Vers \(level)").font(.sans(.subheadline, .medium))
+                Spacer()
+                Text("\(done) sur \(needed)")
+                    .font(.mono(.caption))
+                    .foregroundStyle(StudyStyle.secondary)
+            }
+            ThinBar(value: Double(done) / Double(max(1, needed)), color: StudyStyle.accent)
+            Text(note)
+                .font(.sans(.caption))
+                .foregroundStyle(StudyStyle.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Les tâches « je peux… » de l'ancienne séance
 
     /// Le niveau de travail, tâche par tâche ; les niveaux déjà validés en une ligne.
     private func canDo(_ pack: CurriculumPack) -> some View {
@@ -164,21 +229,8 @@ struct ProgressTabView: View {
                 }
                 if let working {
                     let count = TaskProgress.count(level: working, pack: pack, evidences: evidences)
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text("Vers \(working)").font(.sans(.subheadline, .medium))
-                            Spacer()
-                            Text("\(count.acquired) sur \(min(TaskProgress.required, count.total))")
-                                .font(.mono(.caption))
-                                .foregroundStyle(StudyStyle.secondary)
-                        }
-                        ThinBar(value: Double(count.acquired) / Double(max(1, min(TaskProgress.required, count.total))),
-                                color: StudyStyle.accent)
-                        Text("Une tâche est acquise réussie deux jours différents, face aux deux obstacles.")
-                            .font(.sans(.caption))
-                            .foregroundStyle(StudyStyle.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
+                    toward(working, done: count.acquired, needed: min(TaskProgress.required, count.total),
+                           note: "Une tâche est acquise réussie deux jours différents, face aux deux obstacles.")
                     ForEach(pack.tasks.filter { $0.level == working }) { task in
                         taskRow(task, state: TaskProgress.state(of: task, evidences: evidences))
                     }
@@ -195,10 +247,14 @@ struct ProgressTabView: View {
         case .notYet: ("circle.dashed", StudyStyle.ochre, "pas encore")
         case .untried: ("circle", StudyStyle.secondary, "à faire")
         }
-        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+        return canDoRow(task.canDo, icon: icon, color: color, label: label)
+    }
+
+    private func canDoRow(_ canDo: String, icon: String, color: Color, label: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: icon).foregroundStyle(color)
             VStack(alignment: .leading, spacing: 2) {
-                Text(task.canDo.replacingOccurrences(of: "Je peux ", with: "").capitalizedFirst)
+                Text(canDo.replacingOccurrences(of: "Je peux ", with: "").capitalizedFirst)
                     .font(.sans(.subheadline))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(label)
@@ -259,8 +315,17 @@ struct ProgressTabView: View {
                                 detail: (frontier.coverageLabel ?? frontier.wordsLabel)
                                     + " · dont \(recalled) rappelé\(recalled > 1 ? "s" : ""), \(produced) produit\(produced > 1 ? "s" : "")"))
         }
-        // Grammaire : les objectifs acquis du niveau en cours.
-        if let level = ObjectiveLevels.current(objectives: objectives) {
+        // Grammaire : les points vus en leçon, ou les objectifs acquis de l'ancienne séance.
+        if AppVariant.learnsByLessons {
+            let levels = CurriculumPack.levels.filter { LessonPath.count(level: $0, in: entries, progress: lessons).total > 0 }
+            let level = levels.first { LessonPath.count(level: $0, in: entries, progress: lessons).done
+                < LessonPath.count(level: $0, in: entries, progress: lessons).total } ?? levels.last ?? ""
+            let points = LessonPath.grammar(level: level, in: entries, progress: lessons)
+            if points.total > 0 {
+                items.append(Pillar(label: "Grammaire", value: Double(points.seen) / Double(points.total),
+                                    detail: "\(points.seen) point\(points.seen > 1 ? "s" : "") du \(level) vu\(points.seen > 1 ? "s" : "") en leçon sur \(points.total)"))
+            }
+        } else if let level = ObjectiveLevels.current(objectives: objectives) {
             let ids = Set(pack.objectives.filter { $0.level == level }.map(\.id))
             let acquired = objectives.filter { ids.contains($0.objectiveID) && $0.status == ObjectiveProgress.Status.acquired }.count
             items.append(Pillar(label: "Grammaire", value: Double(acquired) / Double(max(1, ids.count)),

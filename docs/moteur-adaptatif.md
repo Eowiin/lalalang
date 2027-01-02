@@ -732,7 +732,7 @@ moteur lisent ses données. Une leçon se joue dès que ses données se tiennent
   puis `server/essais/missions.py --unite NOM --dialogues --exemples` : l'IA y joue huit sortes
   d'élèves. C'est une simulation : ni la vraie voix, ni l'intérêt d'une scène n'y sont mesurés.
 
-## Le chemin (2027-01-02, dans la β)
+## Le chemin (2027-01-02, en prod)
 
 L'accueil et Parcours ne font plus qu'un écran, `PathView` ; restent trois onglets : Parcours,
 Révision, Progrès. Aucune donnée ne change.
@@ -752,3 +752,16 @@ Révision, Progrès. Aucune donnée ne change.
   révision quittée en route, non.
 - **Après le A1**, un grand bandeau A2 « En préparation » et les premières unités prévues, sans rien à
   toucher (`NextLevelSection`, à remplacer quand le A2 existera).
+
+## Les Progrès suivent les leçons (2027-01-02, dans la β)
+
+L'écran ne change pas d'allure ; ses chiffres venaient de l'ancienne séance et ne bougeaient plus.
+
+- **« Je peux… »** liste les unités du premier niveau non fini : acquise, en cours, à faire.
+- **Le niveau** monte quand toutes les unités d'un niveau sont finies (`LessonPath.validatedLevel`),
+  jamais sous le placement. Il règle aussi la vitesse des voix et l'IA (`LearnerLevel`).
+- **Les mots produits** : dits de mémoire à l'étape « Dire », dans une mission, ou écrits
+  (`LessonWords.recordProduced`), deux jours différents.
+- **La prononciation** : chaque jugement de l'étape « Dire » est gardé (`PronunciationRecord.unitLesson`).
+- **La grammaire** compte les points vus en leçon, et le dit ainsi.
+- **Le réflexe** n'est pas mesuré en leçon : il ne vient que de la conversation libre.

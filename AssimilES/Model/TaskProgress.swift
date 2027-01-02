@@ -97,11 +97,12 @@ enum TaskProgress {
         CurriculumPack.levels.last { isValidated($0, pack: pack, evidences: evidences, calendar: calendar) }
     }
 
-    /// Le niveau de l'apprenant : le plus haut des deux, le placement et les tâches.
-    static func level(placement: String?, pack: CurriculumPack, evidences: [TaskEvidence],
+    /// Le niveau de l'apprenant : le plus haut des trois, le placement, les tâches et les
+    /// unités (`units` : `LessonPath.validatedLevel`).
+    static func level(placement: String?, pack: CurriculumPack, evidences: [TaskEvidence], units: String? = nil,
                       calendar: Calendar = .current) -> String? {
         let validated = validatedLevel(pack: pack, evidences: evidences, calendar: calendar)
-        return [placement, validated].compactMap { $0 }.max { rank($0) < rank($1) }
+        return [placement, validated, units].compactMap { $0 }.max { rank($0) < rank($1) }
     }
 
     /// Le niveau où l'on joue des tâches : le premier, à partir de celui de l'apprenant,

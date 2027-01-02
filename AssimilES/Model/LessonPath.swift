@@ -25,6 +25,30 @@ enum LessonPath {
         return left.first { last?.key.hasPrefix($0.unit.id + "/") == true } ?? left.first
     }
 
+    /// Les unités finies d'un niveau, et combien il en a.
+    static func count(level: String, in entries: [UnitCatalog.Entry], progress: [UnitLessonProgress]) -> (done: Int, total: Int) {
+        let units = Dictionary(grouping: entries.filter { $0.unit.level == level }, by: \.unit.id).values
+        return (units.filter { $0.allSatisfy { isDone($0, progress: progress) } }.count, units.count)
+    }
+
+    /// Le plus haut niveau dont toutes les unités sont finies.
+    static func validatedLevel(in entries: [UnitCatalog.Entry] = UnitCatalog.playable(), progress: [UnitLessonProgress]) -> String? {
+        CurriculumPack.levels.last {
+            let count = count(level: $0, in: entries, progress: progress)
+            return count.total > 0 && count.done == count.total
+        }
+    }
+
+    /// Les points de grammaire d'un niveau : ceux vus en leçon (« Comprendre » finie), et combien il y en a.
+    static func grammar(level: String, in entries: [UnitCatalog.Entry], progress: [UnitLessonProgress]) -> (seen: Int, total: Int) {
+        let lessons = entries.filter { $0.unit.level == level && $0.lesson.grammar != nil }
+        func key(_ entry: UnitCatalog.Entry) -> String { entry.unit.id + "/" + (entry.lesson.grammar ?? "") }
+        let seen = lessons.filter { entry in
+            isDone(entry, progress: progress) || progress.contains { $0.key == entry.id && $0.isDone(.understand) }
+        }
+        return (Set(seen.map(key)).count, Set(lessons.map(key)).count)
+    }
+
     /// Une étape au moins y est faite, ou l'unité est sue.
     static func isStarted(_ unit: LearningUnit, progress: [UnitLessonProgress]) -> Bool {
         isKnown(unit, progress: progress)
@@ -84,6 +108,30 @@ enum LessonWords {
             }()
             state.recordSeen(sentence: word.example.es, form: word.example.form, translation: word.example.fr)
         }
+    }
+
+    /// Les mots de l'unité présents dans une phrase espagnole : sous leur forme du
+    /// dictionnaire, ou celle de leur exemple. Un verbe conjugué autrement n'est pas reconnu :
+    /// mieux vaut en oublier un que d'en inventer.
+    nonisolated static func used(in text: String, unit: LearningUnit) -> [LearningUnit.Word] {
+        func flat(_ text: String) -> String {
+            " " + text.lowercased().precomposedStringWithCanonicalMapping
+                .split { !$0.isLetter }.joined(separator: " ") + " "
+        }
+        let said = flat(text)
+        return unit.words.filter { word in
+            let forms = word.es.split(separator: ",").compactMap { lemma(String($0).trimmingCharacters(in: .whitespaces)) }
+            return (forms + [word.example.form]).contains { !$0.isEmpty && said.contains(flat($0)) }
+        }
+    }
+
+    /// Les mots que l'apprenant vient de dire ou d'écrire de lui-même.
+    static func recordProduced(_ text: String, unit: LearningUnit, at date: Date, in context: ModelContext) {
+        let lemmas = used(in: text, unit: unit).compactMap { lemma($0.es) }
+        guard !lemmas.isEmpty else { return }
+        try? KnownVocabulary.recordProduction(lemmas, language: "es", ranks: CurriculumStore.spanish?.ranks ?? [:],
+                                              source: source, at: date, in: context)
+        try? context.save()
     }
 
     /// Les leçons faites avant que leurs mots n'entrent en révision.
