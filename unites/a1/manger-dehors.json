@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Alimentation",
   "title": "Manger dehors",
+  "symbols": ["fork.knife", "cup.and.saucer.fill"],
   "can_do": "Je peux commander un repas au bar ou au restaurant, comprendre ce qu'on me demande et payer.",
   "functions": [
     {"fr": "Demander quelque chose", "es": ["Un café con leche, por favor.", "Quiero una ensalada."]},

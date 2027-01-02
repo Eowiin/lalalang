@@ -9,6 +9,8 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     let title: String
     /// « Je peux… » : ce qu'on sait faire à la fin.
     let canDo: String
+    /// Les dessins de l'unité sur le chemin (SF Symbols) : le premier est le sien.
+    let symbols: [String]?
     let words: [Word]
     let grammar: [Grammar]
     let culture: [String]
@@ -19,7 +21,7 @@ struct LearningUnit: Decodable, Identifiable, Sendable {
     let ce: [Reading]
 
     private enum CodingKeys: String, CodingKey {
-        case id, number, level, title, canDo = "can_do", words, grammar, culture, rescue, lessons, co, ce
+        case id, number, level, title, canDo = "can_do", symbols, words, grammar, culture, rescue, lessons, co, ce
     }
 
     struct Phrase: Decodable, Equatable, Sendable {

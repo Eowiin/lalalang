@@ -33,7 +33,7 @@ struct StreakTests {
         #expect(Streak.current(validatedOn: [], today: day(0), calendar: calendar) == 0)
     }
 
-    @Test("Les jours d'Assimil d'avant comptent encore, par leur temps d'étude ; la révision seule, non")
+    @Test("Les jours d'Assimil d'avant comptent encore, par leur temps d'étude ; une révision quittée en route, non")
     func assimilDaysKept() {
         func event(_ offset: Int, _ activity: String) -> StudyEvent {
             StudyEvent(day: calendar.startOfDay(for: day(offset)), startedAt: day(offset), seconds: 600,
@@ -60,5 +60,15 @@ struct StreakTests {
         let dates = Streak.dates(sessions: [], events: [event(0, .lessonDone), event(-1, .lessonDone), event(-3, .lesson)],
                                  lessons: [before, opened])
         #expect(Streak.current(validatedOn: dates, today: day(0, hour: 22), calendar: calendar) == 3)
+    }
+
+    @Test("Une révision menée au bout compte dans la série")
+    func finishedReview() {
+        let events = [(0, StudyActivity.vocabDone), (-1, .lessonDone), (-2, .vocab)].map { offset, activity in
+            StudyEvent(day: calendar.startOfDay(for: day(offset)), startedAt: day(offset), seconds: 60,
+                       language: "es", activity: activity.name, courseID: nil)
+        }
+        let dates = Streak.dates(sessions: [], events: events, lessons: [])
+        #expect(Streak.current(validatedOn: dates, today: day(0, hour: 22), calendar: calendar) == 2)
     }
 }

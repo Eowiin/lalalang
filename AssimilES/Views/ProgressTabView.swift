@@ -393,7 +393,7 @@ enum ObjectiveLevels {
     }
 }
 
-/// L'onglet Parcours de la maquette : le niveau en cours vers le suivant, sa barre, puis
+/// L'onglet Parcours de l'ancienne séance (`PathView` l'a remplacé) : le niveau en cours vers le suivant, sa barre, puis
 /// la frise verticale posée sur le canevas. Les niveaux validés et le suivant y tiennent
 /// chacun en une étape ; les objectifs du niveau en cours y sont un par un.
 struct ParcoursView: View {
@@ -401,10 +401,6 @@ struct ParcoursView: View {
     @Query private var objectives: [ObjectiveProgress]
 
     var body: some View {
-        if AppVariant.learnsByLessons { UnitPathView() } else { objectivePath }
-    }
-
-    private var objectivePath: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

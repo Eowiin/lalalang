@@ -718,18 +718,37 @@ moteur lisent ses données. Une leçon se joue dès que ses données se tiennent
 - **Série et temps** (2027-01-01) : une étape finie inscrit un `StudyEvent` « lesson.done », qui fait
   compter le jour ; une étape quittée, « lesson », du temps seulement. `LessonClock` compte entre deux
   gestes, deux minutes au plus par silence. Les étapes d'avant comptent par `UnitLessonProgress`.
-- **L'accueil** (`AppVariant.learnsByLessons`, dans la β puis en prod le 2027-01-02) : le bandeau propose la prochaine leçon ;
-  « Au programme » est caché et la séance n'est plus préparée. Son code reste, et ses tests la
-  rouvrent par `ASSIMIL_OLD_SESSION` (Debug).
+- **L'écran principal** (`PathView`, `AppVariant.learnsByLessons`) : voir « Le chemin » plus bas.
+  L'ancienne séance n'est plus préparée. Son code reste (`TodayView`, `ParcoursView`), et ses tests
+  la rouvrent par `ASSIMIL_OLD_SESSION` (Debug).
 - **La mission écrite** (`LessonWriteView(mission:)`) : un message à lire, trois choses à dire dans la
   réponse, puis la correction. Une par unité environ ; l'exemple et la traduction viennent des données.
 - **Le test final** : la dernière leçon porte `test`, un dialogue et un texte jamais montrés avant.
-  « Passer le test », sur la page de l'unité, l'ouvre sans faire les leçons ; réussi, il marque
-  l'unité sue (`LessonPath.knownKey`) et l'accueil passe à la suivante.
-- **Parcours** (`UnitPathView`) : la liste des unités remplace celle des objectifs.
-  L'accueil ne montre que l'unité en cours (`LessonPath.next`).
+  « Passer le test », sur la fiche d'une unité pas commencée, l'ouvre sans faire les leçons ; réussi, il marque
+  l'unité sue (`LessonPath.knownKey`) et le chemin passe à la suivante.
 - **Les mots en révision** (`LessonWords`) : « Comprendre » finie, les mots de la leçon deviennent des
   cartes, avec leur phrase d'exemple. Un mot déjà connu garde sa carte.
 - **Vérifier une unité** : `server/essais/unite.py` (forme, `--questions`, `--audio`, `--phrases`),
   puis `server/essais/missions.py --unite NOM --dialogues --exemples` : l'IA y joue huit sortes
   d'élèves. C'est une simulation : ni la vraie voix, ni l'intérêt d'une scène n'y sont mesurés.
+
+## Le chemin (2027-01-02, dans la β)
+
+L'accueil et Parcours ne font plus qu'un écran, `PathView` ; restent trois onglets : Parcours,
+Révision, Progrès. Aucune donnée ne change.
+
+- **Une leçon, une pierre** : faite (sauge, coche), en cours (terracotta, un anneau pour les étapes
+  finies), à venir (claire, numérotée). Pas de cadenas. L'écran s'ouvre sur la leçon en cours
+  (`LessonPath.next`) ; si elle sort de l'écran, un bouton y ramène.
+- **Une unité, une colline** : trois teintes de sol qui alternent (`PathGround`). Ses deux dessins
+  viennent de ses données (`symbols`, des SF Symbols) : une unité nouvelle doit donner les siens.
+- **La fiche d'une unité** (`UnitSheet`) s'ouvre en touchant son titre ou une de ses leçons : ce qui est
+  fait, ce qui reste. Pas commencée : « Commencer cette unité » et « Passer le test ». Commencée :
+  « Continuer », seul, qui rouvre la leçon à l'étape suivante (`LessonPath.offer`).
+- **Le bandeau** porte la date, la série, les réglages, l'unité à l'écran (il ouvre la liste des unités),
+  puis, quand il le faut, le test de niveau et la ligne « PC éteint ».
+- **Le rappel de révision**, juste avant la leçon en cours, ne bloque rien et n'envoie pas de
+  notification. Une révision menée au bout inscrit « vocab.done » et compte dans la série ; une
+  révision quittée en route, non.
+- **Après le A1**, un grand bandeau A2 « En préparation » et les premières unités prévues, sans rien à
+  toucher (`NextLevelSection`, à remplacer quand le A2 existera).

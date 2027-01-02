@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Transports",
   "title": "Prendre le bus ou le train",
+  "symbols": ["tram.fill", "ticket.fill"],
   "can_do": "Je peux acheter un billet, demander un horaire et trouver mon quai.",
   "functions": [
     {

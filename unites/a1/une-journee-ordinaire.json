@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Travail",
   "title": "Une journée ordinaire",
+  "symbols": ["alarm.fill", "sun.horizon.fill"],
   "can_do": "Je peux dire l'heure et raconter ma journée.",
   "functions": [
     {

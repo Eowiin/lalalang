@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Identité",
   "title": "Qui es-tu ?",
+  "symbols": ["person.text.rectangle.fill", "globe.europe.africa.fill"],
   "can_do": "Je peux dire mon âge, mon pays et mon métier, et poser les mêmes questions.",
   "functions": [
     {

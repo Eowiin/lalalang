@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Santé",
   "title": "Je ne me sens pas bien",
+  "symbols": ["cross.case.fill", "pills.fill"],
   "can_do": "Je peux dire où j'ai mal et demander un médicament.",
   "functions": [
     {

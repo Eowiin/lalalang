@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Loisirs",
   "title": "Mon temps libre",
+  "symbols": ["tennis.racket", "guitars.fill"],
   "can_do": "Je peux parler de mes goûts et de mes loisirs, et répondre à ceux des autres.",
   "functions": [
     {

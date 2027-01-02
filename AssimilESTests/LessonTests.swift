@@ -1,3 +1,4 @@
+import UIKit
 import Foundation
 import SwiftData
 import Testing
@@ -224,6 +225,45 @@ struct LessonTests {
         known.completedAt = .now
         #expect(LessonPath.next(in: entries, progress: [known])?.unit.id != entry.unit.id)
         #expect(LessonPath.passes(5, of: 6) && !LessonPath.passes(4, of: 6) && !LessonPath.passes(0, of: 0))
+    }
+
+    @Test("La fiche d'une unité : commencer ou passer le test, puis seulement continuer")
+    func offer() throws {
+        let unit = UnitCatalog.playable(in: [entry.unit])
+        func item(_ key: String, _ steps: [LessonStep], done: Bool = false) -> UnitLessonProgress {
+            let item = UnitLessonProgress(key: key)
+            item.doneSteps = steps.map(\.rawValue)
+            item.completedAt = done ? .now : nil
+            return item
+        }
+        let fresh = try #require(LessonPath.offer(unit, touched: nil, progress: []))
+        #expect(fresh.entry == unit[0] && fresh.title == "Commencer cette unité" && fresh.test)
+        #expect(LessonPath.offer(unit, touched: unit[3].id, progress: [])?.title == "Commencer la leçon 4")
+
+        // La leçon 3 commencée passe devant la 2, et le test s'en va.
+        let begun = [item(unit[0].id, [.listen], done: true), item(unit[2].id, [.listen])]
+        #expect(LessonPath.offer(unit, touched: nil, progress: begun) == .init(entry: unit[2], title: "Continuer", test: false))
+        // Toucher une leçon faite propose la suite de l'unité.
+        #expect(LessonPath.offer(unit, touched: unit[0].id, progress: begun)?.entry == unit[2])
+        #expect(LessonPath.offer(unit, touched: unit[1].id, progress: begun)?.title == "Commencer la leçon 2")
+        // Ouverte sans finir d'étape, une leçon n'est pas commencée.
+        #expect(LessonPath.offer(unit, touched: nil, progress: [item(unit[0].id, [])])?.test == true)
+        #expect(LessonPath.offer(unit, touched: nil, progress: unit.map { item($0.id, [.listen], done: true) }) == nil)
+    }
+
+    @Test("Chaque unité a ses dessins, et le système les connaît")
+    func symbols() {
+        for unit in UnitCatalog.all {
+            #expect(unit.symbols?.count == 2, "\(unit.id)")
+            for symbol in unit.symbols ?? [] { #expect(UIImage(systemName: symbol) != nil, "\(symbol)") }
+        }
+    }
+
+    @Test("Le rappel de révision dit ce qui attend, ou se tait")
+    func reminder() {
+        #expect(PathView.reminder(due: 0, new: 0) == nil)
+        #expect(PathView.reminder(due: 9, new: 3) == "12 mots à revoir" && PathView.reminder(due: 1, new: 0) == "1 mot à revoir")
+        #expect(PathView.reminder(due: 0, new: 1) == "1 nouveau mot" && PathView.reminder(due: 0, new: 5) == "5 nouveaux mots")
     }
 
     @Test("Les mots d'une leçon finie entrent en révision, une seule fois, avec leur phrase")
