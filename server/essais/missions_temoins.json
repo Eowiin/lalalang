@@ -1,0 +1,39 @@
+{
+  "inscription": {
+    "id": "inscription", "kind": "oral", "formal": true,
+    "brief": "Tu arrives à l'accueil d'une école de langues à Salamanque. Dis ton prénom et ton nom, vérifie qu'ils sont bien écrits, et choisis ton cours.",
+    "visible": "Tu t'appelles : Paul MARTIN\nCursos: por la mañana, por la tarde",
+    "shown": {"after": 0, "text": "Sur la fiche : Paul MARTÍNEZ"},
+    "scene": "Tu es à l'accueil d'une école d'espagnol à Salamanque. Tu inscris l'apprenant à un cours. Il y a deux cours : por la mañana et por la tarde. Ils commencent lundi.",
+    "opening": "Buenos días. ¿Cómo se llama?", "idle": "¿Está todo bien?", "closing": "Muchas gracias. ¡Hasta el lunes!",
+    "boxes": [
+      {"label": "Ton nom", "hint": "Dis ton prénom et ton nom.", "model": "Me llamo Paul Martin.", "ask": "¿Cómo se llama?", "counts": "Il donne son nom. Saluer ne compte pas.", "reply": "Gracias. Escribo: Paul Martínez."},
+      {"label": "Ton cours", "hint": "Choisis un cours.", "model": "Por la mañana, por favor.", "ask": "¿Quiere el curso por la mañana o por la tarde?", "choices": {"mañana": null, "tarde": null}, "counts": "Il choisit le cours du matin ou de l'après-midi."},
+      {"label": "L'erreur", "hint": "Regarde la fiche : ton nom est-il bien écrit ?", "model": "Perdón, es Martin, no Martínez.", "last_call": "Entonces, ¿Martínez, con zeta?", "counts": "Il dit que le nom écrit est faux, répète le bon nom après l'erreur, l'épelle, ou répond non quand on lui redemande « Martínez ». Dire son nom la première fois ne compte pas.", "reply": "¡Ay, perdón! Martin, muy bien."}
+    ]
+  },
+  "billete": {
+    "id": "billete", "kind": "oral", "formal": true,
+    "brief": "Tu es à la gare de Madrid. Achète un billet pour une ville de la liste, choisis ton train, et demande le prix.",
+    "visible": "Toledo · Sevilla · Valencia\nTrenes: a las nueve, a las once, a las cuatro",
+    "scene": "Tu vends des billets à la gare de Madrid. Les villes : Toledo, Sevilla, Valencia. Les trains partent à neuf heures, onze heures et quatre heures. L'apprenant achète un billet.",
+    "opening": "Buenas tardes. ¿Adónde va?", "idle": "¿Algo más?", "closing": "¡Buen viaje!", "total": "choices",
+    "boxes": [
+      {"label": "La ville", "hint": "Dis où tu vas.", "model": "Un billete para Sevilla, por favor.", "ask": "¿Adónde quiere ir?", "choices": {"Toledo": 14, "Sevilla": 50, "Valencia": 35}, "counts": "Il dit la ville où il veut aller."},
+      {"label": "Le train", "hint": "Choisis une heure. Si le train est complet, prends-en un autre.", "model": "El tren de las once.", "ask": "¿A qué hora?", "choices": {"nueve": null, "once": null, "cuatro": null}, "counts": "Il choisit l'heure de son train.", "refuse_first": {"say": "Lo siento, el tren de las {value} está completo.", "ask": "¿{others}?"}},
+      {"label": "Le prix", "hint": "Demande le prix.", "model": "¿Cuánto cuesta?", "ask": "¿Quiere pagar?", "initiative": true, "counts": "Il demande le prix, ou accepte de payer.", "reply": "Son {total} euros.", "after_all": true}
+    ]
+  },
+  "rendez-vous": {
+    "id": "rendez-vous", "kind": "oral", "formal": false,
+    "brief": "Marta veut te voir cette semaine pour parler espagnol. Raconte-lui une chose que tu fais dans ta journée, puis fixez un jour et une heure.",
+    "visible": "Ta semaine : libre le mardi, le jeudi et le samedi.",
+    "scene": "Tu es Marta, une amie de l'apprenant, à Madrid. Tu veux le voir une heure cette semaine dans un café pour parler espagnol. Tu travailles dans une école. Tu es libre toute la journée, sauf un jour.",
+    "opening": "¡Hola! ¿Qué haces hoy?", "idle": "¿Qué más?", "closing": "¡Hasta pronto!",
+    "boxes": [
+      {"label": "Ta journée", "hint": "Dis une chose que tu fais aujourd'hui.", "model": "Trabajo hasta las seis.", "ask": "¿Trabajas hoy o estás en casa?", "counts": "Il dit une activité ou un endroit de sa journée."},
+      {"label": "Un jour", "hint": "Propose un jour. Si Marta ne peut pas, proposes-en un autre.", "model": "¿El jueves?", "ask": "¿Qué día estás libre esta semana?", "choices": {"martes": null, "jueves": null, "sábado": null}, "counts": "Il propose ou accepte un jour de la semaine.", "refuse_first": {"say": "Lo siento, el {value} no puedo.", "ask": "¿Otro día?"}},
+      {"label": "Une heure", "hint": "Propose une heure.", "model": "A las cinco.", "ask": "¿A qué hora?", "counts": "Il propose une heure pour le rendez-vous. L'heure d'une autre activité ne compte pas."}
+    ]
+  }
+}

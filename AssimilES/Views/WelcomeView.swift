@@ -1,6 +1,5 @@
 import SwiftUI
 import AVFAudio
-import Speech
 
 /// L'accueil d'une installation neuve : bienvenue, le PC de la maison, la voix. Il se
 /// referme sur le test de niveau. Il ne revient jamais une fois passé.
@@ -200,7 +199,8 @@ private struct WelcomeServerPage: View {
                     .buttonStyle(StudyPrimaryButtonStyle())
                     .accessibilityIdentifier("welcome-server-next")
             } else {
-                Button("Allumer le serveur", systemImage: "power") { connect() }
+                Button(AppVariant.controlsServerPower ? "Allumer le serveur" : "Vérifier le serveur dev",
+                       systemImage: "power") { connect() }
                     .buttonStyle(StudyPrimaryButtonStyle())
                     .disabled(noAddress || starter.isBusy || server.state == .checking)
                     .accessibilityIdentifier("welcome-server-start")
@@ -289,11 +289,11 @@ private struct WelcomeVoicePage: View {
     var body: some View {
         WelcomeStep(number: 2, title: "Ta voix", back: back) {
             Text("Tu vas beaucoup parler : répondre à voix haute, converser avec l'IA, lire pour tes sons. "
-                 + "Il faut le micro, et la reconnaissance vocale, qui tourne sur le téléphone.")
+                 + "Il faut le micro.")
                 .foregroundStyle(StudyStyle.ink)
             switch access {
             case .granted:
-                Label("Micro et reconnaissance autorisés", systemImage: "checkmark.circle.fill")
+                Label("Micro autorisé", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(StudyStyle.sage)
                     .accessibilityIdentifier("welcome-voice-granted")
             case .denied:
@@ -331,30 +331,21 @@ private struct WelcomeVoicePage: View {
     }
 }
 
-/// Le micro et la reconnaissance vocale, demandés ensemble : l'un sans l'autre ne
-/// sert à rien dans l'app.
+/// Le micro : sans lui, pas de conversation ni de prononciation.
 enum VoiceAccess: Equatable {
     case undetermined, granted, denied
 
-    static func current() -> VoiceAccess {
-        combine(mic: AVAudioApplication.shared.recordPermission, speech: SFSpeechRecognizer.authorizationStatus())
+    init(_ mic: AVAudioApplication.recordPermission) {
+        self = switch mic {
+        case .granted: .granted
+        case .denied: .denied
+        default: .undetermined
+        }
     }
 
-    static func combine(mic: AVAudioApplication.recordPermission,
-                        speech: SFSpeechRecognizerAuthorizationStatus) -> VoiceAccess {
-        if mic == .denied || speech == .denied || speech == .restricted { return .denied }
-        if mic == .granted && speech == .authorized { return .granted }
-        return .undetermined
-    }
+    static func current() -> VoiceAccess { VoiceAccess(AVAudioApplication.shared.recordPermission) }
 
     static func request() async -> VoiceAccess {
-        _ = await AVAudioApplication.requestRecordPermission()
-        if SFSpeechRecognizer.authorizationStatus() == .notDetermined {
-            await withCheckedContinuation { continuation in
-                SFSpeechRecognizer.requestAuthorization { _ in continuation.resume() }
-            }
-        }
-        let now = current()
-        return now == .undetermined ? .denied : now
+        await AVAudioApplication.requestRecordPermission() ? .granted : .denied
     }
 }

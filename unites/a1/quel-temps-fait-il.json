@@ -1,0 +1,1660 @@
+{
+  "version": 1,
+  "id": "a1_quel_temps_fait_il",
+  "number": 12,
+  "level": "A1",
+  "theme": "Météo",
+  "title": "Quel temps fait-il ?",
+  "can_do": "Je peux parler du temps qu'il fait et adapter mes projets.",
+  "functions": [
+    {
+      "fr": "Dire le temps qu'il fait",
+      "es": [
+        "Hace frío.",
+        "Hoy llueve mucho."
+      ]
+    },
+    {
+      "fr": "Demander le temps",
+      "es": [
+        "¿Qué tiempo hace en Bilbao?"
+      ]
+    },
+    {
+      "fr": "Dire ce que je ressens",
+      "es": [
+        "Tengo mucho calor."
+      ]
+    },
+    {
+      "fr": "Parler des saisons",
+      "es": [
+        "En verano hace mucho sol."
+      ]
+    },
+    {
+      "fr": "Changer de plan",
+      "es": [
+        "Llueve: mejor el museo."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¡Qué calor!",
+      "fr": "Quelle chaleur !"
+    },
+    {
+      "es": "Va a llover.",
+      "fr": "Il va pleuvoir."
+    },
+    {
+      "es": "Estamos a tres grados.",
+      "fr": "Il fait trois degrés."
+    },
+    {
+      "es": "Mañana, sol en todo el país.",
+      "fr": "Demain, soleil dans tout le pays."
+    }
+  ],
+  "words": [
+    {
+      "es": "el tiempo",
+      "fr": "le temps",
+      "note": "le temps qu'il fait et le temps qui passe",
+      "example": {
+        "es": "Hoy hace buen tiempo.",
+        "form": "tiempo",
+        "fr": "Aujourd'hui, il fait beau."
+      }
+    },
+    {
+      "es": "el sol",
+      "fr": "le soleil",
+      "example": {
+        "es": "Hace mucho sol.",
+        "form": "sol",
+        "fr": "Il y a beaucoup de soleil."
+      }
+    },
+    {
+      "es": "la lluvia",
+      "fr": "la pluie",
+      "example": {
+        "es": "No me gusta la lluvia.",
+        "form": "lluvia",
+        "fr": "Je n'aime pas la pluie."
+      }
+    },
+    {
+      "es": "la nieve",
+      "fr": "la neige",
+      "example": {
+        "es": "Hay nieve en la montaña.",
+        "form": "nieve",
+        "fr": "Il y a de la neige en montagne."
+      }
+    },
+    {
+      "es": "el viento",
+      "fr": "le vent",
+      "example": {
+        "es": "Hace viento en la playa.",
+        "form": "viento",
+        "fr": "Il y a du vent à la plage."
+      }
+    },
+    {
+      "es": "la nube",
+      "fr": "le nuage",
+      "example": {
+        "es": "Hay una nube muy negra.",
+        "form": "nube",
+        "fr": "Il y a un nuage très noir."
+      }
+    },
+    {
+      "es": "la tormenta",
+      "fr": "l'orage",
+      "example": {
+        "es": "Hay tormenta esta noche.",
+        "form": "tormenta",
+        "fr": "Il y a de l'orage cette nuit."
+      }
+    },
+    {
+      "es": "la niebla",
+      "fr": "le brouillard",
+      "example": {
+        "es": "Con niebla voy muy lento.",
+        "form": "niebla",
+        "fr": "Dans le brouillard, je roule très lentement."
+      }
+    },
+    {
+      "es": "el cielo",
+      "fr": "le ciel",
+      "example": {
+        "es": "El cielo está gris.",
+        "form": "cielo",
+        "fr": "Le ciel est gris."
+      }
+    },
+    {
+      "es": "el frío",
+      "fr": "le froid",
+      "example": {
+        "es": "Hace frío por la noche.",
+        "form": "frío",
+        "fr": "Il fait froid la nuit."
+      }
+    },
+    {
+      "es": "el calor",
+      "fr": "la chaleur",
+      "example": {
+        "es": "En Córdoba hace mucho calor.",
+        "form": "calor",
+        "fr": "À Cordoue, il fait très chaud."
+      }
+    },
+    {
+      "es": "el grado",
+      "fr": "le degré",
+      "example": {
+        "es": "Estamos a diez grados.",
+        "form": "grados",
+        "fr": "Il fait dix degrés."
+      }
+    },
+    {
+      "es": "la temperatura",
+      "fr": "la température",
+      "example": {
+        "es": "La temperatura baja por la noche.",
+        "form": "temperatura",
+        "fr": "La température baisse la nuit."
+      }
+    },
+    {
+      "es": "la primavera",
+      "fr": "le printemps",
+      "example": {
+        "es": "En primavera llueve mucho.",
+        "form": "primavera",
+        "fr": "Au printemps, il pleut beaucoup."
+      }
+    },
+    {
+      "es": "el verano",
+      "fr": "l'été",
+      "example": {
+        "es": "En verano vamos a la playa.",
+        "form": "verano",
+        "fr": "En été, nous allons à la plage."
+      }
+    },
+    {
+      "es": "el otoño",
+      "fr": "l'automne",
+      "example": {
+        "es": "Me gusta el otoño en el parque.",
+        "form": "otoño",
+        "fr": "J'aime l'automne au parc."
+      }
+    },
+    {
+      "es": "el invierno",
+      "fr": "l'hiver",
+      "example": {
+        "es": "En invierno llevo un abrigo.",
+        "form": "invierno",
+        "fr": "En hiver, je porte un manteau."
+      }
+    },
+    {
+      "es": "la playa",
+      "fr": "la plage",
+      "example": {
+        "es": "Hoy no hay gente en la playa.",
+        "form": "playa",
+        "fr": "Aujourd'hui, il n'y a personne à la plage."
+      }
+    },
+    {
+      "es": "la montaña",
+      "fr": "la montagne",
+      "example": {
+        "es": "Mi pueblo está en la montaña.",
+        "form": "montaña",
+        "fr": "Mon village est à la montagne."
+      }
+    },
+    {
+      "es": "el norte",
+      "fr": "le nord",
+      "example": {
+        "es": "En el norte llueve más.",
+        "form": "norte",
+        "fr": "Dans le nord, il pleut davantage."
+      }
+    },
+    {
+      "es": "el sur",
+      "fr": "le sud",
+      "example": {
+        "es": "En el sur hace sol.",
+        "form": "sur",
+        "fr": "Dans le sud, il y a du soleil."
+      }
+    },
+    {
+      "es": "el paraguas",
+      "fr": "le parapluie",
+      "example": {
+        "es": "¿Dónde está mi paraguas?",
+        "form": "paraguas",
+        "fr": "Où est mon parapluie ?"
+      }
+    },
+    {
+      "es": "las gafas de sol",
+      "fr": "les lunettes de soleil",
+      "example": {
+        "es": "Necesito unas gafas de sol.",
+        "form": "gafas de sol",
+        "fr": "J'ai besoin de lunettes de soleil."
+      }
+    },
+    {
+      "es": "la bufanda",
+      "fr": "l'écharpe",
+      "example": {
+        "es": "Mi bufanda es azul.",
+        "form": "bufanda",
+        "fr": "Mon écharpe est bleue."
+      }
+    },
+    {
+      "es": "las botas",
+      "fr": "les bottes",
+      "example": {
+        "es": "Con nieve llevo botas.",
+        "form": "botas",
+        "fr": "Quand il y a de la neige, je porte des bottes."
+      }
+    },
+    {
+      "es": "llover",
+      "fr": "pleuvoir",
+      "example": {
+        "es": "En Santiago llueve mucho.",
+        "form": "llueve",
+        "fr": "À Saint-Jacques, il pleut beaucoup."
+      }
+    },
+    {
+      "es": "nevar",
+      "fr": "neiger",
+      "example": {
+        "es": "Aquí nieva en enero.",
+        "form": "nieva",
+        "fr": "Ici, il neige en janvier."
+      }
+    },
+    {
+      "es": "buen, bueno",
+      "fr": "bon, beau",
+      "note": "« buen » devant un nom masculin",
+      "example": {
+        "es": "Hace buen tiempo en Málaga.",
+        "form": "buen",
+        "fr": "Il fait beau à Malaga."
+      }
+    },
+    {
+      "es": "mal, malo",
+      "fr": "mauvais",
+      "note": "« mal » devant un nom masculin",
+      "example": {
+        "es": "Hoy hace mal tiempo.",
+        "form": "mal",
+        "fr": "Aujourd'hui, il fait mauvais."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Dire le temps",
+      "lines": [
+        "Avec « hace » : hace frío, hace calor, hace sol, hace viento, hace buen tiempo, hace mal tiempo.",
+        "Avec un verbe seul : llueve (il pleut), nieva (il neige).",
+        "Avec « hay » : hay niebla, hay nubes, hay tormenta."
+      ],
+      "examples": [
+        {
+          "es": "Hace sol, pero hace viento.",
+          "fr": "Il y a du soleil, mais il y a du vent."
+        },
+        {
+          "es": "Hoy nieva en la montaña.",
+          "fr": "Aujourd'hui, il neige en montagne."
+        }
+      ]
+    },
+    {
+      "title": "Muy ou mucho",
+      "lines": [
+        "« Muy » devant un adjectif : « es muy bonito », « está muy gris ».",
+        "« Mucho, mucha, muchos, muchas » devant un nom, et il s'accorde : « mucho frío », « mucha lluvia ».",
+        "« Mucho » après un verbe ne change pas : « llueve mucho »."
+      ],
+      "examples": [
+        {
+          "es": "Hace mucho calor.",
+          "fr": "Il fait très chaud."
+        },
+        {
+          "es": "El agua está muy fría.",
+          "fr": "L'eau est très froide."
+        }
+      ]
+    },
+    {
+      "title": "Hace frío, tengo frío",
+      "lines": [
+        "« Hace frío » : le temps est froid. « Tengo frío » : moi, j'ai froid.",
+        "Pareil avec la chaleur : « hace calor », « tengo calor ».",
+        "Pour un objet ou une boisson : « está frío », « está fría »."
+      ],
+      "examples": [
+        {
+          "es": "Tengo mucho frío, cierra la ventana.",
+          "fr": "J'ai très froid, ferme la fenêtre."
+        },
+        {
+          "es": "Hace calor, pero yo no tengo calor.",
+          "fr": "Il fait chaud, mais moi, je n'ai pas chaud."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "L'Espagne n'est pas toujours au soleil : dans le nord, en Galice ou au Pays basque, il pleut souvent.",
+    "L'été, à Séville ou à Cordoue, il fait souvent plus de 40 degrés : les rues se vident l'après-midi et se remplissent le soir.",
+    "On parle du temps avec tout le monde, dans l'ascenseur surtout : « ¡Qué frío hace hoy! »"
+  ],
+  "task": {
+    "can_do": "Je peux changer un projet à cause du temps.",
+    "brief": "Un ami t'invite à la plage. Parlez du temps et trouvez un autre plan.",
+    "scene": "Tu es un ami de l'apprenant, à Saint-Sébastien. Tu veux aller à la plage dimanche.",
+    "obstacles": [
+      "Tu ne sais pas qu'il va pleuvoir.",
+      "Tu n'aimes pas la première autre idée."
+    ],
+    "success": "L'apprenant a parlé du temps et un nouveau plan est choisi.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Il pleut à Bilbao",
+      "goal": "Tu sauras dire le temps qu'il fait et le demander.",
+      "co": "co1",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "Du temps qu'il fait",
+          "De leur travail",
+          "D'un nouveau restaurant"
+        ],
+        "answer": 0,
+        "why": "« ¿Qué tiempo hace en Bilbao? »"
+      },
+      "words": [
+        "el tiempo",
+        "el sol",
+        "la lluvia",
+        "el viento",
+        "la nube",
+        "el cielo",
+        "el grado",
+        "la temperatura",
+        "llover",
+        "buen, bueno",
+        "mal, malo",
+        "el norte",
+        "el sur"
+      ],
+      "grammar": "Dire le temps",
+      "phrases": [
+        {
+          "es": "¿Qué tiempo hace?",
+          "fr": "Quel temps fait-il ?",
+          "swap": {
+            "es": "¿Qué tiempo hace en Sevilla?",
+            "fr": "Quel temps fait-il à Séville ?"
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "Hace mucho sol.",
+          "fr": "Il y a beaucoup de soleil.",
+          "swap": {
+            "es": "Hace mucho viento.",
+            "fr": "Il y a beaucoup de vent."
+          },
+          "sounds": [
+            "θ",
+            "v"
+          ]
+        },
+        {
+          "es": "Hoy llueve mucho.",
+          "fr": "Aujourd'hui, il pleut beaucoup.",
+          "swap": {
+            "es": "Hoy llueve un poco.",
+            "fr": "Aujourd'hui, il pleut un peu."
+          },
+          "sounds": [
+            "ll"
+          ]
+        },
+        {
+          "es": "Hace buen tiempo.",
+          "fr": "Il fait beau.",
+          "swap": {
+            "es": "Hace mal tiempo.",
+            "fr": "Il fait mauvais."
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Estamos a tres grados.",
+          "options": [
+            "Nous sommes trois.",
+            "Il est trois heures.",
+            "Il fait trois degrés."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Va a llover.",
+          "options": [
+            "Il va pleuvoir.",
+            "Il va arriver.",
+            "Il ne pleut plus."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Mañana, sol en el sur.",
+          "options": [
+            "Demain matin, je suis seul.",
+            "Demain, soleil dans le sud.",
+            "Ce matin, soleil dans le sud."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Hoy ___ mucho viento.",
+            "answer": "hace",
+            "fr": "Aujourd'hui, il y a beaucoup de vent."
+          },
+          {
+            "prompt": "En el norte ___ mucho.",
+            "answer": "llueve",
+            "fr": "Dans le nord, il pleut beaucoup."
+          },
+          {
+            "prompt": "Hace ___ tiempo.",
+            "answer": "buen",
+            "fr": "Il fait beau."
+          }
+        ],
+        "brief": "Écris trois phrases sur le temps d'aujourd'hui chez toi : le ciel, la température, et si ça te plaît.",
+        "checks": [
+          "le temps qu'il fait",
+          "la température",
+          "ton avis"
+        ],
+        "model": "Hoy hace sol, pero hay nubes. Estamos a quince grados. Me gusta este tiempo."
+      },
+      "ce": "ce1",
+      "culture": [
+        0,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Olga t'appelle depuis Malaga. Dis-lui quel temps il fait chez toi, donne la température, et demande le temps à Malaga.",
+        "visible": "TU CIUDAD\nLluvia, 8 grados",
+        "boxes": [
+          {
+            "label": "Le temps chez toi",
+            "hint": "Dis quel temps il fait chez toi.",
+            "model": "Llueve mucho.",
+            "ask": "¿Hace sol o llueve?",
+            "counts": "Il dit quel temps il fait ; un mot suffit en réponse."
+          },
+          {
+            "label": "La température",
+            "hint": "Dis combien de degrés il fait.",
+            "model": "Estamos a ocho grados.",
+            "ask": "¿Cuántos grados hay?",
+            "counts": "Il donne une température, ou dit qu'il fait froid ou chaud en réponse à « ¿cuántos grados hay? »."
+          },
+          {
+            "label": "Et à Malaga ?",
+            "hint": "Demande quel temps il fait à Malaga.",
+            "model": "¿Y en Málaga, qué tiempo hace?",
+            "ask": "¿Y qué más?",
+            "initiative": true,
+            "counts": "Il demande le temps à Malaga ou chez elle ; « ¿y en Málaga? » ou « ¿y tú? » suffit.",
+            "reply": "Aquí hace sol. ¡Veinte grados!"
+          }
+        ],
+        "opening": "¡Hola! ¿Qué tiempo hace en tu ciudad?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Un beso! ¡Hasta luego!",
+        "scene": "Tu es Olga, une amie de l'apprenant. Tu l'appelles depuis Malaga, où il y a du soleil et vingt degrés. Tu veux savoir quel temps il fait chez lui."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "J'ai froid !",
+      "goal": "Tu sauras dire si tu as froid ou chaud, et quoi mettre.",
+      "co": "co2",
+      "gist": {
+        "q": "Quel est le problème de la petite fille ?",
+        "options": [
+          "Elle a faim",
+          "Elle est perdue",
+          "Elle a froid"
+        ],
+        "answer": 2,
+        "why": "« Papá, tengo frío. »"
+      },
+      "words": [
+        "el frío",
+        "el calor",
+        "la bufanda",
+        "las botas",
+        "el paraguas",
+        "las gafas de sol",
+        "la nieve",
+        "nevar"
+      ],
+      "grammar": "Hace frío, tengo frío",
+      "phrases": [
+        {
+          "es": "Tengo mucho frío.",
+          "fr": "J'ai très froid.",
+          "swap": {
+            "es": "Tengo mucho calor.",
+            "fr": "J'ai très chaud."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¡Qué frío hace!",
+          "fr": "Qu'il fait froid !",
+          "swap": {
+            "es": "¡Qué calor hace!",
+            "fr": "Qu'il fait chaud !"
+          },
+          "sounds": [
+            "r",
+            "θ"
+          ]
+        },
+        {
+          "es": "Necesito un paraguas.",
+          "fr": "J'ai besoin d'un parapluie.",
+          "swap": {
+            "es": "Necesito una bufanda.",
+            "fr": "J'ai besoin d'une écharpe."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "El agua está fría.",
+          "fr": "L'eau est froide.",
+          "swap": {
+            "es": "La sopa está fría.",
+            "fr": "La soupe est froide."
+          },
+          "sounds": [
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Tienes calor?",
+          "options": [
+            "Il fait chaud ?",
+            "Tu as de la couleur ?",
+            "Tu as chaud ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Lleva un abrigo.",
+          "options": [
+            "Prends un manteau.",
+            "Achète un manteau.",
+            "C'est un manteau."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "En la montaña nieva.",
+          "options": [
+            "En montagne, il fait nuit.",
+            "En montagne, il neige.",
+            "La montagne est neuve."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Yo ___ frío.",
+            "answer": "tengo",
+            "fr": "J'ai froid."
+          },
+          {
+            "prompt": "Hoy ___ mucho calor.",
+            "answer": "hace",
+            "fr": "Aujourd'hui, il fait très chaud."
+          },
+          {
+            "prompt": "El café ___ frío.",
+            "answer": "está",
+            "fr": "Le café est froid."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce4",
+      "culture": [
+        1
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Abril vient te voir ce week-end et fait sa valise. Réponds-lui en trois phrases : quel temps il fait chez toi, quels vêtements prendre, et une chose à ne pas oublier.",
+        "visible": "¡Hola! Llego el viernes a tu ciudad. ¿Hace frío? ¿Qué ropa llevo? ¿Necesito un paraguas?\nAbril",
+        "visible_fr": "Salut ! J'arrive vendredi dans ta ville. Il fait froid ? Quels vêtements je prends ? J'ai besoin d'un parapluie ?\nAbril",
+        "boxes": [
+          {
+            "label": "Le temps",
+            "hint": "Dis quel temps il fait.",
+            "model": "Hace mucho frío."
+          },
+          {
+            "label": "Les vêtements",
+            "hint": "Dis un vêtement à prendre.",
+            "model": "Necesitas un abrigo."
+          },
+          {
+            "label": "À ne pas oublier",
+            "hint": "Parle du parapluie ou d'un autre objet.",
+            "model": "Sí, necesitas un paraguas."
+          }
+        ],
+        "model": "¡Hola, Abril! ¡Qué bien! Hace mucho frío y llueve un poco. Necesitas un abrigo y unas botas. Sí, también necesitas un paraguas."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Demain, on fait quoi ?",
+      "goal": "Tu sauras changer de plan à cause du temps.",
+      "co": "co3",
+      "gist": {
+        "q": "Que décident-ils ?",
+        "options": [
+          "De rester chez eux",
+          "Le musée demain, la montagne dimanche",
+          "D'aller à la plage"
+        ],
+        "answer": 1,
+        "why": "« Mañana museo y el domingo montaña. »"
+      },
+      "words": [
+        "la tormenta",
+        "la niebla",
+        "la playa",
+        "la montaña"
+      ],
+      "grammar": "Muy ou mucho",
+      "phrases": [
+        {
+          "es": "Mañana hay tormenta.",
+          "fr": "Demain, il y a de l'orage.",
+          "swap": {
+            "es": "Mañana hay niebla.",
+            "fr": "Demain, il y a du brouillard."
+          },
+          "sounds": [
+            "ñ"
+          ]
+        },
+        {
+          "es": "Mejor el domingo.",
+          "fr": "Plutôt dimanche.",
+          "swap": {
+            "es": "Mejor por la tarde.",
+            "fr": "Plutôt l'après-midi."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "¿Vamos a la playa?",
+          "fr": "On va à la plage ?",
+          "swap": {
+            "es": "¿Vamos a la montaña?",
+            "fr": "On va à la montagne ?"
+          },
+          "sounds": [
+            "v"
+          ]
+        },
+        {
+          "es": "El cielo está muy gris.",
+          "fr": "Le ciel est très gris.",
+          "swap": {
+            "es": "El cielo está muy azul.",
+            "fr": "Le ciel est très bleu."
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¡Qué pena!",
+          "options": [
+            "Quelle peine de prison !",
+            "Quelle chance !",
+            "Quel dommage !"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Con este tiempo, no.",
+          "options": [
+            "Pas par ce temps.",
+            "Pas tout le temps.",
+            "On n'a pas le temps."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Si llueve, vamos al cine.",
+          "options": [
+            "Il pleut dans le film.",
+            "S'il pleut, on va au cinéma.",
+            "Oui, on va au cinéma."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Llueve ___.",
+            "answer": "mucho",
+            "fr": "Il pleut beaucoup."
+          },
+          {
+            "prompt": "Hace ___ frío.",
+            "answer": "mucho",
+            "fr": "Il fait très froid."
+          },
+          {
+            "prompt": "El cielo está ___ gris.",
+            "answer": "muy",
+            "fr": "Le ciel est très gris."
+          }
+        ],
+        "brief": "Demain, il pleut. Écris à un ami pour changer de plan : dis le temps, propose autre chose, et donne une heure.",
+        "checks": [
+          "le temps de demain",
+          "une autre idée",
+          "une heure"
+        ],
+        "model": "¡Hola! Mañana llueve mucho. ¿Vamos al cine? La película empieza a las seis."
+      },
+      "ce": "ce3",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Jon veut aller à la plage demain, mais la météo est mauvaise. Dis-lui le temps, propose un autre plan et un autre jour pour la plage.",
+        "visible": "MAÑANA: tormenta\nDOMINGO: sol",
+        "boxes": [
+          {
+            "label": "Le temps de demain",
+            "hint": "Dis-lui quel temps il fait demain.",
+            "model": "No, mañana hay tormenta.",
+            "ask": "¿Qué tiempo hace mañana?",
+            "counts": "Il dit que demain il y a de l'orage, de la pluie ou du mauvais temps. Un simple « no » ne suffit pas.",
+            "reply": "¡Ay, qué pena!"
+          },
+          {
+            "label": "Un autre plan",
+            "hint": "Propose autre chose pour demain.",
+            "model": "¿Vamos al museo?",
+            "ask": "¿Qué hacemos mañana, entonces?",
+            "counts": "Il propose une activité pour demain ; en réponse à « ¿qué hacemos mañana? », un lieu suffit.",
+            "reply": "Vale, buena idea."
+          },
+          {
+            "label": "La plage",
+            "hint": "Dis quel jour vous allez à la plage.",
+            "model": "El domingo hace sol.",
+            "ask": "¿Y qué día vamos a la playa?",
+            "counts": "Il donne un autre jour pour la plage, ou dit que dimanche il fait beau ; un jour seul suffit en réponse."
+          }
+        ],
+        "opening": "¡Hola! ¿Vamos mañana a la playa?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Genial! ¡Hasta mañana!",
+        "scene": "Tu es Jon, un ami de l'apprenant, à Saint-Sébastien. Tu veux aller à la plage demain. Tu n'as pas regardé la météo. Tu es libre demain et tout le week-end."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Les quatre saisons",
+      "goal": "Tu sauras parler longuement du climat de ta région.",
+      "co": null,
+      "gist": null,
+      "words": [
+        "la primavera",
+        "el verano",
+        "el otoño",
+        "el invierno"
+      ],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Présente le climat de ta région en 30 à 40 mots : l'hiver, l'été, ta saison préférée, et pourquoi.",
+        "checks": [
+          "l'hiver",
+          "l'été",
+          "ta saison préférée",
+          "pourquoi",
+          "30 à 40 mots"
+        ],
+        "model": "En mi ciudad hace mucho frío en invierno y nieva un poco. En verano hace calor, pero hay tormentas. Mi estación favorita es la primavera: hace sol, no hace mucho calor y los parques son muy bonitos."
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Yuki prépare un voyage dans ta région. Parle-lui du temps en hiver et en été, dis-lui ta saison préférée, et corrige-la si elle se trompe.",
+        "visible": "TU REGIÓN\nInvierno: frío\nVerano: calor",
+        "boxes": [
+          {
+            "label": "L'hiver",
+            "hint": "Dis quel temps il fait en hiver.",
+            "model": "En invierno hace frío.",
+            "ask": "¿Hace frío en invierno?",
+            "counts": "Il dit quel temps il fait en hiver, ou répond à « ¿hace frío en invierno? »."
+          },
+          {
+            "label": "L'été",
+            "hint": "Dis quel temps il fait en été.",
+            "model": "En verano hace mucho calor.",
+            "ask": "¿Y en verano?",
+            "counts": "Il dit quel temps il fait en été ; un mot suffit en réponse."
+          },
+          {
+            "label": "Ta saison",
+            "hint": "Dis ta saison préférée.",
+            "model": "Me gusta la primavera.",
+            "ask": "¿Cuál es tu estación favorita?",
+            "counts": "Il dit sa saison préférée ; un mot suffit en réponse."
+          },
+          {
+            "label": "Son erreur",
+            "hint": "Elle a mal compris : corrige-la.",
+            "model": "No, en verano hace calor.",
+            "last_call": "Entonces, en verano hace mucho frío y necesito un abrigo, ¿no?",
+            "counts": "Après « en verano hace mucho frío », il dit non ou la corrige. Parler du temps en été avant cette erreur ne compte pas.",
+            "reply": "¡Ay, sí, perdón! Frío en invierno."
+          }
+        ],
+        "opening": "¡Hola! Quiero viajar a tu región. ¿Qué tiempo hace en invierno?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Muchas gracias! ¡Hasta luego!",
+        "scene": "Tu es Yuki, une étudiante japonaise qui parle bien espagnol. Tu veux voyager dans la région de l'apprenant et tu l'interroges sur le temps."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Allô, Bilbao ?",
+      "speakers": {
+        "Olga": "f",
+        "Andrés": "m"
+      },
+      "lines": [
+        [
+          "Olga",
+          "Hola, Andrés. ¿Qué tiempo hace en Bilbao?"
+        ],
+        [
+          "Andrés",
+          "Llueve, como siempre. Y hace frío."
+        ],
+        [
+          "Olga",
+          "Aquí en Málaga hace sol. Estoy en la playa."
+        ],
+        [
+          "Andrés",
+          "¿En enero? ¿Cuántos grados hay?"
+        ],
+        [
+          "Olga",
+          "Veinte. ¿Por qué no vienes?"
+        ]
+      ],
+      "lines_fr": [
+        "Salut, Andrés. Quel temps fait-il à Bilbao ?",
+        "Il pleut, comme toujours. Et il fait froid.",
+        "Ici, à Malaga, il y a du soleil. Je suis à la plage.",
+        "En janvier ? Il fait combien de degrés ?",
+        "Vingt. Pourquoi tu ne viens pas ?"
+      ],
+      "questions": [
+        {
+          "q": "¿En qué mes están?",
+          "options": [
+            "En julio",
+            "En enero",
+            "En octubre"
+          ],
+          "answer": 1,
+          "why": "« ¿En enero? » Andrés est surpris."
+        },
+        {
+          "q": "¿Dónde está Olga?",
+          "options": [
+            "En la playa",
+            "En la montaña",
+            "En casa"
+          ],
+          "answer": 0,
+          "why": "« Estoy en la playa. »"
+        },
+        {
+          "q": "¿Cuántos grados hay en Málaga?",
+          "options": [
+            "Veinticinco",
+            "Treinta",
+            "Veinte"
+          ],
+          "answer": 2,
+          "why": "« Veinte. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "J'ai froid !",
+      "speakers": {
+        "Niña": "f",
+        "Padre": "m"
+      },
+      "lines": [
+        [
+          "Niña",
+          "Papá, tengo frío."
+        ],
+        [
+          "Padre",
+          "¿Frío? ¡Yo tengo mucho calor!"
+        ],
+        [
+          "Niña",
+          "Hace mucho viento aquí."
+        ],
+        [
+          "Padre",
+          "Vale. Tu bufanda está en mi mochila."
+        ],
+        [
+          "Niña",
+          "¿Y el chocolate?"
+        ],
+        [
+          "Padre",
+          "¡Ya está frío!"
+        ]
+      ],
+      "lines_fr": [
+        "Papa, j'ai froid.",
+        "Froid ? Moi, j'ai très chaud !",
+        "Il y a beaucoup de vent ici.",
+        "D'accord. Ton écharpe est dans mon sac à dos.",
+        "Et le chocolat ?",
+        "Il est déjà froid !"
+      ],
+      "questions": [
+        {
+          "q": "¿Quién tiene calor?",
+          "options": [
+            "El padre",
+            "La niña",
+            "Los dos"
+          ],
+          "answer": 0,
+          "why": "« ¡Yo tengo mucho calor! »"
+        },
+        {
+          "q": "¿Qué tiempo hace?",
+          "options": [
+            "Llueve",
+            "Nieva",
+            "Hace viento"
+          ],
+          "answer": 2,
+          "why": "« Hace mucho viento aquí. »"
+        },
+        {
+          "q": "¿Cómo está el chocolate?",
+          "options": [
+            "Caliente",
+            "Frío",
+            "Muy bueno"
+          ],
+          "answer": 1,
+          "why": "« ¡Ya está frío! »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "On change de plan",
+      "speakers": {
+        "Leire": "f",
+        "Jon": "m"
+      },
+      "lines": [
+        [
+          "Leire",
+          "¿Vamos mañana a la montaña?"
+        ],
+        [
+          "Jon",
+          "Mañana hay tormenta. Mira el cielo."
+        ],
+        [
+          "Leire",
+          "¡Qué pena! ¿Y el domingo?"
+        ],
+        [
+          "Jon",
+          "El domingo hace buen tiempo."
+        ],
+        [
+          "Leire",
+          "Entonces, mañana museo y el domingo montaña."
+        ],
+        [
+          "Jon",
+          "¡Perfecto! Yo llevo la comida."
+        ]
+      ],
+      "lines_fr": [
+        "On va à la montagne demain ?",
+        "Demain, il y a de l'orage. Regarde le ciel.",
+        "Quel dommage ! Et dimanche ?",
+        "Dimanche, il fait beau.",
+        "Alors, demain musée, et dimanche montagne.",
+        "Parfait ! J'apporte à manger."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué tiempo hace mañana?",
+          "options": [
+            "Hace buen tiempo",
+            "Hay tormenta",
+            "Nieva"
+          ],
+          "answer": 1,
+          "why": "« Mañana hay tormenta. »"
+        },
+        {
+          "q": "¿Cuándo van a la montaña?",
+          "options": [
+            "El domingo",
+            "Mañana",
+            "El sábado"
+          ],
+          "answer": 0,
+          "why": "« El domingo montaña. »"
+        },
+        {
+          "q": "¿Qué lleva Jon?",
+          "options": [
+            "El paraguas",
+            "El plano",
+            "La comida"
+          ],
+          "answer": 2,
+          "why": "« Yo llevo la comida. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "La météo",
+      "speakers": {
+        "Locutora": "f"
+      },
+      "lines": [
+        [
+          "Locutora",
+          "Buenos días. Este es el tiempo para hoy."
+        ],
+        [
+          "Locutora",
+          "En el norte, lluvia y viento."
+        ],
+        [
+          "Locutora",
+          "En Madrid hay niebla por la mañana y sol por la tarde."
+        ],
+        [
+          "Locutora",
+          "En el sur hace calor: veintiocho grados en Sevilla."
+        ],
+        [
+          "Locutora",
+          "Y en la montaña, nieve esta noche."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Voici le temps pour aujourd'hui.",
+        "Dans le nord, pluie et vent.",
+        "À Madrid, il y a du brouillard le matin et du soleil l'après-midi.",
+        "Dans le sud, il fait chaud : vingt-huit degrés à Séville.",
+        "Et en montagne, de la neige cette nuit."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde llueve?",
+          "options": [
+            "En el sur",
+            "En Madrid",
+            "En el norte"
+          ],
+          "answer": 2,
+          "why": "« En el norte, lluvia y viento. »"
+        },
+        {
+          "q": "¿Dónde hay niebla?",
+          "options": [
+            "En Sevilla",
+            "En Madrid",
+            "En la montaña"
+          ],
+          "answer": 1,
+          "why": "« En Madrid hay niebla por la mañana. »"
+        },
+        {
+          "q": "¿Cuántos grados hay en Sevilla?",
+          "options": [
+            "28",
+            "18",
+            "38"
+          ],
+          "answer": 0,
+          "why": "« Veintiocho grados en Sevilla. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Ma saison préférée",
+      "speakers": {
+        "Profesor": "m",
+        "Yuki": "f"
+      },
+      "lines": [
+        [
+          "Profesor",
+          "Yuki, ¿cuál es tu estación favorita?"
+        ],
+        [
+          "Yuki",
+          "El otoño. No hace frío y los parques son bonitos."
+        ],
+        [
+          "Profesor",
+          "¿No te gusta el verano?"
+        ],
+        [
+          "Yuki",
+          "No mucho. En mi ciudad llueve todo el verano."
+        ],
+        [
+          "Profesor",
+          "¿Y en invierno nieva?"
+        ],
+        [
+          "Yuki",
+          "Sí, dos o tres días."
+        ]
+      ],
+      "lines_fr": [
+        "Yuki, quelle est ta saison préférée ?",
+        "L'automne. Il ne fait pas froid et les parcs sont jolis.",
+        "Tu n'aimes pas l'été ?",
+        "Pas beaucoup. Dans ma ville, il pleut tout l'été.",
+        "Et en hiver, il neige ?",
+        "Oui, deux ou trois jours."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué estación le gusta a Yuki?",
+          "options": [
+            "El verano",
+            "El otoño",
+            "La primavera"
+          ],
+          "answer": 1,
+          "why": "« El otoño. »"
+        },
+        {
+          "q": "¿Cuándo llueve en su ciudad?",
+          "options": [
+            "En verano",
+            "En otoño",
+            "En invierno"
+          ],
+          "answer": 0,
+          "why": "« En mi ciudad llueve todo el verano. »"
+        },
+        {
+          "q": "¿Qué estación no le gusta mucho a Yuki?",
+          "options": [
+            "El invierno",
+            "La primavera",
+            "El verano"
+          ],
+          "answer": 2,
+          "why": "« ¿No te gusta el verano? — No mucho. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Dans l'ascenseur",
+      "speakers": {
+        "Vecino": "m",
+        "Vecina": "f"
+      },
+      "lines": [
+        [
+          "Vecino",
+          "¡Qué frío hace hoy!"
+        ],
+        [
+          "Vecina",
+          "Sí, dos grados. Y por la tarde, nieve."
+        ],
+        [
+          "Vecino",
+          "¿Nieve? ¡Y yo voy en bicicleta!"
+        ],
+        [
+          "Vecina",
+          "Mejor en autobús. ¿No lleva bufanda?"
+        ],
+        [
+          "Vecino",
+          "No, está en la oficina."
+        ],
+        [
+          "Vecina",
+          "Tome la de mi marido."
+        ]
+      ],
+      "lines_fr": [
+        "Qu'il fait froid aujourd'hui !",
+        "Oui, deux degrés. Et cet après-midi, de la neige.",
+        "De la neige ? Et moi qui suis à vélo !",
+        "Plutôt en bus. Vous n'avez pas d'écharpe ?",
+        "Non, elle est au bureau.",
+        "Prenez celle de mon mari."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué tiempo hace por la tarde?",
+          "options": [
+            "Llueve",
+            "Nieva",
+            "Hace sol"
+          ],
+          "answer": 1,
+          "why": "« Por la tarde, nieve. »"
+        },
+        {
+          "q": "¿Cómo va el vecino al trabajo?",
+          "options": [
+            "En bicicleta",
+            "En autobús",
+            "En coche"
+          ],
+          "answer": 0,
+          "why": "« ¡Y yo voy en bicicleta! »"
+        },
+        {
+          "q": "¿Dónde está la bufanda del vecino?",
+          "options": [
+            "En su casa",
+            "En el ascensor",
+            "En la oficina"
+          ],
+          "answer": 2,
+          "why": "« No, está en la oficina. »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Le temps cette semaine",
+      "kind": "signs",
+      "text": "EL TIEMPO EN BURGOS\n\nLunes: sol, 12 grados\nMartes: nubes y viento, 8 grados\nMiércoles: lluvia, 6 grados\nJueves: nieve, 0 grados\nViernes: niebla por la mañana, sol por la tarde, 5 grados",
+      "text_fr": "LE TEMPS À BURGOS\n\nLundi : soleil, 12 degrés\nMardi : nuages et vent, 8 degrés\nMercredi : pluie, 6 degrés\nJeudi : neige, 0 degré\nVendredi : brouillard le matin, soleil l'après-midi, 5 degrés",
+      "questions": [
+        {
+          "q": "¿Qué día necesitas un paraguas?",
+          "options": [
+            "El miércoles",
+            "El lunes",
+            "El viernes"
+          ],
+          "answer": 0,
+          "why": "« Miércoles: lluvia. »"
+        },
+        {
+          "q": "¿Qué día hace más frío?",
+          "options": [
+            "El martes",
+            "El viernes",
+            "El jueves"
+          ],
+          "answer": 2,
+          "why": "Zéro degré, avec de la neige."
+        },
+        {
+          "q": "¿Cuándo hace sol el viernes?",
+          "options": [
+            "Por la mañana",
+            "Por la tarde",
+            "Todo el día"
+          ],
+          "answer": 1,
+          "why": "« Niebla por la mañana, sol por la tarde. »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Carte postale de Galice",
+      "kind": "message",
+      "text": "Querida Noa:\n\nEstamos en Galicia. Es muy bonito, pero llueve todos los días. ¡Mi paraguas ya está roto! Por la mañana visitamos pueblos y por la tarde comemos en un bar: aquí la sopa está muy buena.\n\nMañana hace sol, ¡por fin! Vamos a la playa, pero el agua está muy fría.\n\nUn beso,\nAbril",
+      "text_fr": "Chère Noa,\n\nNous sommes en Galice. C'est très joli, mais il pleut tous les jours. Mon parapluie est déjà cassé ! Le matin, nous visitons des villages et l'après-midi, nous mangeons dans un bar : ici, la soupe est très bonne.\n\nDemain, il y a du soleil, enfin ! Nous allons à la plage, mais l'eau est très froide.\n\nBises,\nAbril",
+      "questions": [
+        {
+          "q": "¿Cuándo van a la playa?",
+          "options": [
+            "Esta tarde",
+            "El domingo",
+            "Mañana"
+          ],
+          "answer": 2,
+          "why": "« Mañana hace sol… Vamos a la playa. »"
+        },
+        {
+          "q": "¿Qué visitan por la mañana?",
+          "options": [
+            "Museos",
+            "Pueblos",
+            "Iglesias"
+          ],
+          "answer": 1,
+          "why": "« Por la mañana visitamos pueblos. »"
+        },
+        {
+          "q": "¿Qué está muy bueno en el bar?",
+          "options": [
+            "La sopa",
+            "El pescado",
+            "La tortilla"
+          ],
+          "answer": 0,
+          "why": "« Aquí la sopa está muy buena. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "On court demain ?",
+      "kind": "chat",
+      "text": "Hugo: ¿Corremos mañana a las ocho?\nZoe: ¿Con este tiempo? ¡Hace dos grados!\nHugo: Con una bufanda no tienes frío.\nZoe: Y hay niebla por la mañana.\nHugo: Entonces, ¿por la tarde?\nZoe: Por la tarde llueve. ¿Y la piscina?\nHugo: Vale. ¡Allí siempre hace calor!",
+      "text_fr": "Hugo : On court demain à huit heures ?\nZoe : Par ce temps ? Il fait deux degrés !\nHugo : Avec une écharpe, on n'a pas froid.\nZoe : Et il y a du brouillard le matin.\nHugo : Alors, l'après-midi ?\nZoe : L'après-midi, il pleut. Et la piscine ?\nHugo : D'accord. Là-bas, il fait toujours chaud !",
+      "questions": [
+        {
+          "q": "¿Qué tiempo hace por la mañana?",
+          "options": [
+            "Hay niebla",
+            "Llueve",
+            "Hace sol"
+          ],
+          "answer": 0,
+          "why": "« Hay niebla por la mañana. »"
+        },
+        {
+          "q": "¿Qué quiere hacer Hugo primero?",
+          "options": [
+            "Nadar",
+            "Dormir",
+            "Correr"
+          ],
+          "answer": 2,
+          "why": "« ¿Corremos mañana a las ocho? »"
+        },
+        {
+          "q": "¿Adónde van al final?",
+          "options": [
+            "Al parque",
+            "A la piscina",
+            "A la montaña"
+          ],
+          "answer": 1,
+          "why": "Zoe propose la piscine et Hugo dit « vale »."
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Que mettre dans la valise ?",
+      "kind": "web",
+      "text": "VIAJAR A ESPAÑA: ¿QUÉ ROPA LLEVO?\n\nNorte: lleva siempre un paraguas, también en verano.\nCentro: mucho frío en invierno y mucho calor en verano.\nSur: en julio, gafas de sol y mucha agua. No salgas de dos a seis.\nMontaña: en invierno, botas y abrigo.",
+      "text_fr": "VOYAGER EN ESPAGNE : QUELS VÊTEMENTS EMPORTER ?\n\nNord : prends toujours un parapluie, même en été.\nCentre : très froid en hiver et très chaud en été.\nSud : en juillet, lunettes de soleil et beaucoup d'eau. Ne sors pas de deux à six heures.\nMontagne : en hiver, bottes et manteau.",
+      "questions": [
+        {
+          "q": "¿Dónde necesitas un paraguas en verano?",
+          "options": [
+            "En el sur",
+            "En el norte",
+            "En el centro"
+          ],
+          "answer": 1,
+          "why": "« Lleva siempre un paraguas, también en verano. »"
+        },
+        {
+          "q": "En el sur, ¿desde qué hora no hay que salir?",
+          "options": [
+            "Desde las dos",
+            "Desde las doce",
+            "Desde la una"
+          ],
+          "answer": 0,
+          "why": "« No salgas de dos a seis. »"
+        },
+        {
+          "q": "¿De qué mes habla el texto?",
+          "options": [
+            "De agosto",
+            "De enero",
+            "De julio"
+          ],
+          "answer": 2,
+          "why": "« Sur: en julio, gafas de sol. »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Annulé",
+      "kind": "signs",
+      "text": "FIESTA DEL BARRIO\n\nPor la lluvia, la cena del sábado no es en la plaza: es en el colegio, a las nueve.\n\nEl concierto del domingo sí es en el parque. Hace sol, pero por la noche hace frío: ¡lleve una chaqueta!\n\nEntrada gratis.",
+      "text_fr": "FÊTE DU QUARTIER\n\nÀ cause de la pluie, le dîner de samedi n'est pas sur la place : il est à l'école, à neuf heures.\n\nLe concert de dimanche est bien au parc. Il y a du soleil, mais le soir il fait froid : apportez une veste !\n\nEntrée gratuite.",
+      "questions": [
+        {
+          "q": "¿Dónde es la cena?",
+          "options": [
+            "En la plaza",
+            "En el colegio",
+            "En el parque"
+          ],
+          "answer": 1,
+          "why": "« No es en la plaza: es en el colegio. »"
+        },
+        {
+          "q": "¿Qué hay el domingo?",
+          "options": [
+            "Un concierto",
+            "Una cena",
+            "Un partido"
+          ],
+          "answer": 0,
+          "why": "« El concierto del domingo… »"
+        },
+        {
+          "q": "¿A qué hora es la cena?",
+          "options": [
+            "A las ocho",
+            "A las diez",
+            "A las nueve"
+          ],
+          "answer": 2,
+          "why": "« Es en el colegio, a las nueve. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Un village sous la neige",
+      "kind": "web",
+      "text": "UN INVIERNO EN LA MONTAÑA\n\nVivo en un pueblo pequeño, en el norte. En invierno nieva mucho y estamos a cinco grados bajo cero. Los niños no van al colegio cuando hay tormenta.\n\nMe gusta la nieve, pero tengo siempre frío en la cocina. En verano es diferente: hace sol, hay mucha gente y ceno en el jardín.\n\nMi estación favorita es la primavera: no hay turistas.",
+      "text_fr": "UN HIVER À LA MONTAGNE\n\nJe vis dans un petit village, dans le nord. En hiver, il neige beaucoup et il fait moins cinq. Les enfants ne vont pas à l'école quand il y a une tempête.\n\nJ'aime la neige, mais j'ai toujours froid dans la cuisine. En été, c'est différent : il y a du soleil, il y a beaucoup de monde et je dîne dans le jardin.\n\nMa saison préférée est le printemps : il n'y a pas de touristes.",
+      "questions": [
+        {
+          "q": "¿Cuántos grados hay en invierno?",
+          "options": [
+            "Dos bajo cero",
+            "Diez bajo cero",
+            "Cinco bajo cero"
+          ],
+          "answer": 2,
+          "why": "« Estamos a cinco grados bajo cero. »"
+        },
+        {
+          "q": "¿Dónde tiene frío esta persona?",
+          "options": [
+            "En el jardín",
+            "En la cocina",
+            "En el coche"
+          ],
+          "answer": 1,
+          "why": "« Tengo siempre frío en la cocina. »"
+        },
+        {
+          "q": "¿Cuál es su estación favorita?",
+          "options": [
+            "La primavera",
+            "El invierno",
+            "El verano"
+          ],
+          "answer": 0,
+          "why": "« Mi estación favorita es la primavera. »"
+        }
+      ]
+    }
+  ]
+}

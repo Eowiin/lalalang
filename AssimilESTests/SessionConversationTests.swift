@@ -49,8 +49,10 @@ struct SessionConversationTests {
         #expect(!after.allowedLemmas.contains("inexistente"))
         #expect(Set(after.allowedLemmas).count == after.allowedLemmas.count)
 
+        // Sans objectif, la tâche du cycle suffit (chantier 5).
         session.objectiveID = nil
-        #expect(SessionConversation.profile(for: session, pack: Self.pack, in: context) == nil)
+        let taskOnly = try #require(SessionConversation.profile(for: session, pack: Self.pack, in: context))
+        #expect(taskOnly.objective == nil && taskOnly.task != nil)
     }
 
     @Test("Le récapitulatif : chaque emploi au journal, une réussite au plus par conversation, mots produits, partie cochée")

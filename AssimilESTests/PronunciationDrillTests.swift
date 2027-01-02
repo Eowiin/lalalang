@@ -51,90 +51,97 @@ struct SpanishTargetTests {
     }
 }
 
-@Suite("Prononciation : les phrases d'une séance")
+@Suite("Shadowing : les phrases du texte du jour")
 struct PronunciationDrillTests {
 
-    private let manifest = Fixture.manifest(lessonCount: 10, sentences: 4)
-
-    private func text(_ number: Int, _ sentences: [String]) -> LessonText {
-        let items = sentences.enumerated().map { i, es in
-            #"{"n": \#(i + 1), "es": "\#(es)"}"#
-        }
-        return try! Fixture.text(#"{"number": \#(number), "sentences": [\#(items.joined(separator: ","))]}"#)
+    private func text(_ sentences: [String], objective: [Int]?) -> AbsorptionText {
+        AbsorptionText(text: sentences.joined(separator: " "), sentences: sentences.map { .init(es: $0, fr: "") },
+                       coverage: 1, unknownLemmas: [], newUsed: [], objectiveHits: objective, attempts: 1,
+                       newOccurrences: nil)
     }
 
-    private var texts: [Int: LessonText] {
-        [
-            1: text(1, ["Hola.",                                    // trop courte
-                        "¿Dónde está la gente de Jaén?",            // jota
-                        "Quiero un vaso de vino, por favor.",       // r, v
-                        "Las cinco amigas cenan en la plaza."]),    // θ
-            2: text(2, ["Mi perro se llama Ramón y vive aquí.",     // r, v
-                        "Es una ciudad muy bonita y muy tranquila hoy, con su playa, su puerto y sus calles.",  // trop longue
-                        "¿Dónde está la gente de Jaén?",            // déjà vue en leçon 1
-                        "Hay un hotel en la calle mayor."]),        // r
-            // Leçon 3 : pas de texte importé.
-        ]
+    /// La voix de chaque phrase, sauf celles de `missing`.
+    private func audio(missing: Set<Int> = []) -> (Int) -> URL? {
+        { missing.contains($0) ? nil : URL(fileURLWithPath: "/absorption/s/\($0).m4a") }
     }
 
-    private func candidates(_ lessons: Set<Int>) -> [DrillSentence] {
-        PronunciationDrill.candidates(lessons: lessons, manifest: manifest) { texts[$0] }
-    }
+    private let sentences = [
+        "Hola.",                                            // 0 : trop courte
+        "Mañana tomo un café con mi madre.",                // 1 : objectif ; r
+        "Mañana tomo un café con mi madre.",                // 2 : doublon de 1
+        "Ella me dice que la ciudad es bonita.",            // 3 : objectif ; θ
+        "Después vamos al mercado nuevo del barrio.",       // 4 : objectif ; r, v
+        "Hay mucha gente los domingos por la tarde.",       // 5 : jota, r
+        "Compramos un vaso de vino para la cena.",          // 6 : θ, r, v
+        "Es una ciudad muy bonita y muy tranquila hoy, con su playa, su puerto y sus calles.",  // 7 : trop longue
+        "La casa de Ana tiene un patio azul.",              // 8 : θ
+        "Ana come pan y queso.",                            // 9 : aucun son
+        "Juan lleva su mochila roja.",                      // 10 : jota, r
+    ]
 
-    @Test("Le dialogue des leçons vues, de 4 à 12 mots, avec un son à travailler")
-    func candidatesFiltered() {
-        let found = candidates([1, 2, 3])
-        #expect(found.map(\.id) == ["1-2", "1-3", "1-4", "2-1", "2-4"])
-        #expect(found.first?.targets == [.jota])
-        #expect(found[1].targets == [.r, .v])
-        #expect(found[1].clip.file == "S03.m4a")
-    }
-
-    @Test("Les leçons non vues ne donnent rien")
-    func onlySeenLessons() {
-        #expect(candidates([2]).map(\.id) == ["2-1", "2-3", "2-4"])
-        #expect(candidates([]).isEmpty)
-    }
-
-    @Test("Une phrase sans voix du natif est écartée")
-    func needsNativeClip() {
-        let short = Fixture.manifest(lessonCount: 10, sentences: 2)
-        let found = PronunciationDrill.candidates(lessons: [1], manifest: short) { texts[$0] }
-        #expect(found.map(\.id) == ["1-2"])
-    }
-
-    @Test("Cinq phrases, qui couvrent d'abord chacun des sons")
-    func pickCoversTargets() {
-        let pool = candidates([1, 2])
-        for seed in 0..<20 {
+    @Test("Deux phrases de l'objectif, puis trois sur les sons faibles, dans l'ordre du texte")
+    func objectiveThenWeak() {
+        for seed in 0..<30 {
             var generator = SeededGenerator(state: UInt64(seed))
-            let picked = PronunciationDrill.pick(from: pool, count: 3, using: &generator)
-            #expect(picked.count == 3)
-            #expect(Set(picked.map(\.id)).count == 3)
-            // θ n'est que dans 1-4, la jota que dans 1-2 : elles sont toujours prises.
-            #expect(picked.contains { $0.id == "1-4" })
-            #expect(picked.contains { $0.id == "1-2" })
+            let picked = PronunciationDrill.shadowing(text: text(sentences, objective: [1, 3, 4]),
+                                                      focus: [.jota], audio: audio(), using: &generator)
+            #expect(picked.count == 5)
+            let objectives = picked.count(where: \.objective)
+            #expect(objectives >= 2)
+            let indexes = Set(picked.map(\.index))
+            #expect(indexes.isSuperset(of: [5, 10]), "les deux phrases à jota")
+            #expect(picked.map(\.index) == picked.map(\.index).sorted())
+            #expect(Set(picked.map(\.index)).isDisjoint(with: [0, 2, 7, 9]), "trop courte, doublon, trop longue, sans son")
         }
     }
 
-    @Test("Moins de candidates que de places : toutes, une seule fois")
-    func pickFewer() {
-        var generator = SeededGenerator(state: 7)
-        let picked = PronunciationDrill.pick(from: candidates([1, 2]), using: &generator)
-        #expect(Set(picked.map(\.id)) == ["1-2", "1-3", "1-4", "2-1", "2-4"])
+    @Test("Sans profil : les sons absents d'abord, puis n'importe quel son")
+    func withoutFocus() {
+        for seed in 0..<30 {
+            var generator = SeededGenerator(state: UInt64(seed))
+            let picked = PronunciationDrill.shadowing(text: text(sentences, objective: nil),
+                                                      focus: [], audio: audio(), using: &generator)
+            #expect(picked.count == 5)
+            for target in SpanishTarget.allCases {
+                let covered = picked.contains { $0.targets.contains(target) }
+                #expect(covered, "\(target)")
+            }
+            let anyObjective = picked.contains(where: \.objective)
+            #expect(!anyObjective)
+        }
+    }
+
+    @Test("Une phrase de l'objectif sans son à travailler compte quand même")
+    func objectiveWithoutTarget() {
+        var generator = SeededGenerator(state: 3)
+        let picked = PronunciationDrill.shadowing(text: text(sentences, objective: [9]),
+                                                  focus: [], audio: audio(), using: &generator)
+        let nine = picked.first { $0.index == 9 }
+        #expect(nine?.objective == true)
+    }
+
+    @Test("Une phrase sans voix est écartée ; moins de candidates, moins de phrases")
+    func fewer() {
+        var generator = SeededGenerator(state: 1)
+        let picked = PronunciationDrill.shadowing(text: text(Array(sentences.prefix(5)), objective: [1, 3, 4]),
+                                                  focus: [.theta], audio: audio(missing: [4]), using: &generator)
+        #expect(picked.map(\.index) == [1, 3])
+        #expect(picked.first?.audio?.lastPathComponent == "1.m4a")
+        #expect(PronunciationDrill.shadowing(text: text(["Hola."], objective: [0]), focus: [], audio: audio()).isEmpty)
     }
 
     @Test("Le même germe, le même tirage")
     func deterministic() {
         var a = SeededGenerator(state: 42), b = SeededGenerator(state: 42)
-        let pool = candidates([1, 2])
-        #expect(PronunciationDrill.pick(from: pool, count: 2, using: &a).map(\.id)
-                == PronunciationDrill.pick(from: pool, count: 2, using: &b).map(\.id))
+        let source = text(sentences, objective: [1, 3, 4])
+        #expect(PronunciationDrill.shadowing(text: source, focus: [.v], audio: audio(), using: &a).map(\.id)
+                == PronunciationDrill.shadowing(text: source, focus: [.v], audio: audio(), using: &b).map(\.id))
     }
 
-    @Test("Au tout début du parcours, la première leçon")
-    func firstDay() {
-        #expect(PronunciationDrill.lessons(available: []) == [1])
-        #expect(PronunciationDrill.lessons(available: [1, 2]) == [1, 2])
+    @Test("Un son visé sans phrase n'est pas annoncé")
+    func announced() {
+        let jotaOnly = [DrillSentence(index: 0, text: "La gente", audio: nil, targets: [.jota])]
+        #expect(PronunciationDrill.announced([.theta, .jota], in: jotaOnly) == [.jota])
+        #expect(PronunciationDrill.announced([], in: jotaOnly).isEmpty)
     }
 }

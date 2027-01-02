@@ -1,0 +1,1889 @@
+{
+  "version": 1,
+  "id": "a1_une_journee_ordinaire",
+  "number": 5,
+  "level": "A1",
+  "theme": "Travail",
+  "title": "Une journée ordinaire",
+  "can_do": "Je peux dire l'heure et raconter ma journée.",
+  "functions": [
+    {
+      "fr": "Demander et dire l'heure",
+      "es": [
+        "¿Qué hora es?",
+        "Son las dos y media."
+      ]
+    },
+    {
+      "fr": "Dire à quelle heure",
+      "es": [
+        "Me levanto a las siete.",
+        "¿A qué hora empiezas?"
+      ]
+    },
+    {
+      "fr": "Raconter sa journée",
+      "es": [
+        "Primero me ducho y después desayuno."
+      ]
+    },
+    {
+      "fr": "Parler de ses habitudes",
+      "es": [
+        "Los lunes trabajo en casa.",
+        "Siempre ceno tarde."
+      ]
+    },
+    {
+      "fr": "Fixer un moment",
+      "es": [
+        "¿El jueves a las ocho?"
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿A qué hora?",
+      "fr": "À quelle heure ?"
+    },
+    {
+      "es": "Es tarde.",
+      "fr": "Il est tard."
+    },
+    {
+      "es": "Un momento, por favor.",
+      "fr": "Un instant, s'il vous plaît."
+    },
+    {
+      "es": "Hasta el jueves.",
+      "fr": "À jeudi."
+    }
+  ],
+  "words": [
+    {
+      "es": "el día",
+      "fr": "le jour, la journée",
+      "example": {
+        "es": "Trabajo todos los días.",
+        "form": "días",
+        "fr": "Je travaille tous les jours."
+      }
+    },
+    {
+      "es": "la mañana",
+      "fr": "le matin",
+      "example": {
+        "es": "Por la mañana estudio en casa.",
+        "form": "mañana",
+        "fr": "Le matin, j'étudie à la maison."
+      }
+    },
+    {
+      "es": "la tarde",
+      "fr": "l'après-midi, le soir",
+      "example": {
+        "es": "Por la tarde salgo con mi hija.",
+        "form": "tarde",
+        "fr": "L'après-midi, je sors avec ma fille."
+      }
+    },
+    {
+      "es": "la noche",
+      "fr": "la nuit, le soir",
+      "example": {
+        "es": "El taxista trabaja por la noche.",
+        "form": "noche",
+        "fr": "Le chauffeur de taxi travaille la nuit."
+      }
+    },
+    {
+      "es": "la hora",
+      "fr": "l'heure",
+      "example": {
+        "es": "Perdón, ¿qué hora es?",
+        "form": "hora",
+        "fr": "Pardon, quelle heure est-il ?"
+      }
+    },
+    {
+      "es": "la semana",
+      "fr": "la semaine",
+      "example": {
+        "es": "Tengo dos clases por semana.",
+        "form": "semana",
+        "fr": "J'ai deux cours par semaine."
+      }
+    },
+    {
+      "es": "el fin de semana",
+      "fr": "le week-end",
+      "example": {
+        "es": "El fin de semana no trabajo.",
+        "form": "fin de semana",
+        "fr": "Le week-end, je ne travaille pas."
+      }
+    },
+    {
+      "es": "el lunes",
+      "fr": "lundi",
+      "example": {
+        "es": "El lunes tengo un examen.",
+        "form": "lunes",
+        "fr": "Lundi, j'ai un examen."
+      }
+    },
+    {
+      "es": "el martes",
+      "fr": "mardi",
+      "example": {
+        "es": "La clase es el martes.",
+        "form": "martes",
+        "fr": "Le cours est mardi."
+      }
+    },
+    {
+      "es": "el miércoles",
+      "fr": "mercredi",
+      "example": {
+        "es": "Los miércoles no trabajo.",
+        "form": "miércoles",
+        "fr": "Le mercredi, je ne travaille pas."
+      }
+    },
+    {
+      "es": "el jueves",
+      "fr": "jeudi",
+      "example": {
+        "es": "El jueves como con Ana.",
+        "form": "jueves",
+        "fr": "Jeudi, je déjeune avec Ana."
+      }
+    },
+    {
+      "es": "el viernes",
+      "fr": "vendredi",
+      "example": {
+        "es": "El viernes termino a las tres.",
+        "form": "viernes",
+        "fr": "Vendredi, je finis à trois heures."
+      }
+    },
+    {
+      "es": "el sábado",
+      "fr": "samedi",
+      "example": {
+        "es": "El sábado salgo con mis amigos.",
+        "form": "sábado",
+        "fr": "Samedi, je sors avec mes amis."
+      }
+    },
+    {
+      "es": "el domingo",
+      "fr": "dimanche",
+      "example": {
+        "es": "Los domingos como con mis padres.",
+        "form": "domingos",
+        "fr": "Le dimanche, je déjeune avec mes parents."
+      }
+    },
+    {
+      "es": "hoy",
+      "fr": "aujourd'hui",
+      "example": {
+        "es": "Hoy es lunes.",
+        "form": "Hoy",
+        "fr": "Aujourd'hui, c'est lundi."
+      }
+    },
+    {
+      "es": "mañana",
+      "fr": "demain",
+      "example": {
+        "es": "Mañana tenemos un examen.",
+        "form": "Mañana",
+        "fr": "Demain, nous avons un examen."
+      }
+    },
+    {
+      "es": "ahora",
+      "fr": "maintenant",
+      "example": {
+        "es": "Ahora no tengo clase.",
+        "form": "Ahora",
+        "fr": "Maintenant, je n'ai pas cours."
+      }
+    },
+    {
+      "es": "primero",
+      "fr": "d'abord",
+      "example": {
+        "es": "Primero me ducho y después desayuno.",
+        "form": "Primero",
+        "fr": "D'abord je me douche, et ensuite je prends mon petit-déjeuner."
+      }
+    },
+    {
+      "es": "antes",
+      "fr": "avant",
+      "example": {
+        "es": "Los sábados ceno a las diez; los lunes, antes.",
+        "form": "antes",
+        "fr": "Le samedi, je dîne à dix heures ; le lundi, avant."
+      }
+    },
+    {
+      "es": "después",
+      "fr": "après, ensuite",
+      "example": {
+        "es": "Ceno y después leo un poco.",
+        "form": "después",
+        "fr": "Je dîne et ensuite je lis un peu."
+      }
+    },
+    {
+      "es": "siempre",
+      "fr": "toujours",
+      "example": {
+        "es": "Siempre desayuno en casa.",
+        "form": "Siempre",
+        "fr": "Je prends toujours mon petit-déjeuner à la maison."
+      }
+    },
+    {
+      "es": "temprano",
+      "fr": "tôt",
+      "example": {
+        "es": "Me levanto muy temprano.",
+        "form": "temprano",
+        "fr": "Je me lève très tôt."
+      }
+    },
+    {
+      "es": "tarde",
+      "fr": "tard",
+      "example": {
+        "es": "El sábado me acuesto tarde.",
+        "form": "tarde",
+        "fr": "Le samedi, je me couche tard."
+      }
+    },
+    {
+      "es": "la casa",
+      "fr": "la maison",
+      "example": {
+        "es": "Llego a casa a las ocho.",
+        "form": "casa",
+        "fr": "J'arrive à la maison à huit heures."
+      }
+    },
+    {
+      "es": "levantarse",
+      "fr": "se lever",
+      "note": "me levanto",
+      "example": {
+        "es": "Me levanto a las siete.",
+        "form": "Me levanto",
+        "fr": "Je me lève à sept heures."
+      }
+    },
+    {
+      "es": "ducharse",
+      "fr": "se doucher",
+      "note": "me ducho",
+      "example": {
+        "es": "Me ducho por la noche.",
+        "form": "Me ducho",
+        "fr": "Je me douche le soir."
+      }
+    },
+    {
+      "es": "acostarse",
+      "fr": "se coucher",
+      "note": "me acuesto",
+      "example": {
+        "es": "¿A qué hora te acuestas?",
+        "form": "te acuestas",
+        "fr": "À quelle heure te couches-tu ?"
+      }
+    },
+    {
+      "es": "desayunar",
+      "fr": "prendre le petit-déjeuner",
+      "example": {
+        "es": "Desayuno a las ocho.",
+        "form": "Desayuno",
+        "fr": "Je prends mon petit-déjeuner à huit heures."
+      }
+    },
+    {
+      "es": "comer",
+      "fr": "manger, déjeuner",
+      "example": {
+        "es": "En España comemos a las dos.",
+        "form": "comemos",
+        "fr": "En Espagne, nous déjeunons à deux heures."
+      }
+    },
+    {
+      "es": "cenar",
+      "fr": "dîner",
+      "example": {
+        "es": "¿Cenamos en casa hoy?",
+        "form": "Cenamos",
+        "fr": "On dîne à la maison aujourd'hui ?"
+      }
+    },
+    {
+      "es": "salir",
+      "fr": "sortir, partir",
+      "note": "salgo, sales, sale",
+      "example": {
+        "es": "Salgo de casa a las nueve.",
+        "form": "Salgo",
+        "fr": "Je sors de chez moi à neuf heures."
+      }
+    },
+    {
+      "es": "llegar",
+      "fr": "arriver",
+      "example": {
+        "es": "Mi marido llega a las seis.",
+        "form": "llega",
+        "fr": "Mon mari arrive à six heures."
+      }
+    },
+    {
+      "es": "volver",
+      "fr": "rentrer, revenir",
+      "note": "vuelvo, vuelves, vuelve",
+      "example": {
+        "es": "Vuelvo a casa muy tarde.",
+        "form": "Vuelvo",
+        "fr": "Je rentre très tard à la maison."
+      }
+    },
+    {
+      "es": "empezar",
+      "fr": "commencer",
+      "note": "empiezo, empiezas, empieza",
+      "example": {
+        "es": "La clase empieza a las cuatro.",
+        "form": "empieza",
+        "fr": "Le cours commence à quatre heures."
+      }
+    },
+    {
+      "es": "terminar",
+      "fr": "finir",
+      "example": {
+        "es": "¿A qué hora terminas hoy?",
+        "form": "terminas",
+        "fr": "À quelle heure finis-tu aujourd'hui ?"
+      }
+    },
+    {
+      "es": "abierto",
+      "fr": "ouvert",
+      "example": {
+        "es": "El hospital está siempre abierto.",
+        "form": "abierto",
+        "fr": "L'hôpital est toujours ouvert."
+      }
+    },
+    {
+      "es": "cerrado",
+      "fr": "fermé",
+      "example": {
+        "es": "El domingo la tienda está cerrada.",
+        "form": "cerrada",
+        "fr": "Le dimanche, le magasin est fermé."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "L'heure",
+      "lines": [
+        "« Es la una », puis « son las dos, son las tres »…",
+        "y cuarto (et quart), y media (et demie), menos cuarto (moins le quart).",
+        "« À » quelle heure : « a la una », « a las dos ». Pour préciser : de la mañana, de la tarde, de la noche."
+      ],
+      "examples": [
+        {
+          "es": "Son las cinco menos cuarto.",
+          "fr": "Il est cinq heures moins le quart."
+        },
+        {
+          "es": "Empiezo a las nueve.",
+          "fr": "Je commence à neuf heures."
+        }
+      ]
+    },
+    {
+      "title": "Les verbes en -er et -ir",
+      "lines": [
+        "comer : como, comes, come, comemos, coméis, comen.",
+        "vivir : vivo, vives, vive, vivimos, vivís, viven.",
+        "Seuls « nous » et « vous » diffèrent entre les deux."
+      ],
+      "examples": [
+        {
+          "es": "Comemos en casa.",
+          "fr": "Nous mangeons à la maison."
+        },
+        {
+          "es": "¿Qué lees?",
+          "fr": "Qu'est-ce que tu lis ?"
+        }
+      ]
+    },
+    {
+      "title": "Se lever, se coucher",
+      "lines": [
+        "Le pronom se place avant le verbe : me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan.",
+        "À l'infinitif, il se colle à la fin : levantarse."
+      ],
+      "examples": [
+        {
+          "es": "Me acuesto tarde.",
+          "fr": "Je me couche tard."
+        },
+        {
+          "es": "¿A qué hora te levantas?",
+          "fr": "À quelle heure te lèves-tu ?"
+        }
+      ]
+    },
+    {
+      "title": "Les jours",
+      "lines": [
+        "Avec l'article, sans préposition : « el lunes » (lundi), « los lunes » (tous les lundis).",
+        "Les jours s'écrivent sans majuscule."
+      ],
+      "examples": [
+        {
+          "es": "El viernes trabajo.",
+          "fr": "Vendredi, je travaille."
+        },
+        {
+          "es": "Los domingos no trabajo.",
+          "fr": "Le dimanche, je ne travaille pas."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Tout est plus tard qu'en France : on déjeune vers 14 h ou 15 h, et on dîne vers 21 h ou 22 h.",
+    "« La tarde » dure jusqu'à la nuit : 19 h se dit « las siete de la tarde ».",
+    "Beaucoup de petits magasins ferment entre 14 h et 17 h."
+  ],
+  "task": {
+    "can_do": "Je peux parler de ma semaine et fixer un moment.",
+    "brief": "Une amie veut te voir cette semaine pour pratiquer l'espagnol. Raconte-lui tes journées et trouvez un moment.",
+    "scene": "Tu es une amie de l'apprenant, à Madrid. Tu veux le voir une heure cette semaine. Tu travailles du lundi au vendredi de 9 h à 18 h, et le samedi matin tu dors.",
+    "obstacles": [
+      "Tu proposes d'abord mardi à 11 h, puis tu te rends compte que tu travailles. Demande à l'apprenant quand il est libre.",
+      "Si l'apprenant propose un moment où tu travailles, dis-le. Accepte tout moment le soir, le samedi après-midi ou le dimanche."
+    ],
+    "success": "L'apprenant a dit au moins une chose de sa journée, et un jour et une heure sont fixés.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Quelle heure est-il ?",
+      "goal": "Tu sauras demander l'heure, la dire, et comprendre un horaire.",
+      "co": "co3",
+      "gist": {
+        "q": "Que veut la dame ?",
+        "options": [
+          "Connaître l'heure",
+          "Trouver une rue",
+          "Acheter un livre"
+        ],
+        "answer": 0,
+        "why": "Elle demande « ¿qué hora es? »."
+      },
+      "words": [
+        "la hora",
+        "la mañana",
+        "la tarde",
+        "la noche",
+        "ahora",
+        "empezar",
+        "terminar",
+        "abierto",
+        "cerrado"
+      ],
+      "grammar": "L'heure",
+      "phrases": [
+        {
+          "es": "¿Qué hora es?",
+          "fr": "Quelle heure est-il ?",
+          "swap": {
+            "es": "¿A qué hora empieza?",
+            "fr": "À quelle heure ça commence ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Son las tres y media.",
+          "fr": "Il est trois heures et demie.",
+          "swap": {
+            "es": "Son las cuatro y cuarto.",
+            "fr": "Il est quatre heures et quart."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Es la una.",
+          "fr": "Il est une heure.",
+          "swap": {
+            "es": "Son las dos.",
+            "fr": "Il est deux heures."
+          }
+        },
+        {
+          "es": "Empiezo a las nueve.",
+          "fr": "Je commence à neuf heures.",
+          "swap": {
+            "es": "Termino a las cinco.",
+            "fr": "Je finis à cinq heures."
+          },
+          "sounds": [
+            "θ",
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Son las seis menos cuarto.",
+          "options": [
+            "Il est six heures et quart.",
+            "Il est quatre heures moins six.",
+            "Il est six heures moins le quart."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Está cerrado.",
+          "options": [
+            "C'est fermé.",
+            "C'est à côté.",
+            "C'est ouvert."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "A las diez de la noche.",
+          "options": [
+            "À dix heures du matin.",
+            "À dix heures du soir.",
+            "À deux heures de la nuit."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Son ___ dos y media.",
+            "answer": "las",
+            "fr": "Il est deux heures et demie."
+          },
+          {
+            "prompt": "___ la una.",
+            "answer": "Es",
+            "fr": "Il est une heure."
+          },
+          {
+            "prompt": "La clase empieza ___ las nueve.",
+            "answer": "a",
+            "fr": "Le cours commence à neuf heures."
+          }
+        ],
+        "brief": "Écris à un ami deux phrases sur ton cours : à quelle heure il commence et à quelle heure il finit.",
+        "checks": [
+          "l'heure du début",
+          "l'heure de la fin"
+        ],
+        "model": "La clase empieza a las seis y media y termina a las ocho."
+      },
+      "ce": "ce5",
+      "culture": [
+        1,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Dans une école de langues, demande l'heure, puis l'heure de ton cours, et demande si la bibliothèque est ouverte.",
+        "visible": "Clase de español: ¿hora?\nBiblioteca: ¿abierta?",
+        "boxes": [
+          {
+            "label": "L'heure",
+            "hint": "Demande l'heure qu'il est.",
+            "model": "Perdón, ¿qué hora es?",
+            "ask": "¿Quiere saber la hora?",
+            "initiative": true,
+            "counts": "Il demande l'heure qu'il est, ou répond oui à « ¿quiere saber la hora? ». Demander l'heure du cours ne compte pas.",
+            "reply": "Son las cinco menos cuarto."
+          },
+          {
+            "label": "Ton cours",
+            "hint": "Demande à quelle heure commence le cours.",
+            "model": "¿A qué hora empieza la clase?",
+            "ask": "¿Tiene clase hoy?",
+            "initiative": true,
+            "counts": "Il demande l'heure du cours, ou dit qu'il a cours.",
+            "reply": "La clase empieza a las cinco y media."
+          },
+          {
+            "label": "La bibliothèque",
+            "hint": "Demande si elle est ouverte.",
+            "model": "¿La biblioteca está abierta?",
+            "ask": "¿Necesita la biblioteca?",
+            "initiative": true,
+            "counts": "Il demande si la bibliothèque est ouverte, ses horaires, ou dit qu'il en a besoin.",
+            "reply": "La biblioteca está abierta hasta las ocho."
+          }
+        ],
+        "opening": "Buenas tardes. ¿Sí?",
+        "idle": "¿Algo más?",
+        "closing": "De nada. ¡Hasta luego!",
+        "scene": "Tu es à l'accueil d'une école de langues à Grenade, un après-midi. Il est cinq heures moins le quart. Le cours d'espagnol commence à cinq heures et demie. La bibliothèque est ouverte jusqu'à huit heures."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Ma journée",
+      "goal": "Tu sauras raconter ta journée, du lever au coucher.",
+      "co": "co1",
+      "gist": {
+        "q": "De quoi parle Igor ?",
+        "options": [
+          "De sa famille",
+          "De sa ville",
+          "De ses horaires"
+        ],
+        "answer": 2,
+        "why": "À quelle heure il se lève, commence et finit."
+      },
+      "words": [
+        "el día",
+        "levantarse",
+        "ducharse",
+        "acostarse",
+        "desayunar",
+        "primero",
+        "antes",
+        "después",
+        "siempre",
+        "temprano",
+        "tarde"
+      ],
+      "grammar": "Se lever, se coucher",
+      "phrases": [
+        {
+          "es": "Me levanto a las siete.",
+          "fr": "Je me lève à sept heures.",
+          "swap": {
+            "es": "Me levanto a las ocho y media.",
+            "fr": "Je me lève à huit heures et demie."
+          },
+          "sounds": [
+            "v"
+          ]
+        },
+        {
+          "es": "Primero me ducho y después desayuno.",
+          "fr": "D'abord je me douche, et après je prends mon petit-déjeuner.",
+          "swap": {
+            "es": "Primero desayuno y después me ducho.",
+            "fr": "D'abord je prends mon petit-déjeuner, et après je me douche."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Me acuesto tarde.",
+          "fr": "Je me couche tard.",
+          "swap": {
+            "es": "Me acuesto temprano.",
+            "fr": "Je me couche tôt."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿A qué hora te levantas?",
+          "fr": "À quelle heure tu te lèves ?",
+          "swap": {
+            "es": "¿A qué hora te acuestas?",
+            "fr": "À quelle heure tu te couches ?"
+          },
+          "sounds": [
+            "r",
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Te acuestas tarde?",
+          "options": [
+            "Tu es en retard ?",
+            "Tu sors le soir ?",
+            "Tu te couches tard ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Siempre desayuno en casa.",
+          "options": [
+            "Je prends toujours mon petit-déjeuner à la maison.",
+            "Je ne déjeune jamais à la maison.",
+            "Je déjeune seul chez moi."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¡Qué temprano!",
+          "options": [
+            "Quel temps !",
+            "Que c'est tôt !",
+            "Que c'est long !"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "___ levanto a las siete.",
+            "answer": "Me",
+            "fr": "Je me lève à sept heures."
+          },
+          {
+            "prompt": "Ana ___ acuesta tarde.",
+            "answer": "se",
+            "fr": "Ana se couche tard."
+          },
+          {
+            "prompt": "Primero me ducho y ___ desayuno.",
+            "answer": "después",
+            "fr": "D'abord je me douche et après je prends mon petit-déjeuner."
+          }
+        ],
+        "brief": "Raconte ton matin en trois phrases : ton lever, ce que tu fais d'abord, et ce que tu fais après.",
+        "checks": [
+          "l'heure de ton lever",
+          "ce que tu fais d'abord",
+          "ce que tu fais après"
+        ],
+        "model": "Me levanto a las siete y cuarto. Primero desayuno. Después me ducho y salgo de casa."
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Une étudiante fait une enquête dans la rue, à Séville. Dis à quelle heure tu te lèves, ce que tu fais le matin et à quelle heure tu te couches.",
+        "visible": "ENCUESTA\nUn día normal",
+        "boxes": [
+          {
+            "label": "Ton lever",
+            "hint": "Dis à quelle heure tu te lèves.",
+            "model": "Me levanto a las siete.",
+            "ask": "¿A qué hora te levantas?",
+            "counts": "Il dit l'heure de son lever ; une heure seule suffit en réponse."
+          },
+          {
+            "label": "Ton matin",
+            "hint": "Dis ce que tu fais le matin.",
+            "model": "Primero me ducho y después desayuno.",
+            "ask": "¿Y qué haces después?",
+            "counts": "Il dit au moins une chose qu'il fait le matin après son lever (douche, petit-déjeuner, travail…)."
+          },
+          {
+            "label": "Ton coucher",
+            "hint": "Dis à quelle heure tu te couches.",
+            "model": "Me acuesto a las once.",
+            "ask": "¿Y a qué hora te acuestas?",
+            "counts": "Il dit l'heure de son coucher ; une heure seule ou « tarde », « temprano » suffit en réponse."
+          }
+        ],
+        "opening": "¡Hola! Tres preguntas. ¿A qué hora te levantas?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Muchas gracias! ¡Hasta luego!",
+        "scene": "Tu es Carmen, une étudiante de Séville. Tu fais une enquête sur la journée des gens : l'heure du lever, ce qu'ils font le matin, l'heure du coucher. Tu dis « tú »."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Quel jour ?",
+      "goal": "Tu sauras dire les jours et trouver un moment avec quelqu'un.",
+      "co": "co2",
+      "gist": {
+        "q": "Que font-ils ?",
+        "options": [
+          "Ils choisissent un restaurant",
+          "Ils cherchent un jour pour dîner",
+          "Ils parlent d'un examen"
+        ],
+        "answer": 1,
+        "why": "« ¿Cenamos el jueves? ¿Y el sábado? ¿El domingo? »"
+      },
+      "words": [
+        "la semana",
+        "el fin de semana",
+        "el lunes",
+        "el martes",
+        "el miércoles",
+        "el jueves",
+        "el viernes",
+        "el sábado",
+        "el domingo",
+        "hoy",
+        "mañana"
+      ],
+      "grammar": "Les jours",
+      "phrases": [
+        {
+          "es": "El lunes tengo clase.",
+          "fr": "Lundi, j'ai cours.",
+          "swap": {
+            "es": "El viernes tengo examen.",
+            "fr": "Vendredi, j'ai un examen."
+          }
+        },
+        {
+          "es": "Los sábados no trabajo.",
+          "fr": "Le samedi, je ne travaille pas.",
+          "swap": {
+            "es": "Los domingos no trabajo.",
+            "fr": "Le dimanche, je ne travaille pas."
+          },
+          "sounds": [
+            "jota",
+            "v"
+          ]
+        },
+        {
+          "es": "¿Cenamos el jueves?",
+          "fr": "On dîne jeudi ?",
+          "swap": {
+            "es": "¿Comemos el martes?",
+            "fr": "On déjeune mardi ?"
+          }
+        },
+        {
+          "es": "Mejor el domingo, a las ocho.",
+          "fr": "Plutôt dimanche, à huit heures.",
+          "swap": {
+            "es": "Mejor mañana, a las nueve.",
+            "fr": "Plutôt demain, à neuf heures."
+          },
+          "sounds": [
+            "jota"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Hasta el jueves.",
+          "options": [
+            "Depuis jeudi.",
+            "Pas jeudi.",
+            "À jeudi."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Qué día es hoy?",
+          "options": [
+            "Quel jour sommes-nous ?",
+            "Quelle heure est-il ?",
+            "Que fais-tu aujourd'hui ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "El martes no puedo.",
+          "options": [
+            "Mardi, je peux.",
+            "Mardi, je ne peux pas.",
+            "Je n'aime pas le mardi."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "___ viernes trabajo.",
+            "answer": "El",
+            "fr": "Vendredi, je travaille."
+          },
+          {
+            "prompt": "___ domingos como con mis padres.",
+            "answer": "Los",
+            "fr": "Le dimanche, je déjeune avec mes parents."
+          },
+          {
+            "prompt": "Hoy es lunes, mañana es ___.",
+            "answer": "martes",
+            "fr": "Aujourd'hui c'est lundi, demain c'est mardi."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce3",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Julio t'invite. Réponds-lui en trois phrases : dis quel jour tu ne peux pas, propose un autre jour et une heure.",
+        "visible": "¡Hola! ¿Cenamos en mi casa esta semana? ¿El jueves o el viernes? ¿A qué hora terminas de trabajar?\nJulio",
+        "visible_fr": "Salut ! On dîne chez moi cette semaine ? Jeudi ou vendredi ? Tu finis de travailler à quelle heure ?\nJulio",
+        "boxes": [
+          {
+            "label": "Un jour impossible",
+            "hint": "Dis quel jour tu ne peux pas, et pourquoi si tu veux.",
+            "model": "El jueves no, tengo clase."
+          },
+          {
+            "label": "Un autre jour",
+            "hint": "Choisis un jour.",
+            "model": "¿El viernes?"
+          },
+          {
+            "label": "Une heure",
+            "hint": "Propose une heure.",
+            "model": "¿A las nueve?"
+          }
+        ],
+        "model": "¡Hola, Julio! Gracias. El jueves tengo clase de español. ¿Cenamos el viernes? Termino a las siete. ¿A las nueve en tu casa?\n¡Hasta el viernes!"
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Ma semaine",
+      "goal": "Tu sauras dire ce que tu fais en semaine et le week-end.",
+      "co": "co4",
+      "gist": {
+        "q": "De quel jour parle Rubén ?",
+        "options": [
+          "Du lundi",
+          "Du samedi",
+          "Du dimanche"
+        ],
+        "answer": 1,
+        "why": "Il commence par « los sábados »."
+      },
+      "words": [
+        "la casa",
+        "comer",
+        "cenar",
+        "salir",
+        "llegar",
+        "volver"
+      ],
+      "grammar": "Les verbes en -er et -ir",
+      "phrases": [
+        {
+          "es": "Salgo de casa a las ocho.",
+          "fr": "Je pars de la maison à huit heures.",
+          "swap": {
+            "es": "Vuelvo a casa a las seis.",
+            "fr": "Je rentre à la maison à six heures."
+          }
+        },
+        {
+          "es": "Como en la oficina.",
+          "fr": "Je déjeune au bureau.",
+          "swap": {
+            "es": "Ceno en casa.",
+            "fr": "Je dîne à la maison."
+          }
+        },
+        {
+          "es": "Por la noche no salgo.",
+          "fr": "Le soir, je ne sors pas.",
+          "swap": {
+            "es": "Por la tarde leo en casa.",
+            "fr": "L'après-midi, je lis à la maison."
+          }
+        },
+        {
+          "es": "¿Qué haces los domingos?",
+          "fr": "Que fais-tu le dimanche ?",
+          "swap": {
+            "es": "¿Qué haces los sábados?",
+            "fr": "Que fais-tu le samedi ?"
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Sales mucho?",
+          "options": [
+            "Tu manges salé ?",
+            "Tu pars seul ?",
+            "Tu sors beaucoup ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Llego tarde.",
+          "options": [
+            "J'arrive en retard.",
+            "J'apporte la tarte.",
+            "Il est tard."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Vuelve a las diez.",
+          "options": [
+            "Il part à dix heures.",
+            "Il rentre à dix heures.",
+            "Il veut dix euros."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Nosotros ___ en casa.",
+            "answer": "comemos",
+            "fr": "Nous mangeons à la maison."
+          },
+          {
+            "prompt": "Yo ___ de casa a las ocho.",
+            "answer": "salgo",
+            "fr": "Je pars de la maison à huit heures."
+          },
+          {
+            "prompt": "¿A qué hora ___ tú a casa?",
+            "answer": "vuelves",
+            "fr": "À quelle heure rentres-tu à la maison ?"
+          }
+        ],
+        "brief": "Raconte ton dimanche en trois phrases : le matin, l'après-midi et le soir.",
+        "checks": [
+          "le matin",
+          "l'après-midi",
+          "le soir"
+        ],
+        "model": "Los domingos me levanto tarde. Por la tarde salgo con mis amigos. Por la noche ceno en casa y leo."
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Lidia, ta nouvelle collègue, te parle à la pause. Dis ce que tu fais le week-end, à quelle heure tu rentres le soir, et demande-lui ce qu'elle fait le dimanche.",
+        "visible": "La pausa, en la oficina\nVous vous tutoyez.",
+        "boxes": [
+          {
+            "label": "Ton week-end",
+            "hint": "Dis ce que tu fais le samedi ou le dimanche.",
+            "model": "Los sábados salgo con mis amigos.",
+            "ask": "¿Qué haces los sábados?",
+            "counts": "Il dit au moins une chose qu'il fait le week-end."
+          },
+          {
+            "label": "Ton retour",
+            "hint": "Dis à quelle heure tu rentres chez toi.",
+            "model": "Vuelvo a casa a las siete.",
+            "ask": "¿A qué hora vuelves a casa por la tarde?",
+            "counts": "Il dit l'heure où il rentre ou finit ; une heure seule suffit en réponse."
+          },
+          {
+            "label": "Et elle ?",
+            "hint": "Demande-lui ce qu'elle fait le dimanche.",
+            "model": "¿Y tú? ¿Qué haces los domingos?",
+            "ask": "¿Quieres saber qué hago yo?",
+            "initiative": true,
+            "counts": "Il lui demande ce qu'elle fait (« ¿y tú? » suffit), ou répond oui quand elle demande s'il veut savoir.",
+            "reply": "Yo, los domingos, como con mis padres."
+          }
+        ],
+        "opening": "¡Hola! ¿Qué haces los fines de semana?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Uy, qué tarde! ¡Hasta luego!",
+        "scene": "Tu es Lidia, une nouvelle collègue, à Madrid. C'est la pause au bureau. Tu bavardes avec l'apprenant de la semaine et du week-end. Toi, le dimanche, tu manges chez tes parents."
+      }
+    },
+    {
+      "id": "l5",
+      "title": "Trouver un rendez-vous",
+      "goal": "Tu sauras parler de ta semaine et fixer un rendez-vous, même avec un imprévu.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Décris un jour normal de ta semaine en 30 à 40 mots : ton lever, ton travail ou tes études, tes repas et ton coucher.",
+        "checks": [
+          "ton lever",
+          "ton travail ou tes études",
+          "un repas",
+          "ton coucher",
+          "30 à 40 mots"
+        ],
+        "model": "Me levanto a las siete y desayuno en casa. Trabajo en una oficina de nueve a cinco. Como con mis compañeros a la una. Por la tarde estudio español. Ceno a las ocho y me acuesto a las once."
+      },
+      "ce": "ce1",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Appelle Pablo, ton partenaire de conversation. Trouvez un jour et une heure pour parler espagnol, et dites où. Il n'est pas toujours libre.",
+        "visible": "TON AGENDA\nLibre : miércoles, jueves, sábado\nHeures : a las cinco, a las seis, a las siete",
+        "boxes": [
+          {
+            "label": "Un jour",
+            "hint": "Propose un jour. S'il ne peut pas, propose-en un autre.",
+            "model": "¿El jueves?",
+            "ask": "¿Qué día: el miércoles, el jueves o el sábado?",
+            "choices": {
+              "miércoles": null,
+              "jueves": null,
+              "sábado": null
+            },
+            "counts": "Il propose ou choisit un jour.",
+            "refuse_first": {
+              "say": "Uf, el {value} trabajo.",
+              "ask": "¿{others}?"
+            }
+          },
+          {
+            "label": "Une heure",
+            "hint": "Choisis une heure.",
+            "model": "A las seis.",
+            "ask": "¿A qué hora: a las cinco, a las seis o a las siete?",
+            "choices": {
+              "cinco": null,
+              "seis": null,
+              "siete": null
+            },
+            "counts": "Il propose ou choisit une heure."
+          },
+          {
+            "label": "Un lieu",
+            "hint": "Dis où : chez lui ou à la bibliothèque.",
+            "model": "En la biblioteca.",
+            "ask": "¿En mi casa o en la biblioteca?",
+            "choices": {
+              "casa": null,
+              "biblioteca": null
+            },
+            "counts": "Il choisit le lieu."
+          }
+        ],
+        "opening": "¿Sí? ¡Hola! ¿Qué día hablamos?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Hasta luego!",
+        "scene": "Tu es Pablo, le partenaire de conversation de l'apprenant, à Valence. Vous cherchez un moment pour parler espagnol : un jour, une heure, et chez toi ou à la bibliothèque. Tu réponds au téléphone."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Très tôt",
+      "speakers": {
+        "Bea": "f",
+        "Igor": "m"
+      },
+      "lines": [
+        [
+          "Bea",
+          "¿A qué hora te levantas, Igor?"
+        ],
+        [
+          "Igor",
+          "A las cinco y media."
+        ],
+        [
+          "Bea",
+          "¡Qué temprano!"
+        ],
+        [
+          "Igor",
+          "Sí. Trabajo en un hospital y empiezo a las siete."
+        ],
+        [
+          "Bea",
+          "¿Y a qué hora terminas?"
+        ],
+        [
+          "Igor",
+          "A las tres de la tarde."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿A qué hora se levanta Igor?",
+          "options": [
+            "A las 7:00",
+            "A las 5:30",
+            "A las 7:30"
+          ],
+          "answer": 1,
+          "why": "« A las cinco y media » : 5 h 30."
+        },
+        {
+          "q": "¿Dónde trabaja?",
+          "options": [
+            "En una oficina",
+            "En una tienda",
+            "En un hospital"
+          ],
+          "answer": 2,
+          "why": "« Trabajo en un hospital. »"
+        },
+        {
+          "q": "¿A qué hora termina?",
+          "options": [
+            "A las 15:00",
+            "A las 17:00",
+            "A las 19:00"
+          ],
+          "answer": 0,
+          "why": "« A las tres de la tarde » : 15 h."
+        }
+      ],
+      "lines_fr": [
+        "À quelle heure tu te lèves, Igor ?",
+        "À cinq heures et demie.",
+        "Que c'est tôt !",
+        "Oui. Je travaille dans un hôpital et je commence à sept heures.",
+        "Et tu finis à quelle heure ?",
+        "À trois heures de l'après-midi."
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Quel jour ?",
+      "speakers": {
+        "Julio": "m",
+        "Vero": "f"
+      },
+      "lines": [
+        [
+          "Julio",
+          "¿Cenamos el jueves, Vero?"
+        ],
+        [
+          "Vero",
+          "El jueves no, tengo clase."
+        ],
+        [
+          "Julio",
+          "¿Y el sábado?"
+        ],
+        [
+          "Vero",
+          "El sábado trabajo. ¿El domingo?"
+        ],
+        [
+          "Julio",
+          "Muy bien. ¿A las nueve?"
+        ],
+        [
+          "Vero",
+          "Mejor a las ocho."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué día cenan?",
+          "options": [
+            "El sábado",
+            "El jueves",
+            "El domingo"
+          ],
+          "answer": 2,
+          "why": "Jeudi elle a cours, samedi elle travaille : ce sera dimanche."
+        },
+        {
+          "q": "¿Qué hace Vero el sábado?",
+          "options": [
+            "Trabaja",
+            "Tiene clase",
+            "Estudia"
+          ],
+          "answer": 0,
+          "why": "« El sábado trabajo. »"
+        },
+        {
+          "q": "¿A qué hora cenan?",
+          "options": [
+            "A las 21:00",
+            "A las 20:00",
+            "A las 22:00"
+          ],
+          "answer": 1,
+          "why": "« Mejor a las ocho » : plutôt à 20 h."
+        }
+      ],
+      "lines_fr": [
+        "On dîne jeudi, Vero ?",
+        "Jeudi non, j'ai cours.",
+        "Et samedi ?",
+        "Samedi, je travaille. Dimanche ?",
+        "Très bien. À neuf heures ?",
+        "Plutôt à huit heures."
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Quelle heure est-il ?",
+      "speakers": {
+        "Señora": "f",
+        "Chico": "m"
+      },
+      "lines": [
+        [
+          "Señora",
+          "Perdón, ¿qué hora es?"
+        ],
+        [
+          "Chico",
+          "Son las cuatro menos cuarto."
+        ],
+        [
+          "Señora",
+          "¿Y a qué hora empieza el examen?"
+        ],
+        [
+          "Chico",
+          "A las cuatro."
+        ],
+        [
+          "Señora",
+          "¡Gracias!"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué hora es?",
+          "options": [
+            "Las 4:15",
+            "Las 3:45",
+            "Las 4:45"
+          ],
+          "answer": 1,
+          "why": "« Las cuatro menos cuarto » : quatre heures moins le quart."
+        },
+        {
+          "q": "¿Qué empieza a las cuatro?",
+          "options": [
+            "El examen",
+            "La clase",
+            "El trabajo"
+          ],
+          "answer": 0,
+          "why": "« ¿A qué hora empieza el examen? — A las cuatro. »"
+        },
+        {
+          "q": "¿En cuántos minutos empieza?",
+          "options": [
+            "En cinco",
+            "En diez",
+            "En quince"
+          ],
+          "answer": 2,
+          "why": "De 3 h 45 à 4 h : quinze minutes."
+        }
+      ],
+      "lines_fr": [
+        "Pardon, quelle heure est-il ?",
+        "Il est quatre heures moins le quart.",
+        "Et à quelle heure commence l'examen ?",
+        "À quatre heures.",
+        "Merci !"
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Mes samedis",
+      "speakers": {
+        "Rubén": "m"
+      },
+      "lines": [
+        [
+          "Rubén",
+          "Los sábados me levanto a las once."
+        ],
+        [
+          "Rubén",
+          "Primero desayuno y después me ducho."
+        ],
+        [
+          "Rubén",
+          "Como en casa de mis padres."
+        ],
+        [
+          "Rubén",
+          "Por la noche no salgo. Leo y me acuesto temprano."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué hace Rubén primero?",
+          "options": [
+            "Se ducha",
+            "Desayuna",
+            "Lee"
+          ],
+          "answer": 1,
+          "why": "« Primero desayuno y después me ducho. »"
+        },
+        {
+          "q": "¿Dónde come?",
+          "options": [
+            "En su casa",
+            "En casa de un amigo",
+            "En casa de sus padres"
+          ],
+          "answer": 2,
+          "why": "« Como en casa de mis padres. »"
+        },
+        {
+          "q": "¿Qué hace por la noche?",
+          "options": [
+            "Lee",
+            "Sale",
+            "Trabaja"
+          ],
+          "answer": 0,
+          "why": "« No salgo. Leo y me acuesto temprano. »"
+        }
+      ],
+      "lines_fr": [
+        "Le samedi, je me lève à onze heures.",
+        "D'abord je prends mon petit-déjeuner, et après je me douche.",
+        "Je déjeune chez mes parents.",
+        "Le soir, je ne sors pas. Je lis et je me couche tôt."
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Son jour libre",
+      "speakers": {
+        "Tomás": "m",
+        "Lidia": "f"
+      },
+      "lines": [
+        [
+          "Tomás",
+          "¿Trabajas todos los días, Lidia?"
+        ],
+        [
+          "Lidia",
+          "No, los miércoles no trabajo."
+        ],
+        [
+          "Tomás",
+          "¿Y qué haces?"
+        ],
+        [
+          "Lidia",
+          "Por la mañana leo en casa, y por la tarde salgo con mi hija."
+        ],
+        [
+          "Tomás",
+          "¿Y los domingos?"
+        ],
+        [
+          "Lidia",
+          "¡Los domingos trabajo!"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Qué día no trabaja Lidia?",
+          "options": [
+            "El domingo",
+            "El miércoles",
+            "El viernes"
+          ],
+          "answer": 1,
+          "why": "« Los miércoles no trabajo. »"
+        },
+        {
+          "q": "¿Qué hace los miércoles por la mañana?",
+          "options": [
+            "Lee",
+            "Estudia",
+            "Trabaja"
+          ],
+          "answer": 0,
+          "why": "« Por la mañana leo en casa. »"
+        },
+        {
+          "q": "¿Con quién sale por la tarde?",
+          "options": [
+            "Con Tomás",
+            "Con su madre",
+            "Con su hija"
+          ],
+          "answer": 2,
+          "why": "« Por la tarde salgo con mi hija. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "La vie d'un chauffeur de taxi",
+      "speakers": {
+        "Periodista": "f",
+        "Taxista": "m"
+      },
+      "lines": [
+        [
+          "Periodista",
+          "¿Trabaja usted por la noche?"
+        ],
+        [
+          "Taxista",
+          "Sí. Me levanto a las seis de la tarde."
+        ],
+        [
+          "Periodista",
+          "¿Y a qué hora cena?"
+        ],
+        [
+          "Taxista",
+          "Ceno a las siete y empiezo a las ocho."
+        ],
+        [
+          "Periodista",
+          "¿Y a qué hora se acuesta?"
+        ],
+        [
+          "Taxista",
+          "A las nueve de la mañana, después de desayunar."
+        ]
+      ],
+      "questions": [
+        {
+          "q": "¿Cuándo se levanta el taxista?",
+          "options": [
+            "Por la mañana",
+            "Por la noche",
+            "Por la tarde"
+          ],
+          "answer": 2,
+          "why": "« Me levanto a las seis de la tarde. »"
+        },
+        {
+          "q": "¿A qué hora cena?",
+          "options": [
+            "A las 19:00",
+            "A las 20:00",
+            "A las 21:00"
+          ],
+          "answer": 0,
+          "why": "« Ceno a las siete » : 19 h, avant de commencer."
+        },
+        {
+          "q": "¿Qué hace antes de acostarse?",
+          "options": [
+            "Se ducha",
+            "Desayuna",
+            "Lee"
+          ],
+          "answer": 1,
+          "why": "« Después de desayunar » : il prend d'abord son petit-déjeuner."
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "La bibliothèque",
+      "kind": "signs",
+      "text": "BIBLIOTECA CENTRAL\n\nDe lunes a jueves: 9:00 a 21:00\nViernes: 9:00 a 14:30\nSábado y domingo: cerrado\n\nClase de español: martes, 18:15",
+      "questions": [
+        {
+          "q": "¿Qué día es la clase de español?",
+          "options": [
+            "El lunes",
+            "El martes",
+            "El jueves"
+          ],
+          "answer": 1,
+          "why": "« Clase de español: martes »."
+        },
+        {
+          "q": "¿A qué hora es la clase?",
+          "options": [
+            "A las seis y media",
+            "A las seis menos cuarto",
+            "A las seis y cuarto"
+          ],
+          "answer": 2,
+          "why": "18:15 : « las seis y cuarto »."
+        },
+        {
+          "q": "Es viernes. ¿A qué hora está abierta la biblioteca?",
+          "options": [
+            "A las doce",
+            "A las tres",
+            "A las cinco"
+          ],
+          "answer": 0,
+          "why": "Le vendredi, elle ferme à 14 h 30."
+        }
+      ],
+      "text_fr": "BIBLIOTHÈQUE CENTRALE\n\nDu lundi au jeudi : de 9 h à 21 h\nVendredi : de 9 h à 14 h 30\nSamedi et dimanche : fermé\n\nCours d'espagnol : mardi, 18 h 15"
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Un étudiant à Dublin",
+      "kind": "message",
+      "text": "Hola, papá:\n\nEn Dublín me levanto a las ocho menos cuarto, desayuno en la universidad y tengo clase hasta la una. Por la tarde trabajo en una tienda. Los viernes no trabajo: estudio en casa.\n\nCeno a las seis. ¡Muy temprano!\n\nIker",
+      "questions": [
+        {
+          "q": "¿Dónde desayuna Iker?",
+          "options": [
+            "En casa",
+            "En la tienda",
+            "En la universidad"
+          ],
+          "answer": 2,
+          "why": "« Desayuno en la universidad. »"
+        },
+        {
+          "q": "¿Qué hace los viernes por la tarde?",
+          "options": [
+            "Estudia",
+            "Trabaja",
+            "Tiene clase"
+          ],
+          "answer": 0,
+          "why": "« Los viernes no trabajo: estudio en casa. »"
+        },
+        {
+          "q": "¿A qué hora cena?",
+          "options": [
+            "A las ocho",
+            "A las seis",
+            "A las nueve"
+          ],
+          "answer": 1,
+          "why": "« Ceno a las seis. »"
+        }
+      ],
+      "text_fr": "Salut papa,\n\nÀ Dublin, je me lève à huit heures moins le quart, je prends mon petit-déjeuner à l'université et j'ai cours jusqu'à une heure. L'après-midi, je travaille dans un magasin. Le vendredi, je ne travaille pas : j'étudie à la maison.\n\nJe dîne à six heures. Très tôt !\n\nIker"
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Un agenda",
+      "kind": "form",
+      "text": "LUNES\n19:00 clase de inglés\n\nMARTES\n14:30 comer con Clara\n\nMIÉRCOLES\ncenar en casa de Pablo\n\nJUEVES\n10:15 examen",
+      "questions": [
+        {
+          "q": "¿Qué día es el examen?",
+          "options": [
+            "El martes",
+            "El miércoles",
+            "El jueves"
+          ],
+          "answer": 2,
+          "why": "« JUEVES: 10:15 examen »."
+        },
+        {
+          "q": "¿Con quién come el martes?",
+          "options": [
+            "Con Clara",
+            "Con Pablo",
+            "Con sus padres"
+          ],
+          "answer": 0,
+          "why": "« 14:30 comer con Clara »."
+        },
+        {
+          "q": "¿A qué hora es la clase de inglés?",
+          "options": [
+            "A las ocho",
+            "A las siete",
+            "A las nueve"
+          ],
+          "answer": 1,
+          "why": "19:00 : « las siete de la tarde »."
+        }
+      ],
+      "text_fr": "LUNDI\n19 h : cours d'anglais\n\nMARDI\n14 h 30 : déjeuner avec Clara\n\nMERCREDI\ndîner chez Pablo\n\nJEUDI\n10 h 15 : examen"
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "En retard",
+      "kind": "chat",
+      "text": "Sergio: ¿Dónde estás? Son las nueve y diez.\nMario: En casa. ¡Ahora me ducho!\nSergio: ¡El examen empieza a las nueve y media!\nMario: ¿Hoy? ¿No es el miércoles?\nSergio: No, es hoy, martes.\nMario: ¡Salgo ahora!",
+      "questions": [
+        {
+          "q": "¿Dónde está Mario?",
+          "options": [
+            "En clase",
+            "En casa",
+            "En la calle"
+          ],
+          "answer": 1,
+          "why": "« En casa. ¡Ahora me ducho! »"
+        },
+        {
+          "q": "¿Qué día es hoy?",
+          "options": [
+            "Lunes",
+            "Miércoles",
+            "Martes"
+          ],
+          "answer": 2,
+          "why": "« Es hoy, martes. »"
+        },
+        {
+          "q": "¿A qué hora empieza el examen?",
+          "options": [
+            "A las 9:30",
+            "A las 9:10",
+            "A las 9:45"
+          ],
+          "answer": 0,
+          "why": "« A las nueve y media » : 9 h 30. Il est 9 h 10."
+        }
+      ],
+      "text_fr": "Sergio : Où es-tu ? Il est neuf heures dix.\nMario : À la maison. Je me douche, là !\nSergio : L'examen commence à neuf heures et demie !\nMario : Aujourd'hui ? Ce n'est pas mercredi ?\nSergio : Non, c'est aujourd'hui, mardi.\nMario : Je pars tout de suite !"
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "C'est ouvert ?",
+      "kind": "signs",
+      "text": "A. TIENDA ROSA\nDe lunes a sábado, de 10:00 a 20:00\n\nB. BAR LUNA\nTodos los días, de 20:00 a 3:00\n\nC. HOSPITAL SAN JUAN\nSiempre abierto",
+      "questions": [
+        {
+          "q": "Es sábado, son las diez de la noche. Sales con un amigo. ¿Adónde vas?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 1,
+          "why": "Le bar ouvre à 20 h, tous les jours."
+        },
+        {
+          "q": "Es domingo, son las cinco de la tarde. ¿Qué está abierto?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 2,
+          "why": "Le magasin est fermé le dimanche, et le bar n'ouvre qu'à 20 h."
+        },
+        {
+          "q": "Es lunes, son las doce. Necesitas un bolígrafo. ¿Adónde vas?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 0,
+          "why": "Le magasin est ouvert le lundi à midi."
+        }
+      ],
+      "text_fr": "A. MAGASIN ROSA\nDu lundi au samedi, de 10 h à 20 h\n\nB. BAR LUNA\nTous les jours, de 20 h à 3 h\n\nC. HÔPITAL SAN JUAN\nToujours ouvert"
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Une journée avec Elena",
+      "kind": "web",
+      "text": "UN DÍA CON ELENA\n\nElena es médica en un pueblo. Se levanta a las seis y cuarto, se ducha y sale de casa. Desayuna en el hospital con sus compañeros.\n\nPor la tarde estudia inglés y vuelve a casa a las ocho.\n\nLos martes no trabaja: se levanta tarde y come con sus hermanas.",
+      "questions": [
+        {
+          "q": "¿Con quién desayuna Elena?",
+          "options": [
+            "Con sus compañeros",
+            "Con sus hijos",
+            "Con sus hermanas"
+          ],
+          "answer": 0,
+          "why": "« Desayuna en el hospital con sus compañeros. »"
+        },
+        {
+          "q": "¿Qué día no trabaja?",
+          "options": [
+            "El domingo",
+            "El martes",
+            "El jueves"
+          ],
+          "answer": 1,
+          "why": "« Los martes no trabaja. »"
+        },
+        {
+          "q": "¿Qué hace por la tarde?",
+          "options": [
+            "Trabaja",
+            "Come con su familia",
+            "Estudia"
+          ],
+          "answer": 2,
+          "why": "« Por la tarde estudia inglés. »"
+        }
+      ]
+    }
+  ]
+}

@@ -29,8 +29,8 @@ extension StudyBlock {
     /// Ce que le bloc contient, en une ligne.
     var summary: String {
         switch self {
-        case .surgery: "Révisions, micro-leçon, tes sons faibles"
-        case .absorption: "Le texte du jour, à écouter et à lire"
+        case .surgery: "Révisions et micro-leçon"
+        case .absorption: "Le texte du jour, à écouter puis à répéter"
         case .conversation: "Le jeu de rôle de l'objectif"
         case .automation: "Oral en rafale, puis un court écrit"
         }
@@ -116,7 +116,7 @@ struct StudyBlockView: View {
             case .surgery:
                 SurgeryBlockContent(session: session, pack: pack) { childOpen = true }
             case .absorption:
-                AbsorptionBlockContent(session: session, pack: pack)
+                AbsorptionBlockContent(session: session, pack: pack) { childOpen = true }
             case .conversation:
                 ConversationBlockContent(session: session, pack: pack) { childOpen = true }
             case .automation:

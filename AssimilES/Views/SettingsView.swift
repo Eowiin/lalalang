@@ -3,78 +3,28 @@ import SwiftData
 
 struct SettingsView: View {
     @EnvironmentObject private var settings: AppSettings
-    @EnvironmentObject private var player: SessionPlayer
     @EnvironmentObject private var clock: DayClock
     @Environment(\.modelContext) private var context
-    @Environment(\.manifest) private var manifest
     @Environment(ServerStatus.self) private var server
     @Environment(ServerStarter.self) private var starter
     @State private var upSnapPassword = UpSnapPassword.read()
     @State private var confirmShutdown = false
     @Query private var events: [StudyEvent]
-    @Query private var sessions: [DailySession]
-    @Query private var anchors: [CourseAnchor]
+    @Query private var sessions: [StudySession]
+    @Query private var lessons: [UnitLessonProgress]
     @Query(sort: \PlacementResult.takenAt, order: .reverse) private var placements: [PlacementResult]
-    @State private var showPosition = false
     @State private var backupFolder: URL?
     @State private var showBackupMover = false
     @State private var backupError: String?
     @Environment(\.dismiss) private var dismiss
 
-    private var dailyLesson: Int? {
-        DailyCourse.status(anchorUnit: anchors.first?.unit ?? settings.currentLesson,
-                           anchorSetAt: anchors.first?.setAt ?? .distantPast,
-                           sessions: sessions,
-                           now: clock.today, manifest: manifest).plan?.headlineLesson
-    }
-
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    VStack(alignment: .leading) {
-                        LabeledContent("Durée de la pause") {
-                            Text("×\(settings.pauseFactor, format: .number.precision(.fractionLength(2)))")
-                                .monospacedDigit()
-                        }
-                        Slider(value: $settings.pauseFactor, in: 0.8...2.5, step: 0.1)
-                            .accessibilityLabel("Durée de la pause de répétition")
-                    }
-                    Stepper("Répétitions par phrase : \(settings.repetitionsPerSentence)",
-                            value: $settings.repetitionsPerSentence, in: 1...6)
-                } header: {
-                    Text("Répétition")
-                } footer: {
-                    Text("La pause vaut la durée de la phrase multipliée par ce facteur, "
-                         + "pour qu'une phrase longue laisse plus de temps qu'une courte. "
-                         + "Le nombre de répétitions s'applique à l'étape Répétition de la séance du jour : "
-                         + "un repère pratique, pas une règle Assimil.")
-                }
-
-                Section {
-                    Toggle("Afficher la traduction d'emblée", isOn: $settings.revealTranslation)
-                } header: {
-                    Text("Lecture")
-                } footer: {
-                    Text("Sinon, le bouton Traduction de l'écran de lecture l'affiche.")
-                }
-
                 Section("Progression") {
-                    Button {
-                        showPosition = true
-                    } label: {
-                        LabeledContent("Leçon du jour") {
-                            HStack(spacing: 6) {
-                                Text(dailyLesson.map(String.init) ?? "Parcours terminé")
-                                Image(systemName: "chevron.right")
-                                    .font(.sans(.footnote, .semibold))
-                                    .foregroundStyle(.tertiary)
-                            }
-                        }
-                    }
-                    .foregroundStyle(.primary)
                     LabeledContent("Série") {
-                        let streak = Streak.current(validatedOn: sessions.compactMap(\.completedAt), today: clock.today)
+                        let streak = Streak.current(validatedOn: Streak.dates(sessions: sessions, events: events, lessons: lessons),
+                                                    today: clock.today)
                         Text("\(streak) \(streak > 1 ? "jours" : "jour")")
                     }
                     LabeledContent("Temps total") { Text(totalLabel) }
@@ -103,13 +53,20 @@ struct SettingsView: View {
                     LabeledContent("État") { serverState }
                     Button("Tester la connexion", systemImage: "arrow.clockwise") { checkServer() }
                         .disabled(noServerAddress || server.state == .checking || starter.isBusy)
-                    powerButton
+                    if AppVariant.controlsServerPower {
+                        powerButton
+                    }
                 } header: {
-                    Text("Serveur")
+                    Text(AppVariant.isBeta ? "Serveur dev" : "Serveur")
                 } footer: {
-                    Text("Le PC de la maison, joint par Tailscale, à la maison comme dehors. "
-                         + "Sans lui, l'app marche comme avant : seuls les modules qui en ont besoin "
-                         + "disparaissent de l'accueil.")
+                    if AppVariant.isBeta {
+                        Text("lalalang β parle au serveur dev du PC : le même nom Tailscale, "
+                             + "port 8443 si l'adresse n'en donne pas. "
+                             + AppVariant.manualServerHint)
+                    } else {
+                        Text("Le PC de la maison, joint par Tailscale, à la maison comme dehors. "
+                             + "Sans lui, la conversation, la voix et la correction attendent.")
+                    }
                 }
 
                 Section {
@@ -154,8 +111,8 @@ struct SettingsView: View {
                 } header: {
                     Text("Sauvegarde")
                 } footer: {
-                    Text(backupError ?? "Une copie de la progression, des phrases marquées et du temps d'étude, "
-                         + "à ranger dans Fichiers. Le texte et l'audio des leçons n'en font pas partie.")
+                    Text(backupError ?? "Une copie de la progression, des cartes et du temps d'étude, "
+                         + "à ranger dans Fichiers.")
                 }
             }
             .fileMover(isPresented: $showBackupMover, file: backupFolder) { result in
@@ -174,12 +131,6 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("OK") { dismiss() }
                         .accessibilityIdentifier("settings-done")
-                }
-            }
-            .sheet(isPresented: $showPosition) {
-                CoursePositionSheet(lesson: dailyLesson ?? manifest.lessonCount) { lesson in
-                    DailyCourseStore(context: context, manifest: manifest)
-                        .reposition(toLesson: lesson, now: clock.now(), legacyLesson: settings.currentLesson)
                 }
             }
         }

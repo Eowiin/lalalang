@@ -15,6 +15,7 @@ struct ServerHealth: Decodable, Equatable {
     static let placement = "placement"
     static let sessionInput = "session_input"
     static let tts = "tts"
+    static let lessons = "lessons"
 
     func has(_ module: String) -> Bool { modules?.contains(module) == true }
 }
@@ -29,8 +30,9 @@ enum HomeServer {
 
     /// La saisie des Réglages devient l'adresse de base du serveur.
     /// `nom-du-pc.reseau.ts.net` devient `https://nom-du-pc.reseau.ts.net` : Tailscale
-    /// sert en HTTPS, et iOS refuse le HTTP simple hors du réseau local.
-    static func baseURL(from input: String) -> URL? {
+    /// sert en HTTPS, et iOS refuse le HTTP simple hors du réseau local. Une adresse HTTPS
+    /// sans port prend `defaultPort` : 8443, le serveur dev, dans l'app β (`AppVariant`).
+    static func baseURL(from input: String, defaultPort: Int? = AppVariant.defaultServerPort) -> URL? {
         var text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         if !text.contains("://") { text = "https://" + text }
@@ -39,6 +41,11 @@ enum HomeServer {
               let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
               let host = url.host(), !host.isEmpty
         else { return nil }
+        if let defaultPort, scheme == "https", url.port == nil,
+           var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            parts.port = defaultPort
+            return parts.url
+        }
         return url
     }
 
@@ -109,6 +116,16 @@ final class ServerStatus {
         #endif
         guard let baseURL = base(for: ServerHealth.pronunciation) else { return nil }
         return PronunciationClient(baseURL: baseURL, session: session)
+    }
+
+    /// Les leçons des unités : la mission, les phrases redites, le petit texte. Nil si le PC
+    /// ne répond pas, ou si son serveur est d'avant les leçons.
+    var lessons: (any LessonService)? {
+        #if DEBUG
+        if fake { return FakeLessonService() }
+        #endif
+        guard let baseURL = base(for: ServerHealth.lessons) else { return nil }
+        return LessonClient(baseURL: baseURL, session: session)
     }
 
     /// Le juge des défis du placement, si le serveur est en ligne et l'a chargé. Nil

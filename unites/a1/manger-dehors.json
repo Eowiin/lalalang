@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "id": "a1_manger_dehors",
+  "number": 6,
+  "level": "A1",
+  "theme": "Alimentation",
+  "title": "Manger dehors",
+  "can_do": "Je peux commander un repas au bar ou au restaurant, comprendre ce qu'on me demande et payer.",
+  "functions": [
+    {"fr": "Demander quelque chose", "es": ["Un café con leche, por favor.", "Quiero una ensalada."]},
+    {"fr": "Dire ce qu'on préfère", "es": ["Prefiero el pescado.", "¿Carne o pescado?"]},
+    {"fr": "Dire ce qu'on aime ou pas", "es": ["Me gusta la paella.", "No me gustan los huevos."]},
+    {"fr": "Accepter ou refuser", "es": ["Sí, gracias.", "No, gracias."]},
+    {"fr": "Demander ce qu'il y a", "es": ["¿Qué hay de primero?", "Hoy no hay paella."]},
+    {"fr": "Demander le prix et payer", "es": ["¿Cuánto es?", "La cuenta, por favor."]}
+  ],
+  "to_recognise": [
+    {"es": "¿Qué quiere?", "fr": "Qu'est-ce que vous voulez ?"},
+    {"es": "¿Y para beber?", "fr": "Et à boire ?"},
+    {"es": "¿Algo más?", "fr": "Autre chose ?"},
+    {"es": "Lo siento, no hay.", "fr": "Désolé, il n'y en a pas."},
+    {"es": "Aquí tiene.", "fr": "Voilà / Tenez."}
+  ],
+  "words": [
+    {"es": "el bar", "fr": "le bar, le café", "example": {"es": "Desayuno en el bar de mi calle.", "form": "bar", "fr": "Je prends mon petit-déjeuner au café de ma rue."}},
+    {"es": "el restaurante", "fr": "le restaurant", "example": {"es": "Cenamos en un restaurante pequeño.", "form": "restaurante", "fr": "Nous dînons dans un petit restaurant."}},
+    {"es": "el camarero, la camarera", "fr": "le serveur, la serveuse", "example": {"es": "El camarero es muy simpático.", "form": "camarero", "fr": "Le serveur est très sympathique."}},
+    {"es": "la mesa", "fr": "la table", "example": {"es": "Una mesa para dos, por favor.", "form": "mesa", "fr": "Une table pour deux, s'il vous plaît."}},
+    {"es": "el menú del día", "fr": "le menu du jour", "example": {"es": "¿Hay menú del día?", "form": "menú del día", "fr": "Il y a un menu du jour ?"}},
+    {"es": "la cuenta", "fr": "l'addition", "example": {"es": "La cuenta, por favor.", "form": "cuenta", "fr": "L'addition, s'il vous plaît."}},
+    {"es": "el primero", "fr": "l'entrée, le premier plat", "example": {"es": "De primero, quiero una sopa.", "form": "primero", "fr": "En entrée, je veux une soupe."}},
+    {"es": "el segundo", "fr": "le plat principal", "example": {"es": "De segundo, hay carne o pescado.", "form": "segundo", "fr": "En plat, il y a de la viande ou du poisson."}},
+    {"es": "el postre", "fr": "le dessert", "example": {"es": "No quiero postre, gracias.", "form": "postre", "fr": "Je ne veux pas de dessert, merci."}},
+    {"es": "la sopa", "fr": "la soupe", "example": {"es": "La sopa está fría.", "form": "sopa", "fr": "La soupe est froide."}},
+    {"es": "la ensalada", "fr": "la salade", "example": {"es": "Para mí, una ensalada.", "form": "ensalada", "fr": "Pour moi, une salade."}},
+    {"es": "la paella", "fr": "la paella", "example": {"es": "Los domingos comemos paella.", "form": "paella", "fr": "Le dimanche, nous mangeons de la paella."}},
+    {"es": "la tortilla", "fr": "l'omelette (souvent aux pommes de terre)", "example": {"es": "Un bocadillo de tortilla, por favor.", "form": "tortilla", "fr": "Un sandwich à l'omelette, s'il vous plaît."}},
+    {"es": "la carne", "fr": "la viande", "example": {"es": "Mi hermana no come carne.", "form": "carne", "fr": "Ma sœur ne mange pas de viande."}},
+    {"es": "el pescado", "fr": "le poisson", "example": {"es": "Prefiero el pescado.", "form": "pescado", "fr": "Je préfère le poisson."}},
+    {"es": "la verdura", "fr": "les légumes", "example": {"es": "Me gusta mucho la verdura.", "form": "verdura", "fr": "J'aime beaucoup les légumes."}},
+    {"es": "la fruta", "fr": "les fruits", "example": {"es": "De postre hay fruta.", "form": "fruta", "fr": "En dessert, il y a des fruits."}},
+    {"es": "el huevo", "fr": "l'œuf", "example": {"es": "La tortilla lleva huevos.", "form": "huevos", "fr": "L'omelette contient des œufs."}},
+    {"es": "el pan", "fr": "le pain", "example": {"es": "¿Quiere más pan?", "form": "pan", "fr": "Voulez-vous encore du pain ?"}},
+    {"es": "el bocadillo", "fr": "le sandwich (dans du pain)", "example": {"es": "Quiero un bocadillo de pescado.", "form": "bocadillo", "fr": "Je veux un sandwich au poisson."}},
+    {"es": "el agua", "fr": "l'eau", "note": "con gas (gazeuse), sin gas (plate)", "example": {"es": "Un agua sin gas, por favor.", "form": "agua", "fr": "Une eau plate, s'il vous plaît."}},
+    {"es": "el café", "fr": "le café", "note": "solo (noir), con leche (au lait), cortado (avec un peu de lait)", "example": {"es": "Un café con leche, por favor.", "form": "café", "fr": "Un café au lait, s'il vous plaît."}},
+    {"es": "el té", "fr": "le thé", "example": {"es": "Por la mañana bebo té.", "form": "té", "fr": "Le matin, je bois du thé."}},
+    {"es": "el vino", "fr": "le vin", "example": {"es": "Mi padre bebe vino.", "form": "vino", "fr": "Mon père boit du vin."}},
+    {"es": "la cerveza", "fr": "la bière", "example": {"es": "Dos cervezas, por favor.", "form": "cervezas", "fr": "Deux bières, s'il vous plaît."}},
+    {"es": "beber", "fr": "boire", "example": {"es": "¿Qué quiere beber?", "form": "beber", "fr": "Que voulez-vous boire ?"}},
+    {"es": "pagar", "fr": "payer", "example": {"es": "¿Puedo pagar con tarjeta?", "form": "pagar", "fr": "Je peux payer par carte ?"}},
+    {"es": "el precio", "fr": "le prix", "example": {"es": "¿Cuál es el precio del menú?", "form": "precio", "fr": "Quel est le prix du menu ?"}},
+    {"es": "el euro", "fr": "l'euro", "example": {"es": "El café cuesta dos euros.", "form": "euros", "fr": "Le café coûte deux euros."}},
+    {"es": "costar", "fr": "coûter", "note": "cuesta, cuestan", "example": {"es": "¿Cuánto cuesta el menú?", "form": "cuesta", "fr": "Combien coûte le menu ?"}},
+    {"es": "caro", "fr": "cher", "example": {"es": "Este restaurante es muy caro.", "form": "caro", "fr": "Ce restaurant est très cher."}},
+    {"es": "barato", "fr": "pas cher", "example": {"es": "El menú del día es barato.", "form": "barato", "fr": "Le menu du jour n'est pas cher."}}
+  ],
+  "grammar": [
+    {"title": "Demander simplement", "lines": ["« Un / una » + la chose + « por favor » suffit partout : c'est poli et naturel.", "« Un » pour le masculin (un té), « una » pour le féminin (una cerveza). Piège : on dit « un agua », même si « agua » est féminin."], "examples": [{"es": "Una cerveza, por favor.", "fr": "Une bière, s'il vous plaît."}, {"es": "Un agua, por favor.", "fr": "Une eau, s'il vous plaît."}]},
+    {"title": "Hay, no hay", "lines": ["« Hay » veut dire « il y a » et ne change jamais, au singulier comme au pluriel.", "Après « no hay », pas d'équivalent de « de » : « no hay sopa » (il n'y a pas de soupe)."], "examples": [{"es": "De primero hay sopa o ensalada.", "fr": "En entrée, il y a de la soupe ou de la salade."}, {"es": "Hoy no hay fruta.", "fr": "Aujourd'hui, il n'y a pas de fruits."}]},
+    {"title": "Me gusta, me gustan, prefiero", "lines": ["Une chose : « me gusta ». Plusieurs choses : « me gustan ». Pour parler à un ami : « ¿te gusta? ».", "Piège : l'article reste obligatoire. On dit « me gusta la paella », jamais « me gusta paella ».", "« Prefiero » (je préfère) et « quiero » (je veux) changent leur « e » en « ie » : preferir → prefiero, querer → quiero."], "examples": [{"es": "Me gusta el pescado.", "fr": "J'aime le poisson."}, {"es": "No me gustan los huevos.", "fr": "Je n'aime pas les œufs."}, {"es": "Prefiero un té.", "fr": "Je préfère un thé."}]},
+    {"title": "Cuesta, cuestan", "lines": ["Une chose : « cuesta ». Plusieurs choses : « cuestan ». C'est la même logique que « gusta / gustan ».", "Pour l'addition entière, on dit « son » + le prix : « son quince euros »."], "examples": [{"es": "El menú cuesta trece euros.", "fr": "Le menu coûte treize euros."}, {"es": "Los cafés cuestan cuatro euros.", "fr": "Les cafés coûtent quatre euros."}]}
+  ],
+  "culture": [
+    "On déjeune tard, vers 14 h ou 15 h, et on dîne souvent à partir de 21 h.",
+    "Le « menú del día » se sert surtout le midi en semaine : deux plats, du pain, souvent un dessert et une boisson, à prix fixe.",
+    "Le pourboire (la propina) est libre : on laisse un peu de monnaie si on est content.",
+    "Une « tapa » est une petite portion. Dans certaines villes, elle est offerte avec la boisson."
+  ],
+  "task": {
+    "can_do": "Je peux commander un repas complet au restaurant et payer.",
+    "brief": "C'est l'heure du déjeuner : tu entres dans un petit restaurant pour prendre le menu du jour, puis tu paies.",
+    "scene": "Tu es serveur dans un petit restaurant de Valence, un mardi midi. Le menu du jour coûte 13 euros. Premiers plats : sopa, ensalada. Deuxièmes plats : paella, pescado. Desserts : fruta, helado.",
+    "obstacles": [
+      "Il n'y a plus de paella. Dis-le seulement si l'apprenant en commande. S'il demande ce qu'il y a d'autre, propose le poisson ou une tortilla.",
+      "Au moment de payer, tu comptes par erreur un vin que l'apprenant n'a pas pris : 16 euros au lieu de 13. S'il le fait remarquer, excuse-toi et corrige."
+    ],
+    "success": "L'apprenant a commandé deux plats et une boisson qui existent, et il a demandé l'addition ou le prix.",
+    "formal": true
+  },
+  "rescue": [{"es": "No entiendo.", "fr": "Je ne comprends pas."}, {"es": "¿Puede repetir, por favor?", "fr": "Vous pouvez répéter, s'il vous plaît ?"}, {"es": "Más despacio, por favor.", "fr": "Plus lentement, s'il vous plaît."}],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Commander au bar",
+      "goal": "Tu sauras commander une boisson et un sandwich, puis demander le prix.",
+      "co": "co1",
+      "gist": {"q": "Que prend le client ?", "options": ["Seulement à boire", "À boire et à manger", "Seulement à manger"], "answer": 1, "why": "Il demande « un té y un bocadillo de carne »."},
+      "words": ["el bar", "el camarero, la camarera", "el bocadillo", "la tortilla", "el pan", "el café", "el té", "el agua", "la cerveza", "beber"],
+      "grammar": "Demander simplement",
+      "phrases": [
+        {"es": "Un café con leche, por favor.", "fr": "Un café au lait, s'il vous plaît.", "swap": {"es": "Un té, por favor.", "fr": "Un thé, s'il vous plaît."}},
+        {"es": "Una cerveza, por favor.", "fr": "Une bière, s'il vous plaît.", "swap": {"es": "Un agua sin gas, por favor.", "fr": "Une eau plate, s'il vous plaît."}, "sounds": ["θ", "r", "v"]},
+        {"es": "Un bocadillo de tortilla, por favor.", "fr": "Un sandwich à l'omelette, s'il vous plaît.", "swap": {"es": "Un bocadillo de carne, por favor.", "fr": "Un sandwich à la viande, s'il vous plaît."}},
+        {"es": "No, gracias. ¿Cuánto es?", "fr": "Non, merci. C'est combien ?", "swap": {"es": "Sí, gracias. ¿Cuánto es?", "fr": "Oui, merci. C'est combien ?"}, "sounds": ["θ", "r"]}
+      ],
+      "recognise": [
+        {"es": "¿Qué quiere?", "options": ["Que voulez-vous ?", "Combien ça coûte ?", "Où allez-vous ?"], "answer": 0},
+        {"es": "¿Algo más?", "options": ["C'est trop cher ?", "Autre chose ?", "Plus fort ?"], "answer": 1},
+        {"es": "Son seis euros.", "options": ["Il est six heures.", "Vous êtes six ?", "Ça fait six euros."], "answer": 2}
+      ],
+      "writing": {
+        "complete": [{"prompt": "___ té, por favor.", "answer": "Un", "fr": "Un thé, s'il vous plaît."}, {"prompt": "___ cerveza, por favor.", "answer": "Una", "fr": "Une bière, s'il vous plaît."}, {"prompt": "___ agua sin gas, por favor.", "answer": "Un", "fr": "Une eau plate, s'il vous plaît."}],
+        "brief": "Écris ta commande : une boisson et un sandwich.",
+        "checks": ["une boisson", "un sandwich", "por favor"],
+        "model": "Un café con leche y un bocadillo de tortilla, por favor."
+      },
+      "ce": null,
+      "culture": [3],
+      "mission": {
+        "kind": "oral",
+        "brief": "Il est 11 h, tu attends ton train à Málaga. Au bar de la gare, commande une boisson et un sandwich, puis demande le prix.",
+        "visible": "Bebidas: café, té, agua (2 €)\nBocadillos: tortilla, carne (4 €)",
+        "boxes": [{"label": "Une boisson", "hint": "Demande quelque chose à boire.", "model": "Un té, por favor.", "ask": "¿Y para beber?", "choices": {"café": 2, "té": 2, "agua": 2}, "counts": "Il commande une boisson."}, {"label": "Un sandwich", "hint": "Demande un sandwich.", "model": "Un bocadillo de tortilla, por favor.", "ask": "¿Y para comer?", "choices": {"tortilla": 4, "carne": 4}, "counts": "Il commande un sandwich. Dire seulement « tortilla » ou « carne » suffit."}, {"label": "Le prix", "hint": "Demande combien ça fait.", "model": "¿Cuánto es?", "ask": "¿Quiere pagar?", "initiative": true, "counts": "Il demande combien ça fait, ou accepte de payer. « ¿Cuánto? » suffit.", "reply": "Son {total} euros.", "after_all": true}],
+        "opening": "Buenos días. ¿Qué quiere?", "idle": "¿Algo más?", "closing": "¡Gracias! Hasta luego.", "total": "choices",
+        "scene": "Tu es serveuse au bar de la gare de Málaga, à 11 h. Boissons à 2 euros : café, té, agua. Sandwichs à 4 euros : tortilla, carne. Il n'y a rien d'autre."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Le menu du jour",
+      "goal": "Tu sauras lire un menu et commander une entrée, un plat et une boisson.",
+      "co": "co2",
+      "gist": {"q": "Que mange Laura ?", "options": ["Seulement un plat", "Un plat et un dessert", "Une entrée et un plat"], "answer": 2, "why": "« La ensalada » de primero, « el pescado » de segundo."},
+      "words": ["el restaurante", "la mesa", "el menú del día", "el primero", "el segundo", "el postre", "la sopa", "la ensalada", "la paella", "la carne", "el pescado", "la verdura", "la fruta", "el vino"],
+      "grammar": "Hay, no hay",
+      "phrases": [
+        {"es": "Una mesa para dos, por favor.", "fr": "Une table pour deux, s'il vous plaît.", "swap": {"es": "Una mesa para cuatro, por favor.", "fr": "Une table pour quatre, s'il vous plaît."}, "sounds": ["r", "v"]},
+        {"es": "¿Qué hay de primero?", "fr": "Qu'est-ce qu'il y a en entrée ?", "swap": {"es": "¿Qué hay de postre?", "fr": "Qu'est-ce qu'il y a en dessert ?"}, "sounds": ["r"]},
+        {"es": "De primero, quiero una ensalada.", "fr": "En entrée, je veux une salade.", "swap": {"es": "De primero, quiero una sopa.", "fr": "En entrée, je veux une soupe."}, "sounds": ["r"]},
+        {"es": "De segundo, el pescado, por favor.", "fr": "En plat, le poisson, s'il vous plaît.", "swap": {"es": "De segundo, la carne, por favor.", "fr": "En plat, la viande, s'il vous plaît."}, "sounds": ["r", "v"]},
+        {"es": "Para beber, un vino.", "fr": "À boire, un vin.", "swap": {"es": "Para beber, un agua con gas.", "fr": "À boire, une eau gazeuse."}, "sounds": ["r", "v"]}
+      ],
+      "recognise": [
+        {"es": "¿Y de segundo?", "options": ["Et en plat ?", "Dans une seconde ?", "Vous êtes deux ?"], "answer": 0},
+        {"es": "¿Y para beber?", "options": ["Et pour payer ?", "Et à boire ?", "Et pour ce soir ?"], "answer": 1},
+        {"es": "Lo siento, no hay sopa.", "options": ["La soupe est froide.", "Vous voulez une soupe ?", "Désolé, il n'y a pas de soupe."], "answer": 2}
+      ],
+      "writing": {
+        "complete": [{"prompt": "De primero ___ sopa o ensalada.", "answer": "hay", "fr": "En entrée, il y a de la soupe ou de la salade."}, {"prompt": "Hoy no ___ paella.", "answer": "hay", "fr": "Aujourd'hui, il n'y a pas de paella."}, {"prompt": "De ___, quiero el pescado.", "answer": "segundo", "fr": "En plat, je veux le poisson."}],
+        "source": "ce1",
+        "brief": "Regarde la carte de Casa Pepe et écris ta commande en trois phrases : l'entrée, le plat, la boisson.",
+        "checks": ["une entrée de la carte", "un plat de la carte", "une boisson"],
+        "model": "De primero, quiero una ensalada con huevo. De segundo, la carne con patatas. Para beber, un agua, por favor."
+      },
+      "ce": "ce1",
+      "culture": [1],
+      "mission": {
+        "kind": "oral",
+        "brief": "Tu déjeunes seul à Grenade. Prends le menu du jour : une entrée, un plat et une boisson.",
+        "visible": "EL OLIVO\nMenú del día: 12 €\nPrimeros: sopa, ensalada, verdura\nSegundos: carne, pescado, paella\nBebidas: agua, vino, cerveza",
+        "boxes": [{"label": "Une entrée", "hint": "Choisis une entrée.", "model": "De primero, quiero una sopa.", "ask": "¿Qué quiere de primero?", "choices": {"sopa": null, "ensalada": null, "verdura": null}, "counts": "Il choisit une entrée."}, {"label": "Un plat", "hint": "Choisis un plat.", "model": "De segundo, la paella, por favor.", "ask": "¿Y de segundo?", "choices": {"carne": null, "pescado": null, "paella": null}, "counts": "Il choisit un plat."}, {"label": "Une boisson", "hint": "Demande quelque chose à boire.", "model": "Para beber, un agua sin gas.", "ask": "¿Y para beber?", "choices": {"agua": null, "vino": null, "cerveza": null}, "counts": "Il choisit une boisson."}],
+        "opening": "Buenas tardes. ¿Qué quiere de primero?", "idle": "¿Algo más?", "closing": "Ahora mismo. ¡Buen provecho!",
+        "scene": "Tu es serveur au restaurant El Olivo, à Grenade, un jeudi midi. Menu du jour à 12 euros. Entrées : sopa, ensalada, verdura. Plats : carne, pescado, paella. Boissons : agua, vino, cerveza. Il n'y a rien d'autre."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Dire ses goûts",
+      "goal": "Tu sauras dire ce que tu aimes et choisir un restaurant avec un ami.",
+      "co": "co5",
+      "gist": {"q": "De quoi parlent Ana et Luis ?", "options": ["De leur travail", "De ce qu'ils veulent manger", "Du prix du repas"], "answer": 1, "why": "Luis commence par « ¿qué quieres comer? »."},
+      "words": ["el huevo"],
+      "grammar": "Me gusta, me gustan, prefiero",
+      "phrases": [
+        {"es": "Me gusta mucho la paella.", "fr": "J'aime beaucoup la paella.", "swap": {"es": "Me gusta mucho el pescado.", "fr": "J'aime beaucoup le poisson."}},
+        {"es": "No me gustan los huevos.", "fr": "Je n'aime pas les œufs.", "swap": {"es": "No me gusta la carne.", "fr": "Je n'aime pas la viande."}},
+        {"es": "Prefiero la verdura.", "fr": "Je préfère les légumes.", "swap": {"es": "Prefiero un té.", "fr": "Je préfère un thé."}, "sounds": ["r", "v"]},
+        {"es": "¿Te gusta el pescado?", "fr": "Tu aimes le poisson ?", "swap": {"es": "¿Te gustan los huevos?", "fr": "Tu aimes les œufs ?"}}
+      ],
+      "recognise": [
+        {"es": "¿Qué quieres comer?", "options": ["À quelle heure manges-tu ?", "Où veux-tu manger ?", "Que veux-tu manger ?"], "answer": 2},
+        {"es": "A mí no me gusta.", "options": ["Moi, je n'aime pas ça.", "Ce n'est pas à moi.", "Il n'y en a pas."], "answer": 0}
+      ],
+      "writing": {
+        "complete": [{"prompt": "Me ___ la sopa.", "answer": "gusta", "fr": "J'aime la soupe."}, {"prompt": "No me ___ los huevos.", "answer": "gustan", "fr": "Je n'aime pas les œufs."}, {"prompt": "Me gusta ___ carne.", "answer": "la", "fr": "J'aime la viande."}],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce4",
+      "culture": [0],
+      "mission": {
+        "kind": "written",
+        "brief": "Clara t'invite. Réponds-lui en trois ou quatre phrases : dis ce que tu aimes, choisis un restaurant et propose une heure.",
+        "visible": "¡Hola! ¿Comemos el sábado? Hay dos restaurantes en mi calle. En Casa Rosa hay carne y paella. En El Mar hay pescado y ensaladas. ¿Te gusta el pescado? ¿A qué hora comemos?\nUn beso,\nClara",
+        "visible_fr": "Salut ! On déjeune samedi ? Il y a deux restaurants dans ma rue. À Casa Rosa, il y a de la viande et de la paella. À El Mar, il y a du poisson et des salades. Tu aimes le poisson ? À quelle heure on mange ?\nBises,\nClara",
+        "boxes": [{"label": "Un goût", "hint": "Dis ce que tu aimes ou ce que tu préfères.", "model": "Me gusta el pescado, pero prefiero la carne."}, {"label": "Un restaurant", "hint": "Choisis Casa Rosa ou El Mar.", "model": "¿Comemos en Casa Rosa?"}, {"label": "Une heure", "hint": "Propose une heure.", "model": "¿A las dos y media?"}],
+        "model": "Hola, Clara:\nSí, me gusta el pescado, pero prefiero la carne. ¿Comemos en Casa Rosa? ¿A las dos y media?\nUn beso,\nPaul"
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Payer et corriger une erreur",
+      "goal": "Tu sauras demander l'addition, signaler une erreur et payer.",
+      "co": "co3",
+      "gist": {"q": "Sur quoi porte l'erreur ?", "options": ["Sur le plat", "Sur les boissons", "Sur le dessert"], "answer": 1, "why": "Pas deux bières : « una cerveza y un agua »."},
+      "words": ["la cuenta", "pagar", "el precio", "el euro", "costar", "caro", "barato"],
+      "grammar": "Cuesta, cuestan",
+      "phrases": [
+        {"es": "La cuenta, por favor.", "fr": "L'addition, s'il vous plaît.", "swap": {"es": "El menú, por favor.", "fr": "Le menu, s'il vous plaît."}, "sounds": ["r", "v"]},
+        {"es": "Perdón, hay un error.", "fr": "Pardon, il y a une erreur.", "swap": {"es": "Perdón, hay dos errores.", "fr": "Pardon, il y a deux erreurs."}, "sounds": ["r"]},
+        {"es": "Es un café, no dos.", "fr": "C'est un café, pas deux.", "swap": {"es": "Es una cerveza, no dos.", "fr": "C'est une bière, pas deux."}, "sounds": ["θ", "r", "v"]},
+        {"es": "¿Puedo pagar con tarjeta?", "fr": "Je peux payer par carte ?", "swap": {"es": "¿Puedo pagar con el móvil?", "fr": "Je peux payer avec mon téléphone ?"}, "sounds": ["jota", "r", "v"]}
+      ],
+      "recognise": [
+        {"es": "¿Con tarjeta?", "options": ["Par carte ?", "Avec un dessert ?", "C'est trop tard ?"], "answer": 0},
+        {"es": "¡Ay, perdón!", "options": ["Merci beaucoup !", "Bon appétit !", "Oh, pardon !"], "answer": 2},
+        {"es": "Entonces, son diez euros.", "options": ["Il est dix heures.", "Alors, ça fait dix euros.", "Vous êtes dix."], "answer": 1}
+      ],
+      "writing": {
+        "complete": [{"prompt": "El menú ___ trece euros.", "answer": "cuesta", "fr": "Le menu coûte treize euros."}, {"prompt": "Los bocadillos ___ ocho euros.", "answer": "cuestan", "fr": "Les sandwichs coûtent huit euros."}, {"prompt": "No es caro, es ___.", "answer": "barato", "fr": "Ce n'est pas cher, c'est bon marché."}],
+        "brief": "Écris un avis de deux ou trois phrases sur un restaurant : ce que tu aimes et le prix.",
+        "checks": ["ce que tu aimes ou non", "le prix, ou « caro / barato »"],
+        "model": "Me gusta mucho este restaurante. La paella está muy buena y el menú cuesta doce euros. No es caro."
+      },
+      "ce": "ce5",
+      "culture": [2],
+      "mission": {
+        "kind": "oral",
+        "brief": "À la terrasse d'un bar de Cadix, tu as pris UN café et un sandwich. Demande l'addition, vérifie-la et paie.",
+        "visible": "Ce que tu as pris : 1 café, 1 bocadillo",
+        "shown": {"after": 0, "text": "2 cafés: 4 €\n1 bocadillo: 4 €\nTotal: 8 €"},
+        "boxes": [{"label": "L'addition", "hint": "Demande l'addition.", "model": "La cuenta, por favor.", "ask": "¿Quiere la cuenta?", "initiative": true, "counts": "Il demande l'addition ou le prix, ou accepte l'addition proposée.", "reply": "Aquí tiene. Son ocho euros."}, {"label": "L'erreur", "hint": "Regarde le ticket : que faut-il corriger ?", "model": "Perdón, hay un error. Es un café, no dos.", "last_call": "¿Dos cafés, sí?", "counts": "Il dit qu'il y a une erreur, ou qu'il n'a pris qu'un café, ou répond non à « ¿Dos cafés, sí? ». Dire comment il paie ne compte pas.", "reply": "¡Ay, perdón! Entonces, son seis euros."}, {"label": "Payer", "hint": "Dis comment tu veux payer.", "model": "¿Puedo pagar con tarjeta?", "ask": "¿Cómo quiere pagar?", "counts": "Il dit par quel moyen il paie : carte, téléphone, espèces."}],
+        "opening": "¿Todo bien?", "idle": "¿Algo más?", "closing": "Muchas gracias. ¡Hasta luego!",
+        "scene": "Tu es serveuse dans un bar de Cadix. Le client a déjà bu un café et mangé un sandwich ; il va demander l'addition et payer. Tu ne prends plus de commande. La carte, le téléphone et les espèces sont acceptés."
+      }
+    },
+    {
+      "id": "l5",
+      "title": "Le grand repas",
+      "goal": "Tu sauras gérer un repas entier, de l'arrivée à l'addition, même avec un imprévu.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Tu es au restaurant. Écris à un ami, en 30 à 40 mots : où tu es, ce que tu manges, comment est le serveur ou le repas, et le prix. Écris au présent, comme Ana.",
+        "checks": ["où tu es", "ce que tu manges ou bois", "une description", "le prix", "30 à 40 mots"],
+        "model": "Hola, Clara:\nEstoy en un restaurante pequeño, al lado del hotel. Como una ensalada y pescado, y bebo agua. El camarero es muy simpático. El menú cuesta trece euros: ¡es barato!\nUn beso,\nPaul"
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "brief": "Mardi midi, à Valence. Entre dans le restaurant, demande une table, commande un repas et paie. Attention : tout ne se passe pas comme prévu.",
+        "visible": "CASA AMPARO\nMenú del día: 13 €\nPrimeros: sopa, ensalada\nSegundos: paella, pescado, carne\nPostres: fruta, helado\nBebidas: agua, vino, cerveza",
+        "boxes": [{"label": "Une table", "hint": "Demande une table.", "model": "Una mesa para uno, por favor.", "ask": "¿Quiere una mesa?", "counts": "Il demande une table, accepte celle qu'on lui propose, ou dit pour combien de personnes. Saluer ne compte pas."}, {"label": "Une entrée", "hint": "Choisis une entrée.", "model": "De primero, quiero una ensalada.", "ask": "¿Qué quiere de primero?", "choices": {"sopa": null, "ensalada": null}, "counts": "Il choisit une entrée."}, {"label": "Un plat", "hint": "Choisis un plat. S'il n'y en a plus, prends-en un autre.", "model": "Entonces, el pescado, por favor.", "ask": "¿Y de segundo?", "choices": {"paella": null, "pescado": null, "carne": null}, "counts": "Il choisit un plat.", "refuse_first": {"say": "Lo siento, hoy no hay {value}.", "ask": "¿{others}?"}}, {"label": "Une boisson", "hint": "Demande quelque chose à boire.", "model": "Para beber, un agua sin gas.", "ask": "¿Y para beber?", "choices": {"agua": null, "vino": null, "cerveza": null}, "counts": "Il choisit une boisson."}, {"label": "L'addition", "hint": "Demande l'addition.", "model": "La cuenta, por favor.", "ask": "¿Quiere la cuenta?", "initiative": true, "counts": "Il demande l'addition ou le prix, ou accepte l'addition proposée.", "reply": "Aquí tiene. Son {total} euros.", "after_all": true}],
+        "opening": "Hola, buenas tardes.", "idle": "¿Algo más?", "closing": "Muchas gracias. ¡Hasta luego!", "total": 13,
+        "scene": "Tu es serveur à Casa Amparo, à Valence, un mardi midi. Menu du jour à 13 euros, boisson comprise. Entrées : sopa, ensalada. Plats : paella, pescado, carne. Desserts : fruta, helado. Boissons : agua, vino, cerveza. Il y a des tables libres. Il n'y a rien d'autre."
+      },
+      "test": ["co6", "ce6"]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1", "role": "core", "title": "Un petit-déjeuner au bar",
+      "speakers": {"Camarera": "f", "Marcos": "m"},
+      "lines": [
+        ["Camarera", "Buenos días. ¿Qué quiere?"],
+        ["Marcos", "Hola, buenos días. Un té y un bocadillo de carne, por favor."],
+        ["Camarera", "¿El bocadillo, grande o pequeño?"],
+        ["Marcos", "Pequeño, gracias."],
+        ["Camarera", "¿Algo más?"],
+        ["Marcos", "No, gracias. ¿Cuánto es?"],
+        ["Camarera", "Son siete euros."],
+        ["Marcos", "Aquí tiene. ¡Gracias!"]
+      ],
+      "lines_fr": ["Bonjour. Qu'est-ce que vous voulez ?", "Bonjour. Un thé et un sandwich à la viande, s'il vous plaît.", "Le sandwich, grand ou petit ?", "Petit, merci.", "Autre chose ?", "Non, merci. C'est combien ?", "Ça fait sept euros.", "Tenez. Merci !"],
+      "questions": [
+        {"q": "¿Qué quiere beber Marcos?", "options": ["Un café con leche", "Un té", "Un agua"], "answer": 1, "why": "Il demande « un té »."},
+        {"q": "¿De qué es el bocadillo?", "options": ["De carne", "De tortilla", "De pescado"], "answer": 0, "why": "Il demande « un bocadillo de carne »."},
+        {"q": "¿Cuánto paga Marcos?", "options": ["Cinco euros", "Seis euros", "Siete euros"], "answer": 2, "why": "La serveuse dit « son siete euros »."}
+      ]
+    },
+    {
+      "id": "co2", "role": "core", "title": "Le menu du jour",
+      "speakers": {"Camarero": "m", "Laura": "f"},
+      "lines": [
+        ["Camarero", "Buenas tardes. ¿Una mesa para dos?"],
+        ["Laura", "No, solo para mí."],
+        ["Camarero", "Muy bien. El menú del día cuesta catorce euros."],
+        ["Laura", "¿Qué hay de primero?"],
+        ["Camarero", "Hay sopa, ensalada o paella."],
+        ["Laura", "La ensalada, por favor."],
+        ["Camarero", "¿Y de segundo? ¿Carne o pescado?"],
+        ["Laura", "El pescado. En casa siempre como carne."],
+        ["Camarero", "¿Y para beber?"],
+        ["Laura", "Agua con gas, por favor."]
+      ],
+      "lines_fr": ["Bonjour. Une table pour deux ?", "Non, seulement pour moi.", "Très bien. Le menu du jour coûte quatorze euros.", "Qu'est-ce qu'il y a en entrée ?", "Il y a de la soupe, de la salade ou de la paella.", "La salade, s'il vous plaît.", "Et en plat ? De la viande ou du poisson ?", "Le poisson. À la maison, je mange toujours de la viande.", "Et à boire ?", "De l'eau gazeuse, s'il vous plaît."],
+      "questions": [
+        {"q": "¿Con quién come Laura?", "options": ["Con un amigo", "Con su familia", "Come sola"], "answer": 2, "why": "Elle veut une table « solo para mí » : seulement pour elle."},
+        {"q": "¿Qué come de primero?", "options": ["Ensalada", "Sopa", "Paella"], "answer": 0, "why": "Elle choisit « la ensalada »."},
+        {"q": "¿Por qué quiere pescado?", "options": ["Porque no come carne", "Porque en casa come carne", "Porque es más barato"], "answer": 1, "why": "Elle mange de la viande, mais déjà chez elle : « en casa siempre como carne »."}
+      ]
+    },
+    {
+      "id": "co3", "role": "reserve", "title": "L'addition",
+      "speakers": {"Pablo": "m", "Camarera": "f"},
+      "lines": [
+        ["Pablo", "La cuenta, por favor."],
+        ["Camarera", "Sí. Una paella y dos cervezas, ¿no?"],
+        ["Pablo", "No, una cerveza y un agua."],
+        ["Camarera", "¡Ay, perdón! Entonces, son quince euros."],
+        ["Pablo", "¿Puedo pagar con el móvil?"],
+        ["Camarera", "Sí, claro."]
+      ],
+      "lines_fr": ["L'addition, s'il vous plaît.", "Oui. Une paella et deux bières, c'est ça ?", "Non, une bière et une eau.", "Oh, pardon ! Alors, ça fait quinze euros.", "Je peux payer avec mon téléphone ?", "Oui, bien sûr."],
+      "questions": [
+        {"q": "¿Qué quiere Pablo?", "options": ["Una mesa", "El menú", "La cuenta"], "answer": 2, "why": "Il commence par « la cuenta, por favor »."},
+        {"q": "¿Qué bebidas paga?", "options": ["Dos cervezas", "Una cerveza y un agua", "Dos aguas"], "answer": 1, "why": "La serveuse se trompe, il corrige : « una cerveza y un agua »."},
+        {"q": "¿Cómo quiere pagar?", "options": ["Con el móvil", "Con tarjeta", "Con un billete"], "answer": 0, "why": "Il demande « ¿puedo pagar con el móvil? »."}
+      ]
+    },
+    {
+      "id": "co4", "role": "reserve", "title": "Un message vocal",
+      "speakers": {"Diego": "m"},
+      "lines": [
+        ["Diego", "Hola, Ana, soy Diego."],
+        ["Diego", "Esta noche cenamos en el restaurante Casa Lola. Está al lado del cine."],
+        ["Diego", "Tenemos mesa a las diez."],
+        ["Diego", "Somos cuatro: tú, yo, Marta y Luis."],
+        ["Diego", "¡Hasta luego!"]
+      ],
+      "lines_fr": ["Salut Ana, c'est Diego.", "Ce soir, on dîne au restaurant Casa Lola. Il est à côté du cinéma.", "On a une table à dix heures.", "On est quatre : toi, moi, Marta et Luis.", "À tout à l'heure !"],
+      "questions": [
+        {"q": "¿Qué hacen esta noche?", "options": ["Van al cine", "Cenan en un restaurante", "Cenan en casa de Diego"], "answer": 1, "why": "« Esta noche cenamos en el restaurante. » Le cinéma sert seulement à situer."},
+        {"q": "¿A qué hora tienen mesa?", "options": ["A las nueve", "A las nueve y media", "A las diez"], "answer": 2, "why": "« Tenemos mesa a las diez » : 22 h, une heure normale en Espagne."},
+        {"q": "¿Cuántas personas cenan?", "options": ["Cuatro", "Tres", "Dos"], "answer": 0, "why": "« Somos cuatro » : nous sommes quatre."}
+      ]
+    },
+    {
+      "id": "co5", "role": "reserve", "title": "Chacun ses goûts",
+      "speakers": {"Luis": "m", "Ana": "f"},
+      "lines": [
+        ["Luis", "Ana, ¿qué quieres comer?"],
+        ["Ana", "Una tortilla. ¿Y tú?"],
+        ["Luis", "No, a mí no me gustan los huevos. Prefiero una sopa."],
+        ["Ana", "Vale. ¿Y para beber?"],
+        ["Luis", "Una cerveza. ¿Quieres una?"],
+        ["Ana", "No, gracias. Prefiero un té."]
+      ],
+      "lines_fr": ["Ana, qu'est-ce que tu veux manger ?", "Une omelette. Et toi ?", "Non, moi, je n'aime pas les œufs. Je préfère une soupe.", "D'accord. Et à boire ?", "Une bière. Tu en veux une ?", "Non, merci. Je préfère un thé."],
+      "questions": [
+        {"q": "¿Por qué Luis no quiere tortilla?", "options": ["Porque no le gustan los huevos", "Porque es cara", "Porque no hay"], "answer": 0, "why": "Il dit « no me gustan los huevos »."},
+        {"q": "¿Qué come Luis?", "options": ["Una ensalada", "Un bocadillo", "Una sopa"], "answer": 2, "why": "« Prefiero una sopa. »"},
+        {"q": "¿Quién bebe cerveza?", "options": ["Ana", "Luis", "Los dos"], "answer": 1, "why": "Luis en prend une. Ana refuse : « no, gracias, prefiero un té »."}
+      ]
+    },
+    {
+      "id": "co6", "role": "final", "title": "Un dîner avec un imprévu",
+      "speakers": {"Camarera": "f", "Hugo": "m"},
+      "lines": [
+        ["Camarera", "Buenas noches. ¿Qué quiere cenar?"],
+        ["Hugo", "De primero, verdura. Y de segundo, la paella, por favor."],
+        ["Camarera", "Lo siento, hoy no hay paella. Hay carne o pescado."],
+        ["Hugo", "Entonces, el pescado."],
+        ["Camarera", "¿Y para beber? ¿Un vino?"],
+        ["Hugo", "No, gracias. Un agua sin gas."],
+        ["Camarera", "¿Quiere postre?"],
+        ["Hugo", "No, prefiero un café solo."]
+      ],
+      "lines_fr": ["Bonsoir. Que voulez-vous dîner ?", "En entrée, des légumes. Et en plat, la paella, s'il vous plaît.", "Désolée, aujourd'hui il n'y a pas de paella. Il y a de la viande ou du poisson.", "Alors, le poisson.", "Et à boire ? Un vin ?", "Non, merci. Une eau plate.", "Vous voulez un dessert ?", "Non, je préfère un café noir."],
+      "questions": [
+        {"q": "¿Qué quiere Hugo de primero?", "options": ["Ensalada", "Sopa", "Verdura"], "answer": 2, "why": "« De primero, verdura. »"},
+        {"q": "¿Qué come Hugo de segundo?", "options": ["Pescado", "Carne", "Paella"], "answer": 0, "why": "Il n'y a pas de paella : il prend « el pescado »."},
+        {"q": "¿Qué quiere Hugo después de comer?", "options": ["Un postre", "Un café", "Un postre y un café"], "answer": 1, "why": "Il refuse le dessert : « no, prefiero un café solo »."}
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1", "role": "core", "title": "La carte de Casa Pepe", "kind": "menu",
+      "text": "CASA PEPE\nMenú del día: 13 €\nDe martes a sábado, de 13:00 a 16:00\n\nPrimeros\nSopa de verdura\nEnsalada con huevo\nPaella\n\nSegundos\nCarne con patatas\nPescado con verdura\nTortilla\n\nPan, bebida y café en el precio.\nPostre (fruta o helado): 2 €",
+      "text_fr": "CASA PEPE\nMenu du jour : 13 €\nDu mardi au samedi, de 13 h à 16 h\n\nEntrées\nSoupe de légumes\nSalade avec de l'œuf\nPaella\n\nPlats\nViande avec des pommes de terre\nPoisson avec des légumes\nOmelette\n\nPain, boisson et café compris.\nDessert (fruit ou glace) : 2 €",
+      "questions": [
+        {"q": "¿Cuándo hay menú del día?", "options": ["De lunes a viernes", "De martes a sábado", "Todos los días"], "answer": 1, "why": "« De martes a sábado » : du mardi au samedi."},
+        {"q": "¿Qué no está en el precio?", "options": ["El postre", "El café", "La bebida"], "answer": 0, "why": "Pain, boisson et café sont compris. Le dessert coûte 2 € en plus."},
+        {"q": "Sofía no come carne ni pescado. ¿Qué puede comer de segundo?", "options": ["Sopa de verdura", "Ensalada con huevo", "Tortilla"], "answer": 2, "why": "La soupe et la salade sont des « primeros ». Dans les « segundos », il reste la tortilla."}
+      ]
+    },
+    {
+      "id": "ce2", "role": "core", "title": "Un message de Séville", "kind": "message",
+      "text": "Hola, Paul:\n\nEstoy en Sevilla con mi hermana. Hoy comemos en un bar pequeño, al lado de la estación. El camarero es muy simpático y habla despacio. Yo como un bocadillo y mi hermana, una ensalada. ¡Y la cerveza cuesta dos euros!\n\nEsta noche cenamos en el hotel porque estamos cansadas.\n\nUn beso,\nAna",
+      "text_fr": "Salut Paul,\n\nJe suis à Séville avec ma sœur. Aujourd'hui, nous déjeunons dans un petit bar, à côté de la gare. Le serveur est très sympathique et parle lentement. Moi, je mange un sandwich et ma sœur, une salade. Et la bière coûte deux euros !\n\nCe soir, nous dînons à l'hôtel parce que nous sommes fatiguées.\n\nBises,\nAna",
+      "questions": [
+        {"q": "¿Dónde está el bar?", "options": ["Cerca del hotel", "Al lado del río", "Al lado de la estación"], "answer": 2, "why": "Le bar est « al lado de la estación » : à côté de la gare."},
+        {"q": "¿Qué come la hermana de Ana?", "options": ["Una ensalada", "Un bocadillo", "Una tortilla"], "answer": 0, "why": "« Yo como un bocadillo y mi hermana, una ensalada. »"},
+        {"q": "¿Qué hacen esta noche?", "options": ["Cenan en un restaurante", "Cenan en el hotel", "Vuelven al bar"], "answer": 1, "why": "« Esta noche cenamos en el hotel porque estamos cansadas. »"}
+      ]
+    },
+    {
+      "id": "ce3", "role": "reserve", "title": "Trois panneaux", "kind": "signs",
+      "text": "A. BAR SOL\nDesayunos de 8:00 a 12:00.\nCafé con leche y bocadillo pequeño: 3 €.\n\nB. EL PUERTO\nPescado y paella.\nCerrado los lunes.\n\nC. LA PLAZA\nCocina sin carne y sin pescado.\nMenú del día: 12 €.",
+      "text_fr": "A. BAR SOL\nPetits-déjeuners de 8 h à 12 h.\nCafé au lait et petit sandwich : 3 €.\n\nB. EL PUERTO\nPoisson et paella.\nFermé le lundi.\n\nC. LA PLAZA\nCuisine sans viande et sans poisson.\nMenu du jour : 12 €.",
+      "questions": [
+        {"q": "Quieres desayunar. ¿Adónde vas?", "options": ["A", "B", "C"], "answer": 0, "why": "Le panneau A propose des « desayunos »."},
+        {"q": "No comes carne ni pescado. ¿Adónde vas a comer?", "options": ["A", "B", "C"], "answer": 2, "why": "Panneau C : « sin carne y sin pescado »."},
+        {"q": "Hoy es lunes. ¿Qué restaurante no abre?", "options": ["A", "B", "C"], "answer": 1, "why": "Panneau B : « cerrado los lunes », fermé le lundi."}
+      ]
+    },
+    {
+      "id": "ce4", "role": "reserve", "title": "On déjeune où ?", "kind": "chat",
+      "text": "Marta: ¿Comemos mañana en el restaurante de la plaza?\nLuis: Es muy caro. ¿Y el bar de mi calle?\nMarta: Vale. ¿A las tres?\nLuis: Trabajo hasta las tres. ¿A las tres y cuarto?\nMarta: Perfecto. Mañana hay pescado.\nLuis: ¡Qué bien! Me gusta mucho.",
+      "text_fr": "Marta : On déjeune demain au restaurant de la place ?\nLuis : Il est très cher. Et le bar de ma rue ?\nMarta : D'accord. À trois heures ?\nLuis : Je travaille jusqu'à trois heures. À trois heures et quart ?\nMarta : Parfait. Demain, il y a du poisson.\nLuis : Super ! J'aime beaucoup ça.",
+      "questions": [
+        {"q": "¿Dónde comen mañana?", "options": ["En un restaurante", "En un bar", "En casa de Luis"], "answer": 1, "why": "Le restaurant est trop cher. Luis propose « el bar de mi calle », et Marta dit « vale »."},
+        {"q": "¿A qué hora comen?", "options": ["A las tres y cuarto", "A las tres", "A las cuatro"], "answer": 0, "why": "Luis travaille jusqu'à trois heures. Ils mangent « a las tres y cuarto »."},
+        {"q": "¿Qué hay mañana para comer?", "options": ["Paella", "Carne", "Pescado"], "answer": 2, "why": "Marta écrit « mañana hay pescado »."}
+      ]
+    },
+    {
+      "id": "ce5", "role": "reserve", "title": "Deux avis", "kind": "reviews",
+      "text": "Carmen (5/5)\nMe gusta mucho este restaurante. La paella está muy buena y los camareros son simpáticos. No es barato, pero como aquí todos los domingos.\n\nJavier (2/5)\nLa carne está bien, pero la sopa está fría. Y es muy caro: ¡cuatro euros por un agua!",
+      "text_fr": "Carmen (5/5)\nJ'aime beaucoup ce restaurant. La paella est très bonne et les serveurs sont sympathiques. Ce n'est pas donné, mais je mange ici tous les dimanches.\n\nJavier (2/5)\nLa viande est bien, mais la soupe est froide. Et c'est très cher : quatre euros pour une eau !",
+      "questions": [
+        {"q": "¿Cuándo come Carmen en el restaurante?", "options": ["Los domingos", "Los viernes", "Todos los días"], "answer": 0, "why": "« Como aquí todos los domingos. »"},
+        {"q": "¿Qué cuesta cuatro euros?", "options": ["La sopa", "El agua", "La carne"], "answer": 1, "why": "« ¡Cuatro euros por un agua! »"},
+        {"q": "¿Qué dicen los dos?", "options": ["La comida está mal", "Los camareros son simpáticos", "El restaurante no es barato"], "answer": 2, "why": "Carmen : « no es barato ». Javier : « es muy caro »."}
+      ]
+    },
+    {
+      "id": "ce6", "role": "final", "title": "La page d'un bar", "kind": "web",
+      "text": "BAR LA ESTACIÓN\n\nAbrimos todos los días a las siete. Por la mañana hay café, té y bocadillos.\n\nDe una a cuatro tenemos el menú del día: primero, segundo, postre y pan por doce euros. La bebida no está en el precio.\n\nLos domingos por la tarde hay tapas y música.\n\nNo tenemos mesas en la calle, pero dentro hay veinte. Puede pagar con tarjeta.",
+      "text_fr": "BAR LA ESTACIÓN\n\nNous ouvrons tous les jours à sept heures. Le matin, il y a du café, du thé et des sandwichs.\n\nD'une heure à quatre heures, nous avons le menu du jour : entrée, plat, dessert et pain pour douze euros. La boisson n'est pas comprise.\n\nLe dimanche après-midi, il y a des tapas et de la musique.\n\nNous n'avons pas de tables dehors, mais il y en a vingt à l'intérieur. Vous pouvez payer par carte.",
+      "questions": [
+        {"q": "¿Qué cuesta doce euros?", "options": ["El menú con bebida", "Un café y un bocadillo", "El menú sin bebida"], "answer": 2, "why": "Le menu est à douze euros, mais « la bebida no está en el precio »."},
+        {"q": "¿Cuándo hay música?", "options": ["Los domingos por la tarde", "Los viernes por la noche", "Los sábados por la noche"], "answer": 0, "why": "« Los domingos por la tarde hay tapas y música. »"},
+        {"q": "¿Dónde están las mesas?", "options": ["En la calle", "Dentro del bar", "En la calle y dentro"], "answer": 1, "why": "« No tenemos mesas en la calle, pero dentro hay veinte. »"}
+      ]
+    }
+  ]
+}

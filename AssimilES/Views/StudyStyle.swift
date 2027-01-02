@@ -151,34 +151,6 @@ struct SectionCaption: View {
     }
 }
 
-/// Le numéro du volume est le repère commun entre séance et bibliothèque.
-struct LessonCover: View {
-    let number: Int
-    var size: CGFloat = 64
-
-    var body: some View {
-        ZStack(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 10).fill(StudyStyle.yellow)
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(.black.opacity(0.06), lineWidth: 1)
-            Rectangle().fill(.black.opacity(0.08)).frame(width: 2).padding(.leading, 7)
-            VStack(alignment: .leading, spacing: 0) {
-                Text("ES").font(.system(size: size * 0.14, weight: .heavy))
-                Spacer(minLength: 2)
-                Text(number.formatted(.number.precision(.integerLength(2))))
-                    .font(.system(size: size * 0.37, weight: .bold, design: .rounded))
-                Rectangle().frame(height: 2).opacity(0.35)
-            }
-            .padding(.vertical, size * 0.15)
-            .padding(.leading, size * 0.24)
-            .padding(.trailing, size * 0.14)
-            .foregroundStyle(Color(red: 0.24, green: 0.20, blue: 0.12))
-        }
-        .frame(width: size, height: size * 1.2)
-        .accessibilityHidden(true)
-    }
-}
-
 extension View {
     /// Une note en marge : un trait ocre à gauche, comme les traductions de la maquette.
     func marginNote() -> some View {

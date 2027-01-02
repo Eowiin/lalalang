@@ -1,14 +1,12 @@
 import SwiftUI
 import SwiftData
+import AVFoundation
 
 @main
 struct AssimilESApp: App {
 
-    @StateObject private var player = SessionPlayer()
     @StateObject private var settings = AppSettings()
     @StateObject private var clock = DayClock()
-    @State private var nowPlaying: NowPlayingController?
-    @State private var packs: PackStore
     @State private var server = AppEnvironment.fakeServer ? ServerStatus.fakeOnline() : ServerStatus()
     /// « Allumer le serveur » : gardé ici pour survivre à la fermeture des Réglages.
     @State private var starter = ServerStarter()
@@ -19,24 +17,22 @@ struct AssimilESApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        let packs = PackStore()
-        _packs = State(initialValue: packs)
-        // Les textes suivent le paquet trouvé. En Debug, `ASSIMIL_TEXT_DIR` garde
-        // la main pour les tests d'interface.
-        LessonTextStore.directory = AppEnvironment.textDirectory ?? packs.assimil?.textDirectory
-        // Avant toute vue : la dernière copie de l'ancien modèle, une seule fois.
-        // Ensuite, la révision et le temps d'étude ne vivent plus que dans les cartes.
-        LegacyCopy.finishIfNeeded(in: container.mainContext)
-        // La révision des phrases marquées est retirée : leurs cartes sont
-        // désactivées (pas supprimées), une fois. Après la copie, qui en crée.
-        CardReview.retireListenCards(in: container.mainContext)
+        // La voix s'entend même téléphone en silencieux. Le micro change la catégorie le
+        // temps d'une prise, puis la rend (`VoiceRecorder.handBack`).
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        // Avant toute vue, trois reprises de données, une seule fois chacune et dans cet
+        // ordre. Elles restent tant qu'un iPhone peut avoir un stockage d'avant.
+        //
         // Les mots déjà travaillés en révision Assimil entrent dans le lexique adaptatif,
-        // une fois. Après la copie et le retrait, qui touchent aux cartes.
+        // une fois.
         LexiconMigration.finishIfNeeded(ranks: { CurriculumPack.bundled()?.ranks ?? [:] },
                                         in: container.mainContext)
         // L'ancien statut « actif » du lexique devient rappelé ou produit, une fois.
         // Après la reprise d'Assimil, qui pouvait encore l'écrire.
         LexemeStatusMigration.finishIfNeeded(in: container.mainContext)
+        // Les cartes d'Assimil et leur journal quittent la révision, une fois. Après la
+        // reprise d'Assimil dans le lexique, qui les lit.
+        AssimilCardsRemoval.finishIfNeeded(in: container.mainContext)
         // La voix des phrases du bloc 1 d'une voix d'avant ne se rejoue plus (étape 5c).
         VoiceCache.purgeOtherVersions()
         Self.styleNavigationTitles()
@@ -54,11 +50,9 @@ struct AssimilESApp: App {
         }
     }
 
-    /// Chaque entité ajoutée (`DailySession`, `CourseAnchor`, puis `Card`,
-    /// `ReviewLog`, `StudyEvent`, `DataMigration`, puis `ConversationRecord`, puis
-    /// `PronunciationRecord`, puis les six du moteur adaptatif) est une
-    /// migration légère : les entités existantes ne changent pas, SwiftData ajoute
-    /// les tables.
+    /// Ajouter ou retirer une entité est une migration légère : SwiftData ajoute ou retire
+    /// sa table, les autres ne changent pas (`MigrationTests`). Les cinq tables d'Assimil
+    /// (leçons, phrases marquées, ancienne séance) sont parties le 2026-12-28.
     private let container = AssimilESApp.makeContainer()
 
     var body: some Scene {
@@ -66,24 +60,15 @@ struct AssimilESApp: App {
             RootView()
                 .font(.sans())
                 .tint(StudyStyle.accent)
-                .environmentObject(player)
                 .environmentObject(settings)
                 .environmentObject(clock)
-                .environment(packs)
                 .environment(server)
                 .environment(starter)
                 .environment(absorption)
                 .environment(voices)
-                .task {
-                    player.rate = Float(settings.rate)
-                    // Retenu au-delà de l'initialisation : c'est lui qui porte
-                    // les cibles des commandes de l'écran verrouillé.
-                    if nowPlaying == nil { nowPlaying = NowPlayingController(player: player) }
-                }
         }
         .modelContainer(container)
         .onChange(of: scenePhase) {
-            AudioLog.info("scène : \(String(describing: scenePhase))")
             if scenePhase == .active {
                 clock.refresh()
                 // Le PC a pu s'allumer ou s'éteindre pendant que l'app dormait.
@@ -94,12 +79,13 @@ struct AssimilESApp: App {
     }
 
     nonisolated static let models: [any PersistentModel.Type] = [
-        LessonProgress.self, DifficultSentence.self, StudyDay.self, DailySession.self, CourseAnchor.self,
         Card.self, ReviewLog.self, StudyEvent.self, DataMigration.self, ConversationRecord.self,
         PronunciationRecord.self,
         // Le moteur adaptatif.
         ObjectiveProgress.self, ObjectiveEvidence.self, LexemeState.self, PlacementResult.self,
-        StudySession.self, WritingRecord.self,
+        StudySession.self, WritingRecord.self, TaskEvidence.self,
+        // Les leçons des unités.
+        UnitLessonProgress.self,
     ]
 
     private static func makeContainer() -> ModelContainer {

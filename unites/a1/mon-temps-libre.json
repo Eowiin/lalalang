@@ -1,0 +1,1696 @@
+{
+  "version": 1,
+  "id": "a1_mon_temps_libre",
+  "number": 7,
+  "level": "A1",
+  "theme": "Loisirs",
+  "title": "Mon temps libre",
+  "can_do": "Je peux parler de mes goûts et de mes loisirs, et répondre à ceux des autres.",
+  "functions": [
+    {
+      "fr": "Dire ce que j'aime faire",
+      "es": [
+        "Me gusta bailar.",
+        "Me gusta mucho el cine."
+      ]
+    },
+    {
+      "fr": "Dire que je n'aime pas",
+      "es": [
+        "No me gusta correr."
+      ]
+    },
+    {
+      "fr": "Être d'accord",
+      "es": [
+        "A mí también.",
+        "A mí tampoco."
+      ]
+    },
+    {
+      "fr": "Ne pas être d'accord",
+      "es": [
+        "A mí no.",
+        "A mí sí."
+      ]
+    },
+    {
+      "fr": "Proposer",
+      "es": [
+        "¿Vamos al cine?"
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Qué te gusta hacer?",
+      "fr": "Qu'est-ce que tu aimes faire ?"
+    },
+    {
+      "es": "¿Y a ti?",
+      "fr": "Et toi ?"
+    },
+    {
+      "es": "¿Tocas algo?",
+      "fr": "Tu joues d'un instrument ?"
+    },
+    {
+      "es": "¡Qué divertido!",
+      "fr": "Que c'est amusant !"
+    }
+  ],
+  "words": [
+    {
+      "es": "el tiempo libre",
+      "fr": "le temps libre",
+      "example": {
+        "es": "En mi tiempo libre, leo.",
+        "form": "tiempo libre",
+        "fr": "Pendant mon temps libre, je lis."
+      }
+    },
+    {
+      "es": "la música",
+      "fr": "la musique",
+      "example": {
+        "es": "Escucho música en casa.",
+        "form": "música",
+        "fr": "J'écoute de la musique à la maison."
+      }
+    },
+    {
+      "es": "la canción",
+      "fr": "la chanson",
+      "example": {
+        "es": "Esta canción es muy bonita.",
+        "form": "canción",
+        "fr": "Cette chanson est très jolie."
+      }
+    },
+    {
+      "es": "el concierto",
+      "fr": "le concert",
+      "example": {
+        "es": "El concierto empieza a las diez.",
+        "form": "concierto",
+        "fr": "Le concert commence à dix heures."
+      }
+    },
+    {
+      "es": "la guitarra",
+      "fr": "la guitare",
+      "example": {
+        "es": "Mi hermano toca la guitarra.",
+        "form": "guitarra",
+        "fr": "Mon frère joue de la guitare."
+      }
+    },
+    {
+      "es": "el cine",
+      "fr": "le cinéma",
+      "example": {
+        "es": "Los viernes vamos al cine.",
+        "form": "cine",
+        "fr": "Le vendredi, nous allons au cinéma."
+      }
+    },
+    {
+      "es": "la película",
+      "fr": "le film",
+      "example": {
+        "es": "La película es muy larga.",
+        "form": "película",
+        "fr": "Le film est très long."
+      }
+    },
+    {
+      "es": "la serie",
+      "fr": "la série",
+      "example": {
+        "es": "Mi serie favorita es española.",
+        "form": "serie",
+        "fr": "Ma série préférée est espagnole."
+      }
+    },
+    {
+      "es": "la televisión",
+      "fr": "la télévision",
+      "example": {
+        "es": "No tengo televisión en casa.",
+        "form": "televisión",
+        "fr": "Je n'ai pas la télévision à la maison."
+      }
+    },
+    {
+      "es": "el teatro",
+      "fr": "le théâtre",
+      "example": {
+        "es": "El teatro abre a las siete.",
+        "form": "teatro",
+        "fr": "Le théâtre ouvre à sept heures."
+      }
+    },
+    {
+      "es": "el museo",
+      "fr": "le musée",
+      "example": {
+        "es": "Los lunes el museo está cerrado.",
+        "form": "museo",
+        "fr": "Le lundi, le musée est fermé."
+      }
+    },
+    {
+      "es": "el deporte",
+      "fr": "le sport",
+      "example": {
+        "es": "Mi deporte favorito es el tenis.",
+        "form": "deporte",
+        "fr": "Mon sport préféré est le tennis."
+      }
+    },
+    {
+      "es": "el fútbol",
+      "fr": "le football",
+      "example": {
+        "es": "Mis primos juegan al fútbol.",
+        "form": "fútbol",
+        "fr": "Mes cousins jouent au football."
+      }
+    },
+    {
+      "es": "el partido",
+      "fr": "le match",
+      "example": {
+        "es": "El partido es a las nueve.",
+        "form": "partido",
+        "fr": "Le match est à neuf heures."
+      }
+    },
+    {
+      "es": "el equipo",
+      "fr": "l'équipe",
+      "example": {
+        "es": "En mi equipo somos once.",
+        "form": "equipo",
+        "fr": "Dans mon équipe, nous sommes onze."
+      }
+    },
+    {
+      "es": "la piscina",
+      "fr": "la piscine",
+      "example": {
+        "es": "La piscina abre a las ocho.",
+        "form": "piscina",
+        "fr": "La piscine ouvre à huit heures."
+      }
+    },
+    {
+      "es": "la bicicleta",
+      "fr": "le vélo",
+      "example": {
+        "es": "Voy al trabajo en bicicleta.",
+        "form": "bicicleta",
+        "fr": "Je vais au travail à vélo."
+      }
+    },
+    {
+      "es": "el juego",
+      "fr": "le jeu",
+      "example": {
+        "es": "Es un juego para cuatro.",
+        "form": "juego",
+        "fr": "C'est un jeu pour quatre."
+      }
+    },
+    {
+      "es": "bailar",
+      "fr": "danser",
+      "example": {
+        "es": "Me gusta bailar en casa.",
+        "form": "bailar",
+        "fr": "J'aime danser à la maison."
+      }
+    },
+    {
+      "es": "cantar",
+      "fr": "chanter",
+      "example": {
+        "es": "Mi madre canta muy bien.",
+        "form": "canta",
+        "fr": "Ma mère chante très bien."
+      }
+    },
+    {
+      "es": "tocar",
+      "fr": "jouer (d'un instrument)",
+      "note": "tocar la guitarra, mais jugar al fútbol",
+      "example": {
+        "es": "¿Tocas la guitarra?",
+        "form": "Tocas",
+        "fr": "Tu joues de la guitare ?"
+      }
+    },
+    {
+      "es": "jugar",
+      "fr": "jouer",
+      "example": {
+        "es": "Jugamos al tenis los domingos.",
+        "form": "Jugamos",
+        "fr": "Nous jouons au tennis le dimanche."
+      }
+    },
+    {
+      "es": "nadar",
+      "fr": "nager",
+      "example": {
+        "es": "Nado dos días a la semana.",
+        "form": "Nado",
+        "fr": "Je nage deux jours par semaine."
+      }
+    },
+    {
+      "es": "correr",
+      "fr": "courir",
+      "example": {
+        "es": "No me gusta correr.",
+        "form": "correr",
+        "fr": "Je n'aime pas courir."
+      }
+    },
+    {
+      "es": "viajar",
+      "fr": "voyager",
+      "example": {
+        "es": "Me gusta viajar con mi hermana.",
+        "form": "viajar",
+        "fr": "J'aime voyager avec ma sœur."
+      }
+    },
+    {
+      "es": "ver",
+      "fr": "voir, regarder",
+      "example": {
+        "es": "Veo una serie por la noche.",
+        "form": "Veo",
+        "fr": "Je regarde une série le soir."
+      }
+    },
+    {
+      "es": "ir",
+      "fr": "aller",
+      "example": {
+        "es": "¿Vamos al teatro?",
+        "form": "Vamos",
+        "fr": "On va au théâtre ?"
+      }
+    },
+    {
+      "es": "divertido",
+      "fr": "amusant",
+      "example": {
+        "es": "Es un juego muy divertido.",
+        "form": "divertido",
+        "fr": "C'est un jeu très amusant."
+      }
+    },
+    {
+      "es": "aburrido",
+      "fr": "ennuyeux",
+      "example": {
+        "es": "La película es aburrida.",
+        "form": "aburrida",
+        "fr": "Le film est ennuyeux."
+      }
+    },
+    {
+      "es": "interesante",
+      "fr": "intéressant",
+      "example": {
+        "es": "Es un museo interesante.",
+        "form": "interesante",
+        "fr": "C'est un musée intéressant."
+      }
+    },
+    {
+      "es": "favorito",
+      "fr": "préféré",
+      "example": {
+        "es": "Mi canción favorita es italiana.",
+        "form": "favorita",
+        "fr": "Ma chanson préférée est italienne."
+      }
+    },
+    {
+      "es": "también",
+      "fr": "aussi",
+      "example": {
+        "es": "Yo también toco la guitarra.",
+        "form": "también",
+        "fr": "Moi aussi, je joue de la guitare."
+      }
+    },
+    {
+      "es": "tampoco",
+      "fr": "non plus",
+      "example": {
+        "es": "Yo tampoco veo la televisión.",
+        "form": "tampoco",
+        "fr": "Moi non plus, je ne regarde pas la télévision."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "J'aime faire quelque chose",
+      "lines": [
+        "« Me gusta » + un verbe à l'infinitif : « me gusta bailar ». Même avec deux verbes, on garde « gusta ».",
+        "Avec un nom pluriel, c'est « gustan » : « me gustan las series ».",
+        "me gusta, te gusta, le gusta (il, elle, vous), nos gusta, os gusta, les gusta."
+      ],
+      "examples": [
+        {
+          "es": "Me gusta nadar y correr.",
+          "fr": "J'aime nager et courir."
+        },
+        {
+          "es": "A Marta le gustan los museos.",
+          "fr": "Marta aime les musées."
+        }
+      ]
+    },
+    {
+      "title": "Moi aussi, moi non plus",
+      "lines": [
+        "Même avis : « A mí también » après une phrase positive, « A mí tampoco » après une phrase avec « no ».",
+        "Avis contraire : « A mí no » ou « A mí sí ».",
+        "Avec les autres verbes, on dit « yo también », « yo tampoco »."
+      ],
+      "examples": [
+        {
+          "es": "A mí también me gusta el cine.",
+          "fr": "Moi aussi, j'aime le cinéma."
+        },
+        {
+          "es": "A mí tampoco me gusta correr.",
+          "fr": "Moi non plus, je n'aime pas courir."
+        }
+      ]
+    },
+    {
+      "title": "Aller, jouer",
+      "lines": [
+        "« Ir » est irrégulier : voy, vas, va, vamos, vais, van. Et a + el donne « al » : « voy al cine ».",
+        "« Jugar » : juego, juegas, juega, jugamos, jugáis, juegan. Le sport prend « a » : « juego al tenis »."
+      ],
+      "examples": [
+        {
+          "es": "Voy a la piscina los martes.",
+          "fr": "Je vais à la piscine le mardi."
+        },
+        {
+          "es": "¿Juegas al fútbol?",
+          "fr": "Tu joues au football ?"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Au cinéma en Espagne, beaucoup de films étrangers sont doublés. Pour la version originale, cherche « VOSE ».",
+    "Les concerts et les sorties commencent tard : à 22 h, la soirée commence à peine.",
+    "Le football est partout, mais le padel est devenu l'un des sports les plus joués entre amis."
+  ],
+  "task": {
+    "can_do": "Je peux parler de mes loisirs et trouver une activité avec quelqu'un.",
+    "brief": "Tu rencontres quelqu'un qui cherche un ami pour sortir. Parlez de vos goûts et choisissez une activité.",
+    "scene": "Tu es Alba, une jeune femme de Valence. Tu aimes la musique et le cinéma. Tu n'aimes pas le sport.",
+    "obstacles": [
+      "Si l'apprenant propose un sport, dis que tu n'aimes pas ça.",
+      "Tu n'es pas libre le samedi."
+    ],
+    "success": "L'apprenant a dit un goût, réagi à un goût, et une activité est choisie.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Ce que j'aime faire",
+      "goal": "Tu sauras dire ce que tu aimes faire pendant ton temps libre.",
+      "co": "co1",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "Des loisirs de Nico",
+          "Du travail de Nico",
+          "De la famille de Marina"
+        ],
+        "answer": 0,
+        "why": "Marina demande ce qu'il aime faire le week-end."
+      },
+      "words": [
+        "el tiempo libre",
+        "la música",
+        "la canción",
+        "la guitarra",
+        "el juego",
+        "bailar",
+        "cantar",
+        "tocar",
+        "nadar",
+        "correr",
+        "viajar",
+        "la piscina"
+      ],
+      "grammar": "J'aime faire quelque chose",
+      "phrases": [
+        {
+          "es": "Me gusta nadar.",
+          "fr": "J'aime nager.",
+          "swap": {
+            "es": "Me gusta bailar.",
+            "fr": "J'aime danser."
+          }
+        },
+        {
+          "es": "No me gusta correr.",
+          "fr": "Je n'aime pas courir.",
+          "swap": {
+            "es": "No me gusta cantar.",
+            "fr": "Je n'aime pas chanter."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿Qué te gusta hacer?",
+          "fr": "Qu'est-ce que tu aimes faire ?",
+          "swap": {
+            "es": "¿Te gusta viajar?",
+            "fr": "Tu aimes voyager ?"
+          }
+        },
+        {
+          "es": "Toco la guitarra.",
+          "fr": "Je joue de la guitare.",
+          "swap": {
+            "es": "Escucho música.",
+            "fr": "J'écoute de la musique."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Qué te gusta hacer?",
+          "options": [
+            "Qu'est-ce que tu manges ?",
+            "Que dois-tu faire ?",
+            "Qu'est-ce que tu aimes faire ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Tocas algo?",
+          "options": [
+            "Tu joues d'un instrument ?",
+            "Tu touches à quoi ?",
+            "Tu veux quelque chose ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Me gusta mucho.",
+          "options": [
+            "J'en ai beaucoup.",
+            "J'aime beaucoup.",
+            "C'est trop."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Me ___ viajar.",
+            "answer": "gusta",
+            "fr": "J'aime voyager."
+          },
+          {
+            "prompt": "Me ___ las canciones italianas.",
+            "answer": "gustan",
+            "fr": "J'aime les chansons italiennes."
+          },
+          {
+            "prompt": "A Nico ___ gusta nadar.",
+            "answer": "le",
+            "fr": "Nico aime nager."
+          }
+        ],
+        "brief": "Écris trois phrases sur ton temps libre : deux choses que tu aimes faire, et une que tu n'aimes pas.",
+        "checks": [
+          "deux choses que tu aimes faire",
+          "une chose que tu n'aimes pas"
+        ],
+        "model": "En mi tiempo libre me gusta leer y escuchar música. También me gusta viajar. No me gusta correr."
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu t'inscris dans un centre de loisirs à Salamanque. Dis ce que tu aimes, ce que tu n'aimes pas, et choisis un jour.",
+        "visible": "CENTRO SOL\nPiscina, baile, guitarra\nLunes, martes o jueves",
+        "boxes": [
+          {
+            "label": "Ce que tu aimes",
+            "hint": "Dis ce que tu aimes faire.",
+            "model": "Me gusta nadar.",
+            "ask": "¿Qué te gusta hacer?",
+            "counts": "Il dit une chose qu'il aime (« me gusta… »), ou nomme une activité en réponse à « ¿qué te gusta hacer? »."
+          },
+          {
+            "label": "Ce que tu n'aimes pas",
+            "hint": "Dis ce que tu n'aimes pas faire.",
+            "model": "No me gusta correr.",
+            "ask": "¿Y qué no te gusta?",
+            "counts": "Il dit une chose qu'il n'aime pas ; en réponse à « ¿y qué no te gusta? », un mot suffit."
+          },
+          {
+            "label": "Ton jour",
+            "hint": "Choisis un jour pour venir.",
+            "model": "El martes, por favor.",
+            "ask": "¿Qué día quieres venir: el lunes, el martes o el jueves?",
+            "choices": {
+              "lunes": null,
+              "martes": null,
+              "jueves": null
+            },
+            "counts": "Il choisit un jour."
+          }
+        ],
+        "opening": "¡Hola! ¿Qué te gusta hacer?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Gracias! ¡Hasta luego!",
+        "scene": "Tu es à l'accueil du Centro Sol, un centre de loisirs à Salamanque. Il y a trois activités : piscina, baile, guitarra. Il n'y a rien d'autre. Chaque activité a lieu le lundi, le mardi et le jeudi."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Moi aussi, moi non plus",
+      "goal": "Tu sauras dire si tu as les mêmes goûts que quelqu'un.",
+      "co": "co2",
+      "gist": {
+        "q": "Eva et Lucas ont…",
+        "options": [
+          "des goûts contraires",
+          "les mêmes goûts",
+          "le même travail"
+        ],
+        "answer": 1,
+        "why": "Ils disent « a mí tampoco » et « a mí también »."
+      },
+      "words": [
+        "el cine",
+        "la película",
+        "la serie",
+        "la televisión",
+        "divertido",
+        "aburrido",
+        "interesante",
+        "favorito",
+        "también",
+        "tampoco",
+        "ver"
+      ],
+      "grammar": "Moi aussi, moi non plus",
+      "phrases": [
+        {
+          "es": "A mí también me gusta.",
+          "fr": "Moi aussi, j'aime ça.",
+          "swap": {
+            "es": "A mí tampoco me gusta.",
+            "fr": "Moi non plus, je n'aime pas ça."
+          }
+        },
+        {
+          "es": "A mí no me gusta.",
+          "fr": "Moi, je n'aime pas ça.",
+          "swap": {
+            "es": "A mí sí me gusta.",
+            "fr": "Moi, j'aime ça."
+          }
+        },
+        {
+          "es": "Es una película muy divertida.",
+          "fr": "C'est un film très amusant.",
+          "swap": {
+            "es": "Es una película muy aburrida.",
+            "fr": "C'est un film très ennuyeux."
+          }
+        },
+        {
+          "es": "¿Cuál es tu serie favorita?",
+          "fr": "C'est quoi, ta série préférée ?",
+          "swap": {
+            "es": "¿Cuál es tu película favorita?",
+            "fr": "C'est quoi, ton film préféré ?"
+          },
+          "sounds": [
+            "r",
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Y a ti?",
+          "options": [
+            "Et ton ami ?",
+            "C'est pour toi ?",
+            "Et toi ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "A mí tampoco.",
+          "options": [
+            "Moi non plus.",
+            "Moi aussi.",
+            "Un peu, oui."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¡Qué aburrido!",
+          "options": [
+            "Que c'est amusant !",
+            "Que c'est ennuyeux !",
+            "Que c'est bon !"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "No me gusta correr. — A mí ___.",
+            "answer": "tampoco",
+            "fr": "Je n'aime pas courir. — Moi non plus."
+          },
+          {
+            "prompt": "Me gusta el cine. — A mí ___.",
+            "answer": "también",
+            "fr": "J'aime le cinéma. — Moi aussi."
+          },
+          {
+            "prompt": "A ___ no me gusta la televisión.",
+            "answer": "mí",
+            "fr": "Moi, je n'aime pas la télévision."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce5",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Eva t'écrit. Réponds-lui en trois phrases : dis si tu as les mêmes goûts qu'elle, et parle d'un film ou d'une série que tu aimes.",
+        "visible": "¡Hola! Me gustan mucho las series españolas, pero no me gusta el fútbol. ¿Y a ti? ¿Te gustan las series? ¿Cuál es tu película favorita?\nEva",
+        "visible_fr": "Salut ! J'aime beaucoup les séries espagnoles, mais je n'aime pas le football. Et toi ? Tu aimes les séries ? Quel est ton film préféré ?\nEva",
+        "boxes": [
+          {
+            "label": "Les séries",
+            "hint": "Dis si tu aimes les séries.",
+            "model": "A mí también me gustan las series."
+          },
+          {
+            "label": "Le football",
+            "hint": "Dis si tu aimes le football, comme elle ou non.",
+            "model": "A mí tampoco me gusta el fútbol."
+          },
+          {
+            "label": "Ton film ou ta série",
+            "hint": "Nomme un film ou une série que tu aimes.",
+            "model": "Mi película favorita es «Volver»."
+          }
+        ],
+        "model": "¡Hola, Eva! A mí también me gustan las series. El fútbol es aburrido: a mí tampoco me gusta. Mi película favorita es «Volver».\n¡Hasta luego!"
+      }
+    },
+    {
+      "id": "l3",
+      "title": "On sort ?",
+      "goal": "Tu sauras proposer une sortie, accepter ou préférer autre chose.",
+      "co": "co3",
+      "gist": {
+        "q": "Que font Sara et Hugo ?",
+        "options": [
+          "Ils parlent d'un film",
+          "Ils cherchent un restaurant",
+          "Ils choisissent une sortie"
+        ],
+        "answer": 2,
+        "why": "« ¿Vamos al teatro? ¿Y un concierto? »"
+      },
+      "words": [
+        "el concierto",
+        "el teatro",
+        "el museo",
+        "el deporte",
+        "el fútbol",
+        "el partido",
+        "el equipo",
+        "la bicicleta",
+        "jugar",
+        "ir"
+      ],
+      "grammar": "Aller, jouer",
+      "phrases": [
+        {
+          "es": "¿Vamos al cine?",
+          "fr": "On va au cinéma ?",
+          "swap": {
+            "es": "¿Vamos al teatro?",
+            "fr": "On va au théâtre ?"
+          },
+          "sounds": [
+            "v"
+          ]
+        },
+        {
+          "es": "Mejor un concierto.",
+          "fr": "Plutôt un concert.",
+          "swap": {
+            "es": "Mejor un museo.",
+            "fr": "Plutôt un musée."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "Juego al tenis los sábados.",
+          "fr": "Je joue au tennis le samedi.",
+          "swap": {
+            "es": "Juego al fútbol los domingos.",
+            "fr": "Je joue au football le dimanche."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "Voy a la piscina.",
+          "fr": "Je vais à la piscine.",
+          "swap": {
+            "es": "Voy a un partido.",
+            "fr": "Je vais à un match."
+          },
+          "sounds": [
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Vamos juntos?",
+          "options": [
+            "On joue ?",
+            "Vous y allez ?",
+            "On y va ensemble ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Hay un partido a las once.",
+          "options": [
+            "Il y a un match à onze heures.",
+            "Je pars à onze heures.",
+            "On est onze."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Adónde vas?",
+          "options": [
+            "D'où viens-tu ?",
+            "Où vas-tu ?",
+            "Quand y vas-tu ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "¿___ al cine?",
+            "answer": "Vamos",
+            "fr": "On va au cinéma ?"
+          },
+          {
+            "prompt": "Voy ___ concierto.",
+            "answer": "al",
+            "fr": "Je vais au concert."
+          },
+          {
+            "prompt": "Yo ___ al tenis.",
+            "answer": "juego",
+            "fr": "Je joue au tennis."
+          }
+        ],
+        "brief": "Écris à un ami pour proposer une sortie : où vous allez, quel jour et à quelle heure.",
+        "checks": [
+          "une sortie",
+          "un jour",
+          "une heure"
+        ],
+        "model": "¡Hola! ¿Vamos a un concierto el viernes? Empieza a las nueve. ¿Te gusta la guitarra?"
+      },
+      "ce": "ce4",
+      "culture": [
+        1,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Hugo veut sortir avec toi samedi, à Grenade. Regarde l'affiche, choisis une sortie et une heure. Il n'aime pas tout…",
+        "visible": "SÁBADO EN GRANADA\nTeatro · Concierto · Museo\nA las cinco, a las siete, a las nueve",
+        "boxes": [
+          {
+            "label": "Une sortie",
+            "hint": "Propose une sortie. S'il n'aime pas, proposes-en une autre.",
+            "model": "¿Vamos al teatro?",
+            "ask": "¿Teatro, concierto o museo?",
+            "choices": {
+              "teatro": null,
+              "concierto": null,
+              "museo": null
+            },
+            "counts": "Il propose ou choisit une sortie.",
+            "refuse_first": {
+              "say": "Uf, el {value} no me gusta mucho.",
+              "ask": "¿{others}?"
+            }
+          },
+          {
+            "label": "Une heure",
+            "hint": "Choisis une heure.",
+            "model": "A las siete.",
+            "ask": "¿A las cinco, a las siete o a las nueve?",
+            "choices": {
+              "cinco": null,
+              "siete": null,
+              "nueve": null
+            },
+            "counts": "Il choisit une heure."
+          },
+          {
+            "label": "Avant la sortie",
+            "hint": "Propose de dîner ou de boire quelque chose ensemble.",
+            "model": "¿Cenamos en un bar?",
+            "ask": "¿Cenamos en un bar?",
+            "initiative": true,
+            "counts": "Il propose de manger, dîner ou boire quelque chose, ou accepte quand on le lui propose.",
+            "reply": "Sí, en un bar del centro."
+          }
+        ],
+        "opening": "¡Hola! ¿Salimos el sábado? ¿Adónde vamos?",
+        "idle": "¿Y qué más hacemos?",
+        "closing": "¡Qué bien! ¡Hasta el sábado!",
+        "scene": "Tu es Hugo, un ami de l'apprenant, à Grenade. Vous cherchez une sortie pour samedi : teatro, concierto ou museo ; à cinq heures, sept heures ou neuf heures. Il n'y a rien d'autre."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Trouver un partenaire",
+      "goal": "Tu sauras parler longuement de tes goûts et trouver une activité avec quelqu'un.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Écris ton profil pour une page de rencontres amicales, en 30 à 40 mots : qui tu es, ce que tu aimes faire, quand, et ce que tu n'aimes pas.",
+        "checks": [
+          "qui tu es",
+          "ce que tu aimes faire",
+          "quand tu le fais",
+          "ce que tu n'aimes pas",
+          "30 à 40 mots"
+        ],
+        "model": "Me llamo Paul y vivo en Lyon. En mi tiempo libre toco la guitarra y juego al tenis. Los viernes voy al cine con mis amigos. También me gusta viajar en bicicleta. No me gustan las series: son aburridas."
+      },
+      "ce": "ce3",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu rencontres Alba à un échange de langues. Dites ce que vous aimez, réagis à ses goûts et propose-lui une activité. Elle n'aime pas le sport.",
+        "visible": "INTERCAMBIO\nAlba, 19 años, Valencia",
+        "boxes": [
+          {
+            "label": "Tes goûts",
+            "hint": "Dis ce que tu aimes faire.",
+            "model": "Me gusta tocar la guitarra.",
+            "ask": "¿Qué te gusta hacer?",
+            "counts": "Il dit une chose qu'il aime faire ou un goût.",
+            "reply": "¡Qué bien! A mí no me gusta el deporte."
+          },
+          {
+            "label": "Ta réaction",
+            "hint": "Elle n'aime pas le sport. Et toi ?",
+            "model": "A mí tampoco.",
+            "ask": "¿Y a ti? ¿Te gusta el deporte?",
+            "counts": "Après qu'elle a dit qu'elle n'aime pas le sport, il dit s'il aime le sport ou non (« a mí tampoco », « a mí sí », « sí », « no »).",
+            "reply": "Vale. A mí me gustan el cine y la música."
+          },
+          {
+            "label": "Une activité",
+            "hint": "Propose une sortie ensemble.",
+            "model": "¿Vamos al cine?",
+            "ask": "¿Salimos el viernes? ¿Cine o concierto?",
+            "initiative": true,
+            "counts": "Il propose une activité ou une sortie ensemble, ou choisit parmi celles qu'elle propose.",
+            "reply": "Sí, muy bien, el viernes."
+          }
+        ],
+        "opening": "¡Hola! Soy Alba. ¿Qué te gusta hacer?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Genial! ¡Hasta el viernes!",
+        "scene": "Tu es Alba, dix-neuf ans, de Valence. Tu rencontres l'apprenant à un échange de langues. Tu aimes le cinéma et la musique. Tu n'aimes ni le sport, ni le football. Tu es libre le vendredi."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Le week-end de Nico",
+      "speakers": {
+        "Marina": "f",
+        "Nico": "m"
+      },
+      "lines": [
+        [
+          "Marina",
+          "¿Qué te gusta hacer los fines de semana, Nico?"
+        ],
+        [
+          "Nico",
+          "Me gusta nadar. Voy a la piscina los sábados."
+        ],
+        [
+          "Marina",
+          "¿Y los domingos?"
+        ],
+        [
+          "Nico",
+          "Los domingos toco la guitarra con mi hermana."
+        ],
+        [
+          "Marina",
+          "¡Qué divertido!"
+        ],
+        [
+          "Nico",
+          "Sí, pero ella canta y yo canto muy mal."
+        ]
+      ],
+      "lines_fr": [
+        "Qu'est-ce que tu aimes faire le week-end, Nico ?",
+        "J'aime nager. Je vais à la piscine le samedi.",
+        "Et le dimanche ?",
+        "Le dimanche, je joue de la guitare avec ma sœur.",
+        "Que c'est amusant !",
+        "Oui, mais elle chante, et moi je chante très mal."
+      ],
+      "questions": [
+        {
+          "q": "¿Con quién toca Nico la guitarra?",
+          "options": [
+            "Con un amigo",
+            "Con su hermana",
+            "Con Marina"
+          ],
+          "answer": 1,
+          "why": "« Toco la guitarra con mi hermana. »"
+        },
+        {
+          "q": "¿Qué día toca Nico la guitarra?",
+          "options": [
+            "El domingo",
+            "El sábado",
+            "El viernes"
+          ],
+          "answer": 0,
+          "why": "« Los domingos toco la guitarra con mi hermana. »"
+        },
+        {
+          "q": "¿Quién canta mal?",
+          "options": [
+            "Su hermana",
+            "Marina",
+            "Nico"
+          ],
+          "answer": 2,
+          "why": "« Yo canto muy mal. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Moi non plus !",
+      "speakers": {
+        "Lucas": "m",
+        "Eva": "f"
+      },
+      "lines": [
+        [
+          "Lucas",
+          "¿Te gusta el fútbol, Eva?"
+        ],
+        [
+          "Eva",
+          "No, no me gusta. Es aburrido."
+        ],
+        [
+          "Lucas",
+          "A mí tampoco me gusta."
+        ],
+        [
+          "Eva",
+          "¿Y el cine?"
+        ],
+        [
+          "Lucas",
+          "¡Sí! Me gustan las películas italianas."
+        ],
+        [
+          "Eva",
+          "¡A mí también!"
+        ]
+      ],
+      "lines_fr": [
+        "Tu aimes le football, Eva ?",
+        "Non, je n'aime pas. C'est ennuyeux.",
+        "Moi non plus, je n'aime pas.",
+        "Et le cinéma ?",
+        "Oui ! J'aime les films italiens.",
+        "Moi aussi !"
+      ],
+      "questions": [
+        {
+          "q": "¿A quién le gusta el fútbol?",
+          "options": [
+            "A nadie",
+            "A Eva",
+            "A Lucas"
+          ],
+          "answer": 0,
+          "why": "Eva : « no me gusta ». Lucas : « a mí tampoco »."
+        },
+        {
+          "q": "¿Qué dice Eva del fútbol?",
+          "options": [
+            "Es divertido",
+            "Es muy largo",
+            "Es aburrido"
+          ],
+          "answer": 2,
+          "why": "« Es aburrido. »"
+        },
+        {
+          "q": "¿Qué les gusta a los dos?",
+          "options": [
+            "El teatro",
+            "El cine italiano",
+            "Las series"
+          ],
+          "answer": 1,
+          "why": "Lucas aime « las películas italianas », et Eva répond « a mí también »."
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Ce soir",
+      "speakers": {
+        "Sara": "f",
+        "Hugo": "m"
+      },
+      "lines": [
+        [
+          "Sara",
+          "¿Vamos al teatro esta noche?"
+        ],
+        [
+          "Hugo",
+          "Uf, no me gusta mucho el teatro."
+        ],
+        [
+          "Sara",
+          "¿Y un concierto? Hay uno en la plaza."
+        ],
+        [
+          "Hugo",
+          "¡Muy bien! ¿A qué hora?"
+        ],
+        [
+          "Sara",
+          "A las diez. Pero yo ceno antes."
+        ],
+        [
+          "Hugo",
+          "Yo también. ¿Cenamos a las ocho y media?"
+        ]
+      ],
+      "lines_fr": [
+        "On va au théâtre ce soir ?",
+        "Bof, je n'aime pas beaucoup le théâtre.",
+        "Et un concert ? Il y en a un sur la place.",
+        "Très bien ! À quelle heure ?",
+        "À dix heures. Mais moi, je dîne avant.",
+        "Moi aussi. On dîne à huit heures et demie ?"
+      ],
+      "questions": [
+        {
+          "q": "¿Adónde van esta noche?",
+          "options": [
+            "Al teatro",
+            "Al cine",
+            "A un concierto"
+          ],
+          "answer": 2,
+          "why": "Hugo n'aime pas le théâtre ; il dit « ¡muy bien! » au concert."
+        },
+        {
+          "q": "¿Dónde es el concierto?",
+          "options": [
+            "En un bar",
+            "En la plaza",
+            "En el teatro"
+          ],
+          "answer": 1,
+          "why": "« Hay uno en la plaza. »"
+        },
+        {
+          "q": "¿A qué hora empieza el concierto?",
+          "options": [
+            "A las diez",
+            "A las ocho y media",
+            "A las nueve"
+          ],
+          "answer": 0,
+          "why": "« A las diez. » À huit heures et demie, ils dînent."
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Radio Joven",
+      "speakers": {
+        "Alba": "f"
+      },
+      "lines": [
+        [
+          "Alba",
+          "Hola, soy Alba y tengo diecinueve años."
+        ],
+        [
+          "Alba",
+          "En mi tiempo libre juego al tenis."
+        ],
+        [
+          "Alba",
+          "También me gusta viajar en bicicleta."
+        ],
+        [
+          "Alba",
+          "No veo la televisión: no tengo."
+        ],
+        [
+          "Alba",
+          "Mi canción favorita se llama «Verano»."
+        ]
+      ],
+      "lines_fr": [
+        "Salut, je suis Alba et j'ai dix-neuf ans.",
+        "Pendant mon temps libre, je joue au tennis.",
+        "J'aime aussi voyager à vélo.",
+        "Je ne regarde pas la télévision : je n'en ai pas.",
+        "Ma chanson préférée s'appelle « Été »."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué deporte hace Alba?",
+          "options": [
+            "Fútbol",
+            "Natación",
+            "Tenis"
+          ],
+          "answer": 2,
+          "why": "« Juego al tenis. »"
+        },
+        {
+          "q": "¿Cómo le gusta viajar?",
+          "options": [
+            "En tren",
+            "En bicicleta",
+            "En taxi"
+          ],
+          "answer": 1,
+          "why": "« Me gusta viajar en bicicleta. »"
+        },
+        {
+          "q": "¿Por qué no ve la televisión?",
+          "options": [
+            "No tiene televisión",
+            "Es aburrida",
+            "Trabaja por la noche"
+          ],
+          "answer": 0,
+          "why": "« No veo la televisión: no tengo. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Le match",
+      "speakers": {
+        "Padre": "m",
+        "Irene": "f"
+      },
+      "lines": [
+        [
+          "Padre",
+          "Irene, ¿a qué hora es tu partido?"
+        ],
+        [
+          "Irene",
+          "A las once, en la universidad."
+        ],
+        [
+          "Padre",
+          "¿Y juega Carla?"
+        ],
+        [
+          "Irene",
+          "No, hoy no. Tiene un examen."
+        ],
+        [
+          "Padre",
+          "¿Cuántas sois en el equipo?"
+        ],
+        [
+          "Irene",
+          "Hoy, solo cinco."
+        ]
+      ],
+      "lines_fr": [
+        "Irene, ton match est à quelle heure ?",
+        "À onze heures, à l'université.",
+        "Et Carla joue ?",
+        "Non, pas aujourd'hui. Elle a un examen.",
+        "Vous êtes combien dans l'équipe ?",
+        "Aujourd'hui, seulement cinq."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde es el partido?",
+          "options": [
+            "En la piscina",
+            "En la universidad",
+            "En el pueblo"
+          ],
+          "answer": 1,
+          "why": "« A las once, en la universidad. »"
+        },
+        {
+          "q": "¿A qué hora es el partido?",
+          "options": [
+            "A las once",
+            "A las diez",
+            "A las doce"
+          ],
+          "answer": 0,
+          "why": "« A las once, en la universidad. »"
+        },
+        {
+          "q": "¿Cuántas chicas juegan hoy?",
+          "options": [
+            "Once",
+            "Quince",
+            "Cinco"
+          ],
+          "answer": 2,
+          "why": "« Hoy, solo cinco. » Onze, c'est l'heure."
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Un nouveau voisin",
+      "speakers": {
+        "Vecina": "f",
+        "Martín": "m"
+      },
+      "lines": [
+        [
+          "Vecina",
+          "¿Escuchas música por la noche, Martín?"
+        ],
+        [
+          "Martín",
+          "No, no. ¡Es mi hijo! Toca la guitarra."
+        ],
+        [
+          "Vecina",
+          "¡Toca muy bien!"
+        ],
+        [
+          "Martín",
+          "Gracias. ¿Y a usted le gusta la música?"
+        ],
+        [
+          "Vecina",
+          "Sí, mucho. Canto los jueves con un grupo."
+        ],
+        [
+          "Martín",
+          "¡Qué interesante!"
+        ]
+      ],
+      "lines_fr": [
+        "Tu écoutes de la musique le soir, Martín ?",
+        "Non, non. C'est mon fils ! Il joue de la guitare.",
+        "Il joue très bien !",
+        "Merci. Et vous, vous aimez la musique ?",
+        "Oui, beaucoup. Je chante le jeudi avec un groupe.",
+        "Comme c'est intéressant !"
+      ],
+      "questions": [
+        {
+          "q": "¿Quién toca la guitarra?",
+          "options": [
+            "Martín",
+            "El hijo de Martín",
+            "La vecina"
+          ],
+          "answer": 1,
+          "why": "« ¡Es mi hijo! Toca la guitarra. »"
+        },
+        {
+          "q": "¿Qué hace la vecina los jueves?",
+          "options": [
+            "Canta",
+            "Baila",
+            "Va a un concierto"
+          ],
+          "answer": 0,
+          "why": "« Canto los jueves con un grupo. »"
+        },
+        {
+          "q": "¿Quién habla de un grupo?",
+          "options": [
+            "Martín",
+            "El hijo de Martín",
+            "La vecina"
+          ],
+          "answer": 2,
+          "why": "« Canto los jueves con un grupo. »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "L'agenda de la semaine",
+      "kind": "signs",
+      "text": "ESTA SEMANA EN SALAMANCA\n\nMartes: cine al aire libre. «Un día en Roma», 22:00. Gratis.\nJueves: concierto de guitarra en el museo, 20:30. 5 €.\nSábado: partido de fútbol para niños, 11:00.\nDomingo: baile en la plaza, 19:00. Gratis.",
+      "text_fr": "CETTE SEMAINE À SALAMANQUE\n\nMardi : cinéma en plein air. « Un jour à Rome », 22 h. Gratuit.\nJeudi : concert de guitare au musée, 20 h 30. 5 €.\nSamedi : match de football pour enfants, 11 h.\nDimanche : danse sur la place, 19 h. Gratuit.",
+      "questions": [
+        {
+          "q": "¿Cuánto cuesta el cine?",
+          "options": [
+            "5 euros",
+            "22 euros",
+            "Es gratis"
+          ],
+          "answer": 2,
+          "why": "« Cine al aire libre… 22:00. Gratis. » 22:00, c'est l'heure."
+        },
+        {
+          "q": "¿Dónde es el concierto?",
+          "options": [
+            "En la plaza",
+            "En el museo",
+            "En el cine"
+          ],
+          "answer": 1,
+          "why": "« Concierto de guitarra en el museo. »"
+        },
+        {
+          "q": "Te gusta bailar. ¿Cuándo sales?",
+          "options": [
+            "El domingo",
+            "El sábado",
+            "El martes"
+          ],
+          "answer": 0,
+          "why": "« Domingo: baile en la plaza. »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Un message de Greta",
+      "kind": "message",
+      "text": "Hola, Sam:\n\nEn Granada tengo mucho tiempo libre. Por la mañana estudio y por la tarde voy a la piscina o juego al tenis con Elsa. Los viernes vemos una película española en casa. ¡Es difícil, pero muy divertido!\n\nNo me gusta la televisión. ¿Y a ti? ¿Qué te gusta hacer?\n\nUn beso,\nGreta",
+      "text_fr": "Salut Sam,\n\nÀ Grenade, j'ai beaucoup de temps libre. Le matin, j'étudie et l'après-midi, je vais à la piscine ou je joue au tennis avec Elsa. Le vendredi, nous regardons un film espagnol à la maison. C'est difficile, mais très amusant !\n\nJe n'aime pas la télévision. Et toi ? Qu'est-ce que tu aimes faire ?\n\nBises,\nGreta",
+      "questions": [
+        {
+          "q": "¿Con quién juega Greta al tenis?",
+          "options": [
+            "Con Sam",
+            "Con su profesor",
+            "Con Elsa"
+          ],
+          "answer": 2,
+          "why": "« Juego al tenis con Elsa. »"
+        },
+        {
+          "q": "¿Qué hace los viernes?",
+          "options": [
+            "Juega al tenis",
+            "Ve una película",
+            "Va al cine"
+          ],
+          "answer": 1,
+          "why": "Elle regarde un film « en casa », pas au cinéma."
+        },
+        {
+          "q": "¿Qué no le gusta?",
+          "options": [
+            "La televisión",
+            "El cine español",
+            "El tenis"
+          ],
+          "answer": 0,
+          "why": "« No me gusta la televisión. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "On cherche…",
+      "kind": "signs",
+      "text": "A. Me gusta correr y busco un compañero. Corro los lunes y los miércoles a las siete de la mañana. Dani\n\nB. ¿Cantas o tocas la guitarra? Somos tres y buscamos una persona más. Grupo Sol\n\nC. ¡Cine en casa! Vemos películas francesas los domingos. Somos ocho. Julia",
+      "text_fr": "A. J'aime courir et je cherche un partenaire. Je cours le lundi et le mercredi à sept heures du matin. Dani\n\nB. Tu chantes ou tu joues de la guitare ? Nous sommes trois et nous cherchons une personne de plus. Groupe Sol\n\nC. Cinéma à la maison ! Nous regardons des films français le dimanche. Nous sommes huit. Julia",
+      "questions": [
+        {
+          "q": "Te gusta la música. ¿A quién escribes?",
+          "options": [
+            "A Dani",
+            "A Julia",
+            "Al Grupo Sol"
+          ],
+          "answer": 2,
+          "why": "L'annonce B cherche quelqu'un qui chante ou joue de la guitare."
+        },
+        {
+          "q": "¿Cuándo corre Dani?",
+          "options": [
+            "Los domingos",
+            "Los lunes y los miércoles",
+            "Todos los días"
+          ],
+          "answer": 1,
+          "why": "« Corro los lunes y los miércoles. »"
+        },
+        {
+          "q": "¿Qué ven en casa de Julia?",
+          "options": [
+            "Películas francesas",
+            "Series",
+            "Fútbol"
+          ],
+          "answer": 0,
+          "why": "« Vemos películas francesas los domingos. »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "On fait quoi dimanche ?",
+      "kind": "chat",
+      "text": "Óscar: ¿Vamos al museo el domingo?\nLola: Los museos son aburridos…\nÓscar: ¡A mí me gustan! Bueno, ¿y la piscina?\nLola: Sí, me gusta nadar. ¿A las cinco?\nÓscar: A las cinco hay un partido. ¿A las doce?\nLola: Vale, a las doce en la piscina.",
+      "text_fr": "Óscar : On va au musée dimanche ?\nLola : Les musées, c'est ennuyeux…\nÓscar : Moi, j'aime ça ! Bon, et la piscine ?\nLola : Oui, j'aime nager. À cinq heures ?\nÓscar : À cinq heures, il y a un match. À midi ?\nLola : D'accord, à midi à la piscine.",
+      "questions": [
+        {
+          "q": "¿Adónde van el domingo?",
+          "options": [
+            "Al museo",
+            "A un partido",
+            "A la piscina"
+          ],
+          "answer": 2,
+          "why": "Lola aime nager : ils choisissent la piscine."
+        },
+        {
+          "q": "¿A quién le gustan los museos?",
+          "options": [
+            "A Lola",
+            "A Óscar",
+            "A los dos"
+          ],
+          "answer": 1,
+          "why": "Óscar répond « ¡a mí me gustan! »."
+        },
+        {
+          "q": "¿A qué hora van?",
+          "options": [
+            "A las doce",
+            "A las cinco",
+            "A las dos"
+          ],
+          "answer": 0,
+          "why": "« Vale, a las doce en la piscina. »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Sondage",
+      "kind": "web",
+      "text": "¿QUÉ HACES EN TU TIEMPO LIBRE?\n\nLeer: 45 %\nVer series o películas: 20 %\nHacer deporte: 25 %\nOtros: 10 %\n\nRosa, 34 años: «Me gusta el deporte, pero trabajo mucho. Por la mañana veo una serie corta en el tren».",
+      "text_fr": "QUE FAIS-TU PENDANT TON TEMPS LIBRE ?\n\nLire : 45 %\nRegarder des séries ou des films : 20 %\nFaire du sport : 25 %\nAutres : 10 %\n\nRosa, 34 ans : « J'aime le sport, mais je travaille beaucoup. Le matin, je regarde une série courte dans le train. »",
+      "questions": [
+        {
+          "q": "¿Qué hace más la gente?",
+          "options": [
+            "Ver series o películas",
+            "Hacer deporte",
+            "Leer"
+          ],
+          "answer": 2,
+          "why": "45 % : c'est le plus grand nombre."
+        },
+        {
+          "q": "¿Qué le gusta a Rosa?",
+          "options": [
+            "Leer",
+            "El deporte",
+            "Cantar"
+          ],
+          "answer": 1,
+          "why": "« Me gusta el deporte, pero trabajo mucho. »"
+        },
+        {
+          "q": "¿Cuándo ve Rosa una serie?",
+          "options": [
+            "Por la mañana",
+            "Por la noche",
+            "Los domingos"
+          ],
+          "answer": 0,
+          "why": "« Por la mañana veo una serie corta. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Le profil de Mateo",
+      "kind": "web",
+      "text": "Me llamo Mateo, tengo veintisiete años y soy de Cuenca. Trabajo en una tienda de música.\n\nEn mi tiempo libre juego al fútbol con mis compañeros: somos muy malos, pero es divertido. También me gustan los museos. No me gusta bailar.\n\n¿Te gusta viajar? ¡A mí también! Escribe.",
+      "text_fr": "Je m'appelle Mateo, j'ai vingt-sept ans et je suis de Cuenca. Je travaille dans un magasin de musique.\n\nPendant mon temps libre, je joue au football avec mes collègues : nous sommes très mauvais, mais c'est amusant. J'aime aussi les musées. Je n'aime pas danser.\n\nTu aimes voyager ? Moi aussi ! Écris-moi.",
+      "questions": [
+        {
+          "q": "¿De dónde es Mateo?",
+          "options": [
+            "De Cuenca",
+            "De Madrid",
+            "De Salamanca"
+          ],
+          "answer": 0,
+          "why": "« Soy de Cuenca. »"
+        },
+        {
+          "q": "¿Cómo juega Mateo al fútbol?",
+          "options": [
+            "Muy bien",
+            "Solo",
+            "Mal"
+          ],
+          "answer": 2,
+          "why": "« Somos muy malos, pero es divertido. »"
+        },
+        {
+          "q": "¿Qué no le gusta?",
+          "options": [
+            "Viajar",
+            "Bailar",
+            "Los museos"
+          ],
+          "answer": 1,
+          "why": "« No me gusta bailar. »"
+        }
+      ]
+    }
+  ]
+}

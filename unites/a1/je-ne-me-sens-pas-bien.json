@@ -1,0 +1,1680 @@
+{
+  "version": 1,
+  "id": "a1_je_ne_me_sens_pas_bien",
+  "number": 13,
+  "level": "A1",
+  "theme": "Santé",
+  "title": "Je ne me sens pas bien",
+  "can_do": "Je peux dire où j'ai mal et demander un médicament.",
+  "functions": [
+    {
+      "fr": "Dire comment je me sens",
+      "es": [
+        "No me siento bien.",
+        "Estoy muy cansado."
+      ]
+    },
+    {
+      "fr": "Dire où j'ai mal",
+      "es": [
+        "Me duele la cabeza."
+      ]
+    },
+    {
+      "fr": "Dire mes symptômes",
+      "es": [
+        "Tengo fiebre y tos."
+      ]
+    },
+    {
+      "fr": "Demander un médicament",
+      "es": [
+        "¿Tiene algo para la tos?"
+      ]
+    },
+    {
+      "fr": "Demander comment le prendre",
+      "es": [
+        "¿Cuántas veces al día?"
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Qué le pasa?",
+      "fr": "Qu'est-ce que vous avez ?"
+    },
+    {
+      "es": "¿Desde cuándo?",
+      "fr": "Depuis quand ?"
+    },
+    {
+      "es": "¿Es alérgico a algo?",
+      "fr": "Vous êtes allergique à quelque chose ?"
+    },
+    {
+      "es": "¡Que te mejores!",
+      "fr": "Soigne-toi bien !"
+    }
+  ],
+  "words": [
+    {
+      "es": "la cabeza",
+      "fr": "la tête",
+      "example": {
+        "es": "Me duele la cabeza.",
+        "form": "cabeza",
+        "fr": "J'ai mal à la tête."
+      }
+    },
+    {
+      "es": "el ojo",
+      "fr": "l'œil",
+      "example": {
+        "es": "Tengo los ojos rojos.",
+        "form": "ojos",
+        "fr": "J'ai les yeux rouges."
+      }
+    },
+    {
+      "es": "la boca",
+      "fr": "la bouche",
+      "example": {
+        "es": "Abra la boca, por favor.",
+        "form": "boca",
+        "fr": "Ouvrez la bouche, s'il vous plaît."
+      }
+    },
+    {
+      "es": "la nariz",
+      "fr": "le nez",
+      "example": {
+        "es": "Tengo la nariz roja.",
+        "form": "nariz",
+        "fr": "J'ai le nez rouge."
+      }
+    },
+    {
+      "es": "la oreja",
+      "fr": "l'oreille",
+      "example": {
+        "es": "Esta oreja está muy roja.",
+        "form": "oreja",
+        "fr": "Cette oreille est très rouge."
+      }
+    },
+    {
+      "es": "la garganta",
+      "fr": "la gorge",
+      "example": {
+        "es": "Me duele la garganta.",
+        "form": "garganta",
+        "fr": "J'ai mal à la gorge."
+      }
+    },
+    {
+      "es": "el diente",
+      "fr": "la dent",
+      "example": {
+        "es": "Le duele un diente.",
+        "form": "diente",
+        "fr": "Il a mal à une dent."
+      }
+    },
+    {
+      "es": "el brazo",
+      "fr": "le bras",
+      "example": {
+        "es": "Me duele el brazo derecho.",
+        "form": "brazo",
+        "fr": "J'ai mal au bras droit."
+      }
+    },
+    {
+      "es": "la mano",
+      "fr": "la main",
+      "note": "féminin, malgré le -o",
+      "example": {
+        "es": "Tengo las manos frías.",
+        "form": "manos",
+        "fr": "J'ai les mains froides."
+      }
+    },
+    {
+      "es": "la pierna",
+      "fr": "la jambe",
+      "example": {
+        "es": "Corro mucho y me duelen las piernas.",
+        "form": "piernas",
+        "fr": "Je cours beaucoup et j'ai mal aux jambes."
+      }
+    },
+    {
+      "es": "el pie",
+      "fr": "le pied",
+      "example": {
+        "es": "Me duelen los pies.",
+        "form": "pies",
+        "fr": "J'ai mal aux pieds."
+      }
+    },
+    {
+      "es": "la espalda",
+      "fr": "le dos",
+      "example": {
+        "es": "A mi padre le duele la espalda.",
+        "form": "espalda",
+        "fr": "Mon père a mal au dos."
+      }
+    },
+    {
+      "es": "el estómago",
+      "fr": "l'estomac, le ventre",
+      "example": {
+        "es": "Me duele el estómago.",
+        "form": "estómago",
+        "fr": "J'ai mal au ventre."
+      }
+    },
+    {
+      "es": "la fiebre",
+      "fr": "la fièvre",
+      "example": {
+        "es": "El niño tiene fiebre.",
+        "form": "fiebre",
+        "fr": "L'enfant a de la fièvre."
+      }
+    },
+    {
+      "es": "la tos",
+      "fr": "la toux",
+      "example": {
+        "es": "Tengo tos por la noche.",
+        "form": "tos",
+        "fr": "Je tousse la nuit."
+      }
+    },
+    {
+      "es": "la gripe",
+      "fr": "la grippe",
+      "example": {
+        "es": "En invierno hay mucha gripe.",
+        "form": "gripe",
+        "fr": "En hiver, il y a beaucoup de grippe."
+      }
+    },
+    {
+      "es": "el resfriado",
+      "fr": "le rhume",
+      "example": {
+        "es": "Solo es un resfriado.",
+        "form": "resfriado",
+        "fr": "C'est juste un rhume."
+      }
+    },
+    {
+      "es": "el dolor",
+      "fr": "la douleur",
+      "example": {
+        "es": "Tengo dolor de espalda.",
+        "form": "dolor",
+        "fr": "J'ai mal au dos."
+      }
+    },
+    {
+      "es": "la medicina",
+      "fr": "le médicament",
+      "example": {
+        "es": "Esta medicina es para la tos.",
+        "form": "medicina",
+        "fr": "Ce médicament est pour la toux."
+      }
+    },
+    {
+      "es": "la pastilla",
+      "fr": "le comprimé",
+      "example": {
+        "es": "Una pastilla después de comer.",
+        "form": "pastilla",
+        "fr": "Un comprimé après le repas."
+      }
+    },
+    {
+      "es": "el jarabe",
+      "fr": "le sirop",
+      "example": {
+        "es": "El jarabe está muy malo.",
+        "form": "jarabe",
+        "fr": "Le sirop est très mauvais."
+      }
+    },
+    {
+      "es": "la receta",
+      "fr": "l'ordonnance",
+      "note": "veut aussi dire « la recette de cuisine »",
+      "example": {
+        "es": "Necesita una receta.",
+        "form": "receta",
+        "fr": "Vous avez besoin d'une ordonnance."
+      }
+    },
+    {
+      "es": "la cita",
+      "fr": "le rendez-vous",
+      "example": {
+        "es": "Tengo cita a las once.",
+        "form": "cita",
+        "fr": "J'ai rendez-vous à onze heures."
+      }
+    },
+    {
+      "es": "la alergia",
+      "fr": "l'allergie",
+      "example": {
+        "es": "Tengo alergia a los gatos.",
+        "form": "alergia",
+        "fr": "J'ai une allergie aux chats."
+      }
+    },
+    {
+      "es": "enfermo",
+      "fr": "malade",
+      "example": {
+        "es": "Mi hija está enferma.",
+        "form": "enferma",
+        "fr": "Ma fille est malade."
+      }
+    },
+    {
+      "es": "cansado",
+      "fr": "fatigué",
+      "example": {
+        "es": "Estoy muy cansado.",
+        "form": "cansado",
+        "fr": "Je suis très fatigué."
+      }
+    },
+    {
+      "es": "mejor",
+      "fr": "mieux",
+      "example": {
+        "es": "Hoy estoy mejor.",
+        "form": "mejor",
+        "fr": "Aujourd'hui, je vais mieux."
+      }
+    },
+    {
+      "es": "peor",
+      "fr": "pire, moins bien",
+      "example": {
+        "es": "Por la noche estoy peor.",
+        "form": "peor",
+        "fr": "La nuit, je vais moins bien."
+      }
+    },
+    {
+      "es": "doler",
+      "fr": "faire mal",
+      "example": {
+        "es": "¿Te duele mucho?",
+        "form": "duele",
+        "fr": "Ça te fait très mal ?"
+      }
+    },
+    {
+      "es": "descansar",
+      "fr": "se reposer",
+      "example": {
+        "es": "Tiene que descansar.",
+        "form": "descansar",
+        "fr": "Vous devez vous reposer."
+      }
+    },
+    {
+      "es": "sentirse",
+      "fr": "se sentir",
+      "example": {
+        "es": "No me siento bien.",
+        "form": "siento",
+        "fr": "Je ne me sens pas bien."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "J'ai mal à…",
+      "lines": [
+        "« Me duele » + une partie du corps : « me duele la cabeza ». Plusieurs : « me duelen los pies ».",
+        "On dit « la cabeza », pas « mi cabeza ».",
+        "Même modèle que « me gusta » : me duele, te duele, le duele, nos duele, os duele, les duele."
+      ],
+      "examples": [
+        {
+          "es": "¿Le duele la garganta?",
+          "fr": "Vous avez mal à la gorge ?"
+        },
+        {
+          "es": "Me duelen los ojos.",
+          "fr": "J'ai mal aux yeux."
+        }
+      ]
+    },
+    {
+      "title": "Estar pour un état",
+      "lines": [
+        "« Estar » pour dire comment on va : estoy enfermo, estoy cansada, estoy mejor.",
+        "L'adjectif s'accorde : « él está enfermo », « ella está enferma ».",
+        "Mais on dit « tener » avec un nom : tengo fiebre, tengo tos, tengo alergia."
+      ],
+      "examples": [
+        {
+          "es": "Mi hijo está enfermo, tiene fiebre.",
+          "fr": "Mon fils est malade, il a de la fièvre."
+        },
+        {
+          "es": "Estamos cansados.",
+          "fr": "Nous sommes fatigués."
+        }
+      ]
+    },
+    {
+      "title": "Combien de fois",
+      "lines": [
+        "« Una vez, dos veces, tres veces al día » : une, deux, trois fois par jour.",
+        "« Antes de comer », « después de comer » : avant, après le repas.",
+        "« Cada ocho horas » : toutes les huit heures."
+      ],
+      "examples": [
+        {
+          "es": "Una pastilla dos veces al día.",
+          "fr": "Un comprimé deux fois par jour."
+        },
+        {
+          "es": "El jarabe, antes de dormir.",
+          "fr": "Le sirop, avant de dormir."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Pour un petit problème, on demande d'abord conseil à la pharmacie.",
+    "Le numéro d'urgence est le 112, gratuit, partout en Espagne.",
+    "On va d'abord au « centro de salud » du quartier, puis, si besoin, à l'hôpital."
+  ],
+  "task": {
+    "can_do": "Je peux expliquer mon problème à la pharmacie.",
+    "brief": "Tu es malade et tu vas à la pharmacie. Explique ton problème et demande un médicament.",
+    "scene": "Tu es pharmacienne à Saragosse. Tu poses des questions avant de conseiller un médicament.",
+    "obstacles": [
+      "Tu demandes depuis quand la personne est malade.",
+      "Tu demandes si elle est allergique."
+    ],
+    "success": "L'apprenant a dit ses symptômes et sait comment prendre le médicament.",
+    "formal": true
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "J'ai mal à la tête",
+      "goal": "Tu sauras dire que tu ne vas pas bien et où tu as mal.",
+      "co": "co1",
+      "gist": {
+        "q": "Que se passe-t-il ?",
+        "options": [
+          "Mario est en retard",
+          "Mario cherche du travail",
+          "Mario est malade"
+        ],
+        "answer": 2,
+        "why": "« No me siento bien. »"
+      },
+      "words": [
+        "la cabeza",
+        "el ojo",
+        "la nariz",
+        "la garganta",
+        "la mano",
+        "la pierna",
+        "el pie",
+        "la espalda",
+        "el estómago",
+        "la fiebre",
+        "doler",
+        "sentirse"
+      ],
+      "grammar": "J'ai mal à…",
+      "phrases": [
+        {
+          "es": "Me duele la cabeza.",
+          "fr": "J'ai mal à la tête.",
+          "swap": {
+            "es": "Me duele la garganta.",
+            "fr": "J'ai mal à la gorge."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "Me duelen los pies.",
+          "fr": "J'ai mal aux pieds.",
+          "swap": {
+            "es": "Me duelen los ojos.",
+            "fr": "J'ai mal aux yeux."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "No me siento bien.",
+          "fr": "Je ne me sens pas bien.",
+          "swap": {
+            "es": "Me siento muy mal.",
+            "fr": "Je me sens très mal."
+          }
+        },
+        {
+          "es": "Tengo un poco de fiebre.",
+          "fr": "J'ai un peu de fièvre.",
+          "swap": {
+            "es": "Tengo mucha fiebre.",
+            "fr": "J'ai beaucoup de fièvre."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Qué te pasa?",
+          "options": [
+            "Par où tu passes ?",
+            "Que fais-tu ?",
+            "Qu'est-ce que tu as ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Te duele mucho?",
+          "options": [
+            "Ça te fait très mal ?",
+            "Tu dors beaucoup ?",
+            "Tu en veux beaucoup ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¡Que te mejores!",
+          "options": [
+            "C'est mieux !",
+            "Soigne-toi bien !",
+            "Tu es le meilleur !"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Me ___ la espalda.",
+            "answer": "duele",
+            "fr": "J'ai mal au dos."
+          },
+          {
+            "prompt": "Me ___ las piernas.",
+            "answer": "duelen",
+            "fr": "J'ai mal aux jambes."
+          },
+          {
+            "prompt": "No me ___ bien.",
+            "answer": "siento",
+            "fr": "Je ne me sens pas bien."
+          }
+        ],
+        "brief": "Tu ne peux pas aller au travail ou en cours. Écris trois phrases : comment tu te sens, où tu as mal, et quand tu reviens.",
+        "checks": [
+          "comment tu te sens",
+          "où tu as mal",
+          "quand tu reviens"
+        ],
+        "model": "Buenos días: No me siento bien. Me duele la cabeza y tengo fiebre. Vuelvo el jueves."
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu es au travail et tu ne vas pas bien. Explique à ta collègue Irene ce que tu as, et dis que tu rentres chez toi.",
+        "visible": "¿Qué te pasa?\nCabeza, garganta, estómago…",
+        "boxes": [
+          {
+            "label": "Ce que tu as",
+            "hint": "Dis où tu as mal, ou comment tu te sens.",
+            "model": "Me duele la cabeza.",
+            "ask": "¿Te duele algo?",
+            "counts": "Il dit où il a mal ou qu'il ne va pas bien ; en réponse à « ¿te duele algo? », une partie du corps suffit.",
+            "reply": "¡Ay, pobre!"
+          },
+          {
+            "label": "La fièvre",
+            "hint": "Dis si tu as de la fièvre.",
+            "model": "Sí, tengo fiebre.",
+            "ask": "¿Tienes fiebre?",
+            "counts": "Il dit s'il a de la fièvre ou non ; « sí » ou « no » suffit en réponse."
+          },
+          {
+            "label": "Rentrer",
+            "hint": "Dis que tu rentres chez toi.",
+            "model": "Voy a casa.",
+            "ask": "¿Qué haces: trabajas o vas a casa?",
+            "counts": "Il dit qu'il rentre à la maison, qu'il va chez le médecin ou qu'il reste ; en réponse à la question, un mot suffit."
+          }
+        ],
+        "opening": "¡Uy! ¿Qué te pasa?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Que te mejores!",
+        "scene": "Tu es Irene, une collègue de l'apprenant. Vous êtes au bureau, à Madrid. Tu vois qu'il n'a pas l'air bien et tu t'inquiètes."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Quelque chose pour la toux",
+      "goal": "Tu sauras demander un médicament et comprendre comment le prendre.",
+      "co": "co2",
+      "gist": {
+        "q": "Que veut le client ?",
+        "options": [
+          "Un sirop pour sa fille",
+          "Un rendez-vous",
+          "Des lunettes"
+        ],
+        "answer": 0,
+        "why": "« ¿Tiene algo para la tos? »"
+      },
+      "words": [
+        "la tos",
+        "la gripe",
+        "el resfriado",
+        "el dolor",
+        "la medicina",
+        "la pastilla",
+        "el jarabe",
+        "la receta",
+        "la alergia"
+      ],
+      "grammar": "Combien de fois",
+      "phrases": [
+        {
+          "es": "¿Tiene algo para la tos?",
+          "fr": "Vous avez quelque chose pour la toux ?",
+          "swap": {
+            "es": "¿Tiene algo para la garganta?",
+            "fr": "Vous avez quelque chose pour la gorge ?"
+          }
+        },
+        {
+          "es": "¿Cuántas veces al día?",
+          "fr": "Combien de fois par jour ?",
+          "swap": {
+            "es": "¿Cuántas pastillas al día?",
+            "fr": "Combien de comprimés par jour ?"
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "Tengo alergia a los gatos.",
+          "fr": "J'ai une allergie aux chats.",
+          "swap": {
+            "es": "No tengo alergia a nada.",
+            "fr": "Je ne suis allergique à rien."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "¿Antes o después de comer?",
+          "fr": "Avant ou après le repas ?",
+          "swap": {
+            "es": "¿Antes o después de dormir?",
+            "fr": "Avant ou après avoir dormi ?"
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Desde cuándo?",
+          "options": [
+            "D'où ?",
+            "Combien ?",
+            "Depuis quand ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Dos veces al día.",
+          "options": [
+            "Deux fois par jour.",
+            "Pendant deux jours.",
+            "Un jour sur deux."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Es alérgico a algo?",
+          "options": [
+            "Vous êtes content de quelque chose ?",
+            "Vous êtes allergique à quelque chose ?",
+            "Vous prenez quelque chose ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Una pastilla tres ___ al día.",
+            "answer": "veces",
+            "fr": "Un comprimé trois fois par jour."
+          },
+          {
+            "prompt": "¿Tiene algo ___ la tos?",
+            "answer": "para",
+            "fr": "Vous avez quelque chose pour la toux ?"
+          },
+          {
+            "prompt": "___ alergia a los gatos.",
+            "answer": "Tengo",
+            "fr": "J'ai une allergie aux chats."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce2",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Erik est malade et t'écrit. Réponds-lui en trois phrases : dis-lui quel médicament prendre, combien de fois par jour, et un conseil.",
+        "visible": "Hola. Estoy enfermo: tengo tos y me duele la garganta. ¿Qué tomo? ¿Cuántas veces al día? ¿Voy a clase mañana?\nErik",
+        "visible_fr": "Salut. Je suis malade : je tousse et j'ai mal à la gorge. Qu'est-ce que je prends ? Combien de fois par jour ? Je vais en cours demain ?\nErik",
+        "boxes": [
+          {
+            "label": "Le médicament",
+            "hint": "Dis ce qu'il doit prendre : un sirop, des comprimés…",
+            "model": "En la farmacia hay un jarabe para la tos."
+          },
+          {
+            "label": "Combien de fois",
+            "hint": "Dis combien de fois par jour, ou quand.",
+            "model": "Tres veces al día, después de comer."
+          },
+          {
+            "label": "Un conseil",
+            "hint": "Dis-lui de se reposer, de boire, de rester chez lui…",
+            "model": "Tienes que descansar."
+          }
+        ],
+        "model": "¡Hola, Erik! En la farmacia hay un jarabe muy bueno para la tos. Tres veces al día, después de comer. Mañana no vas a clase: tienes que descansar."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Prendre rendez-vous",
+      "goal": "Tu sauras prendre rendez-vous chez le médecin et donner des nouvelles.",
+      "co": "co3",
+      "gist": {
+        "q": "Pourquoi appelle-t-il ?",
+        "options": [
+          "Pour parler à un collègue",
+          "Pour voir un médecin",
+          "Pour commander un repas"
+        ],
+        "answer": 1,
+        "why": "« Necesito una cita. »"
+      },
+      "words": [
+        "la boca",
+        "la oreja",
+        "el diente",
+        "el brazo",
+        "la cita",
+        "enfermo",
+        "cansado",
+        "mejor",
+        "peor",
+        "descansar"
+      ],
+      "grammar": "Estar pour un état",
+      "phrases": [
+        {
+          "es": "Necesito una cita.",
+          "fr": "J'ai besoin d'un rendez-vous.",
+          "swap": {
+            "es": "Necesito una receta.",
+            "fr": "J'ai besoin d'une ordonnance."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "Mi hijo está enfermo.",
+          "fr": "Mon fils est malade.",
+          "swap": {
+            "es": "Mi hija está enferma.",
+            "fr": "Ma fille est malade."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "Hoy estoy mejor.",
+          "fr": "Aujourd'hui, je vais mieux.",
+          "swap": {
+            "es": "Hoy estoy peor.",
+            "fr": "Aujourd'hui, je vais moins bien."
+          },
+          "sounds": [
+            "jota",
+            "r"
+          ]
+        },
+        {
+          "es": "Me duele un diente.",
+          "fr": "J'ai mal à une dent.",
+          "swap": {
+            "es": "Me duele el brazo.",
+            "fr": "J'ai mal au bras."
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Le va bien a las cinco?",
+          "options": [
+            "Il va bien depuis cinq heures ?",
+            "Vous y allez à cinq ?",
+            "Cinq heures, ça vous va ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Tiene que descansar.",
+          "options": [
+            "Vous devez vous reposer.",
+            "Vous devez descendre.",
+            "Vous devez danser."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Es urgente?",
+          "options": [
+            "C'est fermé ?",
+            "C'est urgent ?",
+            "C'est grand ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Mi hermana ___ enferma.",
+            "answer": "está",
+            "fr": "Ma sœur est malade."
+          },
+          {
+            "prompt": "Mi madre está muy ___.",
+            "answer": "cansada",
+            "fr": "Ma mère est très fatiguée."
+          },
+          {
+            "prompt": "Hoy no tengo ___.",
+            "answer": "fiebre",
+            "fr": "Aujourd'hui, je n'ai pas de fièvre."
+          }
+        ],
+        "brief": "Écris au centre de santé : qui est malade, ce qu'il ou elle a, et quand tu peux venir.",
+        "checks": [
+          "qui est malade",
+          "le problème",
+          "quand tu peux venir"
+        ],
+        "model": "Buenos días: Mi hijo está enfermo. Tiene fiebre y tos. ¿Hay una cita mañana por la tarde?"
+      },
+      "ce": "ce3",
+      "culture": [
+        1,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu appelles le centre de santé. Demande un rendez-vous, explique ton problème et choisis une heure.",
+        "visible": "CENTRO DE SALUD LA PAZ\nCitas hoy: a las once, a las doce, a las cinco",
+        "boxes": [
+          {
+            "label": "Un rendez-vous",
+            "hint": "Demande un rendez-vous.",
+            "model": "Necesito una cita.",
+            "ask": "¿Quiere una cita?",
+            "counts": "Il demande un rendez-vous ou à voir un médecin, ou répond oui."
+          },
+          {
+            "label": "Ton problème",
+            "hint": "Dis où tu as mal, ou ce que tu as.",
+            "model": "Me duele mucho la espalda.",
+            "ask": "¿Qué le pasa?",
+            "counts": "Il dit où il a mal ou un symptôme ; un mot suffit en réponse.",
+            "reply": "¡Vaya!"
+          },
+          {
+            "label": "Une heure",
+            "hint": "Choisis une heure. Si elle est prise, prends-en une autre.",
+            "model": "A las once.",
+            "ask": "¿A las once, a las doce o a las cinco?",
+            "choices": {
+              "once": null,
+              "doce": null,
+              "cinco": null
+            },
+            "counts": "Il choisit une heure.",
+            "refuse_first": {
+              "say": "Lo siento, esa hora ya no está libre.",
+              "ask": "¿A las {others}?"
+            }
+          },
+          {
+            "label": "Ton nom",
+            "hint": "Donne ton nom.",
+            "model": "Me llamo Paul Martin.",
+            "ask": "¿Cómo se llama?",
+            "counts": "Il donne son nom ou son prénom."
+          }
+        ],
+        "opening": "Centro de salud, buenos días.",
+        "idle": "¿Algo más?",
+        "closing": "¡Hasta luego!",
+        "scene": "Tu es à l'accueil du centre de santé La Paz, à Saragosse, au téléphone. Il y a trois heures libres aujourd'hui : onze heures, midi et cinq heures, avec la docteure Gil. Tu ne donnes aucun conseil médical."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "À la pharmacie",
+      "goal": "Tu sauras expliquer ton problème en entier et vérifier comment prendre un médicament.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Tu es malade. Écris à un ami en 30 à 40 mots : comment tu te sens, où tu as mal, ce que tu prends, et pourquoi tu ne viens pas samedi.",
+        "checks": [
+          "comment tu te sens",
+          "où tu as mal",
+          "ce que tu prends",
+          "samedi",
+          "30 à 40 mots"
+        ],
+        "model": "¡Hola, Ciro! Estoy en la cama porque tengo gripe. Me duelen la cabeza y la espalda y estoy muy cansado. Tomo unas pastillas tres veces al día. Lo siento, el sábado no voy a tu fiesta. ¡Un abrazo!"
+      },
+      "ce": "ce5",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu entres dans une pharmacie de Saragosse. Dis ce que tu as, réponds aux questions, et vérifie bien combien de fois prendre le médicament.",
+        "visible": "FARMACIA\nDis ce que tu as, depuis quand, et tes allergies",
+        "boxes": [
+          {
+            "label": "Ton problème",
+            "hint": "Dis où tu as mal, ou ce que tu as.",
+            "model": "Me duele la garganta.",
+            "ask": "¿Qué le duele?",
+            "counts": "Il dit où il a mal ou un symptôme ; un mot suffit en réponse.",
+            "reply": "¡Vaya, lo siento!"
+          },
+          {
+            "label": "Depuis quand",
+            "hint": "Dis depuis combien de temps.",
+            "model": "Desde ayer.",
+            "ask": "¿Desde cuándo?",
+            "counts": "Il dit depuis quand : un jour, un nombre de jours, hier, ce matin. Un mot suffit en réponse."
+          },
+          {
+            "label": "Les allergies",
+            "hint": "Dis si tu es allergique à quelque chose.",
+            "model": "No tengo alergia a nada.",
+            "ask": "¿Tiene alergia a algo?",
+            "counts": "Il dit s'il a une allergie ou non ; « no » suffit en réponse.",
+            "reply": "Muy bien. Estas pastillas, dos veces al día, después de comer."
+          },
+          {
+            "label": "Vérifier",
+            "hint": "On se trompe sur le nombre de fois : redis le bon.",
+            "model": "No, dos veces al día, ¿no?",
+            "last_call": "Entonces, doce veces al día, ¿no?",
+            "counts": "Après « doce veces al día », il dit que c'est deux fois, ou répond non. Répéter « dos veces » avant cette erreur ne compte pas.",
+            "reply": "¡Ay, perdón! Dos veces, sí."
+          }
+        ],
+        "opening": "Buenas tardes. ¿Qué le pasa?",
+        "idle": "¿Algo más?",
+        "closing": "¡Que se mejore! ¡Hasta luego!",
+        "scene": "Tu es pharmacienne à Saragosse. Pour un petit problème, tu proposes des comprimés doux, à prendre deux fois par jour, après le repas. Tu ne donnes aucun nom de médicament et aucun autre conseil médical.",
+        "shown": {
+          "after": 2,
+          "text": "Sur la boîte : 2 veces al día"
+        }
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Ça ne va pas",
+      "speakers": {
+        "Irene": "f",
+        "Mario": "m"
+      },
+      "lines": [
+        [
+          "Irene",
+          "¿Qué te pasa, Mario?"
+        ],
+        [
+          "Mario",
+          "No me siento bien. Me duele la cabeza."
+        ],
+        [
+          "Irene",
+          "¿Tienes fiebre?"
+        ],
+        [
+          "Mario",
+          "Creo que sí. Tengo mucho frío."
+        ],
+        [
+          "Irene",
+          "Entonces, a casa. Yo hablo con el jefe."
+        ]
+      ],
+      "lines_fr": [
+        "Qu'est-ce que tu as, Mario ?",
+        "Je ne me sens pas bien. J'ai mal à la tête.",
+        "Tu as de la fièvre ?",
+        "Je crois que oui. J'ai très froid.",
+        "Alors, à la maison. Moi, je parle au chef."
+      ],
+      "questions": [
+        {
+          "q": "¿Con quién habla Irene después?",
+          "options": [
+            "Con el jefe",
+            "Con el médico",
+            "Con la madre de Mario"
+          ],
+          "answer": 0,
+          "why": "« Yo hablo con el jefe. »"
+        },
+        {
+          "q": "¿Dónde están?",
+          "options": [
+            "En casa",
+            "En el hospital",
+            "En el trabajo"
+          ],
+          "answer": 2,
+          "why": "Irene va parler au chef : ils sont au travail."
+        },
+        {
+          "q": "¿Qué más tiene Mario?",
+          "options": [
+            "Calor",
+            "Frío",
+            "Tos"
+          ],
+          "answer": 1,
+          "why": "« Tengo mucho frío. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "À la pharmacie",
+      "speakers": {
+        "Cliente": "m",
+        "Farmacéutica": "f"
+      },
+      "lines": [
+        [
+          "Cliente",
+          "Buenos días. ¿Tiene algo para la tos?"
+        ],
+        [
+          "Farmacéutica",
+          "Sí, este jarabe. ¿Es para usted?"
+        ],
+        [
+          "Cliente",
+          "No, para mi hija. Tiene seis años."
+        ],
+        [
+          "Farmacéutica",
+          "Entonces, este otro. Tres veces al día."
+        ],
+        [
+          "Cliente",
+          "¿Antes o después de comer?"
+        ],
+        [
+          "Farmacéutica",
+          "Después. Son siete euros."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Vous avez quelque chose pour la toux ?",
+        "Oui, ce sirop. C'est pour vous ?",
+        "Non, pour ma fille. Elle a six ans.",
+        "Alors, cet autre-là. Trois fois par jour.",
+        "Avant ou après le repas ?",
+        "Après. Ça fait sept euros."
+      ],
+      "questions": [
+        {
+          "q": "¿Para quién es la medicina?",
+          "options": [
+            "Para él",
+            "Para su hija",
+            "Para su mujer"
+          ],
+          "answer": 1,
+          "why": "« No, para mi hija. »"
+        },
+        {
+          "q": "¿Cuántas veces al día?",
+          "options": [
+            "Tres",
+            "Dos",
+            "Seis"
+          ],
+          "answer": 0,
+          "why": "« Tres veces al día. »"
+        },
+        {
+          "q": "¿Cuándo toma la niña el jarabe?",
+          "options": [
+            "Antes de comer",
+            "Antes de dormir",
+            "Después de comer"
+          ],
+          "answer": 2,
+          "why": "« Después. »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Un rendez-vous",
+      "speakers": {
+        "Recepcionista": "f",
+        "Paciente": "m"
+      },
+      "lines": [
+        [
+          "Recepcionista",
+          "Centro de salud, buenos días."
+        ],
+        [
+          "Paciente",
+          "Hola, necesito una cita. Me duele mucho la espalda."
+        ],
+        [
+          "Recepcionista",
+          "¿Hoy a las doce y media?"
+        ],
+        [
+          "Paciente",
+          "A esa hora trabajo. ¿Y por la tarde?"
+        ],
+        [
+          "Recepcionista",
+          "A las cinco, con la doctora Gil."
+        ],
+        [
+          "Paciente",
+          "Perfecto, gracias."
+        ]
+      ],
+      "lines_fr": [
+        "Centre de santé, bonjour.",
+        "Bonjour, j'ai besoin d'un rendez-vous. J'ai très mal au dos.",
+        "Aujourd'hui à midi et demi ?",
+        "À cette heure-là, je travaille. Et l'après-midi ?",
+        "À cinq heures, avec la docteure Gil.",
+        "Parfait, merci."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué necesita el paciente?",
+          "options": [
+            "Una receta",
+            "Una pastilla",
+            "Una cita"
+          ],
+          "answer": 2,
+          "why": "« Necesito una cita. »"
+        },
+        {
+          "q": "¿A qué hora va al médico?",
+          "options": [
+            "A las doce y media",
+            "A las cinco",
+            "A las dos"
+          ],
+          "answer": 1,
+          "why": "« A las cinco, con la doctora Gil. »"
+        },
+        {
+          "q": "¿Qué le duele?",
+          "options": [
+            "La espalda",
+            "La pierna",
+            "La garganta"
+          ],
+          "answer": 0,
+          "why": "« Me duele mucho la espalda. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Le conseil de Radio Salud",
+      "speakers": {
+        "Doctora": "f"
+      },
+      "lines": [
+        [
+          "Doctora",
+          "¿Tiene un resfriado? Tranquilo, no es grave."
+        ],
+        [
+          "Doctora",
+          "Hay que descansar y beber mucha agua."
+        ],
+        [
+          "Doctora",
+          "La sopa caliente es buena para la garganta."
+        ],
+        [
+          "Doctora",
+          "¿Tiene fiebre tres días? Llame a su médico."
+        ],
+        [
+          "Doctora",
+          "Y, por favor, no vaya al trabajo."
+        ]
+      ],
+      "lines_fr": [
+        "Vous avez un rhume ? Rassurez-vous, ce n'est pas grave.",
+        "Il faut se reposer et boire beaucoup d'eau.",
+        "La soupe chaude est bonne pour la gorge.",
+        "Vous avez de la fièvre pendant trois jours ? Appelez votre médecin.",
+        "Et, s'il vous plaît, n'allez pas au travail."
+      ],
+      "questions": [
+        {
+          "q": "¿De qué habla la doctora?",
+          "options": [
+            "Del resfriado",
+            "De la gripe",
+            "De las alergias"
+          ],
+          "answer": 0,
+          "why": "« ¿Tiene un resfriado? »"
+        },
+        {
+          "q": "¿Adónde no hay que ir?",
+          "options": [
+            "Al hospital",
+            "Al gimnasio",
+            "Al trabajo"
+          ],
+          "answer": 2,
+          "why": "« No vaya al trabajo. »"
+        },
+        {
+          "q": "Con fiebre, ¿cuándo hay que llamar al médico?",
+          "options": [
+            "El primer día",
+            "A los tres días",
+            "A los dos días"
+          ],
+          "answer": 1,
+          "why": "« ¿Tiene fiebre tres días? Llame a su médico. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Chez le dentiste",
+      "speakers": {
+        "Dentista": "m",
+        "Paula": "f"
+      },
+      "lines": [
+        [
+          "Dentista",
+          "Abra la boca, por favor. ¿Le duele aquí?"
+        ],
+        [
+          "Paula",
+          "No, ahí no. Me duele a la izquierda."
+        ],
+        [
+          "Dentista",
+          "Ah, sí. ¿Come mucho chocolate?"
+        ],
+        [
+          "Paula",
+          "Un poco… todos los días."
+        ],
+        [
+          "Dentista",
+          "Una pastilla ahora y vuelva el jueves."
+        ]
+      ],
+      "lines_fr": [
+        "Ouvrez la bouche, s'il vous plaît. Ça vous fait mal ici ?",
+        "Non, pas là. J'ai mal à gauche.",
+        "Ah oui. Vous mangez beaucoup de chocolat ?",
+        "Un peu… tous les jours.",
+        "Un comprimé maintenant, et revenez jeudi."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde le duele a Paula?",
+          "options": [
+            "A la derecha",
+            "A la izquierda",
+            "En la garganta"
+          ],
+          "answer": 1,
+          "why": "« Me duele a la izquierda. »"
+        },
+        {
+          "q": "¿Qué come todos los días?",
+          "options": [
+            "Chocolate",
+            "Fruta",
+            "Pan"
+          ],
+          "answer": 0,
+          "why": "« Un poco… todos los días. »"
+        },
+        {
+          "q": "¿Cuándo vuelve Paula?",
+          "options": [
+            "El martes",
+            "Mañana",
+            "El jueves"
+          ],
+          "answer": 2,
+          "why": "« Vuelva el jueves. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Grand-père va mieux",
+      "speakers": {
+        "Abuelo": "m",
+        "Nieta": "f"
+      },
+      "lines": [
+        [
+          "Nieta",
+          "Abuelo, ¿cómo estás hoy?"
+        ],
+        [
+          "Abuelo",
+          "Mejor. Ya no tengo fiebre."
+        ],
+        [
+          "Nieta",
+          "¿Y la tos?"
+        ],
+        [
+          "Abuelo",
+          "Solo por la noche. Y estoy cansado."
+        ],
+        [
+          "Nieta",
+          "¿Tomas las pastillas?"
+        ],
+        [
+          "Abuelo",
+          "Sí, dos al día. ¡Pero el jarabe, no!"
+        ]
+      ],
+      "lines_fr": [
+        "Papi, comment vas-tu aujourd'hui ?",
+        "Mieux. Je n'ai plus de fièvre.",
+        "Et la toux ?",
+        "Seulement la nuit. Et je suis fatigué.",
+        "Tu prends les comprimés ?",
+        "Oui, deux par jour. Mais le sirop, non !"
+      ],
+      "questions": [
+        {
+          "q": "¿Cuántas pastillas toma al día?",
+          "options": [
+            "Dos",
+            "Tres",
+            "Una"
+          ],
+          "answer": 0,
+          "why": "« Sí, dos al día. »"
+        },
+        {
+          "q": "¿Cuándo tiene tos?",
+          "options": [
+            "Por la mañana",
+            "Todo el día",
+            "Por la noche"
+          ],
+          "answer": 2,
+          "why": "« Solo por la noche. »"
+        },
+        {
+          "q": "¿Qué no toma el abuelo?",
+          "options": [
+            "Las pastillas",
+            "El jarabe",
+            "La sopa"
+          ],
+          "answer": 1,
+          "why": "« ¡Pero el jarabe, no! »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Le mot pour le professeur",
+      "kind": "message",
+      "text": "Buenos días, profesora:\n\nMi hija Alma está enferma y hoy no va a clase. Tiene fiebre y le duele mucho la garganta. Tenemos cita con el médico a las once.\n\n¿Qué deberes hay para mañana?\n\nGracias,\nVíctor Sanz",
+      "text_fr": "Bonjour madame,\n\nMa fille Alma est malade et ne va pas en cours aujourd'hui. Elle a de la fièvre et très mal à la gorge. Nous avons rendez-vous chez le médecin à onze heures.\n\nQuels sont les devoirs pour demain ?\n\nMerci,\nVíctor Sanz",
+      "questions": [
+        {
+          "q": "¿Quién está enfermo?",
+          "options": [
+            "Víctor",
+            "La profesora",
+            "Alma"
+          ],
+          "answer": 2,
+          "why": "« Mi hija Alma está enferma. »"
+        },
+        {
+          "q": "¿A qué hora es la cita?",
+          "options": [
+            "A las diez",
+            "A las once",
+            "A las nueve"
+          ],
+          "answer": 1,
+          "why": "« Tenemos cita con el médico a las once. »"
+        },
+        {
+          "q": "¿Quién escribe el mensaje?",
+          "options": [
+            "El padre de Alma",
+            "La madre de Alma",
+            "La profesora"
+          ],
+          "answer": 0,
+          "why": "« Mi hija Alma… » Le message est signé Víctor."
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "La notice",
+      "kind": "form",
+      "text": "TOSIL, jarabe para la tos\n\nAdultos: 10 ml, tres veces al día.\nNiños de 6 a 12 años: 5 ml, dos veces al día.\nNiños de 0 a 5 años: no tomar.\n\nTomar después de comer.\nMáximo: cinco días.\n¿No está mejor? Hable con su médico.",
+      "text_fr": "TOSIL, sirop pour la toux\n\nAdultes : 10 ml, trois fois par jour.\nEnfants de 6 à 12 ans : 5 ml, deux fois par jour.\nEnfants de 0 à 5 ans : ne pas prendre.\n\nÀ prendre après le repas.\nMaximum : cinq jours.\nVous n'allez pas mieux ? Parlez à votre médecin.",
+      "questions": [
+        {
+          "q": "Tu hijo tiene ocho años. ¿Cuántas veces al día?",
+          "options": [
+            "Tres",
+            "Cinco",
+            "Dos"
+          ],
+          "answer": 2,
+          "why": "De 6 à 12 ans : « dos veces al día »."
+        },
+        {
+          "q": "¿Cuándo se toma?",
+          "options": [
+            "Antes de comer",
+            "Después de comer",
+            "Antes de dormir"
+          ],
+          "answer": 1,
+          "why": "« Tomar después de comer. »"
+        },
+        {
+          "q": "¿Cuántos días, como máximo?",
+          "options": [
+            "Cinco",
+            "Diez",
+            "Tres"
+          ],
+          "answer": 0,
+          "why": "« Máximo: cinco días. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Centre de santé",
+      "kind": "signs",
+      "text": "CENTRO DE SALUD LA PAZ\n\nLunes a viernes, de 8:00 a 20:00\nCitas: 976 555 012 o en recepción\n\nPrimera planta: niños\nSegunda planta: dentista\nTercera planta: doctores Gil y Ramos\n\nUrgencias por la noche: Hospital del Río\nTeléfono de emergencias: 112",
+      "text_fr": "CENTRE DE SANTÉ LA PAZ\n\nDu lundi au vendredi, de 8 h à 20 h\nRendez-vous : 976 555 012 ou à l'accueil\n\nPremier étage : enfants\nDeuxième étage : dentiste\nTroisième étage : docteurs Gil et Ramos\n\nUrgences de nuit : Hôpital del Río\nNuméro d'urgence : 112",
+      "questions": [
+        {
+          "q": "Te duele un diente. ¿A qué planta vas?",
+          "options": [
+            "A la primera",
+            "A la tercera",
+            "A la segunda"
+          ],
+          "answer": 2,
+          "why": "« Segunda planta: dentista. »"
+        },
+        {
+          "q": "¿A qué hora cierra el centro?",
+          "options": [
+            "A las 21:00",
+            "A las 20:00",
+            "A las 22:00"
+          ],
+          "answer": 1,
+          "why": "« De 8:00 a 20:00 »."
+        },
+        {
+          "q": "¿En qué planta están los niños?",
+          "options": [
+            "En la primera",
+            "En la segunda",
+            "En la tercera"
+          ],
+          "answer": 0,
+          "why": "« Primera planta: niños. »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Tu viens à la fête ?",
+      "kind": "chat",
+      "text": "Ciro: ¿Vienes a la fiesta esta noche?\nBea: No puedo. Estoy en la cama.\nCiro: ¿Qué te pasa?\nBea: Me duele todo: la cabeza, las piernas, la espalda…\nCiro: ¡Es gripe!\nBea: No, es el gimnasio. ¡Mi primer día!\nCiro: Ja, ja. ¡Descansa!",
+      "text_fr": "Ciro : Tu viens à la fête ce soir ?\nBea : Je ne peux pas. Je suis au lit.\nCiro : Qu'est-ce que tu as ?\nBea : J'ai mal partout : à la tête, aux jambes, au dos…\nCiro : C'est la grippe !\nBea : Non, c'est la salle de sport. Mon premier jour !\nCiro : Ha, ha. Repose-toi !",
+      "questions": [
+        {
+          "q": "¿Dónde está Bea?",
+          "options": [
+            "En la cama",
+            "En la fiesta",
+            "En el gimnasio"
+          ],
+          "answer": 0,
+          "why": "« Estoy en la cama. »"
+        },
+        {
+          "q": "¿Por qué le duele todo?",
+          "options": [
+            "Por la gripe",
+            "Por el trabajo",
+            "Por el deporte"
+          ],
+          "answer": 2,
+          "why": "« No, es el gimnasio. ¡Mi primer día! »"
+        },
+        {
+          "q": "¿Qué hay esta noche?",
+          "options": [
+            "Una cena",
+            "Una fiesta",
+            "Un partido"
+          ],
+          "answer": 1,
+          "why": "« ¿Vienes a la fiesta esta noche? »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Forum santé",
+      "kind": "web",
+      "text": "PREGUNTA: Trabajo ocho horas con el ordenador. Por la tarde me duelen los ojos y la espalda. ¿Qué hago? (Sonia)\n\nRESPUESTA: Hola, Sonia. Cada hora, descansa cinco minutos y mira lejos. Cambia de silla: tiene que ser cómoda. Y anda media hora todos los días. Si no estás mejor en dos semanas, ve al médico. (Dr. Peña)",
+      "text_fr": "QUESTION : Je travaille huit heures sur l'ordinateur. L'après-midi, j'ai mal aux yeux et au dos. Que faire ? (Sonia)\n\nRÉPONSE : Bonjour Sonia. Toutes les heures, repose-toi cinq minutes et regarde au loin. Change de chaise : elle doit être confortable. Et marche une demi-heure tous les jours. Si tu ne vas pas mieux dans deux semaines, va chez le médecin. (Dr Peña)",
+      "questions": [
+        {
+          "q": "¿Qué le duele a Sonia?",
+          "options": [
+            "Los ojos y la espalda",
+            "La cabeza y los ojos",
+            "Las manos"
+          ],
+          "answer": 0,
+          "why": "« Me duelen los ojos y la espalda. »"
+        },
+        {
+          "q": "Cada hora, ¿cuántos minutos tiene que descansar?",
+          "options": [
+            "Diez",
+            "Quince",
+            "Cinco"
+          ],
+          "answer": 2,
+          "why": "« Cada hora, descansa cinco minutos. »"
+        },
+        {
+          "q": "¿Cuánto tiene que andar al día?",
+          "options": [
+            "Una hora",
+            "Media hora",
+            "Diez minutos"
+          ],
+          "answer": 1,
+          "why": "« Anda media hora todos los días. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Des nouvelles d'Erik",
+      "kind": "message",
+      "text": "Hola, mamá:\n\nEstoy en casa. Tengo un resfriado: me duele la garganta y tengo la nariz muy roja. No tengo fiebre, no es grave.\n\nMi compañera Rocío es muy simpática: compra la comida y hace sopa. En la farmacia tienen unas pastillas muy buenas y ya estoy un poco mejor. El lunes vuelvo a clase.\n\nUn beso,\nErik",
+      "text_fr": "Salut maman,\n\nJe suis à la maison. J'ai un rhume : j'ai mal à la gorge et le nez très rouge. Je n'ai pas de fièvre, ce n'est pas grave.\n\nMa colocataire Rocío est très gentille : elle fait les courses et de la soupe. À la pharmacie, ils ont de très bons comprimés et je vais déjà un peu mieux. Lundi, je retourne en cours.\n\nBises,\nErik",
+      "questions": [
+        {
+          "q": "¿Qué le duele a Erik?",
+          "options": [
+            "La cabeza",
+            "La garganta",
+            "El estómago"
+          ],
+          "answer": 1,
+          "why": "« Me duele la garganta. »"
+        },
+        {
+          "q": "¿Quién hace la sopa?",
+          "options": [
+            "Rocío",
+            "Erik",
+            "Su madre"
+          ],
+          "answer": 0,
+          "why": "« Mi compañera Rocío… hace sopa. »"
+        },
+        {
+          "q": "¿Qué compra Rocío?",
+          "options": [
+            "Las pastillas",
+            "Un jarabe",
+            "La comida"
+          ],
+          "answer": 2,
+          "why": "« Compra la comida y hace sopa. »"
+        }
+      ]
+    }
+  ]
+}

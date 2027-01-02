@@ -1,0 +1,1667 @@
+{
+  "version": 1,
+  "id": "a1_chez_moi",
+  "number": 9,
+  "level": "A1",
+  "theme": "Logement",
+  "title": "Chez moi",
+  "can_do": "Je peux décrire mon logement et dire où sont les choses.",
+  "functions": [
+    {
+      "fr": "Décrire un logement",
+      "es": [
+        "Mi piso es pequeño, pero tiene mucha luz."
+      ]
+    },
+    {
+      "fr": "Dire ce qu'il y a",
+      "es": [
+        "Hay dos habitaciones."
+      ]
+    },
+    {
+      "fr": "Dire où est un objet",
+      "es": [
+        "Las llaves están en la mesa."
+      ]
+    },
+    {
+      "fr": "Dire dans quel état c'est",
+      "es": [
+        "La cocina está limpia."
+      ]
+    },
+    {
+      "fr": "Faire visiter",
+      "es": [
+        "Este es el salón."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Cuántas habitaciones tiene?",
+      "fr": "Il y a combien de chambres ?"
+    },
+    {
+      "es": "¿En qué piso vives?",
+      "fr": "Tu habites à quel étage ?"
+    },
+    {
+      "es": "Pasa, pasa.",
+      "fr": "Entre, entre."
+    },
+    {
+      "es": "Estás en tu casa.",
+      "fr": "Fais comme chez toi."
+    }
+  ],
+  "words": [
+    {
+      "es": "el piso",
+      "fr": "l'appartement, l'étage",
+      "note": "« vivo en el tercer piso » : au troisième étage",
+      "example": {
+        "es": "Mi piso es muy pequeño.",
+        "form": "piso",
+        "fr": "Mon appartement est très petit."
+      }
+    },
+    {
+      "es": "la habitación",
+      "fr": "la chambre, la pièce",
+      "example": {
+        "es": "Hay dos habitaciones.",
+        "form": "habitaciones",
+        "fr": "Il y a deux chambres."
+      }
+    },
+    {
+      "es": "el salón",
+      "fr": "le salon",
+      "example": {
+        "es": "Comemos en el salón.",
+        "form": "salón",
+        "fr": "Nous mangeons dans le salon."
+      }
+    },
+    {
+      "es": "la cocina",
+      "fr": "la cuisine",
+      "example": {
+        "es": "La cocina es nueva.",
+        "form": "cocina",
+        "fr": "La cuisine est neuve."
+      }
+    },
+    {
+      "es": "el baño",
+      "fr": "la salle de bains",
+      "example": {
+        "es": "El baño está a la derecha.",
+        "form": "baño",
+        "fr": "La salle de bains est à droite."
+      }
+    },
+    {
+      "es": "la terraza",
+      "fr": "la terrasse, le balcon",
+      "example": {
+        "es": "Desayuno en la terraza.",
+        "form": "terraza",
+        "fr": "Je prends mon petit-déjeuner sur la terrasse."
+      }
+    },
+    {
+      "es": "el jardín",
+      "fr": "le jardin",
+      "example": {
+        "es": "El perro está en el jardín.",
+        "form": "jardín",
+        "fr": "Le chien est dans le jardin."
+      }
+    },
+    {
+      "es": "la puerta",
+      "fr": "la porte",
+      "example": {
+        "es": "La puerta está abierta.",
+        "form": "puerta",
+        "fr": "La porte est ouverte."
+      }
+    },
+    {
+      "es": "la ventana",
+      "fr": "la fenêtre",
+      "example": {
+        "es": "Hay una ventana grande.",
+        "form": "ventana",
+        "fr": "Il y a une grande fenêtre."
+      }
+    },
+    {
+      "es": "el ascensor",
+      "fr": "l'ascenseur",
+      "example": {
+        "es": "El ascensor no funciona.",
+        "form": "ascensor",
+        "fr": "L'ascenseur ne marche pas."
+      }
+    },
+    {
+      "es": "la llave",
+      "fr": "la clé",
+      "example": {
+        "es": "¿Dónde están las llaves?",
+        "form": "llaves",
+        "fr": "Où sont les clés ?"
+      }
+    },
+    {
+      "es": "la cama",
+      "fr": "le lit",
+      "example": {
+        "es": "La cama es muy cómoda.",
+        "form": "cama",
+        "fr": "Le lit est très confortable."
+      }
+    },
+    {
+      "es": "la silla",
+      "fr": "la chaise",
+      "example": {
+        "es": "Hay cuatro sillas.",
+        "form": "sillas",
+        "fr": "Il y a quatre chaises."
+      }
+    },
+    {
+      "es": "el sofá",
+      "fr": "le canapé",
+      "example": {
+        "es": "El gato duerme en el sofá.",
+        "form": "sofá",
+        "fr": "Le chat dort sur le canapé."
+      }
+    },
+    {
+      "es": "el armario",
+      "fr": "l'armoire, le placard",
+      "example": {
+        "es": "La ropa está en el armario.",
+        "form": "armario",
+        "fr": "Les vêtements sont dans l'armoire."
+      }
+    },
+    {
+      "es": "la lámpara",
+      "fr": "la lampe",
+      "example": {
+        "es": "La lámpara está rota.",
+        "form": "lámpara",
+        "fr": "La lampe est cassée."
+      }
+    },
+    {
+      "es": "la nevera",
+      "fr": "le réfrigérateur",
+      "example": {
+        "es": "La nevera está vacía.",
+        "form": "nevera",
+        "fr": "Le frigo est vide."
+      }
+    },
+    {
+      "es": "la luz",
+      "fr": "la lumière",
+      "example": {
+        "es": "El salón tiene mucha luz.",
+        "form": "luz",
+        "fr": "Le salon est très lumineux."
+      }
+    },
+    {
+      "es": "el alquiler",
+      "fr": "le loyer",
+      "example": {
+        "es": "El alquiler es caro.",
+        "form": "alquiler",
+        "fr": "Le loyer est cher."
+      }
+    },
+    {
+      "es": "el vecino, la vecina",
+      "fr": "le voisin, la voisine",
+      "example": {
+        "es": "Mi vecina es muy simpática.",
+        "form": "vecina",
+        "fr": "Ma voisine est très sympathique."
+      }
+    },
+    {
+      "es": "el gato",
+      "fr": "le chat",
+      "example": {
+        "es": "Mi gato se llama Milo.",
+        "form": "gato",
+        "fr": "Mon chat s'appelle Milo."
+      }
+    },
+    {
+      "es": "el perro",
+      "fr": "le chien",
+      "example": {
+        "es": "Tengo un perro negro.",
+        "form": "perro",
+        "fr": "J'ai un chien noir."
+      }
+    },
+    {
+      "es": "grande",
+      "fr": "grand",
+      "example": {
+        "es": "Es una casa muy grande.",
+        "form": "grande",
+        "fr": "C'est une très grande maison."
+      }
+    },
+    {
+      "es": "nuevo",
+      "fr": "nouveau, neuf",
+      "example": {
+        "es": "Tengo un sofá nuevo.",
+        "form": "nuevo",
+        "fr": "J'ai un nouveau canapé."
+      }
+    },
+    {
+      "es": "cómodo",
+      "fr": "confortable",
+      "example": {
+        "es": "Esta silla es cómoda.",
+        "form": "cómoda",
+        "fr": "Cette chaise est confortable."
+      }
+    },
+    {
+      "es": "limpio",
+      "fr": "propre",
+      "example": {
+        "es": "El baño está limpio.",
+        "form": "limpio",
+        "fr": "La salle de bains est propre."
+      }
+    },
+    {
+      "es": "sucio",
+      "fr": "sale",
+      "example": {
+        "es": "La cocina está sucia.",
+        "form": "sucia",
+        "fr": "La cuisine est sale."
+      }
+    },
+    {
+      "es": "en",
+      "fr": "dans, sur",
+      "example": {
+        "es": "El libro está en la mesa.",
+        "form": "en",
+        "fr": "Le livre est sur la table."
+      }
+    },
+    {
+      "es": "debajo de",
+      "fr": "sous",
+      "example": {
+        "es": "El gato está debajo de la cama.",
+        "form": "debajo de",
+        "fr": "Le chat est sous le lit."
+      }
+    },
+    {
+      "es": "encima de",
+      "fr": "sur, au-dessus de",
+      "example": {
+        "es": "Las llaves están encima de la nevera.",
+        "form": "encima de",
+        "fr": "Les clés sont sur le frigo."
+      }
+    },
+    {
+      "es": "detrás de",
+      "fr": "derrière",
+      "example": {
+        "es": "El perro está detrás de la puerta.",
+        "form": "detrás de",
+        "fr": "Le chien est derrière la porte."
+      }
+    },
+    {
+      "es": "delante de",
+      "fr": "devant",
+      "example": {
+        "es": "Hay una mesa delante de la ventana.",
+        "form": "delante de",
+        "fr": "Il y a une table devant la fenêtre."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Ser ou estar",
+      "lines": [
+        "« Ser » : comment c'est, en général. « El piso es pequeño », « la cama es cómoda ».",
+        "« Estar » : où c'est, ou dans quel état c'est en ce moment. « Está en el salón », « está sucio ».",
+        "Les deux changent le sens : « el baño es pequeño » (toujours), « el baño está limpio » (aujourd'hui)."
+      ],
+      "examples": [
+        {
+          "es": "La cocina es grande, pero está sucia.",
+          "fr": "La cuisine est grande, mais elle est sale."
+        },
+        {
+          "es": "El ascensor está roto.",
+          "fr": "L'ascenseur est cassé."
+        }
+      ]
+    },
+    {
+      "title": "Où sont les choses",
+      "lines": [
+        "« En » veut dire dans ou sur : « en el armario », « en la mesa ».",
+        "encima de, debajo de, delante de, detrás de : toujours avec « de », et de + el donne « del ».",
+        "Une seule chose : « está ». Plusieurs : « están »."
+      ],
+      "examples": [
+        {
+          "es": "Las gafas están debajo del sofá.",
+          "fr": "Les lunettes sont sous le canapé."
+        },
+        {
+          "es": "La silla está delante de la mesa.",
+          "fr": "La chaise est devant la table."
+        }
+      ]
+    },
+    {
+      "title": "Les étages",
+      "lines": [
+        "primero, segundo, tercero, cuarto, quinto, sexto, séptimo.",
+        "Devant un nom masculin : « el primer piso », « el tercer piso ».",
+        "Dans une adresse : « Calle Mayor, 12, 3.º B » se lit « tercero be »."
+      ],
+      "examples": [
+        {
+          "es": "Vivo en el cuarto piso.",
+          "fr": "J'habite au quatrième étage."
+        },
+        {
+          "es": "Es el tercero, a la derecha.",
+          "fr": "C'est le troisième, à droite."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "En Espagne, la plupart des gens vivent en appartement, même dans les petites villes.",
+    "Beaucoup de jeunes partagent un appartement : « compartir piso ». On loue une chambre, avec cuisine et salon communs.",
+    "Les maisons ont des « persianas », des volets roulants qu'on baisse l'été pour garder la fraîcheur."
+  ],
+  "task": {
+    "can_do": "Je peux visiter un logement et poser des questions.",
+    "brief": "Tu visites une chambre à louer. Pose des questions et dis si elle te plaît.",
+    "scene": "Tu loues une chambre dans ton appartement à Grenade : 300 euros par mois, troisième étage.",
+    "obstacles": [
+      "L'ascenseur est cassé. Dis-le seulement si l'apprenant demande.",
+      "Tu as un chat."
+    ],
+    "success": "L'apprenant a posé deux questions et donné son avis.",
+    "formal": false
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Mon appartement",
+      "goal": "Tu sauras décrire ton logement, pièce par pièce.",
+      "co": "co1",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "D'un hôtel",
+          "D'un quartier",
+          "D'un appartement"
+        ],
+        "answer": 2,
+        "why": "« ¿Cómo es el piso, Pablo? »"
+      },
+      "words": [
+        "el piso",
+        "la habitación",
+        "el salón",
+        "la cocina",
+        "el baño",
+        "la terraza",
+        "el jardín",
+        "la ventana",
+        "la luz",
+        "grande",
+        "nuevo"
+      ],
+      "grammar": "Ser ou estar",
+      "phrases": [
+        {
+          "es": "Mi piso es pequeño.",
+          "fr": "Mon appartement est petit.",
+          "swap": {
+            "es": "Mi piso es grande.",
+            "fr": "Mon appartement est grand."
+          }
+        },
+        {
+          "es": "Tiene dos habitaciones.",
+          "fr": "Il a deux chambres.",
+          "swap": {
+            "es": "Tiene una terraza.",
+            "fr": "Il a une terrasse."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "El salón tiene mucha luz.",
+          "fr": "Le salon est très lumineux.",
+          "swap": {
+            "es": "La cocina tiene mucha luz.",
+            "fr": "La cuisine est très lumineuse."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "¿Cuántas habitaciones hay?",
+          "fr": "Il y a combien de chambres ?",
+          "swap": {
+            "es": "¿Cuántos baños hay?",
+            "fr": "Il y a combien de salles de bains ?"
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Cómo es tu casa?",
+          "options": [
+            "Où est ta maison ?",
+            "À qui est la maison ?",
+            "Comment est ta maison ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Solo hay un baño.",
+          "options": [
+            "Il n'y a qu'une salle de bains.",
+            "Il n'y a pas de salle de bains.",
+            "Le bain est chaud."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "No tiene jardín.",
+          "options": [
+            "Le jardin est fermé.",
+            "Il n'y a pas de jardin.",
+            "Il y a deux jardins."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Mi piso ___ grande.",
+            "answer": "es",
+            "fr": "Mon appartement est grand."
+          },
+          {
+            "prompt": "___ tres habitaciones.",
+            "answer": "Hay",
+            "fr": "Il y a trois chambres."
+          },
+          {
+            "prompt": "La cocina ___ nueva.",
+            "answer": "es",
+            "fr": "La cuisine est neuve."
+          }
+        ],
+        "brief": "Décris ton logement en trois phrases : comment il est, combien de pièces il y a, et ce que tu aimes.",
+        "checks": [
+          "comment est ton logement",
+          "les pièces",
+          "ce que tu aimes"
+        ],
+        "model": "Mi piso es pequeño y antiguo. Hay una habitación, un baño y una cocina. Me gusta la terraza."
+      },
+      "ce": "ce1",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Rosa cherche un logement et veut savoir comment est le tien. Décris-le et réponds à ses questions.",
+        "visible": "TON APPARTEMENT\n2 chambres, 1 salle de bains\nUne terrasse",
+        "boxes": [
+          {
+            "label": "Comment il est",
+            "hint": "Dis s'il est grand, petit, neuf…",
+            "model": "Es pequeño, pero tiene mucha luz.",
+            "ask": "¿Es grande o pequeño?",
+            "counts": "Il décrit son logement : taille, âge, lumière."
+          },
+          {
+            "label": "Les chambres",
+            "hint": "Dis combien il y a de chambres.",
+            "model": "Hay dos habitaciones.",
+            "ask": "¿Cuántas habitaciones hay?",
+            "counts": "Il dit le nombre de chambres ; un nombre seul suffit en réponse."
+          },
+          {
+            "label": "La terrasse",
+            "hint": "Dis s'il y a une terrasse.",
+            "model": "Sí, tiene una terraza.",
+            "ask": "¿Y tiene terraza?",
+            "counts": "Il dit qu'il y a une terrasse ou non ; « sí » ou « no » suffit en réponse à « ¿y tiene terraza? »."
+          }
+        ],
+        "opening": "¡Hola! ¿Cómo es tu piso?",
+        "idle": "¿Y qué más?",
+        "closing": "Muchas gracias. ¡Hasta luego!",
+        "scene": "Tu es Rosa, une amie de l'apprenant, à Grenade. Tu cherches un appartement comme le sien. Tu veux savoir comment il est, combien de chambres il y a, et s'il y a une terrasse."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Où sont mes clés ?",
+      "goal": "Tu sauras dire où est un objet et demander où sont tes affaires.",
+      "co": "co2",
+      "gist": {
+        "q": "Quel est le problème ?",
+        "options": [
+          "Inma ne trouve pas ses clés",
+          "Le chat est parti",
+          "La cuisine est sale"
+        ],
+        "answer": 0,
+        "why": "« ¿Dónde están mis llaves? »"
+      },
+      "words": [
+        "la llave",
+        "la cama",
+        "la silla",
+        "el sofá",
+        "el armario",
+        "la lámpara",
+        "la nevera",
+        "el gato",
+        "el perro",
+        "en",
+        "debajo de",
+        "encima de",
+        "detrás de",
+        "delante de"
+      ],
+      "grammar": "Où sont les choses",
+      "phrases": [
+        {
+          "es": "¿Dónde están mis llaves?",
+          "fr": "Où sont mes clés ?",
+          "swap": {
+            "es": "¿Dónde están mis gafas?",
+            "fr": "Où sont mes lunettes ?"
+          }
+        },
+        {
+          "es": "Está debajo de la cama.",
+          "fr": "C'est sous le lit.",
+          "swap": {
+            "es": "Está encima de la mesa.",
+            "fr": "C'est sur la table."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "Están en el armario.",
+          "fr": "Ils sont dans l'armoire.",
+          "swap": {
+            "es": "Están en la nevera.",
+            "fr": "Ils sont dans le frigo."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "El gato está detrás del sofá.",
+          "fr": "Le chat est derrière le canapé.",
+          "swap": {
+            "es": "El perro está delante de la puerta.",
+            "fr": "Le chien est devant la porte."
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "Aquí no está.",
+          "options": [
+            "C'est par ici.",
+            "Il n'est pas tard.",
+            "Ce n'est pas ici."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Mira debajo de la silla.",
+          "options": [
+            "Regarde sous la chaise.",
+            "Assieds-toi sur la chaise.",
+            "Regarde derrière la chaise."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Qué buscas?",
+          "options": [
+            "Que bois-tu ?",
+            "Que cherches-tu ?",
+            "Où vas-tu ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Las llaves ___ en la mesa.",
+            "answer": "están",
+            "fr": "Les clés sont sur la table."
+          },
+          {
+            "prompt": "El gato está ___ de la cama.",
+            "answer": "debajo",
+            "fr": "Le chat est sous le lit."
+          },
+          {
+            "prompt": "El perro está detrás ___ sofá.",
+            "answer": "del",
+            "fr": "Le chien est derrière le canapé."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce3",
+      "culture": [],
+      "mission": {
+        "kind": "written",
+        "brief": "Ta voisine Aurora garde ton chat ce week-end. Réponds à son message en trois phrases : dis où est la clé, où est la nourriture et où dort le chat.",
+        "visible": "¡Hola! Estoy delante de tu puerta. ¿Dónde está la llave? ¿Y la comida del gato? ¡No veo al gato! ¿Dónde duerme?\nAurora",
+        "visible_fr": "Salut ! Je suis devant ta porte. Où est la clé ? Et la nourriture du chat ? Je ne vois pas le chat ! Où dort-il ?\nAurora",
+        "boxes": [
+          {
+            "label": "La clé",
+            "hint": "Dis où est la clé.",
+            "model": "La llave está debajo de la silla."
+          },
+          {
+            "label": "La nourriture",
+            "hint": "Dis où est la nourriture du chat.",
+            "model": "La comida está en la cocina."
+          },
+          {
+            "label": "Le chat",
+            "hint": "Dis où il dort ou où il est.",
+            "model": "El gato duerme en el sofá."
+          }
+        ],
+        "model": "¡Hola, Aurora! Gracias. La llave está debajo de la silla. La comida del gato está encima de la nevera. El gato duerme detrás del sofá."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "L'immeuble et les voisins",
+      "goal": "Tu sauras dire à quel étage tu vis et signaler un petit problème.",
+      "co": "co3",
+      "gist": {
+        "q": "Qui parle ?",
+        "options": [
+          "Deux amis d'enfance",
+          "Deux voisins",
+          "Un client et un vendeur"
+        ],
+        "answer": 1,
+        "why": "« ¿Eres el nuevo vecino? »"
+      },
+      "words": [
+        "la puerta",
+        "el ascensor",
+        "el alquiler",
+        "el vecino, la vecina",
+        "cómodo",
+        "limpio",
+        "sucio"
+      ],
+      "grammar": "Les étages",
+      "phrases": [
+        {
+          "es": "Vivo en el tercer piso.",
+          "fr": "J'habite au troisième étage.",
+          "swap": {
+            "es": "Vivo en el segundo piso.",
+            "fr": "J'habite au deuxième étage."
+          },
+          "sounds": [
+            "θ",
+            "r",
+            "v"
+          ]
+        },
+        {
+          "es": "El ascensor no funciona.",
+          "fr": "L'ascenseur ne marche pas.",
+          "swap": {
+            "es": "La luz no funciona.",
+            "fr": "La lumière ne marche pas."
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "La cocina está sucia.",
+          "fr": "La cuisine est sale.",
+          "swap": {
+            "es": "El baño está limpio.",
+            "fr": "La salle de bains est propre."
+          }
+        },
+        {
+          "es": "Mis vecinos son simpáticos.",
+          "fr": "Mes voisins sont sympathiques.",
+          "swap": {
+            "es": "Mi vecina es muy seria.",
+            "fr": "Ma voisine est très sérieuse."
+          },
+          "sounds": [
+            "θ"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿En qué piso vives?",
+          "options": [
+            "Tu habites avec qui ?",
+            "Tu vis ici depuis quand ?",
+            "Tu habites à quel étage ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Es el quinto, a la derecha.",
+          "options": [
+            "C'est au cinquième, à droite.",
+            "C'est le quinze, à droite.",
+            "C'est au cinquième, à gauche."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Está roto.",
+          "options": [
+            "C'est rouge.",
+            "C'est cassé.",
+            "C'est trop tard."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Vivo en el ___ piso.",
+            "answer": "primer",
+            "fr": "J'habite au premier étage."
+          },
+          {
+            "prompt": "El ascensor ___ roto.",
+            "answer": "está",
+            "fr": "L'ascenseur est cassé."
+          },
+          {
+            "prompt": "El sofá no es ___.",
+            "answer": "cómodo",
+            "fr": "Le canapé n'est pas confortable."
+          }
+        ],
+        "brief": "Écris à ton propriétaire en trois phrases : qui tu es, à quel étage tu vis, et ce qui ne marche pas.",
+        "checks": [
+          "qui tu es",
+          "ton étage",
+          "le problème"
+        ],
+        "model": "Buenos días: Soy Paul y vivo en el cuarto piso. La luz del baño no funciona. Gracias."
+      },
+      "ce": "ce4",
+      "culture": [
+        1,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu croises ta nouvelle voisine en bas de l'immeuble. Dis à quel étage tu vis, parle de l'ascenseur et dis si l'appartement te plaît.",
+        "visible": "TON IMMEUBLE\nTu vis au 3e étage\nL'ascenseur est cassé",
+        "boxes": [
+          {
+            "label": "Ton étage",
+            "hint": "Dis à quel étage tu vis.",
+            "model": "Vivo en el tercer piso.",
+            "ask": "¿En qué piso vives?",
+            "counts": "Il dit son étage ; « el tercero » ou « tres » suffit en réponse.",
+            "reply": "¡Ah! Yo vivo en el segundo."
+          },
+          {
+            "label": "L'ascenseur",
+            "hint": "Dis-lui que l'ascenseur ne marche pas.",
+            "model": "El ascensor no funciona.",
+            "ask": "¿Subimos en el ascensor?",
+            "initiative": true,
+            "counts": "Il dit que l'ascenseur est cassé ou ne marche pas ; « no » suffit en réponse à « ¿subimos en el ascensor? ».",
+            "reply": "¡Ay, no! Siempre igual."
+          },
+          {
+            "label": "Ton avis",
+            "hint": "Dis si ton appartement te plaît, et pourquoi.",
+            "model": "Me gusta mucho. Tiene mucha luz.",
+            "ask": "¿Y te gusta tu piso?",
+            "counts": "Il dit si son appartement lui plaît, ou comment il est."
+          }
+        ],
+        "opening": "¡Hola! Ahora vives aquí, ¿no? ¿En qué piso vives?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Hasta luego!",
+        "scene": "Tu es la voisine du deuxième étage, une dame âgée de Bilbao, curieuse et gentille. Tu rencontres l'apprenant, nouveau dans l'immeuble. Tu ne sais pas encore que l'ascenseur est cassé. Tu le tutoies."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "La visite",
+      "goal": "Tu sauras visiter une chambre à louer, poser des questions et donner ton avis.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Décris ta chambre ou ton salon en 30 à 40 mots : comment est la pièce, trois meubles, où ils sont, et ce que tu aimes.",
+        "checks": [
+          "comment est la pièce",
+          "trois meubles",
+          "où ils sont",
+          "ce que tu aimes",
+          "30 à 40 mots"
+        ],
+        "model": "Mi habitación es pequeña, pero es muy tranquila. La cama está al lado de la ventana y el armario, detrás de la puerta. La mesa está delante de la ventana. Me gusta mucho porque tiene luz por la mañana."
+      },
+      "ce": "ce2",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Tu visites une chambre à louer à Grenade. Demande le prix du loyer, pose une question sur l'appartement, et dis si tu la prends. Attention aux surprises.",
+        "visible": "HABITACIÓN EN GRANADA\nCon cama, mesa y armario\nAlquiler: ???",
+        "boxes": [
+          {
+            "label": "Ton avis",
+            "hint": "Dis si la chambre te plaît, ou comment elle est.",
+            "model": "Sí, me gusta. Es grande.",
+            "ask": "¿Te gusta la habitación?",
+            "counts": "Il dit si la chambre lui plaît, ou la décrit ; « sí » suffit en réponse.",
+            "reply": "¡Qué bien!"
+          },
+          {
+            "label": "Le loyer",
+            "hint": "Demande combien coûte la chambre.",
+            "model": "¿Cuánto cuesta?",
+            "ask": "¿Quieres saber el alquiler?",
+            "initiative": true,
+            "counts": "Il demande le prix ou le loyer, ou répond oui à « ¿quieres saber el alquiler? ».",
+            "reply": "Son trescientos euros."
+          },
+          {
+            "label": "Une question",
+            "hint": "Demande s'il y a un ascenseur, une terrasse, un salon…",
+            "model": "¿Hay ascensor?",
+            "ask": "¿Tienes una pregunta sobre el piso?",
+            "initiative": true,
+            "counts": "Il pose une question sur l'appartement ou les voisins. Demander le prix ne compte pas.",
+            "reply": "Mira: hay terraza y salón, pero no hay ascensor. Y tengo un gato."
+          },
+          {
+            "label": "Ta décision",
+            "hint": "Dis si tu prends la chambre.",
+            "model": "Sí, quiero la habitación.",
+            "ask": "Entonces, ¿quieres la habitación?",
+            "counts": "Il dit s'il veut la chambre ou non, ou qu'il va réfléchir. Dire seulement qu'elle lui plaît au début ne compte pas."
+          }
+        ],
+        "opening": "¡Hola! Pasa, pasa. Esta es la habitación. ¿Te gusta?",
+        "idle": "¿Alguna pregunta?",
+        "closing": "Gracias por venir. ¡Hasta luego!",
+        "scene": "Tu t'appelles Bea et tu loues une chambre dans ton appartement à Grenade. Loyer : trois cents euros par mois. Il y a un salon, une cuisine, une salle de bains et une terrasse. L'appartement est au troisième étage, sans ascenseur. Tu as un chat."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Une chambre à louer",
+      "speakers": {
+        "Rosa": "f",
+        "Pablo": "m"
+      },
+      "lines": [
+        [
+          "Rosa",
+          "¿Cómo es el piso, Pablo?"
+        ],
+        [
+          "Pablo",
+          "Es grande. Tiene tres habitaciones y un salón con mucha luz."
+        ],
+        [
+          "Rosa",
+          "¿Y cuántos baños hay?"
+        ],
+        [
+          "Pablo",
+          "Solo uno, pero es nuevo."
+        ],
+        [
+          "Rosa",
+          "¿Tiene terraza?"
+        ],
+        [
+          "Pablo",
+          "No, pero hay un parque enfrente."
+        ]
+      ],
+      "lines_fr": [
+        "Comment est l'appartement, Pablo ?",
+        "Il est grand. Il a trois chambres et un salon très lumineux.",
+        "Et il y a combien de salles de bains ?",
+        "Une seule, mais elle est neuve.",
+        "Il y a une terrasse ?",
+        "Non, mais il y a un parc en face."
+      ],
+      "questions": [
+        {
+          "q": "¿Cuántas habitaciones hay?",
+          "options": [
+            "Dos",
+            "Cuatro",
+            "Tres"
+          ],
+          "answer": 2,
+          "why": "« Tiene tres habitaciones. »"
+        },
+        {
+          "q": "¿Cómo es el baño?",
+          "options": [
+            "Grande",
+            "Nuevo",
+            "Antiguo"
+          ],
+          "answer": 1,
+          "why": "« Solo uno, pero es nuevo. »"
+        },
+        {
+          "q": "¿Qué no tiene el piso?",
+          "options": [
+            "Terraza",
+            "Salón",
+            "Luz"
+          ],
+          "answer": 0,
+          "why": "À « ¿tiene terraza? », Pablo répond non."
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Les clés !",
+      "speakers": {
+        "Inma": "f",
+        "Carlos": "m"
+      },
+      "lines": [
+        [
+          "Inma",
+          "Carlos, ¿dónde están mis llaves?"
+        ],
+        [
+          "Carlos",
+          "En la mesa de la cocina, ¿no?"
+        ],
+        [
+          "Inma",
+          "No, aquí no están."
+        ],
+        [
+          "Carlos",
+          "¿Y debajo del sofá? El gato juega con todo."
+        ],
+        [
+          "Inma",
+          "¡Sí! Y tus gafas también están aquí."
+        ]
+      ],
+      "lines_fr": [
+        "Carlos, où sont mes clés ?",
+        "Sur la table de la cuisine, non ?",
+        "Non, elles ne sont pas ici.",
+        "Et sous le canapé ? Le chat joue avec tout.",
+        "Oui ! Et tes lunettes sont là aussi."
+      ],
+      "questions": [
+        {
+          "q": "Primero, ¿dónde busca Inma las llaves?",
+          "options": [
+            "En el armario",
+            "Debajo de la cama",
+            "En la mesa de la cocina"
+          ],
+          "answer": 2,
+          "why": "Carlos dit « en la mesa de la cocina », et Inma répond « aquí no están »."
+        },
+        {
+          "q": "¿Con qué juega el gato?",
+          "options": [
+            "Con las llaves",
+            "Con todo",
+            "Con las gafas"
+          ],
+          "answer": 1,
+          "why": "« El gato juega con todo. »"
+        },
+        {
+          "q": "Después, ¿dónde busca Inma?",
+          "options": [
+            "Debajo del sofá",
+            "Detrás de la puerta",
+            "En la nevera"
+          ],
+          "answer": 0,
+          "why": "Carlos propose « ¿y debajo del sofá? », et Inma répond « ¡sí! »."
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Le nouveau voisin",
+      "speakers": {
+        "Vecina": "f",
+        "Joven": "m"
+      },
+      "lines": [
+        [
+          "Vecina",
+          "Hola. ¿Eres el nuevo vecino?"
+        ],
+        [
+          "Joven",
+          "Sí, vivo en el quinto, a la izquierda."
+        ],
+        [
+          "Vecina",
+          "Yo vivo en el segundo. ¿Te gusta el piso?"
+        ],
+        [
+          "Joven",
+          "Mucho, pero el ascensor no funciona."
+        ],
+        [
+          "Vecina",
+          "No funciona los domingos. ¡Nunca!"
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Tu es le nouveau voisin ?",
+        "Oui, j'habite au cinquième, à gauche.",
+        "Moi, j'habite au deuxième. L'appartement te plaît ?",
+        "Beaucoup, mais l'ascenseur ne marche pas.",
+        "Il ne marche pas le dimanche. Jamais !"
+      ],
+      "questions": [
+        {
+          "q": "¿En qué piso vive el joven?",
+          "options": [
+            "En el segundo",
+            "En el quinto",
+            "En el cuarto"
+          ],
+          "answer": 1,
+          "why": "« Vivo en el quinto, a la izquierda. »"
+        },
+        {
+          "q": "¿Dónde está la puerta del joven?",
+          "options": [
+            "A la izquierda",
+            "A la derecha",
+            "Al lado del ascensor"
+          ],
+          "answer": 0,
+          "why": "« Vivo en el quinto, a la izquierda. »"
+        },
+        {
+          "q": "¿Qué día es?",
+          "options": [
+            "Lunes",
+            "Sábado",
+            "Domingo"
+          ],
+          "answer": 2,
+          "why": "La voisine dit qu'il ne marche pas « los domingos »."
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Chez ma grand-mère",
+      "speakers": {
+        "Clara": "f"
+      },
+      "lines": [
+        [
+          "Clara",
+          "Mi abuela vive en una casa antigua, en un pueblo."
+        ],
+        [
+          "Clara",
+          "La cocina es muy grande y comemos allí."
+        ],
+        [
+          "Clara",
+          "Detrás de la casa hay un jardín con una mesa."
+        ],
+        [
+          "Clara",
+          "Tiene dos perros y siempre están en el sofá."
+        ],
+        [
+          "Clara",
+          "Mi habitación es pequeña, pero la cama es muy cómoda."
+        ]
+      ],
+      "lines_fr": [
+        "Ma grand-mère vit dans une maison ancienne, dans un village.",
+        "La cuisine est très grande et nous mangeons là.",
+        "Derrière la maison, il y a un jardin avec une table.",
+        "Elle a deux chiens et ils sont toujours sur le canapé.",
+        "Ma chambre est petite, mais le lit est très confortable."
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde están siempre los perros?",
+          "options": [
+            "En el jardín",
+            "En la cocina",
+            "En el sofá"
+          ],
+          "answer": 2,
+          "why": "« Siempre están en el sofá. »"
+        },
+        {
+          "q": "¿Cómo es la cocina?",
+          "options": [
+            "Muy pequeña",
+            "Muy grande",
+            "Nueva"
+          ],
+          "answer": 1,
+          "why": "« La cocina es muy grande. »"
+        },
+        {
+          "q": "¿Qué es pequeño en la casa?",
+          "options": [
+            "La habitación de Clara",
+            "El baño",
+            "El jardín"
+          ],
+          "answer": 0,
+          "why": "« Mi habitación es pequeña. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Le samedi, on range",
+      "speakers": {
+        "Marta": "f",
+        "Luis": "m"
+      },
+      "lines": [
+        [
+          "Marta",
+          "Luis, la cocina está muy sucia."
+        ],
+        [
+          "Luis",
+          "Sí, perdón. ¿Y el baño?"
+        ],
+        [
+          "Marta",
+          "El baño está limpio. Hoy limpio yo el salón."
+        ],
+        [
+          "Luis",
+          "Vale, y yo la cocina. ¿Y la habitación de Hugo?"
+        ],
+        [
+          "Marta",
+          "¡Su habitación, él!"
+        ]
+      ],
+      "lines_fr": [
+        "Luis, la cuisine est très sale.",
+        "Oui, pardon. Et la salle de bains ?",
+        "La salle de bains est propre. Aujourd'hui, je nettoie le salon.",
+        "D'accord, et moi la cuisine. Et la chambre de Hugo ?",
+        "Sa chambre, c'est lui !"
+      ],
+      "questions": [
+        {
+          "q": "¿Qué está sucio?",
+          "options": [
+            "La cocina",
+            "El baño",
+            "La terraza"
+          ],
+          "answer": 0,
+          "why": "« La cocina está muy sucia. »"
+        },
+        {
+          "q": "¿Qué limpia Marta?",
+          "options": [
+            "La cocina",
+            "El baño",
+            "El salón"
+          ],
+          "answer": 2,
+          "why": "« Hoy limpio yo el salón. »"
+        },
+        {
+          "q": "¿Quién limpia la habitación de Hugo?",
+          "options": [
+            "Luis",
+            "Hugo",
+            "Marta"
+          ],
+          "answer": 1,
+          "why": "« ¡Su habitación, él! »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Où je pose le canapé ?",
+      "speakers": {
+        "Hombre": "m",
+        "Ana": "f"
+      },
+      "lines": [
+        [
+          "Hombre",
+          "¿Dónde va el sofá, señora?"
+        ],
+        [
+          "Ana",
+          "En el salón, delante de la ventana."
+        ],
+        [
+          "Hombre",
+          "¿Y este armario?"
+        ],
+        [
+          "Ana",
+          "En la habitación pequeña, detrás de la puerta."
+        ],
+        [
+          "Hombre",
+          "¿Las sillas van en la cocina?"
+        ],
+        [
+          "Ana",
+          "No, en la terraza, con la mesa."
+        ]
+      ],
+      "lines_fr": [
+        "Où va le canapé, madame ?",
+        "Dans le salon, devant la fenêtre.",
+        "Et cette armoire ?",
+        "Dans la petite chambre, derrière la porte.",
+        "Les chaises vont dans la cuisine ?",
+        "Non, sur la terrasse, avec la table."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué va delante de la ventana?",
+          "options": [
+            "La mesa",
+            "El sofá",
+            "La cama"
+          ],
+          "answer": 1,
+          "why": "« En el salón, delante de la ventana. »"
+        },
+        {
+          "q": "¿Qué va en la habitación pequeña?",
+          "options": [
+            "El armario",
+            "La cama",
+            "La mesa"
+          ],
+          "answer": 0,
+          "why": "« En la habitación pequeña, detrás de la puerta. »"
+        },
+        {
+          "q": "¿Dónde van las sillas?",
+          "options": [
+            "En la cocina",
+            "En el salón",
+            "En la terraza"
+          ],
+          "answer": 2,
+          "why": "« No, en la terraza, con la mesa. »"
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Trois annonces",
+      "kind": "signs",
+      "text": "A. PISO EN EL CENTRO\nUna habitación, cocina nueva. Cuarto piso sin ascensor. 650 €\n\nB. CASA CON JARDÍN\nCuatro habitaciones, dos baños. A 20 km de la ciudad. 900 €\n\nC. HABITACIÓN PARA ESTUDIANTE\nEn un piso con dos chicas y un gato. Mucha luz. 300 €",
+      "text_fr": "A. APPARTEMENT DANS LE CENTRE\nUne chambre, cuisine neuve. Quatrième étage sans ascenseur. 650 €\n\nB. MAISON AVEC JARDIN\nQuatre chambres, deux salles de bains. À 20 km de la ville. 900 €\n\nC. CHAMBRE POUR ÉTUDIANT\nDans un appartement avec deux filles et un chat. Très lumineuse. 300 €",
+      "questions": [
+        {
+          "q": "¿Cuánto cuesta el piso del centro?",
+          "options": [
+            "650 euros",
+            "900 euros",
+            "300 euros"
+          ],
+          "answer": 0,
+          "why": "« PISO EN EL CENTRO… 650 € »."
+        },
+        {
+          "q": "¿Dónde hay un gato?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 2,
+          "why": "« En un piso con dos chicas y un gato. »"
+        },
+        {
+          "q": "¿A cuántos kilómetros está la casa B?",
+          "options": [
+            "A 10",
+            "A 20",
+            "A 40"
+          ],
+          "answer": 1,
+          "why": "« A 20 km de la ciudad. »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Ma nouvelle chambre",
+      "kind": "message",
+      "text": "Hola, mamá:\n\nMi habitación es pequeña, pero me gusta mucho. La cama está al lado de la ventana y la mesa, delante del armario. Comparto la cocina y el baño con Aurora y Bea. Son muy simpáticas.\n\nEl piso está en el sexto y tiene ascensor. ¡Y desde la terraza veo la universidad!\n\nUn beso,\nNil",
+      "text_fr": "Salut maman,\n\nMa chambre est petite, mais je l'aime beaucoup. Le lit est à côté de la fenêtre et la table, devant l'armoire. Je partage la cuisine et la salle de bains avec Aurora et Bea. Elles sont très sympathiques.\n\nL'appartement est au sixième et il y a un ascenseur. Et de la terrasse, je vois l'université !\n\nBises,\nNil",
+      "questions": [
+        {
+          "q": "¿Dónde está la cama?",
+          "options": [
+            "Delante del armario",
+            "Al lado de la puerta",
+            "Al lado de la ventana"
+          ],
+          "answer": 2,
+          "why": "« La cama está al lado de la ventana. »"
+        },
+        {
+          "q": "¿En qué piso vive Nil?",
+          "options": [
+            "En el cuarto",
+            "En el sexto",
+            "En el segundo"
+          ],
+          "answer": 1,
+          "why": "« El piso está en el sexto. »"
+        },
+        {
+          "q": "¿Qué ve Nil desde la terraza?",
+          "options": [
+            "La universidad",
+            "El mar",
+            "Un parque"
+          ],
+          "answer": 0,
+          "why": "« Desde la terraza veo la universidad. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Le mot sur le frigo",
+      "kind": "message",
+      "text": "Sofía:\n\nVuelvo a las ocho. La sopa está en la nevera y el pan, encima de la mesa. El perro está en la terraza: su comida está debajo de la silla.\n\nPor favor, la puerta del jardín, ¡siempre cerrada!\n\nPapá",
+      "text_fr": "Sofía,\n\nJe rentre à huit heures. La soupe est dans le frigo et le pain, sur la table. Le chien est sur la terrasse : sa nourriture est sous la chaise.\n\nS'il te plaît, la porte du jardin, toujours fermée !\n\nPapa",
+      "questions": [
+        {
+          "q": "¿Dónde está la sopa?",
+          "options": [
+            "En la mesa",
+            "En la terraza",
+            "En la nevera"
+          ],
+          "answer": 2,
+          "why": "« La sopa está en la nevera. »"
+        },
+        {
+          "q": "¿Qué está debajo de la silla?",
+          "options": [
+            "El pan",
+            "La comida del perro",
+            "El perro"
+          ],
+          "answer": 1,
+          "why": "« Su comida está debajo de la silla. »"
+        },
+        {
+          "q": "¿Qué puerta está siempre cerrada?",
+          "options": [
+            "La del jardín",
+            "La de la cocina",
+            "La de la terraza"
+          ],
+          "answer": 0,
+          "why": "« La puerta del jardín, ¡siempre cerrada! »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Cet appart est bien ?",
+      "kind": "chat",
+      "text": "Vera: ¿Te gusta el piso de la calle Luna?\nIván: Es bonito y el alquiler no es caro. Pero la cocina está muy sucia.\nVera: Eso no es un problema. ¿Hay ascensor?\nIván: Sí, pero no funciona. Y es un quinto.\nVera: Uf. ¿Y los vecinos?\nIván: Simpáticos. Pero tienen tres perros…",
+      "text_fr": "Vera : L'appartement de la rue Luna te plaît ?\nIván : Il est joli et le loyer n'est pas cher. Mais la cuisine est très sale.\nVera : Ça, ce n'est pas un problème. Il y a un ascenseur ?\nIván : Oui, mais il ne marche pas. Et c'est un cinquième étage.\nVera : Aïe. Et les voisins ?\nIván : Sympathiques. Mais ils ont trois chiens…",
+      "questions": [
+        {
+          "q": "¿Cómo es el alquiler?",
+          "options": [
+            "Es muy caro",
+            "No es caro",
+            "No lo dice"
+          ],
+          "answer": 1,
+          "why": "« El alquiler no es caro. »"
+        },
+        {
+          "q": "¿En qué piso está?",
+          "options": [
+            "En el quinto",
+            "En el tercero",
+            "En el primero"
+          ],
+          "answer": 0,
+          "why": "« Y es un quinto. »"
+        },
+        {
+          "q": "¿Cuántos perros tienen los vecinos?",
+          "options": [
+            "Dos",
+            "Uno",
+            "Tres"
+          ],
+          "answer": 2,
+          "why": "« Pero tienen tres perros… »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "La maison de Quim",
+      "kind": "web",
+      "text": "LA CASA DE QUIM\n\nQuim vive en una casa muy pequeña: veinte metros. La cama está encima de la cocina y la mesa está debajo de la ventana. El baño es pequeño, pero es nuevo.\n\nNo tiene sofá ni televisión. «Mi salón es el jardín», dice. Allí come, lee y trabaja todo el año.",
+      "text_fr": "LA MAISON DE QUIM\n\nQuim vit dans une très petite maison : vingt mètres carrés. Le lit est au-dessus de la cuisine et la table est sous la fenêtre. La salle de bains est petite, mais neuve.\n\nIl n'a ni canapé ni télévision. « Mon salon, c'est le jardin », dit-il. Il y mange, lit et travaille toute l'année.",
+      "questions": [
+        {
+          "q": "¿Dónde está la cama?",
+          "options": [
+            "Debajo de la ventana",
+            "En el jardín",
+            "Encima de la cocina"
+          ],
+          "answer": 2,
+          "why": "« La cama está encima de la cocina. »"
+        },
+        {
+          "q": "¿Cuántos metros tiene la casa?",
+          "options": [
+            "Treinta",
+            "Veinte",
+            "Cuarenta"
+          ],
+          "answer": 1,
+          "why": "« Una casa muy pequeña: veinte metros. »"
+        },
+        {
+          "q": "¿Dónde trabaja Quim?",
+          "options": [
+            "En el jardín",
+            "En una oficina",
+            "En la cocina"
+          ],
+          "answer": 0,
+          "why": "« Allí come, lee y trabaja. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Échange de maisons",
+      "kind": "web",
+      "text": "CAMBIO MI CASA EN AGOSTO\n\nSomos una familia de Gijón. Nuestra casa tiene tres habitaciones y un jardín grande. Está a diez minutos del mar. La cocina es antigua, pero el salón es muy cómodo.\n\nTenemos un gato: se queda en casa y es muy tranquilo.\n\nBuscamos un piso en Madrid con ascensor, para cuatro personas.",
+      "text_fr": "J'ÉCHANGE MA MAISON EN AOÛT\n\nNous sommes une famille de Gijón. Notre maison a trois chambres et un grand jardin. Elle est à dix minutes de la mer. La cuisine est ancienne, mais le salon est très confortable.\n\nNous avons un chat : il reste à la maison et il est très calme.\n\nNous cherchons un appartement à Madrid avec ascenseur, pour quatre personnes.",
+      "questions": [
+        {
+          "q": "¿Cómo es la cocina?",
+          "options": [
+            "Antigua",
+            "Nueva",
+            "Muy grande"
+          ],
+          "answer": 0,
+          "why": "« La cocina es antigua. »"
+        },
+        {
+          "q": "¿Quién se queda en la casa?",
+          "options": [
+            "La abuela",
+            "Un vecino",
+            "El gato"
+          ],
+          "answer": 2,
+          "why": "« Tenemos un gato: se queda en casa. »"
+        },
+        {
+          "q": "¿Qué busca la familia?",
+          "options": [
+            "Una casa con jardín",
+            "Un piso en Madrid",
+            "Un hotel"
+          ],
+          "answer": 1,
+          "why": "« Buscamos un piso en Madrid con ascensor. »"
+        }
+      ]
+    }
+  ]
+}

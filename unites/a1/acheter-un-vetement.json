@@ -1,0 +1,1704 @@
+{
+  "version": 1,
+  "id": "a1_acheter_un_vetement",
+  "number": 10,
+  "level": "A1",
+  "theme": "Achats",
+  "title": "Acheter un vêtement",
+  "can_do": "Je peux demander une taille, une couleur et un prix dans un magasin.",
+  "functions": [
+    {
+      "fr": "Dire ce que je cherche",
+      "es": [
+        "Busco una camisa blanca."
+      ]
+    },
+    {
+      "fr": "Demander une taille, une couleur",
+      "es": [
+        "¿Tiene la talla M?",
+        "¿Lo tiene en negro?"
+      ]
+    },
+    {
+      "fr": "Demander le prix",
+      "es": [
+        "¿Cuánto cuesta esta falda?"
+      ]
+    },
+    {
+      "fr": "Essayer",
+      "es": [
+        "¿Puedo probármelo?"
+      ]
+    },
+    {
+      "fr": "Décider",
+      "es": [
+        "Me lo llevo.",
+        "Es un poco caro."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Qué talla tiene?",
+      "fr": "Quelle est votre taille ?"
+    },
+    {
+      "es": "Los probadores están al fondo.",
+      "fr": "Les cabines sont au fond."
+    },
+    {
+      "es": "¿Qué tal le queda?",
+      "fr": "Ça vous va ?"
+    },
+    {
+      "es": "Está de rebajas.",
+      "fr": "C'est en solde."
+    }
+  ],
+  "words": [
+    {
+      "es": "la ropa",
+      "fr": "les vêtements",
+      "note": "toujours au singulier",
+      "example": {
+        "es": "Compro ropa en el mercado.",
+        "form": "ropa",
+        "fr": "J'achète des vêtements au marché."
+      }
+    },
+    {
+      "es": "la camisa",
+      "fr": "la chemise",
+      "example": {
+        "es": "Busco una camisa blanca.",
+        "form": "camisa",
+        "fr": "Je cherche une chemise blanche."
+      }
+    },
+    {
+      "es": "la camiseta",
+      "fr": "le t-shirt",
+      "example": {
+        "es": "Esta camiseta es barata.",
+        "form": "camiseta",
+        "fr": "Ce t-shirt est bon marché."
+      }
+    },
+    {
+      "es": "el pantalón",
+      "fr": "le pantalon",
+      "example": {
+        "es": "El pantalón es muy largo.",
+        "form": "pantalón",
+        "fr": "Le pantalon est très long."
+      }
+    },
+    {
+      "es": "los vaqueros",
+      "fr": "le jean",
+      "example": {
+        "es": "Siempre llevo vaqueros.",
+        "form": "vaqueros",
+        "fr": "Je porte toujours un jean."
+      }
+    },
+    {
+      "es": "la falda",
+      "fr": "la jupe",
+      "example": {
+        "es": "La falda roja es bonita.",
+        "form": "falda",
+        "fr": "La jupe rouge est jolie."
+      }
+    },
+    {
+      "es": "el vestido",
+      "fr": "la robe",
+      "example": {
+        "es": "Este vestido es para mi hija.",
+        "form": "vestido",
+        "fr": "Cette robe est pour ma fille."
+      }
+    },
+    {
+      "es": "el jersey",
+      "fr": "le pull",
+      "example": {
+        "es": "Necesito un jersey para el trabajo.",
+        "form": "jersey",
+        "fr": "J'ai besoin d'un pull pour le travail."
+      }
+    },
+    {
+      "es": "la chaqueta",
+      "fr": "la veste",
+      "example": {
+        "es": "Mi chaqueta está en el armario.",
+        "form": "chaqueta",
+        "fr": "Ma veste est dans l'armoire."
+      }
+    },
+    {
+      "es": "el abrigo",
+      "fr": "le manteau",
+      "example": {
+        "es": "El abrigo cuesta ochenta euros.",
+        "form": "abrigo",
+        "fr": "Le manteau coûte quatre-vingts euros."
+      }
+    },
+    {
+      "es": "los zapatos",
+      "fr": "les chaussures",
+      "example": {
+        "es": "Estos zapatos son cómodos.",
+        "form": "zapatos",
+        "fr": "Ces chaussures sont confortables."
+      }
+    },
+    {
+      "es": "las zapatillas",
+      "fr": "les baskets",
+      "example": {
+        "es": "Corro con estas zapatillas.",
+        "form": "zapatillas",
+        "fr": "Je cours avec ces baskets."
+      }
+    },
+    {
+      "es": "el bolso",
+      "fr": "le sac à main",
+      "example": {
+        "es": "Las llaves están en el bolso.",
+        "form": "bolso",
+        "fr": "Les clés sont dans le sac."
+      }
+    },
+    {
+      "es": "la talla",
+      "fr": "la taille",
+      "example": {
+        "es": "¿Tiene la talla M?",
+        "form": "talla",
+        "fr": "Vous avez la taille M ?"
+      }
+    },
+    {
+      "es": "el número de zapato",
+      "fr": "la pointure",
+      "example": {
+        "es": "Mi número de zapato es el 39.",
+        "form": "número de zapato",
+        "fr": "Ma pointure est le 39."
+      }
+    },
+    {
+      "es": "el color",
+      "fr": "la couleur",
+      "example": {
+        "es": "¿Qué color te gusta?",
+        "form": "color",
+        "fr": "Quelle couleur te plaît ?"
+      }
+    },
+    {
+      "es": "el probador",
+      "fr": "la cabine d'essayage",
+      "example": {
+        "es": "El probador está a la derecha.",
+        "form": "probador",
+        "fr": "La cabine est à droite."
+      }
+    },
+    {
+      "es": "las rebajas",
+      "fr": "les soldes",
+      "example": {
+        "es": "En enero hay rebajas.",
+        "form": "rebajas",
+        "fr": "En janvier, il y a des soldes."
+      }
+    },
+    {
+      "es": "el cliente, la clienta",
+      "fr": "le client, la cliente",
+      "example": {
+        "es": "La clienta busca un abrigo.",
+        "form": "clienta",
+        "fr": "La cliente cherche un manteau."
+      }
+    },
+    {
+      "es": "comprar",
+      "fr": "acheter",
+      "example": {
+        "es": "Compro el pan aquí.",
+        "form": "Compro",
+        "fr": "J'achète le pain ici."
+      }
+    },
+    {
+      "es": "buscar",
+      "fr": "chercher",
+      "example": {
+        "es": "Busco unos zapatos negros.",
+        "form": "Busco",
+        "fr": "Je cherche des chaussures noires."
+      }
+    },
+    {
+      "es": "probarse",
+      "fr": "essayer (un vêtement)",
+      "example": {
+        "es": "¿Quiere probarse la falda?",
+        "form": "probarse",
+        "fr": "Vous voulez essayer la jupe ?"
+      }
+    },
+    {
+      "es": "gris",
+      "fr": "gris",
+      "example": {
+        "es": "Llevo un jersey gris.",
+        "form": "gris",
+        "fr": "Je porte un pull gris."
+      }
+    },
+    {
+      "es": "marrón",
+      "fr": "marron",
+      "example": {
+        "es": "El bolso marrón es de Ana.",
+        "form": "marrón",
+        "fr": "Le sac marron est à Ana."
+      }
+    },
+    {
+      "es": "amarillo",
+      "fr": "jaune",
+      "example": {
+        "es": "No me gusta el vestido amarillo.",
+        "form": "amarillo",
+        "fr": "Je n'aime pas la robe jaune."
+      }
+    },
+    {
+      "es": "rosa",
+      "fr": "rose",
+      "note": "« rosa » ne change pas au masculin : un jersey rosa",
+      "example": {
+        "es": "Quiero la camiseta rosa.",
+        "form": "rosa",
+        "fr": "Je veux le t-shirt rose."
+      }
+    },
+    {
+      "es": "bonito",
+      "fr": "joli",
+      "example": {
+        "es": "¡Qué abrigo tan bonito!",
+        "form": "bonito",
+        "fr": "Quel joli manteau !"
+      }
+    },
+    {
+      "es": "este, esta",
+      "fr": "ce, cette (ici)",
+      "example": {
+        "es": "Me gusta este color.",
+        "form": "este",
+        "fr": "J'aime cette couleur."
+      }
+    },
+    {
+      "es": "ese, esa",
+      "fr": "ce, cette (là)",
+      "example": {
+        "es": "¿Cuánto cuesta esa camisa?",
+        "form": "esa",
+        "fr": "Combien coûte cette chemise-là ?"
+      }
+    },
+    {
+      "es": "aquel, aquella",
+      "fr": "ce, cette (là-bas)",
+      "example": {
+        "es": "Prefiero aquella chaqueta.",
+        "form": "aquella",
+        "fr": "Je préfère cette veste là-bas."
+      }
+    },
+    {
+      "es": "más",
+      "fr": "plus",
+      "example": {
+        "es": "¿Tiene una talla más grande?",
+        "form": "más",
+        "fr": "Vous avez une taille plus grande ?"
+      }
+    },
+    {
+      "es": "menos",
+      "fr": "moins",
+      "example": {
+        "es": "Hoy cuesta diez euros menos.",
+        "form": "menos",
+        "fr": "Aujourd'hui, ça coûte dix euros de moins."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Este, ese, aquel",
+      "lines": [
+        "« Este » : près de moi. « Ese » : près de toi, ou un peu plus loin. « Aquel » : là-bas.",
+        "este, esta, estos, estas ; ese, esa, esos, esas ; aquel, aquella, aquellos, aquellas.",
+        "Le mot peut s'employer seul : « ¿Este o ese? » (celui-ci ou celui-là ?)."
+      ],
+      "examples": [
+        {
+          "es": "Estos zapatos son cómodos.",
+          "fr": "Ces chaussures sont confortables."
+        },
+        {
+          "es": "Quiero esa falda, la roja.",
+          "fr": "Je veux cette jupe-là, la rouge."
+        }
+      ]
+    },
+    {
+      "title": "Demander un prix",
+      "lines": [
+        "Un objet : « ¿cuánto cuesta? ». Plusieurs : « ¿cuánto cuestan? ».",
+        "Au moment de payer : « ¿cuánto es? ».",
+        "Les centimes : « 12,50 € » se dit « doce euros con cincuenta » ou « doce cincuenta »."
+      ],
+      "examples": [
+        {
+          "es": "¿Cuánto cuestan los vaqueros?",
+          "fr": "Combien coûte le jean ?"
+        },
+        {
+          "es": "Cuesta veinte euros con cincuenta.",
+          "fr": "Ça coûte vingt euros cinquante."
+        }
+      ]
+    },
+    {
+      "title": "Les couleurs",
+      "lines": [
+        "Elles se placent après le nom et s'accordent : « una falda roja », « unos zapatos negros ».",
+        "verde, azul, gris, marrón ne changent qu'au pluriel : « una camisa azul », « dos camisas azules ».",
+        "On peut dire « en » : « ¿lo tiene en azul? »."
+      ],
+      "examples": [
+        {
+          "es": "Busco una chaqueta verde.",
+          "fr": "Je cherche une veste verte."
+        },
+        {
+          "es": "¿Lo tiene en gris?",
+          "fr": "Vous l'avez en gris ?"
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Les soldes ont lieu surtout en janvier, après les Rois, et en juillet.",
+    "Beaucoup de petits magasins ferment entre 14 h et 17 h, mais restent ouverts jusqu'à 20 h 30.",
+    "« Vaqueros » est le mot d'Espagne pour un jean. En Amérique latine, tu entendras d'autres mots."
+  ],
+  "task": {
+    "can_do": "Je peux acheter un vêtement : taille, couleur, prix.",
+    "brief": "Tu es dans un magasin de vêtements. Achète un vêtement pour un ami.",
+    "scene": "Tu es vendeuse dans un petit magasin de Séville. Chemises à 25 euros, pulls à 30 euros.",
+    "obstacles": [
+      "La première couleur demandée n'est plus disponible.",
+      "La première taille est trop petite."
+    ],
+    "success": "L'apprenant a dit la taille, la couleur, et demandé le prix.",
+    "formal": true
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Je cherche une chemise",
+      "goal": "Tu sauras dire ce que tu cherches et demander le prix.",
+      "co": "co1",
+      "gist": {
+        "q": "Où sont-ils ?",
+        "options": [
+          "Dans un hôtel",
+          "Dans un magasin de vêtements",
+          "Dans un restaurant"
+        ],
+        "answer": 1,
+        "why": "« Busco una camisa blanca. »"
+      },
+      "words": [
+        "la ropa",
+        "la camisa",
+        "la camiseta",
+        "el pantalón",
+        "los vaqueros",
+        "la falda",
+        "el vestido",
+        "el jersey",
+        "la talla",
+        "las rebajas",
+        "comprar",
+        "buscar"
+      ],
+      "grammar": "Demander un prix",
+      "phrases": [
+        {
+          "es": "Busco una camisa blanca.",
+          "fr": "Je cherche une chemise blanche.",
+          "swap": {
+            "es": "Busco un jersey gris.",
+            "fr": "Je cherche un pull gris."
+          }
+        },
+        {
+          "es": "¿Cuánto cuesta esta falda?",
+          "fr": "Combien coûte cette jupe ?",
+          "swap": {
+            "es": "¿Cuánto cuesta este vestido?",
+            "fr": "Combien coûte cette robe ?"
+          }
+        },
+        {
+          "es": "¿Cuánto cuestan los vaqueros?",
+          "fr": "Combien coûte le jean ?",
+          "swap": {
+            "es": "¿Cuánto cuestan las camisetas?",
+            "fr": "Combien coûtent les t-shirts ?"
+          }
+        },
+        {
+          "es": "¿Tiene la talla M?",
+          "fr": "Vous avez la taille M ?",
+          "swap": {
+            "es": "¿Tiene la talla L?",
+            "fr": "Vous avez la taille L ?"
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Qué talla tiene?",
+          "options": [
+            "Quel âge avez-vous ?",
+            "Qu'est-ce qu'il y a ?",
+            "Quelle est votre taille ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Está de rebajas.",
+          "options": [
+            "C'est en solde.",
+            "C'est en bas.",
+            "C'est vendu."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Son veinte con cincuenta.",
+          "options": [
+            "Ça fait vingt-cinq euros.",
+            "Ça fait vingt euros cinquante.",
+            "Ça fait cinquante-deux euros."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "¿Cuánto ___ los zapatos?",
+            "answer": "cuestan",
+            "fr": "Combien coûtent les chaussures ?"
+          },
+          {
+            "prompt": "___ una falda negra.",
+            "answer": "Busco",
+            "fr": "Je cherche une jupe noire."
+          },
+          {
+            "prompt": "¿Tiene la ___ M?",
+            "answer": "talla",
+            "fr": "Vous avez la taille M ?"
+          }
+        ],
+        "brief": "Écris à un magasin : dis quel vêtement tu cherches, ta taille, et demande le prix.",
+        "checks": [
+          "un vêtement",
+          "une taille",
+          "une question sur le prix"
+        ],
+        "model": "Buenos días: Busco un jersey gris. Tengo la talla M. ¿Cuánto cuesta?"
+      },
+      "ce": "ce1",
+      "culture": [
+        0,
+        2
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu entres chez Moda Luna, à Séville. Dis quel vêtement tu veux, ta taille, et demande le prix.",
+        "visible": "MODA LUNA\nCamisas · Faldas · Jerséis\nTallas: S, M, L",
+        "boxes": [
+          {
+            "label": "Un vêtement",
+            "hint": "Choisis un vêtement du magasin.",
+            "model": "Busco una camisa.",
+            "ask": "¿Busca una camisa, una falda o un jersey?",
+            "choices": {
+              "camisa": 20,
+              "falda": 25,
+              "jersey": 30
+            },
+            "counts": "Il dit quel vêtement il cherche ou veut."
+          },
+          {
+            "label": "Ta taille",
+            "hint": "Dis ta taille.",
+            "model": "La talla M.",
+            "ask": "¿Qué talla tiene?",
+            "counts": "Il dit sa taille : S, M ou L, même transcrite « ese », « eme », « ele », ou « mediana », « grande », « pequeña »."
+          },
+          {
+            "label": "Le prix",
+            "hint": "Demande le prix.",
+            "model": "¿Cuánto cuesta?",
+            "ask": "¿Quiere saber el precio?",
+            "initiative": true,
+            "counts": "Il demande le prix, ou répond oui à « ¿quiere saber el precio? ».",
+            "after_all": true,
+            "reply": "Son {total} euros."
+          }
+        ],
+        "opening": "Buenas tardes. ¿Qué busca?",
+        "idle": "Muy bien. ¿Algo más?",
+        "closing": "Muchas gracias. ¡Hasta luego!",
+        "scene": "Tu es vendeuse chez Moda Luna, à Séville. Tu vends des chemises, des jupes et des pulls, en S, M et L. Les chemises coûtent vingt euros, les jupes vingt-cinq, les pulls trente. Il n'y a rien d'autre.",
+        "total": "choices"
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Une autre taille",
+      "goal": "Tu sauras dire qu'un vêtement ne va pas et demander autre chose.",
+      "co": "co2",
+      "gist": {
+        "q": "Que veut la cliente ?",
+        "options": [
+          "D'autres chaussures",
+          "Un autre magasin",
+          "Son argent"
+        ],
+        "answer": 0,
+        "why": "« Estos zapatos son pequeños. »"
+      },
+      "words": [
+        "los zapatos",
+        "las zapatillas",
+        "el número de zapato",
+        "el color",
+        "el probador",
+        "probarse",
+        "gris",
+        "marrón",
+        "amarillo",
+        "rosa",
+        "más",
+        "menos"
+      ],
+      "grammar": "Les couleurs",
+      "phrases": [
+        {
+          "es": "Es un poco pequeño.",
+          "fr": "C'est un peu petit.",
+          "swap": {
+            "es": "Es un poco caro.",
+            "fr": "C'est un peu cher."
+          }
+        },
+        {
+          "es": "¿Tiene una talla más grande?",
+          "fr": "Vous avez une taille plus grande ?",
+          "swap": {
+            "es": "¿Tiene una talla más pequeña?",
+            "fr": "Vous avez une taille plus petite ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿Lo tiene en azul?",
+          "fr": "Vous l'avez en bleu ?",
+          "swap": {
+            "es": "¿Lo tiene en gris?",
+            "fr": "Vous l'avez en gris ?"
+          },
+          "sounds": [
+            "θ"
+          ]
+        },
+        {
+          "es": "¿Dónde está el probador?",
+          "fr": "Où est la cabine ?",
+          "swap": {
+            "es": "¿Dónde están los zapatos?",
+            "fr": "Où sont les chaussures ?"
+          }
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Qué tal le queda?",
+          "options": [
+            "Il en reste ?",
+            "Vous restez ?",
+            "Ça vous va ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "En marrón no hay.",
+          "options": [
+            "Il n'y en a pas en marron.",
+            "Il n'y a que du marron.",
+            "Le marron est joli."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Los probadores están al fondo.",
+          "options": [
+            "Les cabines sont fermées.",
+            "Les cabines sont au fond.",
+            "Les cabines sont à l'étage."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Busco unos zapatos ___.",
+            "answer": "negros",
+            "fr": "Je cherche des chaussures noires."
+          },
+          {
+            "prompt": "¿Tiene una talla ___ grande?",
+            "answer": "más",
+            "fr": "Vous avez une taille plus grande ?"
+          },
+          {
+            "prompt": "¿Lo tiene ___ verde?",
+            "answer": "en",
+            "fr": "Vous l'avez en vert ?"
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "written",
+        "brief": "Nora est aux soldes et t'écrit. Réponds-lui en trois phrases : un vêtement ou des chaussures, ta taille et une couleur.",
+        "visible": "¡Hola! Estoy en las rebajas. Hay camisetas, jerséis y zapatos muy baratos. ¿Necesitas algo? ¿Qué talla tienes? ¿Qué color te gusta?\nNora",
+        "visible_fr": "Salut ! Je suis aux soldes. Il y a des t-shirts, des pulls et des chaussures très bon marché. Tu as besoin de quelque chose ? Tu fais quelle taille ? Quelle couleur te plaît ?\nNora",
+        "boxes": [
+          {
+            "label": "Un article",
+            "hint": "Dis ce que tu veux.",
+            "model": "Necesito un jersey."
+          },
+          {
+            "label": "Ta taille",
+            "hint": "Dis ta taille ou ta pointure.",
+            "model": "Tengo la talla M."
+          },
+          {
+            "label": "Une couleur",
+            "hint": "Choisis une couleur.",
+            "model": "Me gusta el azul."
+          }
+        ],
+        "model": "¡Hola, Nora! ¡Qué bien! Necesito un jersey. Tengo la talla M. Me gusta el azul, pero no me gusta el amarillo. ¡Gracias!"
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Celui-ci ou celui-là ?",
+      "goal": "Tu sauras montrer, comparer et choisir.",
+      "co": "co3",
+      "gist": {
+        "q": "Que font-ils ?",
+        "options": [
+          "Ils rangent une armoire",
+          "Ils vendent des vêtements",
+          "Ils choisissent un cadeau"
+        ],
+        "answer": 2,
+        "why": "« ¿Compramos este jersey para papá? »"
+      },
+      "words": [
+        "la chaqueta",
+        "el abrigo",
+        "el bolso",
+        "el cliente, la clienta",
+        "bonito",
+        "este, esta",
+        "ese, esa",
+        "aquel, aquella"
+      ],
+      "grammar": "Este, ese, aquel",
+      "phrases": [
+        {
+          "es": "Me gusta este abrigo.",
+          "fr": "J'aime ce manteau.",
+          "swap": {
+            "es": "Me gusta esta chaqueta.",
+            "fr": "J'aime cette veste."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Prefiero ese bolso, el negro.",
+          "fr": "Je préfère ce sac-là, le noir.",
+          "swap": {
+            "es": "Prefiero esa falda, la roja.",
+            "fr": "Je préfère cette jupe-là, la rouge."
+          }
+        },
+        {
+          "es": "¿Cuánto cuesta aquel vestido?",
+          "fr": "Combien coûte cette robe, là-bas ?",
+          "swap": {
+            "es": "¿Cuánto cuesta aquella camisa?",
+            "fr": "Combien coûte cette chemise, là-bas ?"
+          }
+        },
+        {
+          "es": "Es muy bonito, pero es caro.",
+          "fr": "C'est très joli, mais c'est cher.",
+          "swap": {
+            "es": "Es muy bonito y es barato.",
+            "fr": "C'est très joli et c'est bon marché."
+          },
+          "sounds": [
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Este o ese?",
+          "options": [
+            "Lui ou elle ?",
+            "L'est ou l'ouest ?",
+            "Celui-ci ou celui-là ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Es para usted?",
+          "options": [
+            "C'est pour vous ?",
+            "C'est à vous ?",
+            "Vous partez ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "¿Algo más?",
+          "options": [
+            "Plus haut ?",
+            "Autre chose ?",
+            "Encore plus ?"
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Me gusta ___ camisa, aquí.",
+            "answer": "esta",
+            "fr": "J'aime cette chemise, ici."
+          },
+          {
+            "prompt": "___ zapatos de allí son bonitos.",
+            "answer": "Aquellos",
+            "fr": "Ces chaussures, là-bas, sont jolies."
+          },
+          {
+            "prompt": "¿Cuánto cuesta ___ bolso?",
+            "answer": "ese",
+            "fr": "Combien coûte ce sac-là ?"
+          }
+        ],
+        "brief": "Tu veux faire un cadeau à un ami. Écris trois phrases : pour qui c'est, quel vêtement tu choisis, et sa couleur ou son prix.",
+        "checks": [
+          "pour qui c'est",
+          "le vêtement",
+          "la couleur ou le prix"
+        ],
+        "model": "El regalo es para mi hermano. Compro esta chaqueta verde. Es bonita y cuesta cuarenta euros."
+      },
+      "ce": "ce3",
+      "culture": [
+        1
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Ton amie Elena et toi cherchez un cadeau pour Raúl. Dis ce que vous achetez, choisis la couleur, et dis si le prix te va.",
+        "visible": "REGALO PARA RAÚL\nJersey · Bolso · Camiseta\nVerde, azul, negro",
+        "boxes": [
+          {
+            "label": "Le cadeau",
+            "hint": "Choisis un cadeau. S'il ne lui plaît pas, choisis-en un autre.",
+            "model": "Este jersey.",
+            "ask": "¿Un jersey, un bolso o una camiseta?",
+            "choices": {
+              "jersey": null,
+              "bolso": null,
+              "camiseta": null
+            },
+            "counts": "Il choisit ou propose un cadeau.",
+            "refuse_first": {
+              "say": "Uf, {value} no, siempre le regalamos eso.",
+              "ask": "¿{others}?"
+            }
+          },
+          {
+            "label": "La couleur",
+            "hint": "Choisis une couleur.",
+            "model": "El azul.",
+            "ask": "¿En verde, en azul o en negro?",
+            "choices": {
+              "verde": null,
+              "azul": null,
+              "negro": null
+            },
+            "counts": "Il choisit une couleur."
+          },
+          {
+            "label": "Le prix",
+            "hint": "Il coûte trente euros. Dis ce que tu en penses.",
+            "model": "Es un poco caro, pero vale.",
+            "ask": "Son treinta euros. ¿Está bien?",
+            "counts": "Il donne son avis sur le prix : cher, pas cher, d'accord. « Sí » ou « no » suffit en réponse à « ¿está bien? ». Accepter autre chose ne compte pas."
+          }
+        ],
+        "opening": "¿Qué compramos para Raúl?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Vamos a pagar!",
+        "scene": "Tu es Elena, une amie de l'apprenant. Vous êtes dans un magasin de Malaga et vous cherchez un cadeau pour votre ami Raúl : un pull, un sac ou un t-shirt, en vert, bleu ou noir. Il n'y a rien d'autre."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Dans la boutique",
+      "goal": "Tu sauras faire un achat entier, même si ta couleur n'existe plus.",
+      "co": null,
+      "gist": null,
+      "words": [],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Décris ce que tu portes, en 30 à 40 mots : au travail ou en cours, le week-end, tes couleurs préférées, et où tu achètes tes vêtements.",
+        "checks": [
+          "ce que tu portes au travail ou en cours",
+          "ce que tu portes le week-end",
+          "tes couleurs",
+          "où tu achètes",
+          "30 à 40 mots"
+        ],
+        "model": "En el trabajo llevo camisa y zapatos negros. Los fines de semana llevo vaqueros, una camiseta y zapatillas. Me gustan el azul y el gris. Compro mi ropa en el centro, en las rebajas, porque es más barata."
+      },
+      "ce": "ce5",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Achète un manteau pour l'hiver dans un magasin de Burgos : dis ce que tu veux, ta taille, ta couleur, demande le prix et dis comment tu paies.",
+        "visible": "ABRIGOS BURGOS\nColores: negro, gris, marrón\nTallas: S, M, L",
+        "boxes": [
+          {
+            "label": "Le manteau",
+            "hint": "Dis ce que tu cherches.",
+            "model": "Busco un abrigo.",
+            "ask": "¿Busca un abrigo?",
+            "counts": "Il dit qu'il cherche ou veut un manteau, ou répond oui."
+          },
+          {
+            "label": "Ta taille",
+            "hint": "Dis ta taille.",
+            "model": "Tengo la talla M.",
+            "ask": "¿Qué talla tiene?",
+            "counts": "Il dit sa taille : S, M ou L, même transcrite « ese », « eme », « ele », ou « mediana », « grande », « pequeña »."
+          },
+          {
+            "label": "La couleur",
+            "hint": "Choisis une couleur. S'il n'y en a plus, prends-en une autre.",
+            "model": "En negro, por favor.",
+            "ask": "¿Qué color quiere?",
+            "choices": {
+              "negro": null,
+              "gris": null,
+              "marrón": null
+            },
+            "counts": "Il choisit une couleur.",
+            "refuse_first": {
+              "say": "Lo siento, en {value} no hay.",
+              "ask": "¿{others}?"
+            }
+          },
+          {
+            "label": "Le prix",
+            "hint": "Demande combien il coûte.",
+            "model": "¿Cuánto cuesta?",
+            "ask": "¿Quiere saber el precio?",
+            "initiative": true,
+            "counts": "Il demande le prix, ou répond oui à « ¿quiere saber el precio? ».",
+            "reply": "Son ochenta euros."
+          },
+          {
+            "label": "Payer",
+            "hint": "Dis comment tu paies.",
+            "model": "Con tarjeta, por favor.",
+            "ask": "¿Cómo paga: con tarjeta o en efectivo?",
+            "counts": "Il dit comment il paie : carte, espèces, téléphone."
+          }
+        ],
+        "opening": "Buenos días. ¿Qué busca?",
+        "idle": "¿Algo más?",
+        "closing": "Muchas gracias. ¡Hasta luego!",
+        "scene": "Tu es vendeur de manteaux à Burgos. Les manteaux existent en noir, gris et marron, en S, M et L. Ils coûtent tous quatre-vingts euros. Tu acceptes la carte et les espèces."
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "La chemise blanche",
+      "speakers": {
+        "Dependienta": "f",
+        "Cliente": "m"
+      },
+      "lines": [
+        [
+          "Dependienta",
+          "Buenas tardes. ¿Qué busca?"
+        ],
+        [
+          "Cliente",
+          "Busco una camisa blanca."
+        ],
+        [
+          "Dependienta",
+          "¿Qué talla tiene?"
+        ],
+        [
+          "Cliente",
+          "La L. ¿Cuánto cuesta esta?"
+        ],
+        [
+          "Dependienta",
+          "Treinta y cinco euros."
+        ],
+        [
+          "Cliente",
+          "Muy bien. ¿Dónde está el probador?"
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Que cherchez-vous ?",
+        "Je cherche une chemise blanche.",
+        "Quelle est votre taille ?",
+        "L. Combien coûte celle-ci ?",
+        "Trente-cinq euros.",
+        "Très bien. Où est la cabine ?"
+      ],
+      "questions": [
+        {
+          "q": "¿Qué busca el cliente?",
+          "options": [
+            "Una camisa",
+            "Una camiseta",
+            "Un pantalón"
+          ],
+          "answer": 0,
+          "why": "« Busco una camisa blanca. »"
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "options": [
+            "25 euros",
+            "30 euros",
+            "35 euros"
+          ],
+          "answer": 2,
+          "why": "« Treinta y cinco euros. »"
+        },
+        {
+          "q": "¿Qué quiere hacer el cliente al final?",
+          "options": [
+            "Pagar",
+            "Probarse la camisa",
+            "Ver otro color"
+          ],
+          "answer": 1,
+          "why": "Il demande où est « el probador », la cabine."
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "Trop petit",
+      "speakers": {
+        "Cliente": "f",
+        "Dependiente": "m"
+      },
+      "lines": [
+        [
+          "Cliente",
+          "Perdón, estos zapatos son pequeños."
+        ],
+        [
+          "Dependiente",
+          "¿Qué número tiene?"
+        ],
+        [
+          "Cliente",
+          "El treinta y ocho. ¿Los tiene en marrón?"
+        ],
+        [
+          "Dependiente",
+          "En marrón, no. Solo en negro o en gris."
+        ],
+        [
+          "Cliente",
+          "En negro, entonces."
+        ],
+        [
+          "Dependiente",
+          "Ahora mismo."
+        ]
+      ],
+      "lines_fr": [
+        "Pardon, ces chaussures sont petites.",
+        "Quelle est votre pointure ?",
+        "38. Vous les avez en marron ?",
+        "En marron, non. Seulement en noir ou en gris.",
+        "En noir, alors.",
+        "Tout de suite."
+      ],
+      "questions": [
+        {
+          "q": "¿Cuál es el problema?",
+          "options": [
+            "Los zapatos son caros",
+            "Los zapatos son pequeños",
+            "No hay zapatos negros"
+          ],
+          "answer": 1,
+          "why": "« Estos zapatos son pequeños. »"
+        },
+        {
+          "q": "¿Qué número tiene la clienta?",
+          "options": [
+            "El 38",
+            "El 37",
+            "El 28"
+          ],
+          "answer": 0,
+          "why": "« El treinta y ocho. »"
+        },
+        {
+          "q": "¿Qué color no hay?",
+          "options": [
+            "Negro",
+            "Gris",
+            "Marrón"
+          ],
+          "answer": 2,
+          "why": "« En marrón, no. Solo en negro o en gris. »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Un cadeau pour papa",
+      "speakers": {
+        "Hija": "f",
+        "Hijo": "m"
+      },
+      "lines": [
+        [
+          "Hija",
+          "¿Compramos este jersey para papá?"
+        ],
+        [
+          "Hijo",
+          "¿El verde? No le gusta el verde."
+        ],
+        [
+          "Hija",
+          "¿Y aquel azul?"
+        ],
+        [
+          "Hijo",
+          "Es muy bonito, pero cuesta sesenta euros."
+        ],
+        [
+          "Hija",
+          "Mira, está de rebajas: cuarenta."
+        ],
+        [
+          "Hijo",
+          "¡Perfecto! Veinte cada uno."
+        ]
+      ],
+      "lines_fr": [
+        "On achète ce pull pour papa ?",
+        "Le vert ? Il n'aime pas le vert.",
+        "Et ce bleu, là-bas ?",
+        "Il est très joli, mais il coûte soixante euros.",
+        "Regarde, il est en solde : quarante.",
+        "Parfait ! Vingt chacun."
+      ],
+      "questions": [
+        {
+          "q": "¿Para quién es el jersey?",
+          "options": [
+            "Para su padre",
+            "Para su hermano",
+            "Para un amigo"
+          ],
+          "answer": 0,
+          "why": "« ¿Compramos este jersey para papá? »"
+        },
+        {
+          "q": "¿Qué color compran?",
+          "options": [
+            "Verde",
+            "Gris",
+            "Azul"
+          ],
+          "answer": 2,
+          "why": "Leur père n'aime pas le vert ; ils prennent le bleu."
+        },
+        {
+          "q": "¿Cuánto paga cada uno?",
+          "options": [
+            "40 euros",
+            "20 euros",
+            "60 euros"
+          ],
+          "answer": 1,
+          "why": "« Veinte cada uno. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Annonce au magasin",
+      "speakers": {
+        "Voz": "f"
+      },
+      "lines": [
+        [
+          "Voz",
+          "Buenos días, clientes. Hoy empiezan las rebajas."
+        ],
+        [
+          "Voz",
+          "En la primera planta, toda la ropa de mujer."
+        ],
+        [
+          "Voz",
+          "En la segunda planta, los abrigos a cincuenta euros."
+        ],
+        [
+          "Voz",
+          "Los zapatos no están de rebajas."
+        ],
+        [
+          "Voz",
+          "Cerramos a las nueve. Gracias."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, chers clients. Les soldes commencent aujourd'hui.",
+        "Au premier étage, tous les vêtements pour femme.",
+        "Au deuxième étage, les manteaux à cinquante euros.",
+        "Les chaussures ne sont pas en solde.",
+        "Nous fermons à neuf heures. Merci."
+      ],
+      "questions": [
+        {
+          "q": "¿A qué hora cierra la tienda?",
+          "options": [
+            "A las ocho",
+            "A las diez",
+            "A las nueve"
+          ],
+          "answer": 2,
+          "why": "« Cerramos a las nueve. »"
+        },
+        {
+          "q": "¿Dónde están los abrigos?",
+          "options": [
+            "En la primera planta",
+            "En la segunda planta",
+            "En la tercera planta"
+          ],
+          "answer": 1,
+          "why": "« En la segunda planta, los abrigos. »"
+        },
+        {
+          "q": "¿Qué no está de rebajas?",
+          "options": [
+            "Los zapatos",
+            "Los abrigos",
+            "La ropa de mujer"
+          ],
+          "answer": 0,
+          "why": "« Los zapatos no están de rebajas. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "Je mets quoi ?",
+      "speakers": {
+        "Elena": "f",
+        "Raúl": "m"
+      },
+      "lines": [
+        [
+          "Elena",
+          "¿Qué llevas esta noche, Raúl?"
+        ],
+        [
+          "Raúl",
+          "Unos vaqueros y una camiseta."
+        ],
+        [
+          "Elena",
+          "¿Al teatro? ¡Mejor una camisa!"
+        ],
+        [
+          "Raúl",
+          "Mis camisas están sucias."
+        ],
+        [
+          "Elena",
+          "La azul está limpia, en el armario."
+        ],
+        [
+          "Raúl",
+          "Vale. ¿Y tú? ¿El vestido rojo?"
+        ]
+      ],
+      "lines_fr": [
+        "Tu mets quoi ce soir, Raúl ?",
+        "Un jean et un t-shirt.",
+        "Au théâtre ? Plutôt une chemise !",
+        "Mes chemises sont sales.",
+        "La bleue est propre, dans l'armoire.",
+        "D'accord. Et toi ? La robe rouge ?"
+      ],
+      "questions": [
+        {
+          "q": "¿Adónde van?",
+          "options": [
+            "Al cine",
+            "Al teatro",
+            "A una tienda"
+          ],
+          "answer": 1,
+          "why": "« ¿Al teatro? ¡Mejor una camisa! »"
+        },
+        {
+          "q": "¿Qué camisa está limpia?",
+          "options": [
+            "La azul",
+            "La blanca",
+            "La roja"
+          ],
+          "answer": 0,
+          "why": "« La azul está limpia. »"
+        },
+        {
+          "q": "¿Dónde está la camisa?",
+          "options": [
+            "En la cama",
+            "En la silla",
+            "En el armario"
+          ],
+          "answer": 2,
+          "why": "« En el armario. »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Au marché",
+      "speakers": {
+        "Vendedor": "m",
+        "Chica": "f"
+      },
+      "lines": [
+        [
+          "Vendedor",
+          "¡Camisetas a cinco euros!"
+        ],
+        [
+          "Chica",
+          "¿Tiene esta en amarillo?"
+        ],
+        [
+          "Vendedor",
+          "En amarillo solo tengo la talla S."
+        ],
+        [
+          "Chica",
+          "Yo tengo la M. ¿Y en rosa?"
+        ],
+        [
+          "Vendedor",
+          "En rosa, sí. ¿Una o dos?"
+        ],
+        [
+          "Chica",
+          "Tres: dos para mis hermanas."
+        ]
+      ],
+      "lines_fr": [
+        "T-shirts à cinq euros !",
+        "Vous avez celle-ci en jaune ?",
+        "En jaune, je n'ai que la taille S.",
+        "Moi, je fais du M. Et en rose ?",
+        "En rose, oui. Une ou deux ?",
+        "Trois : deux pour mes sœurs."
+      ],
+      "questions": [
+        {
+          "q": "¿De qué talla hay camisetas amarillas?",
+          "options": [
+            "De la M",
+            "De la L",
+            "De la S"
+          ],
+          "answer": 2,
+          "why": "« En amarillo solo tengo la talla S. »"
+        },
+        {
+          "q": "¿De qué color compra las camisetas?",
+          "options": [
+            "Amarillo",
+            "Rosa",
+            "Blanco"
+          ],
+          "answer": 1,
+          "why": "En jaune, il n'y a que du S ; elle prend du rose."
+        },
+        {
+          "q": "¿Cuánto paga?",
+          "options": [
+            "15 euros",
+            "5 euros",
+            "10 euros"
+          ],
+          "answer": 0,
+          "why": "Trois t-shirts à cinq euros : quinze euros."
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Vitrine",
+      "kind": "signs",
+      "text": "MODA LUNA\n¡REBAJAS DE ENERO!\n\nCamisas: 30 € → 20 €\nJerséis: 45 € → 25 €\nAbrigos: 120 € → 80 €\nBolsos: 15 €\n\nTallas de la S a la XL\nAbierto de 10:00 a 14:00 y de 17:00 a 20:30\nDomingos cerrado",
+      "text_fr": "MODA LUNA\nSOLDES DE JANVIER !\n\nChemises : 30 € → 20 €\nPulls : 45 € → 25 €\nManteaux : 120 € → 80 €\nSacs : 15 €\n\nTailles de S à XL\nOuvert de 10 h à 14 h et de 17 h à 20 h 30\nFermé le dimanche",
+      "questions": [
+        {
+          "q": "¿Cuánto cuesta hoy un jersey?",
+          "options": [
+            "45 €",
+            "20 €",
+            "25 €"
+          ],
+          "answer": 2,
+          "why": "« Jerséis: 45 € → 25 € »."
+        },
+        {
+          "q": "¿A qué hora abre por la tarde?",
+          "options": [
+            "A las cuatro",
+            "A las cinco",
+            "A las dos"
+          ],
+          "answer": 1,
+          "why": "« De 17:00 a 20:30 »."
+        },
+        {
+          "q": "¿Cuánto cuesta un bolso?",
+          "options": [
+            "15 €",
+            "20 €",
+            "25 €"
+          ],
+          "answer": 0,
+          "why": "« Bolsos: 15 € »."
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Commande en ligne",
+      "kind": "form",
+      "text": "TIENDA EN CASA\nPedido n.º 5831\n\n1 vestido verde, talla M: 39,90 €\n2 camisetas grises, talla L: 18 € (las dos)\n1 par de zapatos marrones, n.º 41: 55 €\n\nLlega el martes, por la mañana.\n¿Es pequeño o grande? Cambios: 30 días.",
+      "text_fr": "TIENDA EN CASA\nCommande n° 5831\n\n1 robe verte, taille M : 39,90 €\n2 t-shirts gris, taille L : 18 € (les deux)\n1 paire de chaussures marron, n° 41 : 55 €\n\nArrive mardi matin.\nTrop petit ou trop grand ? Échanges : 30 jours.",
+      "questions": [
+        {
+          "q": "¿De qué color es el vestido?",
+          "options": [
+            "Verde",
+            "Gris",
+            "Marrón"
+          ],
+          "answer": 0,
+          "why": "« 1 vestido verde, talla M »."
+        },
+        {
+          "q": "¿De qué talla son las camisetas?",
+          "options": [
+            "De la M",
+            "De la S",
+            "De la L"
+          ],
+          "answer": 2,
+          "why": "« 2 camisetas grises, talla L ». Le M, c'est la robe."
+        },
+        {
+          "q": "¿Cuándo llega la ropa?",
+          "options": [
+            "El lunes",
+            "El martes",
+            "El viernes"
+          ],
+          "answer": 1,
+          "why": "« Llega el martes, por la mañana. »"
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Je t'achète quelque chose ?",
+      "kind": "chat",
+      "text": "Nora: Estoy en las rebajas. ¿Necesitas algo?\nSaúl: ¡Sí! Un pantalón negro.\nNora: ¿Qué talla tienes?\nSaúl: La 42. Y no muy caro, por favor.\nNora: Hay uno a 28 euros. Te mando una foto.\nSaúl: ¡Me gusta! Pero en azul, mejor.",
+      "text_fr": "Nora : Je suis aux soldes. Tu as besoin de quelque chose ?\nSaúl : Oui ! Un pantalon noir.\nNora : Tu fais quelle taille ?\nSaúl : Du 42. Et pas trop cher, s'il te plaît.\nNora : Il y en a un à 28 euros. Je t'envoie une photo.\nSaúl : Il me plaît ! Mais en bleu, plutôt.",
+      "questions": [
+        {
+          "q": "¿Qué necesita Saúl?",
+          "options": [
+            "Un pantalón",
+            "Una camisa",
+            "Unos zapatos"
+          ],
+          "answer": 0,
+          "why": "« Un pantalón negro. »"
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "options": [
+            "42 euros",
+            "40 euros",
+            "28 euros"
+          ],
+          "answer": 2,
+          "why": "« Hay uno a 28 euros. » 42, c'est la taille."
+        },
+        {
+          "q": "¿Qué color quiere al final?",
+          "options": [
+            "Negro",
+            "Azul",
+            "Gris"
+          ],
+          "answer": 1,
+          "why": "« Pero en azul, mejor. »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "Règles de la boutique",
+      "kind": "signs",
+      "text": "PROBADORES\n\nMáximo cuatro prendas.\nPor favor, los zapatos, fuera.\n¿Necesita otra talla? Pregunte a Lucía.\nLa ropa blanca no se prueba.\n\nHoy hay un solo probador abierto. ¡Perdón!",
+      "text_fr": "CABINES\n\nQuatre vêtements au maximum.\nS'il vous plaît, laissez les chaussures dehors.\nBesoin d'une autre taille ? Demandez à Lucía.\nLes vêtements blancs ne s'essaient pas.\n\nAujourd'hui, une seule cabine est ouverte. Pardon !",
+      "questions": [
+        {
+          "q": "¿Qué no puedes probarte?",
+          "options": [
+            "Una falda roja",
+            "Una camisa blanca",
+            "Un jersey gris"
+          ],
+          "answer": 1,
+          "why": "« La ropa blanca no se prueba. »"
+        },
+        {
+          "q": "¿Qué hay que dejar fuera?",
+          "options": [
+            "Los zapatos",
+            "Los bolsos",
+            "Los abrigos"
+          ],
+          "answer": 0,
+          "why": "« Los zapatos, fuera. »"
+        },
+        {
+          "q": "¿Cuántos probadores hay hoy?",
+          "options": [
+            "Cuatro",
+            "Dos",
+            "Uno"
+          ],
+          "answer": 2,
+          "why": "« Hoy hay un solo probador abierto. »"
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Que porte-t-on au travail ?",
+      "kind": "web",
+      "text": "¿QUÉ ROPA LLEVAS AL TRABAJO?\n\nGema, abogada: Siempre llevo chaqueta y zapatos negros. Los viernes, vaqueros.\n\nFede, profesor: Camiseta, zapatillas y ¡nunca camisa!\n\nAída, médica: En el hospital vamos de blanco. En casa, me gustan los colores: rojo, amarillo, verde.",
+      "text_fr": "QUELS VÊTEMENTS PORTES-TU AU TRAVAIL ?\n\nGema, avocate : Je porte toujours une veste et des chaussures noires. Le vendredi, un jean.\n\nFede, professeur : T-shirt, baskets et jamais de chemise !\n\nAída, médecin : À l'hôpital, nous sommes en blanc. À la maison, j'aime les couleurs : rouge, jaune, vert.",
+      "questions": [
+        {
+          "q": "¿Cuándo lleva vaqueros Gema?",
+          "options": [
+            "Los viernes",
+            "Siempre",
+            "Los lunes"
+          ],
+          "answer": 0,
+          "why": "« Los viernes, vaqueros. »"
+        },
+        {
+          "q": "¿Qué no lleva Fede?",
+          "options": [
+            "Camiseta",
+            "Zapatillas",
+            "Camisa"
+          ],
+          "answer": 2,
+          "why": "« ¡Nunca camisa! »"
+        },
+        {
+          "q": "¿De qué color va Aída al trabajo?",
+          "options": [
+            "De rojo",
+            "De blanco",
+            "De verde"
+          ],
+          "answer": 1,
+          "why": "« En el hospital vamos de blanco. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Un avis sur une boutique",
+      "kind": "reviews",
+      "text": "Tienda Norte ★★★★\n\nUna tienda pequeña, en la calle del mercado. Los abrigos son muy bonitos y no son caros. Mi chaqueta gris cuesta en otras tiendas el doble.\n\nEl problema: solo hay tallas pequeñas. Mi marido tiene la XL y no compra nada aquí.\n\nLa vendedora habla francés.",
+      "text_fr": "Tienda Norte ★★★★\n\nUne petite boutique, dans la rue du marché. Les manteaux sont très jolis et pas chers. Ma veste grise coûte le double dans d'autres magasins.\n\nLe problème : il n'y a que des petites tailles. Mon mari fait du XL et n'achète rien ici.\n\nLa vendeuse parle français.",
+      "questions": [
+        {
+          "q": "¿Cómo son los abrigos?",
+          "options": [
+            "Bonitos y baratos",
+            "Bonitos y caros",
+            "Grandes"
+          ],
+          "answer": 0,
+          "why": "« Muy bonitos y no son caros. »"
+        },
+        {
+          "q": "¿Por qué no compra el marido?",
+          "options": [
+            "Es caro",
+            "No le gusta",
+            "No hay su talla"
+          ],
+          "answer": 2,
+          "why": "« Solo hay tallas pequeñas. Mi marido tiene la XL. »"
+        },
+        {
+          "q": "¿Qué lengua habla la vendedora?",
+          "options": [
+            "Inglés",
+            "Francés",
+            "Italiano"
+          ],
+          "answer": 1,
+          "why": "« La vendedora habla francés. »"
+        }
+      ]
+    }
+  ]
+}

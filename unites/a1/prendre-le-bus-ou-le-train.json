@@ -1,0 +1,1715 @@
+{
+  "version": 1,
+  "id": "a1_prendre_le_bus_ou_le_train",
+  "number": 11,
+  "level": "A1",
+  "theme": "Transports",
+  "title": "Prendre le bus ou le train",
+  "can_do": "Je peux acheter un billet, demander un horaire et trouver mon quai.",
+  "functions": [
+    {
+      "fr": "Acheter un billet",
+      "es": [
+        "Un billete para Toledo, por favor."
+      ]
+    },
+    {
+      "fr": "Demander un horaire",
+      "es": [
+        "¿A qué hora sale el tren?",
+        "¿A qué hora llega?"
+      ]
+    },
+    {
+      "fr": "Demander le quai",
+      "es": [
+        "¿De qué andén sale?"
+      ]
+    },
+    {
+      "fr": "Dire comment je me déplace",
+      "es": [
+        "Voy al trabajo en autobús."
+      ]
+    },
+    {
+      "fr": "Prévenir d'un retard",
+      "es": [
+        "Llego tarde, lo siento."
+      ]
+    }
+  ],
+  "to_recognise": [
+    {
+      "es": "¿Ida o ida y vuelta?",
+      "fr": "Aller simple ou aller-retour ?"
+    },
+    {
+      "es": "El tren lleva retraso.",
+      "fr": "Le train a du retard."
+    },
+    {
+      "es": "Próxima parada: Atocha.",
+      "fr": "Prochain arrêt : Atocha."
+    },
+    {
+      "es": "Hay que cambiar en Sevilla.",
+      "fr": "Il faut changer à Séville."
+    }
+  ],
+  "words": [
+    {
+      "es": "el autobús",
+      "fr": "le bus",
+      "example": {
+        "es": "El autobús para aquí.",
+        "form": "autobús",
+        "fr": "Le bus s'arrête ici."
+      }
+    },
+    {
+      "es": "el tren",
+      "fr": "le train",
+      "example": {
+        "es": "El tren sale a las seis.",
+        "form": "tren",
+        "fr": "Le train part à six heures."
+      }
+    },
+    {
+      "es": "el metro",
+      "fr": "le métro",
+      "example": {
+        "es": "Voy en metro al centro.",
+        "form": "metro",
+        "fr": "Je vais en métro au centre."
+      }
+    },
+    {
+      "es": "el coche",
+      "fr": "la voiture",
+      "example": {
+        "es": "Mi coche está en la calle.",
+        "form": "coche",
+        "fr": "Ma voiture est dans la rue."
+      }
+    },
+    {
+      "es": "el avión",
+      "fr": "l'avion",
+      "example": {
+        "es": "El avión llega por la noche.",
+        "form": "avión",
+        "fr": "L'avion arrive le soir."
+      }
+    },
+    {
+      "es": "el aeropuerto",
+      "fr": "l'aéroport",
+      "example": {
+        "es": "El aeropuerto está lejos.",
+        "form": "aeropuerto",
+        "fr": "L'aéroport est loin."
+      }
+    },
+    {
+      "es": "el billete",
+      "fr": "le billet",
+      "example": {
+        "es": "Un billete para Toledo.",
+        "form": "billete",
+        "fr": "Un billet pour Tolède."
+      }
+    },
+    {
+      "es": "la ida",
+      "fr": "l'aller",
+      "example": {
+        "es": "Solo quiero la ida.",
+        "form": "ida",
+        "fr": "Je veux seulement l'aller."
+      }
+    },
+    {
+      "es": "la vuelta",
+      "fr": "le retour",
+      "example": {
+        "es": "La vuelta es el domingo.",
+        "form": "vuelta",
+        "fr": "Le retour est dimanche."
+      }
+    },
+    {
+      "es": "la taquilla",
+      "fr": "le guichet",
+      "example": {
+        "es": "La taquilla está cerrada.",
+        "form": "taquilla",
+        "fr": "Le guichet est fermé."
+      }
+    },
+    {
+      "es": "la máquina",
+      "fr": "la machine",
+      "example": {
+        "es": "Compro el billete en la máquina.",
+        "form": "máquina",
+        "fr": "J'achète le billet à la machine."
+      }
+    },
+    {
+      "es": "el andén",
+      "fr": "le quai",
+      "example": {
+        "es": "El tren sale del andén dos.",
+        "form": "andén",
+        "fr": "Le train part du quai deux."
+      }
+    },
+    {
+      "es": "la línea",
+      "fr": "la ligne",
+      "example": {
+        "es": "¿Qué línea va al centro?",
+        "form": "línea",
+        "fr": "Quelle ligne va au centre ?"
+      }
+    },
+    {
+      "es": "el asiento",
+      "fr": "la place, le siège",
+      "example": {
+        "es": "Mi asiento es el doce.",
+        "form": "asiento",
+        "fr": "Ma place est la douze."
+      }
+    },
+    {
+      "es": "la maleta",
+      "fr": "la valise",
+      "example": {
+        "es": "Mi maleta es roja.",
+        "form": "maleta",
+        "fr": "Ma valise est rouge."
+      }
+    },
+    {
+      "es": "la mochila",
+      "fr": "le sac à dos",
+      "example": {
+        "es": "Llevo una mochila pequeña.",
+        "form": "mochila",
+        "fr": "Je porte un petit sac à dos."
+      }
+    },
+    {
+      "es": "el viaje",
+      "fr": "le voyage",
+      "example": {
+        "es": "El viaje es muy largo.",
+        "form": "viaje",
+        "fr": "Le voyage est très long."
+      }
+    },
+    {
+      "es": "el horario",
+      "fr": "les horaires",
+      "example": {
+        "es": "¿Dónde está el horario?",
+        "form": "horario",
+        "fr": "Où sont les horaires ?"
+      }
+    },
+    {
+      "es": "el retraso",
+      "fr": "le retard",
+      "example": {
+        "es": "Hay diez minutos de retraso.",
+        "form": "retraso",
+        "fr": "Il y a dix minutes de retard."
+      }
+    },
+    {
+      "es": "la salida",
+      "fr": "le départ, la sortie",
+      "note": "dans le métro, « salida » indique la sortie",
+      "example": {
+        "es": "La salida es a las nueve.",
+        "form": "salida",
+        "fr": "Le départ est à neuf heures."
+      }
+    },
+    {
+      "es": "la llegada",
+      "fr": "l'arrivée",
+      "example": {
+        "es": "La llegada es a las once.",
+        "form": "llegada",
+        "fr": "L'arrivée est à onze heures."
+      }
+    },
+    {
+      "es": "próximo",
+      "fr": "prochain",
+      "example": {
+        "es": "El próximo tren sale a las ocho.",
+        "form": "próximo",
+        "fr": "Le prochain train part à huit heures."
+      }
+    },
+    {
+      "es": "último",
+      "fr": "dernier",
+      "example": {
+        "es": "Es el último autobús.",
+        "form": "último",
+        "fr": "C'est le dernier bus."
+      }
+    },
+    {
+      "es": "directo",
+      "fr": "direct",
+      "example": {
+        "es": "¿El tren es directo?",
+        "form": "directo",
+        "fr": "Le train est direct ?"
+      }
+    },
+    {
+      "es": "rápido",
+      "fr": "rapide",
+      "example": {
+        "es": "El metro es muy rápido.",
+        "form": "rápido",
+        "fr": "Le métro est très rapide."
+      }
+    },
+    {
+      "es": "lento",
+      "fr": "lent",
+      "example": {
+        "es": "Este autobús es lento.",
+        "form": "lento",
+        "fr": "Ce bus est lent."
+      }
+    },
+    {
+      "es": "salir",
+      "fr": "partir, sortir",
+      "example": {
+        "es": "Salgo de casa a las siete.",
+        "form": "Salgo",
+        "fr": "Je sors de chez moi à sept heures."
+      }
+    },
+    {
+      "es": "hacer",
+      "fr": "faire",
+      "example": {
+        "es": "Hago el viaje en tren.",
+        "form": "Hago",
+        "fr": "Je fais le voyage en train."
+      }
+    },
+    {
+      "es": "venir",
+      "fr": "venir",
+      "example": {
+        "es": "¿Vienes en coche?",
+        "form": "Vienes",
+        "fr": "Tu viens en voiture ?"
+      }
+    },
+    {
+      "es": "subir",
+      "fr": "monter",
+      "example": {
+        "es": "Subimos al tren.",
+        "form": "Subimos",
+        "fr": "Nous montons dans le train."
+      }
+    },
+    {
+      "es": "bajar",
+      "fr": "descendre",
+      "example": {
+        "es": "Bajo en la próxima parada.",
+        "form": "Bajo",
+        "fr": "Je descends au prochain arrêt."
+      }
+    },
+    {
+      "es": "cambiar",
+      "fr": "changer",
+      "example": {
+        "es": "Cambio de línea en Sol.",
+        "form": "Cambio",
+        "fr": "Je change de ligne à Sol."
+      }
+    },
+    {
+      "es": "esperar",
+      "fr": "attendre",
+      "example": {
+        "es": "Espero el autobús.",
+        "form": "Espero",
+        "fr": "J'attends le bus."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Les verbes en -go",
+      "lines": [
+        "À « yo », certains verbes finissent en -go : salir → salgo, hacer → hago, venir → vengo, tener → tengo, poner → pongo.",
+        "Les autres formes : sales, sale, salimos, salís, salen ; haces, hace, hacemos, hacéis, hacen.",
+        "« Venir » change aussi de voyelle : vienes, viene, venimos, venís, vienen."
+      ],
+      "examples": [
+        {
+          "es": "Salgo a las ocho.",
+          "fr": "Je pars à huit heures."
+        },
+        {
+          "es": "Vengo en autobús.",
+          "fr": "Je viens en bus."
+        }
+      ]
+    },
+    {
+      "title": "De… a…, en",
+      "lines": [
+        "D'un lieu à un autre : « de Madrid a Toledo ». D'une heure à une autre : « de ocho a diez ».",
+        "Le moyen de transport prend « en » : « en tren, en coche ». Mais on dit « andando » ou « a pie ».",
+        "« Salir de » (partir de), « llegar a » (arriver à), et toujours « del », « al »."
+      ],
+      "examples": [
+        {
+          "es": "El tren va de Sevilla a Cádiz.",
+          "fr": "Le train va de Séville à Cadix."
+        },
+        {
+          "es": "Llegamos al aeropuerto en metro.",
+          "fr": "Nous arrivons à l'aéroport en métro."
+        }
+      ]
+    },
+    {
+      "title": "Il faut",
+      "lines": [
+        "« Hay que » + infinitif : il faut, pour tout le monde. « Hay que cambiar en Sol ».",
+        "« Tengo que » + infinitif : moi, je dois. « Tengo que salir a las seis ».",
+        "On ne change que « tener » : tengo que, tienes que, tiene que…"
+      ],
+      "examples": [
+        {
+          "es": "Hay que comprar el billete antes.",
+          "fr": "Il faut acheter le billet avant."
+        },
+        {
+          "es": "Tienes que bajar aquí.",
+          "fr": "Tu dois descendre ici."
+        }
+      ]
+    }
+  ],
+  "culture": [
+    "Le train à grande vitesse s'appelle l'AVE. Il faut arriver un peu en avance : les bagages passent un contrôle.",
+    "Entre les villes, le bus va presque partout et coûte souvent moins cher que le train.",
+    "« Cercanías » désigne les trains de banlieue, pratiques autour des grandes villes."
+  ],
+  "task": {
+    "can_do": "Je peux acheter un billet et réagir à un imprévu.",
+    "brief": "Tu es à la gare de Madrid. Achète un billet pour Tolède.",
+    "scene": "Tu es au guichet de la gare de Madrid. Il y a des trains pour Tolède à dix heures et à midi.",
+    "obstacles": [
+      "Le premier train demandé est complet.",
+      "Tu annonces le mauvais quai, puis tu te corriges."
+    ],
+    "success": "L'apprenant a son billet, l'heure et le quai.",
+    "formal": true
+  },
+  "rescue": [
+    {
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas."
+    },
+    {
+      "es": "¿Puede repetir, por favor?",
+      "fr": "Vous pouvez répéter, s'il vous plaît ?"
+    },
+    {
+      "es": "Más despacio, por favor.",
+      "fr": "Plus lentement, s'il vous plaît."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Un billet pour Tolède",
+      "goal": "Tu sauras acheter un billet et demander l'heure du départ.",
+      "co": "co1",
+      "gist": {
+        "q": "Que fait la voyageuse ?",
+        "options": [
+          "Elle cherche sa valise",
+          "Elle achète un billet",
+          "Elle attend une amie"
+        ],
+        "answer": 1,
+        "why": "« Un billete para Toledo, por favor. »"
+      },
+      "words": [
+        "el tren",
+        "el billete",
+        "la ida",
+        "la vuelta",
+        "la taquilla",
+        "la máquina",
+        "el andén",
+        "el horario",
+        "la salida",
+        "la llegada",
+        "próximo",
+        "directo"
+      ],
+      "grammar": "De… a…, en",
+      "phrases": [
+        {
+          "es": "Un billete para Toledo, por favor.",
+          "fr": "Un billet pour Tolède, s'il vous plaît.",
+          "swap": {
+            "es": "Dos billetes para Sevilla, por favor.",
+            "fr": "Deux billets pour Séville, s'il vous plaît."
+          }
+        },
+        {
+          "es": "¿A qué hora sale el tren?",
+          "fr": "À quelle heure part le train ?",
+          "swap": {
+            "es": "¿A qué hora llega el tren?",
+            "fr": "À quelle heure arrive le train ?"
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "¿De qué andén sale?",
+          "fr": "De quel quai part-il ?",
+          "swap": {
+            "es": "¿De qué andén sale el próximo?",
+            "fr": "De quel quai part le prochain ?"
+          }
+        },
+        {
+          "es": "Ida y vuelta, por favor.",
+          "fr": "Aller-retour, s'il vous plaît.",
+          "swap": {
+            "es": "Solo ida, por favor.",
+            "fr": "Aller simple, s'il vous plaît."
+          },
+          "sounds": [
+            "v"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Ida o ida y vuelta?",
+          "options": [
+            "Aujourd'hui ou demain ?",
+            "Seul ou à deux ?",
+            "Aller simple ou aller-retour ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "Sale del andén seis.",
+          "options": [
+            "Il part du quai six.",
+            "Il part à six heures.",
+            "Il part dans six minutes."
+          ],
+          "answer": 0
+        },
+        {
+          "es": "El tren está completo.",
+          "options": [
+            "Le train est à quai.",
+            "Le train est complet.",
+            "Le train est direct."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "El tren va ___ Madrid a Toledo.",
+            "answer": "de",
+            "fr": "Le train va de Madrid à Tolède."
+          },
+          {
+            "prompt": "¿A qué hora ___ el tren?",
+            "answer": "sale",
+            "fr": "À quelle heure part le train ?"
+          },
+          {
+            "prompt": "Viajo ___ tren.",
+            "answer": "en",
+            "fr": "Je voyage en train."
+          }
+        ],
+        "brief": "Écris à un ami les détails de ton voyage : où tu vas, à quelle heure part le train, et à quelle heure il arrive.",
+        "checks": [
+          "où tu vas",
+          "l'heure du départ",
+          "l'heure de l'arrivée"
+        ],
+        "model": "¡Hola! Voy a Toledo en tren. El tren sale a las diez y llega a las once menos veinte."
+      },
+      "ce": "ce1",
+      "culture": [
+        0
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu es au guichet de la gare de Madrid. Achète un billet pour Tolède et demande l'heure du départ et le quai.",
+        "visible": "MADRID → TOLEDO\nIda: 12 €\nIda y vuelta: 20 €",
+        "boxes": [
+          {
+            "label": "Ta destination",
+            "hint": "Demande un billet pour Tolède.",
+            "model": "Un billete para Toledo.",
+            "ask": "¿Adónde va?",
+            "counts": "Il dit qu'il va à Tolède ou demande un billet pour Tolède ; « Toledo » suffit."
+          },
+          {
+            "label": "Aller ou aller-retour",
+            "hint": "Choisis : aller simple ou aller-retour.",
+            "model": "Ida y vuelta, por favor.",
+            "ask": "¿Ida o ida y vuelta?",
+            "counts": "Il choisit l'aller simple ou l'aller-retour."
+          },
+          {
+            "label": "L'heure",
+            "hint": "Demande à quelle heure part le train.",
+            "model": "¿A qué hora sale?",
+            "ask": "¿Quiere saber la hora?",
+            "initiative": true,
+            "counts": "Il demande l'heure du départ ou les horaires, ou répond oui à « ¿quiere saber la hora? ».",
+            "reply": "Sale a las diez y media."
+          },
+          {
+            "label": "Le quai",
+            "hint": "Demande de quel quai il part.",
+            "model": "¿De qué andén sale?",
+            "ask": "¿Sabe cuál es el andén?",
+            "initiative": true,
+            "counts": "Il demande le quai ou d'où part le train, ou dit qu'il ne sait pas quel est le quai.",
+            "reply": "Del andén cuatro."
+          }
+        ],
+        "opening": "Buenos días. ¿Adónde va?",
+        "idle": "¿Algo más?",
+        "closing": "¡Buen viaje!",
+        "scene": "Tu es au guichet de la gare de Madrid. Le prochain train pour Tolède part à dix heures et demie, du quai quatre. L'aller coûte douze euros, l'aller-retour vingt euros."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "J'arrive !",
+      "goal": "Tu sauras prévenir d'un retard et dire comment tu viens.",
+      "co": "co2",
+      "gist": {
+        "q": "Pourquoi Bruno appelle-t-il ?",
+        "options": [
+          "Alicia n'est pas encore là",
+          "Il a perdu son billet",
+          "Le cinéma est fermé"
+        ],
+        "answer": 0,
+        "why": "« Alicia, ¿dónde estás? »"
+      },
+      "words": [
+        "el autobús",
+        "el metro",
+        "la línea",
+        "el retraso",
+        "último",
+        "rápido",
+        "lento",
+        "subir",
+        "bajar",
+        "esperar"
+      ],
+      "grammar": "Il faut",
+      "phrases": [
+        {
+          "es": "Llego tarde, lo siento.",
+          "fr": "J'arrive en retard, désolé.",
+          "swap": {
+            "es": "Llego a las ocho, lo siento.",
+            "fr": "J'arrive à huit heures, désolé."
+          }
+        },
+        {
+          "es": "Estoy en el autobús.",
+          "fr": "Je suis dans le bus.",
+          "swap": {
+            "es": "Estoy en el metro.",
+            "fr": "Je suis dans le métro."
+          },
+          "sounds": [
+            "r"
+          ]
+        },
+        {
+          "es": "Tengo que cambiar de línea.",
+          "fr": "Je dois changer de ligne.",
+          "swap": {
+            "es": "Tengo que bajar aquí.",
+            "fr": "Je dois descendre ici."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "Hay que esperar diez minutos.",
+          "fr": "Il faut attendre dix minutes.",
+          "swap": {
+            "es": "Hay que subir al tren.",
+            "fr": "Il faut monter dans le train."
+          },
+          "sounds": [
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "El tren lleva retraso.",
+          "options": [
+            "Le train est en avance.",
+            "Le train est parti.",
+            "Le train a du retard."
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿Cuánto tardas?",
+          "options": [
+            "Tu en as pour combien de temps ?",
+            "Combien tu paies ?",
+            "Il est tard ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Es la última parada.",
+          "options": [
+            "C'est le prochain arrêt.",
+            "C'est le dernier arrêt.",
+            "C'est l'arrêt de bus."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Hay ___ cambiar en Sol.",
+            "answer": "que",
+            "fr": "Il faut changer à Sol."
+          },
+          {
+            "prompt": "___ que bajar aquí.",
+            "answer": "Tengo",
+            "fr": "Je dois descendre ici."
+          },
+          {
+            "prompt": "El autobús lleva diez minutos de ___.",
+            "answer": "retraso",
+            "fr": "Le bus a dix minutes de retard."
+          }
+        ],
+        "brief": null,
+        "checks": [],
+        "model": null
+      },
+      "ce": "ce3",
+      "culture": [
+        2
+      ],
+      "mission": {
+        "kind": "written",
+        "brief": "Tu es en retard au cinéma et Bruno t'écrit. Réponds-lui en trois phrases : excuse-toi et dis où tu es, comment tu viens, et à quelle heure tu arrives.",
+        "visible": "¡Hola! Estoy delante del cine. La película empieza a las ocho. ¿Dónde estás? ¿Cómo vienes? ¿A qué hora llegas?\nBruno",
+        "visible_fr": "Salut ! Je suis devant le cinéma. Le film commence à huit heures. Où es-tu ? Comment tu viens ? À quelle heure arrives-tu ?\nBruno",
+        "boxes": [
+          {
+            "label": "Où tu es",
+            "hint": "Dis où tu es.",
+            "model": "Estoy en la estación."
+          },
+          {
+            "label": "Comment tu viens",
+            "hint": "Dis ton moyen de transport.",
+            "model": "Voy en metro."
+          },
+          {
+            "label": "Ton heure",
+            "hint": "Dis à quelle heure tu arrives, ou dans combien de temps.",
+            "model": "Llego a las ocho menos diez."
+          }
+        ],
+        "model": "¡Hola, Bruno! Lo siento, llego un poco tarde. Estoy en la estación y voy en metro. Llego a las ocho menos diez."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Tu viens comment ?",
+      "goal": "Tu sauras raconter ton trajet de tous les jours.",
+      "co": "co3",
+      "gist": {
+        "q": "De quoi parlent-ils ?",
+        "options": [
+          "Des vacances de Lidia",
+          "D'une nouvelle voiture",
+          "Du trajet de Lidia"
+        ],
+        "answer": 2,
+        "why": "« ¿Cómo vienes al trabajo, Lidia? »"
+      },
+      "words": [
+        "el coche",
+        "el viaje",
+        "salir",
+        "hacer",
+        "venir",
+        "cambiar"
+      ],
+      "grammar": "Les verbes en -go",
+      "phrases": [
+        {
+          "es": "Salgo de casa a las siete.",
+          "fr": "Je pars de chez moi à sept heures.",
+          "swap": {
+            "es": "Salgo del trabajo a las seis.",
+            "fr": "Je sors du travail à six heures."
+          }
+        },
+        {
+          "es": "Vengo en coche.",
+          "fr": "Je viens en voiture.",
+          "swap": {
+            "es": "Vengo en tren.",
+            "fr": "Je viens en train."
+          },
+          "sounds": [
+            "v",
+            "r"
+          ]
+        },
+        {
+          "es": "Hago el viaje en autobús.",
+          "fr": "Je fais le trajet en bus.",
+          "swap": {
+            "es": "Hago el viaje en metro.",
+            "fr": "Je fais le trajet en métro."
+          },
+          "sounds": [
+            "jota"
+          ]
+        },
+        {
+          "es": "El viaje es muy largo.",
+          "fr": "Le trajet est très long.",
+          "swap": {
+            "es": "El viaje es muy rápido.",
+            "fr": "Le trajet est très rapide."
+          },
+          "sounds": [
+            "jota",
+            "r"
+          ]
+        }
+      ],
+      "recognise": [
+        {
+          "es": "¿Cómo vienes?",
+          "options": [
+            "Comment vas-tu ?",
+            "Quand viens-tu ?",
+            "Comment viens-tu ?"
+          ],
+          "answer": 2
+        },
+        {
+          "es": "¿A qué hora sales de casa?",
+          "options": [
+            "À quelle heure pars-tu de chez toi ?",
+            "À quelle heure rentres-tu ?",
+            "À quelle heure te lèves-tu ?"
+          ],
+          "answer": 0
+        },
+        {
+          "es": "Hay mucho tráfico.",
+          "options": [
+            "Il y a beaucoup de trains.",
+            "Il y a beaucoup de circulation.",
+            "Il y a beaucoup de bruit."
+          ],
+          "answer": 1
+        }
+      ],
+      "writing": {
+        "complete": [
+          {
+            "prompt": "Yo ___ de casa a las ocho.",
+            "answer": "salgo",
+            "fr": "Je pars de chez moi à huit heures."
+          },
+          {
+            "prompt": "¿Tú ___ en coche?",
+            "answer": "vienes",
+            "fr": "Tu viens en voiture ?"
+          },
+          {
+            "prompt": "Yo ___ el viaje en tren.",
+            "answer": "hago",
+            "fr": "Je fais le trajet en train."
+          }
+        ],
+        "brief": "Raconte ton trajet en trois phrases : à quelle heure tu pars, comment tu y vas, et à quelle heure tu arrives.",
+        "checks": [
+          "l'heure du départ",
+          "le transport",
+          "l'heure de l'arrivée"
+        ],
+        "model": "Salgo de casa a las ocho menos cuarto. Voy al trabajo en autobús. Llego a las ocho y media."
+      },
+      "ce": "ce5",
+      "culture": [
+        1
+      ],
+      "mission": {
+        "kind": "oral",
+        "formal": false,
+        "brief": "Ta collègue Lidia veut savoir comment tu viens au travail ou en cours. Raconte ton trajet, et demande-lui comment elle vient.",
+        "visible": "TU VIAJE\n¿A qué hora? ¿Cómo? ¿Y Lidia?",
+        "boxes": [
+          {
+            "label": "Ton transport",
+            "hint": "Dis comment tu viens.",
+            "model": "Vengo en autobús.",
+            "ask": "¿Vienes en coche, en metro, andando?",
+            "counts": "Il dit son moyen de transport, ou qu'il vient à pied ; un mot suffit."
+          },
+          {
+            "label": "Ton heure",
+            "hint": "Dis à quelle heure tu pars de chez toi.",
+            "model": "Salgo de casa a las ocho.",
+            "ask": "¿A qué hora sales de casa?",
+            "counts": "Il dit une heure de départ ; une heure seule suffit en réponse."
+          },
+          {
+            "label": "Et elle ?",
+            "hint": "Demande-lui comment elle vient.",
+            "model": "¿Y tú, cómo vienes?",
+            "ask": "¿Y qué más?",
+            "initiative": true,
+            "counts": "Il lui retourne la question ou lui demande comment elle vient ; « ¿y tú? » suffit.",
+            "reply": "Yo vengo en tren y cambio en Chamartín."
+          }
+        ],
+        "opening": "¡Buenos días! ¿Cómo vienes por la mañana?",
+        "idle": "¿Y qué más?",
+        "closing": "¡Qué bien! Bueno, ¡a trabajar!",
+        "scene": "Tu es Lidia, une collègue de l'apprenant, à Madrid. Vous prenez un café et vous parlez du trajet du matin. Toi, tu viens en train et tu changes à Chamartín."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Un voyage avec imprévus",
+      "goal": "Tu sauras organiser un départ, même quand le train est complet.",
+      "co": null,
+      "gist": null,
+      "words": [
+        "el avión",
+        "el aeropuerto",
+        "el asiento",
+        "la maleta",
+        "la mochila"
+      ],
+      "grammar": null,
+      "phrases": [],
+      "recognise": [],
+      "writing": {
+        "complete": [],
+        "brief": "Un ami vient te voir en train ou en avion. Écris-lui en 30 à 40 mots : comment venir de la gare ou de l'aéroport, où descendre, combien de temps il faut, et ce qu'il faut apporter.",
+        "checks": [
+          "le transport",
+          "où descendre",
+          "le temps",
+          "ce qu'il faut apporter",
+          "30 à 40 mots"
+        ],
+        "model": "¡Hola! Desde el aeropuerto tienes que tomar el autobús 5. Bajas en la última parada, en la plaza. El viaje es de treinta minutos. Mi casa está enfrente. Hay que llevar una mochila pequeña y zapatos cómodos. ¡Hasta el viernes!"
+      },
+      "ce": "ce4",
+      "culture": [],
+      "mission": {
+        "kind": "oral",
+        "formal": true,
+        "brief": "Tu veux aller à Cadix aujourd'hui. Achète un billet pour l'heure qui te va, dis combien de valises tu as, et vérifie bien le quai.",
+        "visible": "SEVILLA → CÁDIZ\nSalidas: a las diez, a las doce, a las cuatro",
+        "boxes": [
+          {
+            "label": "Ta destination",
+            "hint": "Demande un billet pour Cadix.",
+            "model": "Un billete para Cádiz, por favor.",
+            "ask": "¿Adónde va?",
+            "counts": "Il dit qu'il va à Cadix ou demande un billet pour Cadix ; « Cádiz » suffit."
+          },
+          {
+            "label": "Ton heure",
+            "hint": "Choisis une heure. Si c'est complet, prends un autre train.",
+            "model": "El tren de las diez.",
+            "ask": "¿A las diez, a las doce o a las cuatro?",
+            "choices": {
+              "diez": null,
+              "doce": null,
+              "cuatro": null
+            },
+            "counts": "Il choisit l'heure d'un train.",
+            "refuse_first": {
+              "say": "Lo siento, el tren de las {value} está completo.",
+              "ask": "¿A las {others}?"
+            }
+          },
+          {
+            "label": "Tes valises",
+            "hint": "Dis combien de valises tu as.",
+            "model": "Tengo una maleta.",
+            "ask": "¿Cuántas maletas lleva?",
+            "counts": "Il dit combien de valises ou de sacs il a, ou qu'il n'en a pas ; un nombre suffit en réponse.",
+            "reply": "Muy bien. Su tren sale del andén dos."
+          },
+          {
+            "label": "Le quai",
+            "hint": "On se trompe de quai : redis le bon.",
+            "model": "No, el andén dos, ¿no?",
+            "last_call": "Entonces, andén doce, ¿no?",
+            "counts": "Après « andén doce », il dit que c'est le quai deux, ou répond non. Répéter « andén dos » avant cette erreur ne compte pas.",
+            "reply": "¡Ay, perdón! Sí, el andén dos."
+          }
+        ],
+        "opening": "Buenos días. ¿Adónde va?",
+        "idle": "¿Algo más?",
+        "closing": "¡Buen viaje! ¡Hasta luego!",
+        "scene": "Tu es au guichet de la gare de Séville. Il y a trois trains pour Cadix aujourd'hui : à dix heures, à midi et à quatre heures. Le train part du quai dos. Le billet coûte dix-huit euros.",
+        "shown": {
+          "after": 2,
+          "text": "Sur ton billet : ANDÉN 2"
+        }
+      },
+      "test": [
+        "co6",
+        "ce6"
+      ]
+    }
+  ],
+  "co": [
+    {
+      "id": "co1",
+      "role": "core",
+      "title": "Au guichet",
+      "speakers": {
+        "Viajera": "f",
+        "Empleado": "m"
+      },
+      "lines": [
+        [
+          "Viajera",
+          "Buenos días. Un billete para Toledo, por favor."
+        ],
+        [
+          "Empleado",
+          "¿Ida o ida y vuelta?"
+        ],
+        [
+          "Viajera",
+          "Ida y vuelta. ¿A qué hora sale el próximo tren?"
+        ],
+        [
+          "Empleado",
+          "A las diez y veinte, del andén cuatro."
+        ],
+        [
+          "Viajera",
+          "¿Y cuánto es?"
+        ],
+        [
+          "Empleado",
+          "Veintidós euros."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Un billet pour Tolède, s'il vous plaît.",
+        "Aller simple ou aller-retour ?",
+        "Aller-retour. À quelle heure part le prochain train ?",
+        "À dix heures vingt, du quai quatre.",
+        "Et ça fait combien ?",
+        "Vingt-deux euros."
+      ],
+      "questions": [
+        {
+          "q": "¿Qué billete compra la viajera?",
+          "options": [
+            "Ida y vuelta",
+            "Solo ida",
+            "Dos billetes"
+          ],
+          "answer": 0,
+          "why": "« Ida y vuelta. »"
+        },
+        {
+          "q": "¿A qué hora sale el tren?",
+          "options": [
+            "A las 10:04",
+            "A las 12:20",
+            "A las 10:20"
+          ],
+          "answer": 2,
+          "why": "« A las diez y veinte. »"
+        },
+        {
+          "q": "¿De qué andén sale?",
+          "options": [
+            "Del dos",
+            "Del cuatro",
+            "Del diez"
+          ],
+          "answer": 1,
+          "why": "« Del andén cuatro. »"
+        }
+      ]
+    },
+    {
+      "id": "co2",
+      "role": "core",
+      "title": "J'arrive en retard",
+      "speakers": {
+        "Bruno": "m",
+        "Alicia": "f"
+      },
+      "lines": [
+        [
+          "Bruno",
+          "Alicia, ¿dónde estás?"
+        ],
+        [
+          "Alicia",
+          "En el autobús. Hay mucho tráfico."
+        ],
+        [
+          "Bruno",
+          "La película empieza a las ocho."
+        ],
+        [
+          "Alicia",
+          "Lo sé. Bajo aquí y voy en metro."
+        ],
+        [
+          "Bruno",
+          "Vale. ¿A qué hora llegas?"
+        ],
+        [
+          "Alicia",
+          "A las ocho menos cinco. ¡Espero!"
+        ]
+      ],
+      "lines_fr": [
+        "Alicia, où es-tu ?",
+        "Dans le bus. Il y a beaucoup de circulation.",
+        "Le film commence à huit heures.",
+        "Je sais. Je descends ici et j'y vais en métro.",
+        "D'accord. À quelle heure arrives-tu ?",
+        "À huit heures moins cinq. J'espère !"
+      ],
+      "questions": [
+        {
+          "q": "¿Dónde está Alicia al principio?",
+          "options": [
+            "En casa",
+            "En el trabajo",
+            "En el autobús"
+          ],
+          "answer": 2,
+          "why": "« En el autobús. Hay mucho tráfico. »"
+        },
+        {
+          "q": "¿Cómo va al cine al final?",
+          "options": [
+            "En autobús",
+            "En metro",
+            "Andando"
+          ],
+          "answer": 1,
+          "why": "« Bajo aquí y voy en metro. »"
+        },
+        {
+          "q": "¿A qué hora llega?",
+          "options": [
+            "A las 7:55",
+            "A las 8:05",
+            "A las 8:00"
+          ],
+          "answer": 0,
+          "why": "« A las ocho menos cinco. »"
+        }
+      ]
+    },
+    {
+      "id": "co3",
+      "role": "reserve",
+      "title": "Comment tu viens ?",
+      "speakers": {
+        "Sergio": "m",
+        "Lidia": "f"
+      },
+      "lines": [
+        [
+          "Sergio",
+          "¿Cómo vienes al trabajo, Lidia?"
+        ],
+        [
+          "Lidia",
+          "Vengo en tren. Salgo de casa a las siete."
+        ],
+        [
+          "Sergio",
+          "¿Y es directo?"
+        ],
+        [
+          "Lidia",
+          "No, tengo que cambiar en Chamartín."
+        ],
+        [
+          "Sergio",
+          "¿Por qué no vienes en coche?"
+        ],
+        [
+          "Lidia",
+          "No tengo. ¡Y en el tren leo!"
+        ]
+      ],
+      "lines_fr": [
+        "Comment viens-tu au travail, Lidia ?",
+        "Je viens en train. Je pars de chez moi à sept heures.",
+        "Et il est direct ?",
+        "Non, je dois changer à Chamartín.",
+        "Pourquoi tu ne viens pas en voiture ?",
+        "Je n'en ai pas. Et dans le train, je lis !"
+      ],
+      "questions": [
+        {
+          "q": "¿Cómo va Lidia al trabajo?",
+          "options": [
+            "En coche",
+            "En metro",
+            "En tren"
+          ],
+          "answer": 2,
+          "why": "« Vengo en tren. »"
+        },
+        {
+          "q": "¿Qué tiene que hacer Lidia?",
+          "options": [
+            "Comprar un coche",
+            "Cambiar de tren",
+            "Salir a las seis"
+          ],
+          "answer": 1,
+          "why": "« Tengo que cambiar en Chamartín. »"
+        },
+        {
+          "q": "¿A qué hora sale Lidia de casa?",
+          "options": [
+            "A las siete",
+            "A las seis",
+            "A las ocho"
+          ],
+          "answer": 0,
+          "why": "« Salgo de casa a las siete. »"
+        }
+      ]
+    },
+    {
+      "id": "co4",
+      "role": "reserve",
+      "title": "Annonce en gare",
+      "speakers": {
+        "Voz": "f"
+      },
+      "lines": [
+        [
+          "Voz",
+          "Atención, por favor."
+        ],
+        [
+          "Voz",
+          "El tren a Valencia lleva veinte minutos de retraso."
+        ],
+        [
+          "Voz",
+          "La nueva hora de salida es a las once y diez."
+        ],
+        [
+          "Voz",
+          "El tren sale hoy del andén siete, no del seis."
+        ],
+        [
+          "Voz",
+          "La cafetería está abierta. Muchas gracias."
+        ]
+      ],
+      "lines_fr": [
+        "Votre attention, s'il vous plaît.",
+        "Le train pour Valence a vingt minutes de retard.",
+        "La nouvelle heure de départ est onze heures dix.",
+        "Le train part aujourd'hui du quai sept, et non du six.",
+        "La cafétéria est ouverte. Merci beaucoup."
+      ],
+      "questions": [
+        {
+          "q": "¿Adónde va el tren?",
+          "options": [
+            "A Valencia",
+            "A Sevilla",
+            "A Toledo"
+          ],
+          "answer": 0,
+          "why": "« El tren a Valencia… »"
+        },
+        {
+          "q": "¿Cuál es la nueva hora de salida?",
+          "options": [
+            "Las 11:30",
+            "Las 10:50",
+            "Las 11:10"
+          ],
+          "answer": 2,
+          "why": "« La nueva hora de salida es a las once y diez. »"
+        },
+        {
+          "q": "¿De qué andén sale hoy?",
+          "options": [
+            "Del seis",
+            "Del siete",
+            "Del once"
+          ],
+          "answer": 1,
+          "why": "« Hoy del andén siete, no del seis. »"
+        }
+      ]
+    },
+    {
+      "id": "co5",
+      "role": "reserve",
+      "title": "C'est ma place",
+      "speakers": {
+        "Señora": "f",
+        "Chico": "m"
+      },
+      "lines": [
+        [
+          "Señora",
+          "Perdona, creo que es mi asiento."
+        ],
+        [
+          "Chico",
+          "¿Sí? Yo tengo el quince."
+        ],
+        [
+          "Señora",
+          "Yo también. ¿Me dejas ver tu billete?"
+        ],
+        [
+          "Chico",
+          "Sí, aquí está."
+        ],
+        [
+          "Señora",
+          "Mira, tu tren es el próximo, a las cinco."
+        ],
+        [
+          "Chico",
+          "¡Ay! ¡Tengo que bajar!"
+        ]
+      ],
+      "lines_fr": [
+        "Pardon, je crois que c'est ma place.",
+        "Ah bon ? Moi, j'ai la quinze.",
+        "Moi aussi. Tu me laisses voir ton billet ?",
+        "Oui, le voici.",
+        "Regarde, ton train, c'est le prochain, à cinq heures.",
+        "Aïe ! Je dois descendre !"
+      ],
+      "questions": [
+        {
+          "q": "¿A qué hora sale el tren del chico?",
+          "options": [
+            "A las cuatro",
+            "A las seis",
+            "A las cinco"
+          ],
+          "answer": 2,
+          "why": "« Tu tren es el próximo, a las cinco. »"
+        },
+        {
+          "q": "¿Qué número tienen los dos billetes?",
+          "options": [
+            "El cinco",
+            "El quince",
+            "El doce"
+          ],
+          "answer": 1,
+          "why": "« Yo tengo el quince. — Yo también. »"
+        },
+        {
+          "q": "¿Qué tiene que hacer el chico?",
+          "options": [
+            "Bajar del tren",
+            "Cambiar de asiento",
+            "Comprar un billete"
+          ],
+          "answer": 0,
+          "why": "« ¡Tengo que bajar! »"
+        }
+      ]
+    },
+    {
+      "id": "co6",
+      "role": "final",
+      "title": "Vers l'aéroport",
+      "speakers": {
+        "Turista": "m",
+        "Mujer": "f"
+      },
+      "lines": [
+        [
+          "Turista",
+          "Perdón, ¿este autobús va al aeropuerto?"
+        ],
+        [
+          "Mujer",
+          "No, este va al centro. Tiene que esperar el doce."
+        ],
+        [
+          "Turista",
+          "¿Y tarda mucho?"
+        ],
+        [
+          "Mujer",
+          "Media hora, más o menos. ¿A qué hora sale su avión?"
+        ],
+        [
+          "Turista",
+          "A las cuatro."
+        ],
+        [
+          "Mujer",
+          "Son las tres. ¡Mejor un taxi!"
+        ]
+      ],
+      "lines_fr": [
+        "Pardon, ce bus va à l'aéroport ?",
+        "Non, celui-ci va au centre. Vous devez attendre le douze.",
+        "Et il met longtemps ?",
+        "Une demi-heure, plus ou moins. À quelle heure part votre avion ?",
+        "À quatre heures.",
+        "Il est trois heures. Plutôt un taxi !"
+      ],
+      "questions": [
+        {
+          "q": "¿Cuánto tarda el autobús al aeropuerto?",
+          "options": [
+            "Una hora",
+            "Media hora",
+            "Diez minutos"
+          ],
+          "answer": 1,
+          "why": "« Media hora, más o menos. »"
+        },
+        {
+          "q": "¿A qué hora sale el avión?",
+          "options": [
+            "A las cuatro",
+            "A las tres",
+            "A las doce"
+          ],
+          "answer": 0,
+          "why": "« A las cuatro. » Trois heures, c'est l'heure qu'il est."
+        },
+        {
+          "q": "¿Qué hora es?",
+          "options": [
+            "Las cuatro",
+            "Las doce",
+            "Las tres"
+          ],
+          "answer": 2,
+          "why": "« Son las tres. » Quatre heures, c'est l'avion."
+        }
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "id": "ce1",
+      "role": "core",
+      "title": "Panneau des départs",
+      "kind": "signs",
+      "text": "SALIDAS\n\n10:05  Segovia    Andén 3\n10:30  Sevilla    Andén 1   COMPLETO\n10:45  Toledo     Andén 6   RETRASO 15 min\n11:15  Cuenca     Andén 2\n\nLa taquilla cierra a las 14:00. Después, compre en las máquinas.",
+      "text_fr": "DÉPARTS\n\n10 h 05  Ségovie    Quai 3\n10 h 30  Séville    Quai 1   COMPLET\n10 h 45  Tolède     Quai 6   RETARD 15 min\n11 h 15  Cuenca     Quai 2\n\nLe guichet ferme à 14 h. Ensuite, achetez aux machines.",
+      "questions": [
+        {
+          "q": "¿Qué tren lleva retraso?",
+          "options": [
+            "El tren a Segovia",
+            "El tren a Toledo",
+            "El tren a Cuenca"
+          ],
+          "answer": 1,
+          "why": "« Toledo… RETRASO 15 min »."
+        },
+        {
+          "q": "¿Para qué tren no hay billetes?",
+          "options": [
+            "Sevilla",
+            "Segovia",
+            "Cuenca"
+          ],
+          "answer": 0,
+          "why": "« COMPLETO »."
+        },
+        {
+          "q": "Son las tres de la tarde. ¿Dónde compras el billete?",
+          "options": [
+            "En la taquilla",
+            "En el tren",
+            "En la máquina"
+          ],
+          "answer": 2,
+          "why": "« La taquilla cierra a las 14:00. »"
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "role": "core",
+      "title": "Un billet de train",
+      "kind": "form",
+      "text": "BILLETE\nViajero: Jon Arrieta\nDe: Bilbao    A: Madrid\nFecha: viernes 12 de marzo\nSalida: 8:40    Llegada: 13:10\nCoche: 5    Asiento: 22\nPrecio: 34,50 €\n\nMáximo: dos maletas por persona.",
+      "text_fr": "BILLET\nVoyageur : Jon Arrieta\nDe : Bilbao    À : Madrid\nDate : vendredi 12 mars\nDépart : 8 h 40    Arrivée : 13 h 10\nVoiture : 5    Place : 22\nPrix : 34,50 €\n\nMaximum : deux valises par personne.",
+      "questions": [
+        {
+          "q": "¿Adónde va Jon?",
+          "options": [
+            "A Bilbao",
+            "A Madrid",
+            "A Burgos"
+          ],
+          "answer": 1,
+          "why": "« De: Bilbao. A: Madrid. »"
+        },
+        {
+          "q": "¿A qué hora llega?",
+          "options": [
+            "A las 13:10",
+            "A las 8:40",
+            "A las 12:00"
+          ],
+          "answer": 0,
+          "why": "« Llegada: 13:10 »."
+        },
+        {
+          "q": "¿Cuánto cuesta el billete?",
+          "options": [
+            "28,50 €",
+            "42,50 €",
+            "34,50 €"
+          ],
+          "answer": 2,
+          "why": "« Precio: 34,50 € »."
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "role": "reserve",
+      "title": "Comment venir chez moi",
+      "kind": "message",
+      "text": "¡Hola, Inés!\n\nPara venir a mi casa hay que tomar la línea 3 de metro, de Sol a Legazpi. No tienes que cambiar. Después, sales por la calle Bolívar y esperas el autobús 18. Bajas en la segunda parada.\n\n¡El último autobús sale a las once y media!\n\nUn abrazo,\nTeo",
+      "text_fr": "Salut Inés !\n\nPour venir chez moi, il faut prendre la ligne 3 du métro, de Sol à Legazpi. Tu n'as pas à changer. Ensuite, tu sors par la rue Bolívar et tu attends le bus 18. Tu descends au deuxième arrêt.\n\nLe dernier bus part à onze heures et demie !\n\nJe t'embrasse,\nTeo",
+      "questions": [
+        {
+          "q": "¿Qué toma Inés primero?",
+          "options": [
+            "El autobús",
+            "Un taxi",
+            "El metro"
+          ],
+          "answer": 2,
+          "why": "D'abord la ligne 3, ensuite le bus 18."
+        },
+        {
+          "q": "¿Dónde baja del autobús?",
+          "options": [
+            "En Legazpi",
+            "En la segunda parada",
+            "En la última parada"
+          ],
+          "answer": 1,
+          "why": "« Bajas en la segunda parada. »"
+        },
+        {
+          "q": "¿Qué pasa a las once y media?",
+          "options": [
+            "Sale el último autobús",
+            "Cierra el metro",
+            "Llega Teo"
+          ],
+          "answer": 0,
+          "why": "« El último autobús sale a las once y media. »"
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "role": "reserve",
+      "title": "On part quand ?",
+      "kind": "chat",
+      "text": "Gael: ¿Vamos a Granada en tren o en autobús?\nMía: El tren es más rápido, pero es caro: 48 euros.\nGael: ¿Y el autobús?\nMía: 19 euros, pero son cinco horas.\nGael: Yo tengo tiempo, ¡pero no tengo dinero!\nMía: Ja, ja. Vale. Sale a las nueve. ¡Y tú siempre llegas tarde!",
+      "text_fr": "Gael : On va à Grenade en train ou en bus ?\nMía : Le train est plus rapide, mais il est cher : 48 euros.\nGael : Et le bus ?\nMía : 19 euros, mais il y en a pour cinq heures.\nGael : Moi, j'ai du temps, mais je n'ai pas d'argent !\nMía : Ha, ha. D'accord. Il part à neuf heures. Et toi, tu arrives toujours en retard !",
+      "questions": [
+        {
+          "q": "¿Cómo van a Granada?",
+          "options": [
+            "En tren",
+            "En coche",
+            "En autobús"
+          ],
+          "answer": 2,
+          "why": "Gael n'a pas d'argent : ils prennent le bus."
+        },
+        {
+          "q": "¿Cuántas horas son en autobús?",
+          "options": [
+            "Tres",
+            "Cinco",
+            "Nueve"
+          ],
+          "answer": 1,
+          "why": "« 19 euros, pero son cinco horas. »"
+        },
+        {
+          "q": "¿Quién llega siempre tarde?",
+          "options": [
+            "Gael",
+            "Mía",
+            "El autobús"
+          ],
+          "answer": 0,
+          "why": "Mía dit à Gael : « ¡tú siempre llegas tarde! »."
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "role": "reserve",
+      "title": "Aller au travail",
+      "kind": "web",
+      "text": "¿CÓMO VAS AL TRABAJO?\n\nRubén: En bicicleta. Son quince minutos y no espero a nadie.\n\nAmaya: Hago el viaje en coche, de ocho a nueve. Hay mucho tráfico, pero en mi pueblo no hay tren.\n\nFélix: Yo no salgo de casa: trabajo en la cocina, con mi gato.",
+      "text_fr": "COMMENT VAS-TU AU TRAVAIL ?\n\nRubén : À vélo. J'en ai pour quinze minutes et je n'attends personne.\n\nAmaya : Je fais le trajet en voiture, de huit à neuf. Il y a beaucoup de circulation, mais dans mon village, il n'y a pas de train.\n\nFélix : Moi, je ne sors pas de chez moi : je travaille dans la cuisine, avec mon chat.",
+      "questions": [
+        {
+          "q": "¿Quién va en coche?",
+          "options": [
+            "Amaya",
+            "Rubén",
+            "Félix"
+          ],
+          "answer": 0,
+          "why": "« Hago el viaje en coche. »"
+        },
+        {
+          "q": "¿Por qué no va Amaya en tren?",
+          "options": [
+            "Es caro",
+            "Es lento",
+            "No hay tren en su pueblo"
+          ],
+          "answer": 2,
+          "why": "« En mi pueblo no hay tren. »"
+        },
+        {
+          "q": "¿Con quién trabaja Félix?",
+          "options": [
+            "Con Amaya",
+            "Con su gato",
+            "Con un compañero"
+          ],
+          "answer": 1,
+          "why": "« Trabajo en la cocina, con mi gato. »"
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "role": "final",
+      "title": "Le petit train de la côte",
+      "kind": "web",
+      "text": "EL TREN DEL MAR\n\nUn tren pequeño y lento va de Ferrol a Ribadeo, al lado del mar. El viaje es de tres horas y hay muchas paradas: puedes bajar, comer en un pueblo y subir al próximo tren.\n\nSale todos los días a las 8:10 y a las 15:30. Los billetes se compran en el tren. No hay cafetería: ¡lleva tu comida!",
+      "text_fr": "LE TRAIN DE LA MER\n\nUn petit train lent va de Ferrol à Ribadeo, le long de la mer. Le voyage dure trois heures et il y a beaucoup d'arrêts : tu peux descendre, manger dans un village et monter dans le prochain train.\n\nIl part tous les jours à 8 h 10 et à 15 h 30. Les billets s'achètent dans le train. Il n'y a pas de cafétéria : apporte ton repas !",
+      "questions": [
+        {
+          "q": "¿Cómo es el tren?",
+          "options": [
+            "Rápido",
+            "Directo",
+            "Lento"
+          ],
+          "answer": 2,
+          "why": "« Un tren pequeño y lento. »"
+        },
+        {
+          "q": "¿Dónde se compra el billete?",
+          "options": [
+            "En la taquilla",
+            "En el tren",
+            "En la máquina"
+          ],
+          "answer": 1,
+          "why": "« Los billetes se compran en el tren. »"
+        },
+        {
+          "q": "¿Qué hay que llevar?",
+          "options": [
+            "La comida",
+            "El horario",
+            "Una bicicleta"
+          ],
+          "answer": 0,
+          "why": "« No hay cafetería: ¡lleva tu comida! »"
+        }
+      ]
+    }
+  ]
+}

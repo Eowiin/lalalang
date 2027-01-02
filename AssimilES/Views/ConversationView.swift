@@ -29,6 +29,9 @@ struct ConversationSetup {
     /// Le bouton « Le dire en français » (étape 6c, chantier 2) : un débutant (A0-A1), au
     /// jeu de rôle et à la rafale.
     var allowsAsk = false
+    /// Une tâche (chantier 5) : « C'est réglé » termine la scène dès l'accord, sans
+    /// attendre la dernière réponse permise.
+    var settles = false
     /// Le récapitulatif reçu, une fois par conversation (même après « Réessayer »).
     var onReview: ((ConversationReview) -> Void)? = nil
     /// La fin rend la main au lieu de fermer l'écran (« Continuer ») : le récapitulatif
@@ -48,7 +51,6 @@ struct ConversationView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject private var player: SessionPlayer
     @EnvironmentObject private var settings: AppSettings
 
     @State private var session: ConversationSession
@@ -98,7 +100,8 @@ struct ConversationView: View {
                                       earlier: earlier,
                                       reflex: session.measuresReflex ? session.reflex : nil,
                                       searched: session.lastReview?.searched,
-                                      searchedBecomeCards: setup?.allowsAsk == true) { await review() }
+                                      searchedBecomeCards: setup?.allowsAsk == true,
+                                      taskOutcome: session.lastReview?.taskOutcome) { await review() }
             } else {
                 VStack(spacing: 0) {
                     transcript
@@ -127,7 +130,6 @@ struct ConversationView: View {
             }
         }
         .task {
-            player.pause()
             lastTick = DayClock.systemNow()
             if let setup {
                 session.profile = setup.profile
@@ -375,6 +377,10 @@ struct ConversationView: View {
             if session.canAsk {
                 askButton
             }
+            if setup?.settles == true, session.learnerTurns > 0,
+               session.phase == .ready || session.phase == .micDenied {
+                settledButton
+            }
             if session.measuresReflex, let badge = session.reflex.badge {
                 reflexBadge(badge)
             }
@@ -441,6 +447,19 @@ struct ConversationView: View {
         .accessibilityIdentifier("conversation-mic")
     }
 
+    /// « C'est réglé » : l'accord est trouvé, ou l'on renonce. La scène se termine et le
+    /// récapitulatif juge la tâche ; rien n'oblige à attendre la dernière réponse.
+    private var settledButton: some View {
+        Button {
+            finish()
+        } label: {
+            Label("C'est réglé", systemImage: "checkmark")
+        }
+        .buttonStyle(StudySecondaryButtonStyle())
+        .accessibilityHint("Termine la scène et montre le récapitulatif")
+        .accessibilityIdentifier("conversation-settled")
+    }
+
     /// « Le dire en français » : un mot qui manque ou toute la réplique, l'app rend l'espagnol.
     private var askButton: some View {
         Button {
@@ -482,7 +501,7 @@ struct ConversationView: View {
         case .opening, .waiting:
             hint(" ")
         case .micDenied:
-            hint("Le micro est refusé : autorise-le dans Réglages › Assimil")
+            hint("Le micro est refusé : autorise-le dans Réglages › lalalang")
         case .failed(let reason):
             VStack(spacing: 8) {
                 Text(reason)

@@ -16,21 +16,25 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from functools import lru_cache
+from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
-from .conversation import (Amorce, Amorces, Correction, CorrectionEcrite, Corrections, CorrectionsEcrit,
-                           CorrectionsEcritObjectif, CorrectionsObjectif, Message, MotTrouve, Moteurs,
-                           Niveau, Objectif, Profil, Recast, UsageObjectif, amorces_propres, avec_cherches,
+from .conversation import (Amorce, Amorces, Correction, CorrectionEcrite, CorrectionsEcrit,
+                           CorrectionsEcritObjectif, Message, MotTrouve, Moteurs,
+                           IssueTache, Niveau, Objectif, Profil, Recast, Tache,
+                           UsageObjectif, juger_tache, amorces_propres, avec_cherches,
                            connus_du_tour, derniere_replique, langue_d_ecoute, lemmes_produits,
                            messages_amorces, messages_correction, messages_ecrit, messages_ouverture,
                            messages_recast, messages_tour, mesurer, modele_correction,
                            morceaux_conversation, mots_cherches_propres, mots_du_recast,
                            juger_par_phrase, phrases_d_un_ecrit, phrases_produites, recast_propre,
                            sans_demandes, sans_francais, texte_corrige, vraies_corrections)
+from .ecrits import corriger, elements_presents
 from .langue import Langue
-from .llm import LLMIndisponible
+from .llm import LLM, LLMIndisponible
+from .missions import Etat, Jugement, Mission, decider, dire, lire, mots_manquants, vocabulaire
 from .placement import JugementDefi, PlacementRequest, evaluer
 from .prises import Carnet
 from .prononciation.jugement import par_mots
@@ -95,17 +99,21 @@ class ReviewRequest(BaseModel):
     history: list[Message]
     objective: Objectif | None = None
     level: Niveau | None = None
+    # La tâche jouée (chantier 5) : le récapitulatif dit si elle est réussie.
+    task: Tache | None = None
 
 
 class Review(BaseModel):
     """`objective_uses` : null sans objectif demandé. `lemmas_produced` : les lemmes
     des phrases de l'apprenant, par spaCy ; null si la langue n'est pas chargée.
     `searched` : les mots dits en français ou demandés (étape 6b), null au-delà de
-    l'A1 sans demande."""
+    l'A1 sans demande. `task_outcome` : la tâche réussie ou pas encore (chantier 5) ;
+    null sans tâche demandée, ou si le juge n'a pas pu répondre."""
     corrections: list[Correction]
     objective_uses: list[UsageObjectif] | None = None
     lemmas_produced: list[str] | None = None
     searched: list[MotTrouve] | None = None
+    task_outcome: IssueTache | None = None
 
 
 class WritingRequest(BaseModel):
@@ -123,6 +131,44 @@ class WritingReview(BaseModel):
 
 # Les phrases dites en une demande : le texte du bloc 2 en compte une vingtaine.
 PHRASES_TTS_AU_PLUS = 40
+
+
+class MissionTurn(BaseModel):
+    """Un tour de mission : l'app garde `state` et le renvoie au tour suivant."""
+    heard: str
+    reply: str
+    audio: str
+    timings: Timings
+    state: Etat
+    # Les cases que cette phrase vient de remplir, et celle dont la réponse est refusée.
+    filled: list[int]
+    refused: int | None = None
+    # `success`, `missed` (une case manquée), ou rien : la scène continue.
+    end: Literal["success", "missed"] | None = None
+
+
+class Listened(BaseModel):
+    """Une phrase répétée : ce que Whisper a compris, et les mots attendus qu'il n'a pas."""
+    heard: str
+    missing: list[str]
+
+
+class LessonWritingRequest(BaseModel):
+    text: str = Field(max_length=2000)
+    brief: str
+    # Ce que le texte doit contenir, et ce que l'élève a sous les yeux.
+    checks: list[str] = Field(default_factory=list)
+    visible: str = ""
+    # Les phrases de l'unité, justes par définition.
+    phrases: list[str] = Field(default_factory=list)
+    level: str = "A1"
+
+
+class LessonWriting(BaseModel):
+    corrections: list[CorrectionEcrite]
+    corrected_text: str
+    # Pour chaque élément de `checks`, s'il y est.
+    present: list[bool]
 
 
 class TTSRequest(BaseModel):
@@ -291,6 +337,8 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         langue: Langue | None = request.app.state.langue
         debut = time.perf_counter()
         reponse, _ = penser(m.repondre, messages)
+        # Lue à voix haute : pas d'astérisques (l'IA en met parfois, « *usted* »).
+        reponse = reponse.replace("*", "")
         couverture = essais = None
         if profil and profil.allowed_lemmas and langue is not None:
             mesure = mesurer(reponse, m.repondre, langue, connus_du_tour(profil, phrase, langue),
@@ -347,7 +395,8 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                                          ("session_input", moteurs and langue),
                                          ("tts", moteurs),
                                          ("pronunciation", etat.prononciation is not None),
-                                         ("language", langue))
+                                         ("language", langue),
+                                         ("lessons", getattr(etat.moteurs, "lecons", None) is not None))
                    if pret]
         return Health(status="ok", version=VERSION, api=API_VERSION, gpu=gpu_name(), modules=modules)
 
@@ -413,14 +462,17 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
         if not any(msg.role == "user" for msg in body.history):
             return Review(corrections=[], objective_uses=[] if body.objective else None,
                           lemmas_produced=[] if request.app.state.langue is not None else None,
-                          searched=[] if cherches else None)
+                          searched=[] if cherches else None,
+                          task_outcome=issue_tache(m, body) if body.task else None)
         bloc = (messages_correction(body.history, body.objective, body.level),
                 modele_correction(bool(body.objective), cherches))
         # Chaque phrase sans l'objectif : il est jugé d'un bloc (`juger_par_phrase`).
         par_phrase = [(messages_correction(morceau, None, body.level),
                        modele_correction(False, avec_cherches(morceau, body.level)))
                       for morceau in morceaux_conversation(body.history)]
-        with verrou:
+        with verrou, ThreadPoolExecutor(1) as pool:
+            # La tâche se juge pendant les corrections : un appel à part, à Mistral.
+            tache = pool.submit(issue_tache, m, body) if body.task else None
             (recap, corrections), _ = penser(juger_par_phrase, m.structurer, bloc, par_phrase)
             if corrections is None:
                 journal.warning("Récapitulatif : une phrase n'a pas pu être jugée seule, "
@@ -439,7 +491,16 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                                         body.history),
                           usages=recap.objective_uses if body.objective else None),
                       objective_uses=recap.objective_uses if body.objective else None,
-                      lemmas_produced=produits, searched=trouves)
+                      lemmas_produced=produits, searched=trouves,
+                      task_outcome=tache.result() if tache else None)
+
+    def issue_tache(m: Moteurs, body: ReviewRequest) -> IssueTache | None:
+        """La tâche jugée ; null si le juge échoue : le récapitulatif part quand même."""
+        try:
+            return juger_tache(m.structurer, body.task, body.history, body.level)
+        except Exception as erreur:  # noqa: BLE001 — le reste du récapitulatif vaut plus que la tâche
+            journal.warning("Récapitulatif : la tâche %s n'a pas pu être jugée (%s).", body.task.id, erreur)
+            return None
 
     @app.post("/writing/review")
     def writing_review(request: Request, body: WritingRequest) -> WritingReview:
@@ -467,6 +528,102 @@ def create_app(moteurs: Moteurs | None = None, charger: bool = True,
                              corrected_text=corrige or recap.corrected_text,
                              objective_uses=recap.objective_uses if body.objective else None,
                              lemmas_produced=produits)
+
+    def ia_des_lecons(m: Moteurs) -> LLM:
+        lecons = getattr(m, "lecons", None)
+        if lecons is None:
+            raise HTTPException(503, "L'IA des leçons n'est pas chargée sur ce serveur.")
+        return lecons
+
+    def ecouter_prise(request: Request, m: Moteurs, audio: UploadFile, contexte: str | None,
+                      vocabulaire: str | None = None) -> tuple[str, float]:
+        """Une prise en espagnol, transcrite, et gardée si le serveur garde les prises."""
+        son = audio.file.read()
+        try:
+            with verrou:
+                compris, duree = chrono(m.ecouter, son, contexte, "es", vocabulaire)
+        except subprocess.CalledProcessError as erreur:
+            raise HTTPException(422, "Audio illisible.") from erreur
+        carnet: Carnet | None = request.app.state.prises
+        if carnet is not None:
+            carnet.garder(son, audio.filename, compris, contexte)
+        if not compris:
+            raise HTTPException(422, "Je n'ai rien entendu.")
+        return compris, duree
+
+    @app.post("/mission/turn")
+    def mission_turn(request: Request,
+                     mission: str = Form(..., description="la mission de l'unité, en JSON"),
+                     history: str = Form(..., description="les répliques, l'ouverture comprise, en JSON"),
+                     state: str = Form("{}", description="l'état rendu au tour d'avant, en JSON"),
+                     level: str = Form("A1"),
+                     audio: UploadFile | None = File(None),
+                     text: str | None = Form(None)) -> MissionTurn:
+        """Un tour d'une mission orale. Le code décide des cases, des prix et de la fin ; l'IA
+        juge, et ne parle que si la scène n'avance pas (`missions.py`)."""
+        m = prets(request)
+        ia = ia_des_lecons(m)
+        try:
+            donnees = Mission.model_validate_json(mission).donnees()
+            historique = [(h.role, h.content) for h in TypeAdapter(list[Message]).validate_json(history)]
+            etat = TypeAdapter(Etat).validate_json(state)
+        except ValidationError as erreur:
+            raise HTTPException(422, f"Mission illisible : {erreur.errors()[0]['msg']}") from erreur
+        if not etat.convient(donnees):
+            raise HTTPException(422, "L'état ne va pas avec cette mission.")
+        if not historique or historique[-1][0] != "assistant":
+            raise HTTPException(422, "L'historique doit finir par le partenaire.")
+        if audio is None and not (text and text.strip()):
+            raise HTTPException(422, "Il faut un audio ou un texte.")
+        if audio is not None:
+            compris, ecoute = ecouter_prise(request, m, audio, historique[-1][1],
+                                            vocabulaire(donnees))
+        else:
+            compris, ecoute = text.strip(), None
+        historique.append(("user", compris))
+
+        def jouer():
+            neuves, refus = lire(donnees, etat, historique, lambda msgs: ia.structured(msgs, Jugement))
+            suite = decider(donnees, etat, neuves, refus, historique)
+            return neuves, refus, suite, dire(donnees, suite, historique, ia.chat, level)[0]
+
+        (neuves, refus, suite, reponse), ia_duree = penser(jouer)
+        with verrou:
+            voix, duree = chrono(m.dire, reponse)
+        return MissionTurn(heard=compris, reply=reponse, audio=base64.b64encode(voix).decode(),
+                           timings=Timings(listen=ecoute, think=ia_duree, speak=duree),
+                           state=etat, filled=neuves, refused=refus,
+                           end={"reussie": "success", "manquee": "missed"}.get(suite.fin))
+
+    @app.post("/lesson/listen")
+    def lesson_listen(request: Request,
+                      audio: UploadFile = File(..., description="la phrase dite"),
+                      text: str = Form(..., description="la phrase attendue")) -> Listened:
+        """Une phrase redite de mémoire : a-t-on entendu tous ses mots ?"""
+        m = prets(request)
+        if not text.strip():
+            raise HTTPException(422, "Il faut la phrase attendue.")
+        compris, _ = ecouter_prise(request, m, audio, None)
+        return Listened(heard=compris, missing=mots_manquants(text, compris))
+
+    @app.post("/lesson/writing")
+    def lesson_writing(request: Request, body: LessonWritingRequest) -> LessonWriting:
+        """Le texte d'une leçon : ce qui manque, et les fautes, contrôlées (`ecrits.py`)."""
+        ia = ia_des_lecons(prets(request))
+        texte = body.text.strip()
+        if not texte:
+            raise HTTPException(422, "Il faut un texte.")
+
+        def juger():
+            with ThreadPoolExecutor(2) as pool:
+                presents = pool.submit(elements_presents, ia.structured, texte, body.brief, body.checks,
+                                       body.visible, body.level)
+                corriges = pool.submit(corriger, ia.structured, texte, body.brief, body.phrases, body.level)
+                return presents.result(), corriges.result()
+
+        (presents, (corrections, corrige, _)), duree = penser(juger)
+        journal.info("Texte de leçon : %d corrections en %.1f s.", len(corrections), duree)
+        return LessonWriting(corrections=corrections, corrected_text=corrige, present=presents)
 
     @app.post("/placement/evaluate")
     def placement(request: Request, body: PlacementRequest) -> list[JugementDefi]:

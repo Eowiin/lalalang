@@ -6,93 +6,55 @@ import Testing
 @Suite("Migration des données existantes")
 @MainActor
 struct MigrationTests {
-    let legacyModels: [any PersistentModel.Type] = [LessonProgress.self, DifficultSentence.self, StudyDay.self]
-
-    @Test("Un stockage de l'ancienne version s'ouvre avec les nouveaux modèles, données intactes")
-    func legacyStoreOpens() throws {
+    @Test("Un stockage avec les cinq tables d'Assimil s'ouvre : cartes, mots, temps et série restent")
+    func assimilTablesDropped() throws {
         let url = Fixture.storeURL()
-        let day = Fixture.calendar.startOfDay(for: Fixture.date(day: 8))
-
         do {
-            let legacy = try Fixture.container(at: url, models: legacyModels)
-            let context = legacy.mainContext
-            let listened = LessonProgress(lessonNumber: 12, stepIndex: 30, mode: StudyMode.shadowing.rawValue)
-            // L'ancienne version posait cette date à la fin de l'audio.
-            listened.completedAt = Fixture.date(day: 9)
-            context.insert(listened)
-            context.insert(DifficultSentence(lessonNumber: 12, sentenceNumber: 3, isExercise: false))
-            context.insert(StudyDay(day: day, seconds: 600))
+            let container = try Fixture.container(at: url, models: LegacyStore.models + AssimilESApp.models)
+            let context = container.mainContext
+            context.insert(LegacyStore.LessonProgress(lessonNumber: 12))
+            context.insert(LegacyStore.DifficultSentence(key: "L012-S03"))
+            context.insert(LegacyStore.StudyDay(day: Fixture.date(day: 1)))
+            context.insert(LegacyStore.DailySession(key: "U012-1"))
+            context.insert(LegacyStore.CourseAnchor(key: "course"))
+
+            let word = Card(item: try #require(VocabItem(lemma: "casa")).itemID(), angle: Card.Angle.recognize,
+                            language: "es", scheduler: Card.Scheduler.fsrs, at: Fixture.date(day: 8))
+            context.insert(word)
+            CardReview.grade(word, .good, at: Fixture.date(day: 8), in: context)
+            // La prod n'a pas encore retiré les cartes d'Assimil : le mot connu passe
+            // d'abord dans le lexique, puis la carte part.
+            let known = Card(item: try #require(VocabItem(lemma: "hablar")).itemID(pack: AssimilCardsRemoval.pack),
+                             angle: Card.Angle.recognize, language: "es", scheduler: Card.Scheduler.fsrs,
+                             at: Fixture.date(day: 1))
+            known.fsrsState = FSRS.State.review.rawValue
+            known.lastReviewedAt = Fixture.date(day: 4)
+            context.insert(known)
+            context.insert(StudyEvent(day: Fixture.calendar.startOfDay(for: Fixture.date(day: 9)),
+                                      startedAt: Fixture.date(day: 9), seconds: 600, language: "es",
+                                      activity: "assimil.daily", courseID: "assimil-es"))
             try context.save()
+            #expect(try context.fetchCount(FetchDescriptor<LegacyStore.DailySession>()) == 1)
         }
 
         let current = try Fixture.container(at: url)
         let context = current.mainContext
-        let progress = try context.fetch(FetchDescriptor<LessonProgress>())
-        #expect(progress.count == 1)
-        #expect(progress.first?.stepIndex == 30)
-        #expect(try context.fetch(FetchDescriptor<DifficultSentence>()).first?.key == "L012-S03")
-        #expect(try context.fetch(FetchDescriptor<StudyDay>()).first?.seconds == 600)
-        #expect(try context.fetch(FetchDescriptor<DailySession>()).isEmpty)
+        #expect(try context.fetchCount(FetchDescriptor<Card>()) == 2)
+        #expect(try context.fetchCount(FetchDescriptor<ReviewLog>()) == 1)
 
-        // Le parcours part de l'ancien réglage ; l'ancienne fin d'écoute ne valide rien.
-        let store = DailyCourseStore(context: context, manifest: Fixture.manifest(), calendar: Fixture.calendar)
-        let anchor = store.ensureAnchor(legacyLesson: 12)
-        #expect(anchor.unit == 12)
-        guard case .ready(let plan) = store.status(now: Fixture.date(day: 9, hour: 20), legacyLesson: 12) else {
-            Issue.record("la leçon 12 doit rester à faire"); return
-        }
-        #expect(plan.unit == 12)
+        #expect(LexiconMigration.finishIfNeeded(ranks: { [:] }, in: context) == .finished(.init(created: 2, raised: 0)))
+        #expect(LexemeStatusMigration.finishIfNeeded(in: context) == .finished(produced: 0, recalled: 0))
+        #expect(AssimilCardsRemoval.finishIfNeeded(in: context) == .finished(cards: 1, logs: 0))
 
-        // L'ancre n'est créée qu'une fois : changer l'ancien réglage ensuite n'y fait rien.
-        #expect(store.ensureAnchor(legacyLesson: 40).unit == 12)
-        #expect(try context.fetch(FetchDescriptor<CourseAnchor>()).count == 1)
-    }
-
-    /// Le schéma de l'étape 2 (PR #46), avant l'ajout des cartes et du journal.
-    let packStoreModels: [any PersistentModel.Type] = [
-        LessonProgress.self, DifficultSentence.self, StudyDay.self, DailySession.self, CourseAnchor.self,
-    ]
-
-    @Test("Un stockage d'avant les cartes s'ouvre avec le nouveau schéma, données intactes")
-    func storeBeforeCardsOpens() throws {
-        let url = Fixture.storeURL()
-        let day = Fixture.calendar.startOfDay(for: Fixture.date(day: 8))
-
-        do {
-            let previous = try Fixture.container(at: url, models: packStoreModels)
-            let context = previous.mainContext
-            context.insert(LessonProgress(lessonNumber: 12, stepIndex: 30, mode: StudyMode.shadowing.rawValue))
-            let mark = DifficultSentence(lessonNumber: 12, sentenceNumber: 3, isExercise: false)
-            mark.recordReview(at: Fixture.date(day: 8))
-            context.insert(mark)
-            context.insert(StudyDay(day: day, seconds: 600))
-            let session = DailySession(unit: 12, attempt: 1, startedAt: Fixture.date(day: 8), stages: DailyStage.allCases)
-            session.completedAt = Fixture.date(day: 8, hour: 21)
-            context.insert(session)
-            context.insert(CourseAnchor(unit: 10, setAt: Fixture.date(day: 1)))
-            try context.save()
-        }
-
-        let current = try Fixture.container(at: url)
-        let context = current.mainContext
-        #expect(try context.fetch(FetchDescriptor<LessonProgress>()).first?.stepIndex == 30)
-        let mark = try #require(try context.fetch(FetchDescriptor<DifficultSentence>()).first)
-        #expect(mark.key == "L012-S03")
-        #expect(mark.reviewCount == 1)
-        #expect(try context.fetch(FetchDescriptor<StudyDay>()).first?.seconds == 600)
-        #expect(try context.fetch(FetchDescriptor<DailySession>()).first?.completedAt == Fixture.date(day: 8, hour: 21))
-        #expect(try context.fetch(FetchDescriptor<CourseAnchor>()).first?.unit == 10)
-        // Les nouvelles tables existent, vides tant que la copie n'est pas passée.
-        #expect(try context.fetch(FetchDescriptor<Card>()).isEmpty)
-        #expect(try context.fetch(FetchDescriptor<ReviewLog>()).isEmpty)
-        #expect(try context.fetch(FetchDescriptor<StudyEvent>()).isEmpty)
-        #expect(try context.fetch(FetchDescriptor<DataMigration>()).isEmpty)
-
-        // La copie passe sur ce stockage réel, et le relancer n'y change rien.
-        let report = try #require(LegacyCopy.run(in: context))
-        #expect(report.cardsCreated == 1 && report.eventsCreated == 1)
-        #expect(try context.fetch(FetchDescriptor<Card>()).first?.reps == 1)
-        #expect(LegacyCopy.run(in: context) == LegacyCopy.Report())
+        let cards = try context.fetch(FetchDescriptor<Card>())
+        #expect(cards.map(\.key) == ["lexique-es:V:casa#recognize"])
+        #expect(cards.first?.reps == 1)
+        let hablar = try context.fetch(FetchDescriptor<LexemeState>()).first { $0.lemma == "hablar" }
+        #expect(hablar?.status == LexemeState.Status.recognized)
+        let events = try context.fetch(FetchDescriptor<StudyEvent>())
+        #expect(StudyTime.total(events) == 600)
+        #expect(Streak.current(validatedOn: Streak.dates(sessions: [], events: events, lessons: []),
+                               today: Fixture.date(day: 9, hour: 22), calendar: Fixture.calendar) == 1)
     }
 
     @Test("Un stockage d'avant les conversations s'ouvre, cartes intactes, et en garde une")
@@ -148,8 +110,7 @@ struct MigrationTests {
         #expect(try context.fetch(FetchDescriptor<ConversationRecord>()).count == 1)
         #expect(try context.fetch(FetchDescriptor<PronunciationRecord>()).isEmpty)
 
-        let sentence = DrillSentence(lesson: 3, n: 2, text: "Una jarra.", clip: AudioClip(file: "S02.m4a", duration: 1, n: 2),
-                                     targets: [.jota, .r])
+        let sentence = DrillSentence(index: 1, text: "Una jarra.", audio: nil, targets: [.jota, .r])
         let fault = JudgedPhone(expected: "r", heard: "ʁ", fault: true, reason: "r", hint: false, tip: "Le r…",
                                 score: nil, threshold: nil, start: 0.5, end: 0.6)
         let result = PronunciationResult(words: [JudgedWord(text: "una", fault: false, phonemes: []),
@@ -159,32 +120,50 @@ struct MigrationTests {
         try context.save()
 
         let saved = try #require(try context.fetch(FetchDescriptor<PronunciationRecord>()).first)
-        #expect(saved.lesson == 3 && saved.sentence == 2 && saved.attempt == 2)
+        #expect(saved.lesson == PronunciationRecord.absorptionLesson && saved.sentence == 2 && saved.attempt == 2)
         #expect(saved.text == "Una jarra.")
         #expect(saved.faultSymbols == ["r"])
         #expect(saved.result == result)
     }
+}
 
-    @Test("Ancien réglage hors limites ramené dans le catalogue")
-    func legacyLessonClamped() throws {
-        let container = try Fixture.container()
-        let store = DailyCourseStore(context: container.mainContext, manifest: Fixture.manifest(), calendar: Fixture.calendar)
-        #expect(store.ensureAnchor(legacyLesson: 0).unit == 1)
+/// Les cinq tables d'Assimil telles que l'app les avait, sous les mêmes noms d'entité :
+/// de quoi fabriquer un stockage d'avant leur retrait.
+enum LegacyStore {
+    static let models: [any PersistentModel.Type] = [
+        LessonProgress.self, DifficultSentence.self, StudyDay.self, DailySession.self, CourseAnchor.self,
+    ]
+
+    @Model final class LessonProgress {
+        #Unique<LessonProgress>([\.lessonNumber])
+        var lessonNumber: Int = 0
+        init(lessonNumber: Int) { self.lessonNumber = lessonNumber }
     }
 
-    /// Ce que la contrainte d'unicité sur `lessonNumber` fait réellement : une seconde
-    /// ligne pour la même leçon remplace la première. C'est pourquoi l'écoute libre met
-    /// à jour la ligne de la leçon au lieu d'en insérer une par mode.
-    @Test("LessonProgress : une seule ligne par leçon, quel que soit le mode")
-    func lessonProgressIsUniquePerLesson() throws {
-        let container = try Fixture.container()
-        let context = container.mainContext
-        context.insert(LessonProgress(lessonNumber: 5, stepIndex: 10, mode: StudyMode.shadowing.rawValue))
-        try context.save()
-        context.insert(LessonProgress(lessonNumber: 5, stepIndex: 3, mode: StudyMode.passive.rawValue))
-        try context.save()
+    @Model final class DifficultSentence {
+        #Unique<DifficultSentence>([\.key])
+        var key: String = ""
+        init(key: String) { self.key = key }
+    }
 
-        let rows = try context.fetch(FetchDescriptor<LessonProgress>())
-        #expect(rows.filter { $0.lessonNumber == 5 }.count == 1)
+    @Model final class StudyDay {
+        #Unique<StudyDay>([\.day])
+        var day: Date = Date.now
+        var seconds: Double = 0
+        init(day: Date) { self.day = day }
+    }
+
+    @Model final class DailySession {
+        #Unique<DailySession>([\.key])
+        var key: String = ""
+        var completedAt: Date?
+        var progressData: Data = Data()
+        init(key: String) { self.key = key }
+    }
+
+    @Model final class CourseAnchor {
+        #Unique<CourseAnchor>([\.key])
+        var key: String = "course"
+        init(key: String) { self.key = key }
     }
 }
