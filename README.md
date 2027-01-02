@@ -11,14 +11,69 @@ variables `ASSIMIL_*`. L'ancien code est dans l'historique git.
 
 ```
 AssimilES/             sources SwiftUI
-Resources/curriculum/  objectifs, lexique, tâches, micro-leçons, défis
+AssimilESTests/        tests unitaires ; AssimilESUITests/ : les parcours à l'écran
+unites/                les unités : `carte.md` (le plan), un JSON par unité, leurs voix
+Resources/curriculum/  lexique, objectifs et tâches : placement, vocabulaire, ancienne séance
+scripts/               `installer.sh` : met la prod ou la β sur l'iPhone
 tools/                 icônes, valeurs de référence de FSRS
 server/                le serveur de la maison (FastAPI, PC fixe sous WSL2)
 docs/                  décisions et plans (`moteur-adaptatif.md` d'abord)
 ```
 
-La séance du jour, le placement, le lexique et les tâches « je peux… » sont décrits dans
-`docs/moteur-adaptatif.md`.
+## L'app aujourd'hui
+
+Trois onglets :
+
+- **Parcours** (`PathView`) : un chemin de leçons, une colline par unité. Il s'ouvre sur la leçon
+  en cours. Toucher une leçon ou le titre d'une unité ouvre sa fiche, d'où l'on commence, continue,
+  ou passe le test final si l'on sait déjà.
+- **Révision** (`RevisionView`) : les cartes de vocabulaire, et la conversation libre.
+- **Progrès** (`ProgressTabView`) : la série, le temps, et ce qu'on sait faire.
+
+**Le A1 est complet** : 14 unités, 58 leçons, voix comprises. Le A2 n'existe pas encore ; le
+chemin l'annonce seulement.
+
+### Les unités et les leçons
+
+Une unité est un fichier `unites/<niveau>/<nom>.json`, avec ses voix dans `unites/audio/<id>/`.
+Rien dans l'app ne connaît une unité en particulier : `LearningUnit` lit ses données, et les écrans
+les suivent. Ajouter une unité, c'est ajouter ses fichiers, avec ses deux dessins (`symbols`, des
+SF Symbols).
+
+Une leçon enchaîne les étapes que ses données contiennent (`LessonStep`) : Écouter, Comprendre,
+Lire, Dire, Écrire, Mission, et le test final dans la dernière leçon de l'unité. Dire et la mission
+orale demandent le PC ; à l'écrit, seule la correction en a besoin. On peut s'arrêter entre deux
+étapes : `UnitLessonProgress` garde celles qui sont faites.
+
+- **La mission** : une scène à jouer, avec des cases à remplir. Le serveur décide des cases et de la fin.
+- **Le test final** : réussi avec 5 bonnes réponses sur 6. Passé sans faire les leçons, il marque
+  l'unité comme sue.
+- **Les mots** d'une leçon entrent en révision quand son étape « Comprendre » est finie (`LessonWords`).
+
+### D'où viennent les Progrès
+
+Un chiffre sans mesure n'apparaît pas : rien n'est estimé à la place.
+
+| Ce qu'on voit | Ce qui le fait bouger |
+|---|---|
+| Je peux… | la phrase `can_do` d'une unité, acquise quand toutes ses leçons sont faites ou son test réussi |
+| Niveau | le plus haut entre le placement et le dernier niveau dont toutes les unités sont finies |
+| Mots produits | un mot de l'unité dit de mémoire ou écrit, deux jours différents (`LessonWords.recordProduced`) |
+| Vocabulaire | le placement et les mots connus en révision |
+| Grammaire | les points dont l'étape « Comprendre » est finie : vus, pas forcément maîtrisés |
+| Prononciation | les phrases jugées à l'étape « Dire », quand la leçon travaille un son (premier essai, sur 30 jours) |
+| Réflexe | rien aujourd'hui : seules les rafales de l'ancienne séance le mesurent. Le pilier ne s'affiche donc plus 14 jours après la dernière |
+| Régularité | les jours avec au moins une minute d'étude, toutes activités confondues, sur 14 |
+| Série | les jours de suite où une étape de leçon ou une révision a été finie |
+
+Un mot produit n'est reconnu que sous sa forme du dictionnaire ou celle de son exemple : un verbe
+conjugué autrement est oublié, plutôt que compté à tort.
+
+### L'ancienne séance du jour
+
+La séance en blocs (vocabulaire, texte, production, rafale) a laissé la place aux leçons. Son code
+reste, mais ne se montre plus qu'en Debug, avec `ASSIMIL_OLD_SESSION`. Elle est décrite dans
+`docs/moteur-adaptatif.md`, avec le placement, le lexique et les tâches « je peux… ».
 
 ## Les données de l'apprenant
 
@@ -29,7 +84,7 @@ Unicode composé, sans « : » ni « # » (`VocabItem`) —, pour qu'un mot n'ai
 - `Card` (un mot sous un angle), `ReviewLog` (chaque revue, ajoutée et jamais modifiée :
   la source de vérité), `StudyEvent` (le temps d'étude, par activité) et `DataMigration`
   (les reprises de données terminées, inscrites dans le stockage pour voyager avec une
-  sauvegarde). Les tables du moteur adaptatif sont dans `AdaptiveState.swift`.
+  sauvegarde). `UnitLessonProgress` garde les leçons. Les tables du moteur adaptatif sont dans `AdaptiveState.swift`.
 - **Pas de migration SwiftData personnalisée** : on ajoute ou retire des tables, et une
   tâche de l'app recopie les données s'il le faut.
 - **`key` et non `id`** : sous `@Model`, `id` entre en conflit avec celui d'`Identifiable`.
@@ -68,12 +123,12 @@ pointant vers une copie.
 
 ## Réviser le vocabulaire
 
-Les mots vus dans le texte du bloc 2 ou cherchés en conversation reviennent en cartes, à la
-Anki, au bloc 1 et dans l'onglet Révision. Au recto, la phrase où le mot a été vu
+Les mots des leçons et ceux cherchés en conversation reviennent en cartes, à la Anki, dans
+l'onglet Révision ; le chemin le rappelle juste avant la leçon en cours, sans rien bloquer. Au recto, la phrase où le mot a été vu
 (`recognize`), puis, une fois le mot connu, la même phrase à trou (`recall`). La logique est
 dans `VocabStudy` et `VocabSession` (`VocabStudyTests`), l'écran dans `VocabReviewView`.
 
-- **Au plus 20 nouvelles cartes par jour**, dix cartes par cycle au bloc 1. Une carte
+- **Au plus 20 nouvelles cartes par jour**. Une carte
   n'existe en base qu'à sa première note.
 - **La carte `recall` n'arrive qu'une fois `recognize` connue** : en révision **et** réussie
   un autre jour que celui de sa découverte.
@@ -99,8 +154,8 @@ port fait de même, sinon les échéances divergent d'un jour.
 
 ## Le serveur de la maison
 
-Ce que l'iPhone ne peut pas faire tourner, la conversation et le jugement de la
-prononciation, le PC fixe le fera (`docs/cadrage-v2.md`). Le serveur vit dans
+Ce que l'iPhone ne peut pas faire tourner, le PC fixe le fait : la conversation, les missions,
+la correction des textes et le jugement de la prononciation (`docs/cadrage-v2.md`). Le serveur vit dans
 `server/` ; son installation (WSL2, Tailscale, `tailscale serve`) est décrite dans
 `server/README.md`.
 
@@ -109,11 +164,13 @@ saisie dans Réglages, Serveur. `ServerStatus` interroge `GET /health` au lancem
 au retour au premier plan et à la demande. Le voyant dit pourquoi le serveur ne répond
 pas (Tailscale éteint, serveur non lancé, certificat, version d'API). Sans serveur,
 rien ne change : les modules qui en dépendent ne s'afficheront que s'il est en ligne.
-Le serveur ne garde rien de l'apprenant, et toutes les données restent sur l'iPhone.
+Les données de l'apprenant restent sur l'iPhone. Le serveur ne garde rien, sauf les prises de
+voix si on le lui demande pour un essai (`ASSIMIL_GARDER_PRISES`). L'IA, elle, est celle de
+Mistral : ce qui lui est envoyé sort de la maison.
 
 ### La conversation
 
-Quand `/health` annonce `conversation`, l'accueil montre une ligne Conversation
+Quand `/health` annonce `conversation`, l'onglet Révision propose une conversation libre
 (`ConversationView`). On y parle en **talkie-walkie** : l'IA ouvre et propose un
 sujet. On touche le micro pour parler, puis on touche à nouveau pour envoyer. Ce
 que Whisper a compris s'affiche en bulle, et la réponse se lit à voix haute ; on peut
@@ -134,7 +191,7 @@ des faux dans les tests.
   fautive, sa correction et la règle en une phrase. Les mots changés sont barrés en
   rouge dans la phrase dite, et en gras dans la corrigée (`WordDiff`). La comparaison
   ignore la casse, la ponctuation et les accents écrits, qui viennent de la
-  transcription. Sans phrase de l'apprenant, « Terminer » revient simplement à l'accueil.
+  transcription. Sans phrase de l'apprenant, « Terminer » revient simplement à l'écran d'avant.
 - **Chaque conversation est gardée sur l'iPhone** (`ConversationRecord`) : l'échange
   et les corrections, en JSON, dans la forme où ils circulent avec le serveur. Elle
   est gardée même si on part par le bouton retour, ou si le récapitulatif échoue ;
@@ -146,12 +203,15 @@ des faux dans les tests.
 
 ### La prononciation
 
-Depuis le 2026-12-17, la prononciation se travaille au bloc 2 de la séance du jour, en
-shadowing : après l'écoute du texte, la partie « Répéter » (`ShadowingEntry`,
+Dans une leçon, elle se travaille à l'étape « Dire » (`PhraseDrill`) : on répète la phrase, et si
+tous les mots y sont, le serveur juge les sons que la leçon travaille. Un seul conseil à la fois,
+deux essais au plus, et le jugement est gardé (`PronunciationRecord`, leçon -2).
+
+Le reste de cette section décrit le shadowing de l'ancienne séance, au bloc 2 : après l'écoute du texte, la partie « Répéter » (`ShadowingEntry`,
 `PronunciationView`) propose **cinq phrases du texte au plus**. Pour chacune, on écoute
 Elena à la vitesse du niveau, on touche le micro, on répète, et on touche à nouveau. Le
 serveur juge chaque son en 0,2 s (`POST /pronunciation`). Sans le PC, la partie n'apparaît
-pas. 
+pas.
 
 - **Les phrases** (`PronunciationDrill.shadowing`) : deux qui emploient l'objectif du
   jour (`objective_hits`), puis celles qui contiennent les sons les plus ratés du dernier
@@ -277,11 +337,14 @@ refuse un serveur d'une autre version.
 
 ## Vérifier
 
+Les tests de l'app, puis ceux du serveur :
+
 ```bash
 xcodebuild test -project AssimilES.xcodeproj -scheme AssimilES \
   -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:AssimilESTests
 xcodebuild test -project AssimilES.xcodeproj -scheme AssimilES \
   -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:AssimilESUITests
+cd server && uv run pytest
 ```
 
 Quatre variables, lues **en Debug seulement** : `ASSIMIL_STORE` (stockage isolé),

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import Translation
 
@@ -42,6 +43,7 @@ private let micRefused = "Le micro est refusé : autorise-le dans Réglages › 
 struct LessonSayView: View {
     let entry: UnitCatalog.Entry
     let onDone: () -> Void
+    @Environment(\.modelContext) private var context
     @State private var drill: PhraseDrill
     @State private var sound: any ConversationSound
     @State private var playing = false
@@ -94,7 +96,10 @@ struct LessonSayView: View {
                     .accessibilityIdentifier("lesson-next")
             } else { controls }
         }
-        .onAppear { sound.begin() }
+        .onAppear {
+            sound.begin()
+            drill.onJudged = { keep($0) }
+        }
         .onDisappear {
             _ = sound.stopRecording()
             sound.end()
@@ -159,6 +164,19 @@ struct LessonSayView: View {
         }
     }
 
+    /// Les sons jugés, et les mots dits sans les lire.
+    private func keep(_ judged: PhraseDrill.Judged) {
+        let now = DayClock.systemNow()
+        if let result = judged.sounds {
+            context.insert(PronunciationRecord(judgedAt: now, lesson: PronunciationRecord.unitLesson, sentence: judged.index + 1,
+                                               text: judged.text, attempt: judged.attempt, result: result))
+            try? context.save()
+        }
+        if judged.stage != .repeat, judged.isComplete {
+            LessonWords.recordProduced(judged.text, unit: entry.unit, at: now, in: context)
+        }
+    }
+
     private func play(_ text: String) {
         if playing { return stopAudio() }
         guard drill.phase != .recording, let url = UnitAudio(unitID: entry.unit.id).phrase(text),
@@ -179,6 +197,7 @@ struct LessonMissionView: View {
     let onDone: () -> Void
     private let service: any LessonService
 
+    @Environment(\.modelContext) private var context
     @State private var session: MissionSession
     @State private var sound: any ConversationSound
     @State private var started = false
@@ -213,6 +232,11 @@ struct LessonMissionView: View {
             }
             else if case .ended(let end) = session.phase { outcome(end) }
             else { scene }
+        }
+        .onChange(of: session.phase) {
+            guard case .ended = session.phase else { return }
+            let said = session.lines.filter { $0.speaker == .learner }.map(\.text).joined(separator: ". ")
+            LessonWords.recordProduced(said, unit: entry.unit, at: DayClock.systemNow(), in: context)
         }
         .onDisappear {
             player.stop()

@@ -43,6 +43,8 @@ final class PronunciationRecord {
     static let placementLesson = 0
     /// Le shadowing du bloc 2 : une phrase du texte du jour.
     static let absorptionLesson = -1
+    /// L'étape « Dire » d'une leçon d'unité.
+    static let unitLesson = -2
 
     var result: PronunciationResult? {
         try? JSONDecoder().decode(PronunciationResult.self, from: judgement)

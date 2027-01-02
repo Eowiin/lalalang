@@ -284,6 +284,68 @@ struct LessonTests {
         #expect(VocabStudy.newCards(lexicon: lexicon, cards: [], limit: 50).count == states.count)
     }
 
+    @Test("Les Progrès suivent les unités : le compte, le niveau, la grammaire vue")
+    func progressFollowsUnits() throws {
+        let entries = UnitCatalog.playable()
+        func finished(_ entries: [UnitCatalog.Entry]) -> [UnitLessonProgress] {
+            entries.map { let item = UnitLessonProgress(key: $0.id); item.completedAt = .now; return item }
+        }
+        #expect(LessonPath.count(level: "A1", in: entries, progress: []) == (0, 14))
+        #expect(LessonPath.validatedLevel(in: entries, progress: []) == nil)
+        let unit = finished(UnitCatalog.playable(in: [entry.unit]))
+        #expect(LessonPath.count(level: "A1", in: entries, progress: Array(unit.dropLast())).done == 0)
+        #expect(LessonPath.count(level: "A1", in: entries, progress: unit).done == 1)
+        #expect(LessonPath.validatedLevel(in: entries, progress: finished(entries)) == "A1")
+        #expect(LessonPath.count(level: "A2", in: entries, progress: finished(entries)).total == 0)
+
+        let pack = try #require(CurriculumStore.spanish)
+        #expect(TaskProgress.level(placement: "A0", pack: pack, evidences: [], units: "A1") == "A1")
+        #expect(TaskProgress.level(placement: "B1", pack: pack, evidences: [], units: "A1") == "B1")
+
+        let started = UnitLessonProgress(key: entry.id)
+        #expect(LessonPath.grammar(level: "A1", in: entries, progress: [started]).seen == 0)
+        started.finish(.understand, of: LessonStep.steps(of: entry.lesson))
+        #expect(LessonPath.grammar(level: "A1", in: entries, progress: [started]).seen == 1)
+        let all = LessonPath.grammar(level: "A1", in: entries, progress: finished(entries))
+        #expect(all.seen == all.total && all.total > 14)
+    }
+
+    @Test("Un mot dit deux jours différents est produit ; un mot absent ou à moitié là, non")
+    func producedWords() throws {
+        let unit = entry.unit
+        let used = LessonWords.used(in: "¡Hola! Una mesa para dos, y la CUENTA por favor.", unit: unit).map(\.es)
+        #expect(used.contains("la mesa") && used.contains("la cuenta") && !used.contains("el bar"))
+        #expect(!LessonWords.used(in: "Barcelona", unit: unit).contains { $0.es == "el bar" })
+        #expect(LessonWords.used(in: "La camarera", unit: unit).map(\.es) == ["el camarero, la camarera"])
+        #expect(LessonWords.used(in: "", unit: unit).isEmpty)
+
+        let container = try Fixture.container(at: Fixture.storeURL())
+        let context = container.mainContext
+        func state() throws -> LexemeState? { try context.fetch(FetchDescriptor<LexemeState>()).first { $0.lemma == "cuenta" } }
+        LessonWords.recordProduced("La cuenta, por favor.", unit: unit, at: Fixture.date(day: 8), in: context)
+        LessonWords.recordProduced("La cuenta.", unit: unit, at: Fixture.date(day: 8, hour: 20), in: context)
+        #expect(try state()?.status == LexemeState.Status.recognized)
+        LessonWords.recordProduced("¿La cuenta?", unit: unit, at: Fixture.date(day: 9), in: context)
+        #expect(try state()?.status == LexemeState.Status.produced)
+    }
+
+    @Test("Une phrase jugée est transmise, avec ses sons seulement quand ils ont été jugés")
+    func judgedPhrases() async throws {
+        let service = StubLessons()
+        let good = Listened(heard: "Un café", missing: [])
+        service.listened = [.success(Listened(heard: "", missing: ["café"])), .success(good), .success(good)]
+        let drill = PhraseDrill(phrases: entry.lesson.phrases, service: service,
+                                pronunciation: StubPronunciation(faults: ["θ"]), sound: SilentSound())
+        var judged: [PhraseDrill.Judged] = []
+        drill.onJudged = { judged.append($0) }
+        for _ in 0..<2 { await drill.toggleMic(); await drill.toggleMic() }
+        drill.next()
+        await drill.toggleMic(); await drill.toggleMic()
+        #expect(judged.map(\.attempt) == [1, 2, 1] && judged.map(\.isComplete) == [false, true, true])
+        #expect(judged.map { $0.sounds != nil } == [false, entry.lesson.phrases[0].sounds != nil, false])
+        #expect(judged[2].stage == .recall && judged[2].text == entry.lesson.phrases[0].es)
+    }
+
     @Test("Le temps d'une étape : un long silence compte deux minutes, l'arrêt ne compte plus rien")
     func lessonClock() {
         let clock = LessonClock(), start = Date(timeIntervalSince1970: 0)
