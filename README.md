@@ -61,9 +61,10 @@ Un chiffre sans mesure n'apparaît pas : rien n'est estimé à la place.
 | Mots produits | un mot de l'unité dit de mémoire ou écrit, deux jours différents (`LessonWords.recordProduced`) |
 | Vocabulaire | le placement et les mots connus en révision |
 | Grammaire | les points dont l'étape « Comprendre » est finie : vus, pas forcément maîtrisés |
-| Prononciation | les phrases jugées à l'étape « Dire », quand la leçon travaille un son |
-| Réflexe | le temps de réponse en conversation libre ; les leçons ne le mesurent pas |
-| Régularité, série | les jours où une leçon, une révision ou une conversation a eu lieu |
+| Prononciation | les phrases jugées à l'étape « Dire », quand la leçon travaille un son (premier essai, sur 30 jours) |
+| Réflexe | rien aujourd'hui : seules les rafales de l'ancienne séance le mesurent. Le pilier ne s'affiche donc plus 14 jours après la dernière |
+| Régularité | les jours avec au moins une minute d'étude, toutes activités confondues, sur 14 |
+| Série | les jours de suite où une étape de leçon ou une révision a été finie |
 
 Un mot produit n'est reconnu que sous sa forme du dictionnaire ou celle de son exemple : un verbe
 conjugué autrement est oublié, plutôt que compté à tort.

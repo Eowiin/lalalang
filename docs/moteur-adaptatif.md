@@ -764,4 +764,5 @@ L'écran ne change pas d'allure ; ses chiffres venaient de l'ancienne séance et
   (`LessonWords.recordProduced`), deux jours différents.
 - **La prononciation** : chaque jugement de l'étape « Dire » est gardé (`PronunciationRecord.unitLesson`).
 - **La grammaire** compte les points vus en leçon, et le dit ainsi.
-- **Le réflexe** n'est pas mesuré en leçon : il ne vient que de la conversation libre.
+- **Le réflexe** n'est pas mesuré en leçon : il ne vient que des rafales de l'ancienne
+  séance, et disparaît donc de lui-même.
