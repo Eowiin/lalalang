@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Météo",
   "title": "Quel temps fait-il ?",
+  "symbols": ["cloud.sun.rain.fill", "umbrella.fill"],
   "can_do": "Je peux parler du temps qu'il fait et adapter mes projets.",
   "functions": [
     {

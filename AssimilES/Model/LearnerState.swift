@@ -162,6 +162,8 @@ final class StudyEvent {
         /// le temps total et dans la série (`Streak.dates`).
         static let assimilDaily = "assimil.daily"
         static let vocab = "vocab"
+        /// La révision du jour menée au bout : elle compte dans la série (`Streak.dates`).
+        static let vocabDone = "vocab.done"
         static let conversation = "conversation"
         static let pronunciation = "pronunciation"
         /// La séance adaptative du moteur (`StudySession`), tous blocs confondus.
@@ -178,6 +180,7 @@ struct StudyActivity: Equatable {
     let name: String
 
     static let vocab = StudyActivity(name: StudyEvent.Activity.vocab)
+    static let vocabDone = StudyActivity(name: StudyEvent.Activity.vocabDone)
     static let conversation = StudyActivity(name: StudyEvent.Activity.conversation)
     static let pronunciation = StudyActivity(name: StudyEvent.Activity.pronunciation)
     /// La séance adaptative, tous blocs confondus.

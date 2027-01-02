@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Logement",
   "title": "Chez moi",
+  "symbols": ["house.fill", "key.fill"],
   "can_do": "Je peux décrire mon logement et dire où sont les choses.",
   "functions": [
     {

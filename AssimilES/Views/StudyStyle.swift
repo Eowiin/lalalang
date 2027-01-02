@@ -10,16 +10,14 @@ import UIKit
 /// (5,3:1). Le terracotta du haut du bandeau ne tient que 4:1 sous du blanc : il reste
 /// au bandeau.
 enum StudyStyle {
-    private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
-        Color(uiColor: UIColor { traits in
-            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
-        })
-    }
+    private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color { .study(light, dark) }
 
     /// Fond principal : papier chaud en clair, charbon en sombre.
     static let canvas = dynamic(0xFAF6F0, 0x161311)
     /// Surface douce : le seul bloc teinté d'un écran, les bulles.
     static let surface = dynamic(0xF2EAE0, 0x211C19)
+    /// Une pièce posée au-dessus du sol du parcours.
+    static let raised = dynamic(0xFFFDF9, 0x2D2621)
     static let ink = dynamic(0x1F1A17, 0xF4EDE4)
     static let secondary = dynamic(0x6E635B, 0xA3968B)
     /// Filet de 1 px qui sépare les lignes.
@@ -41,6 +39,13 @@ enum StudyStyle {
     /// L'ancien nom du fond, gardé le temps que les écrans passent à `canvas`.
     static let paper = canvas
     static let yellow = Color(red: 1, green: 0.80, blue: 0.28)
+}
+
+extension Color {
+    /// Une teinte pour le clair, une pour le sombre.
+    static func study(_ light: UInt32, _ dark: UInt32) -> Color {
+        Color(uiColor: UIColor { UIColor(hex: $0.userInterfaceStyle == .dark ? dark : light) })
+    }
 }
 
 extension UIColor {

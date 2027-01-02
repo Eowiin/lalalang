@@ -3,7 +3,8 @@ import SwiftData
 
 /// L'accueil de la maquette « Cadence » : le bandeau terracotta de la séance du jour,
 /// puis « Au programme », la liste ouverte des quatre blocs, séparés par des filets.
-/// Les leçons ont pris la place de la séance (`AppVariant.learnsByLessons`).
+/// `PathView` a pris sa place (`AppVariant.learnsByLessons`) ; elle ne s'ouvre plus que par
+/// `ASSIMIL_OLD_SESSION`.
 struct TodayView: View {
     /// L'accueil vient de se refermer : ouvrir le test de niveau.
     @Binding var openPlacement: Bool
@@ -19,7 +20,6 @@ struct TodayView: View {
     @Query(sort: \StudySession.day, order: .reverse) private var studySessions: [StudySession]
     @Query private var events: [StudyEvent]
     @State private var openedBlock: OpenedBlock?
-    @State private var openedLesson: UnitCatalog.Entry?
     @Query private var lessonProgress: [UnitLessonProgress]
     @State private var showPlacement = false
     @State private var showSettings = false
@@ -41,10 +41,7 @@ struct TodayView: View {
             .max { $0.cycle < $1.cycle }
     }
 
-    private var placementDone: Bool {
-        guard let pack else { return false }
-        return placements.contains { $0.language == pack.language && $0.isCompleted }
-    }
+    private var placementDone: Bool { PlacementNotice.isDone(placements) }
 
     /// Un jour compte dans la série si une étape de leçon ou un cycle de la séance y a été fini.
     private var validatedDates: [Date] { Streak.dates(sessions: studySessions, events: events, lessons: lessonProgress) }
@@ -57,14 +54,12 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         hero(topInset: geometry.safeAreaInsets.top)
                         if let line = serverLine {
-                            serverRow(line)
+                            ServerLineRow(line: line) { showSettings = true }
                                 .padding(.horizontal, 24)
                                 .padding(.top, 12)
                                 .frame(maxWidth: 600)
                                 .frame(maxWidth: .infinity)
                         }
-                        lessons
-                            .padding(.horizontal, 24)
                         program
                             .padding(.horizontal, 24)
                             .padding(.top, 20)
@@ -87,32 +82,7 @@ struct TodayView: View {
             // La ligne du haut du bandeau vit dans la barre : la date, la série, puis les
             // réglages (seul bouton en verre, comme le veut iOS).
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Text(clock.today.formatted(.dateTime.weekday(.wide).day().month(.wide)).capitalizedFirst)
-                        .font(.sans(.footnote))
-                        .foregroundStyle(StudyStyle.heroInk.opacity(0.8))
-                        .fixedSize()
-                }
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .topBarTrailing) {
-                    Text("Série \(streak) j")
-                        .font(.mono(.caption2, .medium))
-                        .foregroundStyle(StudyStyle.heroInk)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 3)
-                        .background(Color.white.opacity(0.14), in: Capsule())
-                        .fixedSize()
-                        .accessibilityLabel("Série")
-                        .accessibilityValue("\(streak) \(streak > 1 ? "jours" : "jour") de suite")
-                        .accessibilityIdentifier("streak")
-                }
-                .sharedBackgroundVisibility(.hidden)
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Réglages", systemImage: "gearshape") { showSettings = true }
-                        .tint(StudyStyle.heroInk)
-                        .accessibilityIdentifier("open-settings")
-                }
+                HomeToolbar(today: clock.today, streak: streak) { showSettings = true }
             }
             .navigationDestination(item: $openedBlock) { opened in
                 if let pack {
@@ -120,7 +90,6 @@ struct TodayView: View {
                         .toolbar(.hidden, for: .tabBar)
                 }
             }
-            .navigationDestination(item: $openedLesson) { LessonView(entry: $0) }
             .navigationDestination(isPresented: $showPlacement) {
                 if let pack { PlacementView(pack: pack) }
             }
@@ -135,8 +104,7 @@ struct TodayView: View {
                 showPlacement = true
             }
             .task(id: "\(clock.today.timeIntervalSince1970)-\(placements.filter(\.isCompleted).count)") {
-                LessonWords.recordFinished(lessonProgress, in: context)
-                guard !AppVariant.learnsByLessons, let pack else { return }
+                guard let pack else { return }
                 _ = try? DailyPlanner.today(pack: pack, now: DayClock.systemNow(), in: context)
             }
         }
@@ -169,13 +137,11 @@ struct TodayView: View {
         if pack == nil {
             heroTitle("Aujourd'hui", subtitle: nil)
         } else if !placementDone {
-            heroTitle("Test de niveau", subtitle: placementDetail)
-            let title = placementInProgress ? "Reprendre le test" : "Commencer le test"
-            heroButton(title, id: "start-placement", accessibility: title + ", " + placementDetail) {
+            heroTitle("Test de niveau", subtitle: PlacementNotice.detail(placements))
+            let title = PlacementNotice.pending(placements) != nil ? "Reprendre le test" : "Commencer le test"
+            heroButton(title, id: "start-placement", accessibility: title + ", " + PlacementNotice.detail(placements)) {
                 showPlacement = true
             }
-        } else if AppVariant.learnsByLessons {
-            lessonHero
         } else if let session = todaySession, let pack {
             let blocks = session.blocks
             if blocks.isDone {
@@ -197,22 +163,6 @@ struct TodayView: View {
             }
         } else {
             heroTitle("Séance du jour", subtitle: "En préparation…")
-        }
-    }
-
-    /// La prochaine leçon à faire.
-    private var nextLesson: UnitCatalog.Entry? {
-        LessonPath.next(in: lessonEntries, progress: lessonProgress)
-    }
-
-    @ViewBuilder
-    private var lessonHero: some View {
-        if let entry = nextLesson {
-            heroTitle(entry.lesson.title, subtitle: entry.lesson.goal)
-            let started = progress(of: entry)?.doneSteps.isEmpty == false
-            heroButton(started ? "Continuer la leçon" : "Commencer la leçon", id: "start-lesson") { openedLesson = entry }
-        } else {
-            heroTitle("Leçons finies", subtitle: "Les suivantes arrivent. Tu peux refaire celles que tu veux.")
         }
     }
 
@@ -252,65 +202,14 @@ struct TodayView: View {
         .accessibilityIdentifier(id)
     }
 
-    private var placementInProgress: Bool {
-        guard let pack else { return false }
-        return placements.contains { $0.language == pack.language && !$0.isCompleted }
-    }
-
-    private var placementDetail: String {
-        guard let pack, let vocabulary = placements.first(where: { $0.language == pack.language && !$0.isCompleted })?
-            .placementDetails.vocabulary
-        else { return "Ton vocabulaire, pour situer ton niveau" }
-        return "Vocabulaire : environ \(VocabularyTest.rounded(vocabulary.estimate).formatted()) mots (\(vocabulary.level))"
-    }
-
     // MARK: - PC éteint
 
-    /// Il reste à faire : le test, une leçon, ou la séance du jour.
-    private var workLeft: Bool {
-        if !placementDone { return true }
-        return AppVariant.learnsByLessons ? nextLesson != nil : todaySession?.blocks.isDone != true
-    }
+    /// Il reste à faire : le test, ou la séance du jour.
+    private var workLeft: Bool { !placementDone || todaySession?.blocks.isDone != true }
 
     private var serverLine: ServerLine? {
         ServerLine.make(address: settings.serverAddress, state: server.state, phase: starter.phase,
                         workLeft: workLeft)
-    }
-
-    private func serverRow(_ line: ServerLine) -> some View {
-        HStack(spacing: 14) {
-            if case .starting = line {
-                ProgressView().controlSize(.mini).tint(StudyStyle.ochre).frame(width: 10)
-            } else {
-                Circle().fill(line.isFailure ? StudyStyle.accent : StudyStyle.ochre).frame(width: 10, height: 10)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(line.title)
-                    .font(.sans(.subheadline, .semibold))
-                    .foregroundStyle(StudyStyle.ink)
-                Text(line.detail)
-                    .font(.sans(.footnote))
-                    .foregroundStyle(StudyStyle.secondary)
-                    .lineLimit(3)
-            }
-            Spacer(minLength: 8)
-            if let action = line.action {
-                Button(action) {
-                    if case .noAddress = line { return showSettings = true }
-                    Task {
-                        await starter.start(serverAddress: settings.serverAddress, upSnap: settings.upSnap,
-                                            status: server)
-                    }
-                }
-                .buttonStyle(StudySecondaryButtonStyle(compact: true))
-                .accessibilityIdentifier("server-line-action")
-            }
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(StudyStyle.surface, in: RoundedRectangle(cornerRadius: 14))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("server-line")
     }
 
     private func open(_ block: StudyBlock, in session: StudySession) {
@@ -321,49 +220,13 @@ struct TodayView: View {
         openedBlock = OpenedBlock(block: block, session: session)
     }
 
-    // MARK: - Leçons
-
-    /// Les leçons des unités, montrées même avant le test de niveau.
-    private var lessonEntries: [UnitCatalog.Entry] {
-        AppVariant.learnsByLessons ? UnitCatalog.playable() : []
-    }
-
-    private func progress(of entry: UnitCatalog.Entry) -> UnitLessonProgress? {
-        lessonProgress.first { $0.key == entry.id }
-    }
-
-    @ViewBuilder
-    private var lessons: some View {
-        if let unit = (nextLesson ?? lessonEntries.last)?.unit {
-            let entries = lessonEntries.filter { $0.unit.id == unit.id }
-            VStack(alignment: .leading, spacing: 0) {
-                // Une unité à la fois : toutes sont dans Parcours.
-                SectionCaption(unit.title)
-                    .padding(.bottom, 4)
-                ForEach(entries) { entry in
-                    if entry != entries.first { Hairline() }
-                    let progress = progress(of: entry)
-                    Button { openedLesson = entry } label: {
-                        ProgramRow(dot: LessonPath.isDone(entry, progress: lessonProgress) ? StudyStyle.sage : StudyStyle.accent,
-                                   title: entry.lesson.title, detail: "Leçon \(entry.position)",
-                                   meta: progress.map { "\($0.doneSteps.count) / \(LessonStep.steps(of: entry.lesson).count)" }, chevron: true)
-                    }
-                    .buttonStyle(ProgramRowStyle())
-                    .accessibilityIdentifier("lesson-\(entry.id)")
-                }
-                Hairline()
-            }
-            .padding(.top, 20)
-        }
-    }
-
     // MARK: - Au programme
 
     /// La liste de la maquette : les quatre blocs, et le rythme du jour sous un filet.
     /// Rien avant le placement : le bandeau propose le test.
     @ViewBuilder
     private var program: some View {
-        if !AppVariant.learnsByLessons, placementDone, let session = todaySession {
+        if placementDone, let session = todaySession {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     SectionCaption("Au programme"
@@ -622,7 +485,129 @@ struct HeroRings: Shape {
     }
 }
 
-/// La ligne « PC éteint » d'Aujourd'hui : elle n'apparaît que si le serveur manque et
+/// La ligne du haut, dans la barre : la date, la série, puis les réglages (seul bouton en
+/// verre, comme le veut iOS).
+struct HomeToolbar: ToolbarContent {
+    let today: Date
+    let streak: Int
+    let openSettings: () -> Void
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Text(today.formatted(.dateTime.weekday(.wide).day().month(.wide)).capitalizedFirst)
+                .font(.sans(.footnote))
+                .foregroundStyle(StudyStyle.heroInk.opacity(0.88))
+                .fixedSize()
+        }
+        .sharedBackgroundVisibility(.hidden)
+        ToolbarItem(placement: .topBarTrailing) {
+            Text("Série \(streak) j")
+                .font(.mono(.caption2, .medium))
+                .foregroundStyle(StudyStyle.heroInk)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 3)
+                .background(Color.white.opacity(0.14), in: Capsule())
+                .fixedSize()
+                .accessibilityLabel("Série")
+                .accessibilityValue("\(streak) \(streak > 1 ? "jours" : "jour") de suite")
+                .accessibilityIdentifier("streak")
+        }
+        .sharedBackgroundVisibility(.hidden)
+        ToolbarSpacer(.fixed, placement: .topBarTrailing)
+        ToolbarItem(placement: .topBarTrailing) {
+            Button("Réglages", systemImage: "gearshape", action: openSettings)
+                .tint(StudyStyle.heroInk)
+                .accessibilityIdentifier("open-settings")
+        }
+    }
+}
+
+/// Le test de niveau, tant qu'il n'est pas validé.
+struct PlacementNotice: View {
+    let placements: [PlacementResult]
+    let open: () -> Void
+
+    private static func spanish(_ placements: [PlacementResult]) -> [PlacementResult] {
+        placements.filter { $0.language == "es" }
+    }
+    static func isDone(_ placements: [PlacementResult]) -> Bool { spanish(placements).contains(where: \.isCompleted) }
+    static func pending(_ placements: [PlacementResult]) -> PlacementResult? { spanish(placements).first { !$0.isCompleted } }
+    static func detail(_ placements: [PlacementResult]) -> String {
+        guard let vocabulary = pending(placements)?.placementDetails.vocabulary
+        else { return "Ton vocabulaire, pour situer ton niveau" }
+        return "Vocabulaire : environ \(VocabularyTest.rounded(vocabulary.estimate).formatted()) mots (\(vocabulary.level))"
+    }
+
+    var body: some View {
+        let title = Self.pending(placements) == nil ? "Test de niveau" : "Reprendre le test"
+        Button(action: open) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.sans(.subheadline, .semibold))
+                    Text(Self.detail(placements)).font(.sans(.footnote)).opacity(0.85)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: "arrow.right").font(.sans(.subheadline, .semibold))
+            }
+            .foregroundStyle(StudyStyle.heroPillInk)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(StudyStyle.heroPill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(ProgramRowStyle())
+        .accessibilityLabel(title + ", " + Self.detail(placements))
+        .accessibilityIdentifier("start-placement")
+    }
+}
+
+/// La ligne du serveur, avec son bouton.
+struct ServerLineRow: View {
+    let line: ServerLine
+    let openSettings: () -> Void
+
+    @EnvironmentObject private var settings: AppSettings
+    @Environment(ServerStatus.self) private var server
+    @Environment(ServerStarter.self) private var starter
+
+    var body: some View {
+        HStack(spacing: 14) {
+            if case .starting = line {
+                ProgressView().controlSize(.mini).tint(StudyStyle.ochre).frame(width: 10)
+            } else {
+                Circle().fill(line.isFailure ? StudyStyle.accent : StudyStyle.ochre).frame(width: 10, height: 10)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(line.title)
+                    .font(.sans(.subheadline, .semibold))
+                    .foregroundStyle(StudyStyle.ink)
+                Text(line.detail)
+                    .font(.sans(.footnote))
+                    .foregroundStyle(StudyStyle.secondary)
+                    .lineLimit(3)
+            }
+            Spacer(minLength: 8)
+            if let action = line.action {
+                Button(action) {
+                    if case .noAddress = line { return openSettings() }
+                    Task {
+                        await starter.start(serverAddress: settings.serverAddress, upSnap: settings.upSnap,
+                                            status: server)
+                    }
+                }
+                .buttonStyle(StudySecondaryButtonStyle(compact: true))
+                .accessibilityIdentifier("server-line-action")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(StudyStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("server-line")
+    }
+}
+
+/// La ligne « PC éteint » de l'écran principal : elle n'apparaît que si le serveur manque et
 /// qu'il reste à faire, et allume le serveur sans passer par les Réglages.
 enum ServerLine: Equatable {
     case noAddress

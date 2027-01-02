@@ -20,7 +20,10 @@ class LessonUITestCase: XCTestCase {
         var swipes = 0
         // Sous la bande du bas, même vide, un élément caché passe pour « touchable ».
         let bottom = app.windows.firstMatch.frame.maxY - 120
-        func covered() -> Bool { element.identifier.hasPrefix("choice") && element.frame.maxY > bottom }
+        func covered() -> Bool {
+            element.identifier.hasPrefix("choice") && element.frame.maxY > bottom
+                || element.elementType == .textView && element.frame.midY > bottom
+        }
         while !element.isHittable || covered(), swipes < 8 { app.swipeUp(velocity: .slow); swipes += 1 }
         element.tap()
     }
@@ -32,20 +35,33 @@ class LessonUITestCase: XCTestCase {
         for n in 0..<count { tap(app.buttons.matching(identifier: "choice-right").element(boundBy: n)) }
     }
 
-    /// Une app neuve, la leçon ouverte à cette étape, depuis Parcours.
-    fileprivate func open(step: Int, lesson: String = "l1", home: Bool = false) {
+    fileprivate func launch(store: String = "lesson-ui-\(UUID().uuidString)", dayOffset: Int = 0) {
         app = XCUIApplication()
         app.launchArguments += ["-welcomeDone", "YES"]
         app.launchEnvironment["ASSIMIL_FAKE_SERVER"] = "1"
+        app.launchEnvironment["ASSIMIL_DAY_OFFSET"] = "\(dayOffset)"
         app.launchEnvironment["ASSIMIL_STORE"] = FileManager.default.temporaryDirectory
-            .appendingPathComponent("lesson-ui-\(UUID().uuidString).store").path
+            .appendingPathComponent(store + ".store").path
         app.launch()
-        if home { snapshot("00-accueil") }
-        app.tabBars.buttons["Parcours"].tap()
+    }
+
+    /// La fiche d'une unité, par la liste des unités.
+    fileprivate func openUnit(_ unit: String) {
+        tap(app.buttons["path-units"])
+        tap(app.buttons["jump-\(unit)"])
+        Thread.sleep(forTimeInterval: 1)  // le chemin défile jusqu'à elle
+        tap(app.buttons["unit-\(unit)"])
+    }
+
+    fileprivate func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
+
+    /// Une app neuve, la leçon ouverte à cette étape, depuis le chemin.
+    fileprivate func open(step: Int, lesson: String = "l1", home: Bool = false) {
+        launch()
         if home { snapshot("00-parcours") }
-        tap(app.buttons["unit-a1_manger_dehors"])
+        openUnit("a1_manger_dehors")
         if home { snapshot("00-unite") }
-        tap(app.buttons["lesson-a1_manger_dehors/\(lesson)"])
+        tap(app.buttons["open-a1_manger_dehors/\(lesson)"])
         if step == 0 {
             snapshot("01-lecon")
             tap(app.buttons["lesson-continue"])
@@ -120,8 +136,7 @@ final class LessonUITests: LessonUITestCase {
         tap(app.textViews["lesson-text"])
         app.textViews["lesson-text"].typeText("De primero, una sopa.")
         snapshot("24-ecrire-clavier")
-        for _ in 0..<3 { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 1) }
-        app.tabBars.buttons["Aujourd'hui"].tap()
+        for _ in 0..<2 { back(); Thread.sleep(forTimeInterval: 1) }
         XCTAssertEqual(app.staticTexts["streak"].value as? String, "1 jour de suite")
         XCTAssertFalse(app.buttons["block-surgery"].exists)
         snapshot("25-accueil-apres")
@@ -147,11 +162,15 @@ final class LessonUITests: LessonUITestCase {
         open(step: 6, lesson: "l5")
         passTest()
         assertDone(6)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        back()
+        openUnit("a1_mon_temps_libre")
         tap(app.buttons["unit-test"])
         passTest()
-        XCTAssertTrue(app.buttons["lesson-a1_manger_dehors/l1"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        openUnit("a1_mon_temps_libre")
+        XCTAssertEqual(app.buttons["open-a1_mon_temps_libre/l1"].value as? String, "Faite")
         XCTAssertFalse(app.buttons["unit-test"].exists)
+        XCTAssertFalse(app.buttons["unit-continue"].exists)
         snapshot("42-unite-sue")
     }
 
@@ -232,5 +251,99 @@ final class LessonOutputUITests: LessonUITestCase {
         snapshot("18-reussie")
         next()
         assertDone(4)
+    }
+}
+
+/// Le chemin lui-même : où il s'ouvre, ses fiches, le retour à la leçon, le rappel.
+final class PathUITests: LessonUITestCase {
+    private let bar = "a1_manger_dehors"
+
+    /// Une unité neuve propose de commencer ou de passer le test ; commencée, elle ne
+    /// propose que de continuer, droit à l'étape suivante.
+    func testUnitSheetAndResume() {
+        launch()
+        XCTAssertTrue(app.buttons["lesson-a1_premiers_contacts/l1"].isHittable)
+        XCTAssertFalse(app.buttons["path-back"].exists)
+        openUnit(bar)
+        XCTAssertEqual(app.buttons["unit-continue"].label, "Commencer cette unité")
+        XCTAssertTrue(app.buttons["unit-test"].exists)
+        snapshot("50-fiche-neuve")
+        tap(app.buttons["unit-continue"])
+        // Une leçon neuve s'ouvre sur sa page.
+        tap(app.buttons["lesson-step-1"])
+        understand()
+        assertDone(1)
+        back()
+        // Le chemin est revenu sur la leçon commencée.
+        let stone = app.buttons["lesson-\(bar)/l1"]
+        XCTAssertTrue(stone.waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertTrue(stone.isHittable)
+        XCTAssertTrue((stone.value as? String)?.hasPrefix("1 étapes sur") == true, "\(stone.value ?? "")")
+        snapshot("51-chemin-en-cours")
+        tap(stone)
+        XCTAssertEqual(app.buttons["unit-continue"].label, "Continuer")
+        XCTAssertFalse(app.buttons["unit-test"].exists)
+        snapshot("52-fiche-en-cours")
+        tap(app.buttons["unit-continue"])
+        XCTAssertTrue(app.buttons["lesson-play"].waitForExistence(timeout: 5), "l'étape suivante s'ouvre")
+        back()
+        XCTAssertTrue(app.buttons["lesson-step-1"].waitForExistence(timeout: 5), "la quitter ramène à la leçon")
+        back()
+        // Une autre leçon, sans ordre imposé.
+        tap(app.buttons["lesson-\(bar)/l3"])
+        XCTAssertEqual(app.buttons["unit-continue"].label, "Commencer la leçon 3")
+    }
+
+    func testFarAwayAndBack() {
+        launch()
+        tap(app.buttons["path-units"])
+        snapshot("53-liste")
+        tap(app.buttons["jump-a1_un_message_a_un_ami"])
+        XCTAssertTrue(app.buttons["path-back"].waitForExistence(timeout: 5))
+        snapshot("54-loin")
+        for _ in 0..<3 { app.swipeUp() }
+        snapshot("55-a2")
+        tap(app.buttons["path-back"])
+        Thread.sleep(forTimeInterval: 1.5)
+        XCTAssertTrue(app.buttons["lesson-a1_premiers_contacts/l1"].isHittable)
+        XCTAssertFalse(app.buttons["path-back"].exists)
+    }
+
+    /// Le lendemain d'une leçon, la révision finie prolonge la série et son rappel s'en va.
+    func testReviewReminder() {
+        let store = "review-\(UUID().uuidString)"
+        launch(store: store)
+        XCTAssertFalse(app.buttons["path-review"].exists)
+        openUnit(bar)
+        tap(app.buttons["open-\(bar)/l1"])
+        tap(app.buttons["lesson-step-1"])
+        understand()
+        assertDone(1)
+        app.terminate()
+        launch(store: store, dayOffset: 1)
+        let reminder = app.buttons["path-review"]
+        XCTAssertTrue(reminder.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["streak"].value as? String, "1 jour de suite")
+        snapshot("56-rappel")
+        tap(reminder)
+        var count = 0
+        while app.buttons["vocab-show"].waitForExistence(timeout: 2), count < 40 {
+            app.buttons["vocab-show"].tap()
+            tap(app.buttons["vocab-rate-4"])
+            count += 1
+        }
+        XCTAssertTrue(app.staticTexts["C'est tout pour aujourd'hui"].waitForExistence(timeout: 5))
+        back()
+        XCTAssertEqual(app.staticTexts["streak"].value as? String, "2 jours de suite")
+        XCTAssertFalse(reminder.exists)
+    }
+
+    private func understand() {
+        next()
+        for _ in 0..<10 { answerAll(1); next() }
+        next()
+        answerAll(3)
+        next()
     }
 }

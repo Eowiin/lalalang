@@ -24,6 +24,34 @@ enum LessonPath {
         let last = progress.max { $0.updatedAt < $1.updatedAt }
         return left.first { last?.key.hasPrefix($0.unit.id + "/") == true } ?? left.first
     }
+
+    /// Une étape au moins y est faite, ou l'unité est sue.
+    static func isStarted(_ unit: LearningUnit, progress: [UnitLessonProgress]) -> Bool {
+        isKnown(unit, progress: progress)
+            || progress.contains { $0.key.hasPrefix(unit.id + "/") && !$0.doneSteps.isEmpty }
+    }
+
+    /// Ce que propose la fiche d'une unité : son bouton, et la leçon qu'il ouvre.
+    struct Offer: Equatable {
+        let entry: UnitCatalog.Entry
+        let title: String
+        /// « Passer le test » n'a de sens que pour une unité pas commencée.
+        let test: Bool
+    }
+
+    /// `touched` : la leçon touchée sur le chemin. Nil quand toute l'unité est faite.
+    static func offer(_ entries: [UnitCatalog.Entry], touched: String?, progress: [UnitLessonProgress]) -> Offer? {
+        let left = entries.filter { !isDone($0, progress: progress) }
+        func begun(_ entry: UnitCatalog.Entry) -> Bool {
+            progress.contains { $0.key == entry.id && !$0.doneSteps.isEmpty }
+        }
+        guard let usual = left.first(where: begun) ?? left.first else { return nil }
+        let entry = left.first { $0.id == touched } ?? usual
+        let started = isStarted(entry.unit, progress: progress)
+        let title = entry == usual ? (started ? "Continuer" : "Commencer cette unité")
+            : (begun(entry) ? "Continuer" : "Commencer") + " la leçon \(entry.position)"
+        return Offer(entry: entry, title: title, test: !started)
+    }
 }
 
 /// Les mots d'une leçon deviennent des cartes de la révision, une fois « Comprendre » fini.

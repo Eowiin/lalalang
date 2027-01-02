@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Identité",
   "title": "Premiers contacts",
+  "symbols": ["hand.wave.fill", "bubble.left.and.bubble.right.fill"],
   "can_do": "Je peux saluer, me présenter et épeler mon nom.",
   "functions": [
     {

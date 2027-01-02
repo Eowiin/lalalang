@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Relations",
   "title": "Ma famille",
+  "symbols": ["figure.2.and.child.holdinghands", "heart.fill"],
   "can_do": "Je peux présenter et décrire mes proches.",
   "functions": [
     {

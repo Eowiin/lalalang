@@ -5,7 +5,7 @@ struct RootView: View {
     @EnvironmentObject private var settings: AppSettings
     @State private var selectedTab = 0
     @Query private var placements: [PlacementResult]
-    /// L'accueil vient de se refermer : le test de niveau s'ouvre sur Aujourd'hui.
+    /// L'accueil vient de se refermer : le test de niveau s'ouvre sur le premier onglet.
     @State private var openPlacement = false
 
     var body: some View {
@@ -17,16 +17,22 @@ struct RootView: View {
                 set: { if !$0 { settings.welcomeDone = true } })
     }
 
-    /// Les quatre onglets de la maquette (`docs/refonte-cadence.md`). Les réglages
-    /// s'ouvrent depuis Aujourd'hui.
+    /// Parcours, Révision, Progrès. L'ancienne séance garde ses quatre onglets. Les réglages
+    /// s'ouvrent depuis le premier.
     private var tabs: some View {
         TabView(selection: $selectedTab) {
-            TodayView(openPlacement: $openPlacement)
-                .tabItem { Label("Aujourd'hui", systemImage: "calendar") }
-                .tag(0)
-            ParcoursView(openToday: { selectedTab = 0 })
-                .tabItem { Label("Parcours", systemImage: "list.bullet.indent") }
-                .tag(1)
+            if AppVariant.learnsByLessons {
+                PathView(openPlacement: $openPlacement)
+                    .tabItem { Label("Parcours", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }
+                    .tag(0)
+            } else {
+                TodayView(openPlacement: $openPlacement)
+                    .tabItem { Label("Aujourd'hui", systemImage: "calendar") }
+                    .tag(0)
+                ParcoursView(openToday: { selectedTab = 0 })
+                    .tabItem { Label("Parcours", systemImage: "list.bullet.indent") }
+                    .tag(1)
+            }
             RevisionView()
                 .tabItem { Label("Révision", systemImage: "arrow.left.arrow.right") }
                 .tag(2)
