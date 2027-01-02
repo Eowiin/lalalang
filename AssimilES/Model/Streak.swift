@@ -25,7 +25,7 @@ enum Streak {
         return count
     }
 
-    /// Les dates qui comptent : les étapes de leçon finies, les cycles finis de la séance
+    /// Les dates qui comptent : les étapes de leçon finies, les révisions finies, les cycles finis de la séance
     /// adaptative, et les jours
     /// d'avant, faits sur les leçons d'Assimil (retirées de l'app). De ceux-là, il ne
     /// reste que le temps d'étude : c'est lui qui les garde dans la série.
@@ -35,7 +35,7 @@ enum Streak {
     static func dates(sessions: [StudySession], events: [StudyEvent], lessons: [UnitLessonProgress]) -> [Date] {
         sessions.compactMap(\.completedAt)
             + events.filter { $0.activity == StudyEvent.Activity.assimilDaily }.map(\.startedAt)
-            + events.filter { $0.activity == StudyEvent.Activity.lessonDone }.map(\.day)
+            + events.filter { [StudyEvent.Activity.lessonDone, StudyEvent.Activity.vocabDone].contains($0.activity) }.map(\.day)
             + lessons.filter { !$0.doneSteps.isEmpty }.flatMap { [$0.updatedAt] + [$0.completedAt].compactMap(\.self) }
     }
 

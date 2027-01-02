@@ -88,7 +88,7 @@ final class DailyFlowUITests: XCTestCase {
     /// quand on revient.
     func testPlacementVocabulary() throws {
         let app = launch(store: newStore())
-        // Sans PC réglé, Aujourd'hui le signale au-dessus du test.
+        // Sans PC réglé, le bandeau le signale sous le test.
         XCTAssertTrue(app.descendants(matching: .any)["server-line"].waitForExistence(timeout: 5))
         tap(app.buttons["start-placement"])
         tap(app.buttons["placement-start"])
@@ -224,10 +224,10 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["block-surgery"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["start-placement"].exists)
 
-        // Sans ce réglage, le bandeau propose la prochaine leçon et la séance ne se montre pas.
+        // Sans ce réglage, le chemin des leçons prend la place de la séance.
         app.terminate()
         app = launch(store: store, fakeServer: true)
-        XCTAssertTrue(app.buttons["start-lesson"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["path-units"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["block-surgery"].exists)
         snapshot(app, "accueil-lecons")
         app.terminate()

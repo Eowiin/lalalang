@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Ville",
   "title": "Dans mon quartier",
+  "symbols": ["map.fill", "signpost.right.fill"],
   "can_do": "Je peux demander mon chemin et comprendre la réponse.",
   "functions": [
     {

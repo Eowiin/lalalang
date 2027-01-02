@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Relations",
   "title": "Un message à un ami",
+  "symbols": ["envelope.fill", "phone.fill"],
   "can_do": "Je peux écrire un message et répondre au téléphone pour organiser quelque chose.",
   "functions": [
     {

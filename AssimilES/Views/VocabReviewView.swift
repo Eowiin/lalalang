@@ -24,6 +24,8 @@ struct VocabReviewView: View {
     @State private var shownAt = DayClock.systemNow()
     /// Secondes d'étude pas encore inscrites (`StudyTime`).
     @State private var unrecorded: Double = 0
+    /// Une carte au moins a été notée : vider la file en retirant des mots n'est pas réviser.
+    @State private var graded = false
 
     /// Une carte regardée plus d'une minute compte pour une minute : le téléphone
     /// posé ne fait pas du temps d'étude (même plafond qu'Anki).
@@ -213,6 +215,7 @@ struct VocabReviewView: View {
         VocabStudy.noteKnowledge(of: card, ranks: ranks, at: now, in: context)
         try? context.save()
         unrecorded += seconds
+        graded = true
         next(after: card, now: now)
     }
 
@@ -230,7 +233,15 @@ struct VocabReviewView: View {
         showAnswer = false
         session?.finishCurrent(with: card, now: now)
         shownAt = now
-        if session?.current == nil { onFinished?() }
+        if session?.current == nil {
+            if graded {
+                StudyTime.record(max(1, unrecorded), as: .vocabDone, in: context, now: now)
+                unrecorded = 0
+                graded = false
+                try? context.save()
+            }
+            onFinished?()
+        }
     }
 
     private func previewDates(_ entry: VocabSession.Entry) -> [FSRS.Rating: Date] {
@@ -247,7 +258,7 @@ struct VocabReviewView: View {
 
     /// Le temps de l'écran, plafonné par carte.
     private func recordTime() {
-        StudyTime.record(unrecorded, as: .vocab, in: context)
+        StudyTime.record(unrecorded, as: .vocab, in: context, now: DayClock.systemNow())
         unrecorded = 0
         try? context.save()
     }

@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Éducation",
   "title": "En cours d'espagnol",
+  "symbols": ["book.fill", "pencil"],
   "can_do": "Je peux dire que je ne comprends pas, faire répéter et demander un mot.",
   "functions": [
     {

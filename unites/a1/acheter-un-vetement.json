@@ -5,6 +5,7 @@
   "level": "A1",
   "theme": "Achats",
   "title": "Acheter un vêtement",
+  "symbols": ["tshirt.fill", "tag.fill"],
   "can_do": "Je peux demander une taille, une couleur et un prix dans un magasin.",
   "functions": [
     {

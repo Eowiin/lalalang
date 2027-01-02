@@ -11,6 +11,12 @@ struct LessonView: View {
     @Query private var stored: [UnitLessonProgress]
     @State private var step: LessonStep?
 
+    /// `start` : l'étape à ouvrir tout de suite, pour reprendre une leçon commencée.
+    init(entry: UnitCatalog.Entry, start: LessonStep? = nil) {
+        self.entry = entry
+        _step = State(initialValue: start)
+    }
+
     /// Pas de filtre dans la requête : recréée avec la vue, elle la redessinait sans fin.
     private var progress: UnitLessonProgress? { stored.first { $0.key == entry.id } }
     private var steps: [LessonStep] { LessonStep.steps(of: entry.lesson) }
