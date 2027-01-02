@@ -9,12 +9,12 @@ final class DailyFlowUITests: XCTestCase {
     }
 
     private func launch(store: URL, fakeServer: Bool = false,
-                        welcome: Bool = false, lessonHome: Bool = false) -> XCUIApplication {
+                        welcome: Bool = false, oldSession: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         // L'accueil d'une installation neuve masquerait les parcours : il a son propre test.
         app.launchArguments += ["-welcomeDone", welcome ? "NO" : "YES"]
         if fakeServer { app.launchEnvironment["ASSIMIL_FAKE_SERVER"] = "1" }
-        if lessonHome { app.launchEnvironment["ASSIMIL_LESSON_HOME"] = "1" }
+        if oldSession { app.launchEnvironment["ASSIMIL_OLD_SESSION"] = "1" }
         app.launchEnvironment["ASSIMIL_STORE"] = store.path
         app.launch()
         return app
@@ -161,7 +161,7 @@ final class DailyFlowUITests: XCTestCase {
     /// dans les Réglages.
     func testPlacementChallenges() throws {
         let store = newStore()
-        var app = launch(store: store, fakeServer: true)
+        var app = launch(store: store, fakeServer: true, oldSession: true)
         tap(app.buttons["start-placement"])
         tap(app.buttons["placement-start"])
         let unknown = app.buttons["vocab-test-unknown"]
@@ -224,14 +224,14 @@ final class DailyFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["block-surgery"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["start-placement"].exists)
 
-        // Dans la β, le bandeau propose la prochaine leçon et la séance ne se montre pas.
-        app.terminate()
-        app = launch(store: store, fakeServer: true, lessonHome: true)
-        XCTAssertTrue(app.buttons["start-lesson"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["block-surgery"].exists)
-        snapshot(app, "accueil-beta")
+        // Sans ce réglage, le bandeau propose la prochaine leçon et la séance ne se montre pas.
         app.terminate()
         app = launch(store: store, fakeServer: true)
+        XCTAssertTrue(app.buttons["start-lesson"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["block-surgery"].exists)
+        snapshot(app, "accueil-lecons")
+        app.terminate()
+        app = launch(store: store, fakeServer: true, oldSession: true)
 
         // Le placement validé, la séance adaptative du jour apparaît sur l'accueil : le
         // bandeau et « Au programme ». Le bouton du bandeau ouvre le prochain bloc.

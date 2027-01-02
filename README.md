@@ -1,6 +1,6 @@
 # lalalang — app iOS personnelle d'espagnol
 
-Apprendre l'espagnol d'Espagne en parlant : une séance par jour en quatre blocs, avec une
+Apprendre l'espagnol d'Espagne en parlant : des leçons rangées en unités, avec une
 IA pour converser et corriger, et le PC de la maison pour la voix et les jugements.
 
 L'app est née autour du livre Assimil. Ses leçons, son lecteur et ses outils ont été retirés
@@ -284,8 +284,9 @@ xcodebuild test -project AssimilES.xcodeproj -scheme AssimilES \
   -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:AssimilESUITests
 ```
 
-Trois variables, lues **en Debug seulement** : `ASSIMIL_STORE` (stockage isolé),
-`ASSIMIL_FAKE_SERVER` (serveur imaginaire) et `ASSIMIL_DAY_OFFSET` (décaler « aujourd'hui »).
+Quatre variables, lues **en Debug seulement** : `ASSIMIL_STORE` (stockage isolé),
+`ASSIMIL_FAKE_SERVER` (serveur imaginaire), `ASSIMIL_DAY_OFFSET` (décaler « aujourd'hui ») et
+`ASSIMIL_OLD_SESSION` (l'ancienne séance à la place des leçons).
 
 ## Construire l'app
 

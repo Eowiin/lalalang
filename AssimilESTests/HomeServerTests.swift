@@ -32,6 +32,7 @@ struct HomeServerAddressTests {
                 == "https://pc.ts.net:8443/health")
         // La prod (ces tests tournent en Debug) : le port HTTPS ordinaire.
         #expect(!AppVariant.isBeta && AppVariant.defaultServerPort == nil && AppVariant.controlsServerPower)
+        #expect(AppVariant.learnsByLessons, "la prod apprend par les leçons")
     }
 }
 

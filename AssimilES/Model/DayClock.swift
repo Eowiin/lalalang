@@ -71,9 +71,9 @@ enum AppEnvironment {
         values["ASSIMIL_FAKE_SERVER"] == "1"
     }
 
-    /// L'accueil de la β (les leçons, sans la séance), pour les tests d'interface.
-    static var lessonHome: Bool {
-        values["ASSIMIL_LESSON_HOME"] == "1"
+    /// L'ancienne séance du jour à la place des leçons, pour ses tests d'interface.
+    static var oldSession: Bool {
+        values["ASSIMIL_OLD_SESSION"] == "1"
     }
 
     /// Stockage SwiftData isolé, pour ne pas toucher aux données réelles.

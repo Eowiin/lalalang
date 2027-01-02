@@ -117,7 +117,7 @@ struct RevisionView: View {
             categoryRow(title: AppVariant.learnsByLessons ? "Mots des leçons" : "Mots des textes",
                         count: "\(total) carte\(total > 1 ? "s" : "")" + (due > 0 ? " · \(due) dues" : ""),
                         retention: retention)
-            // Les objectifs se reprennent dans l'écrit de la séance, que la β n'a plus.
+            // Les objectifs se reprennent dans l'écrit de la séance, qui ne se montre plus.
             if !AppVariant.learnsByLessons {
                 Hairline()
                 categoryRow(title: "Objectifs à reprendre",

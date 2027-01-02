@@ -39,7 +39,6 @@ class LessonUITestCase: XCTestCase {
         app.launchEnvironment["ASSIMIL_FAKE_SERVER"] = "1"
         app.launchEnvironment["ASSIMIL_STORE"] = FileManager.default.temporaryDirectory
             .appendingPathComponent("lesson-ui-\(UUID().uuidString).store").path
-        app.launchEnvironment["ASSIMIL_LESSON_HOME"] = "1"
         app.launch()
         if home { snapshot("00-accueil") }
         app.tabBars.buttons["Parcours"].tap()
@@ -94,7 +93,7 @@ final class LessonUITests: LessonUITestCase {
         assertDone(1)
     }
 
-    /// La leçon 2, depuis l'accueil de la β : lire la carte, puis l'avoir sous les yeux pour
+    /// La leçon 2, depuis l'accueil : lire la carte, puis l'avoir sous les yeux pour
     /// écrire. L'étape finie compte dans la série.
     func testReadAndHome() {
         open(step: 5, lesson: "l2", home: true)

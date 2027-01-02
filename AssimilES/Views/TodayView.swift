@@ -3,7 +3,7 @@ import SwiftData
 
 /// L'accueil de la maquette « Cadence » : le bandeau terracotta de la séance du jour,
 /// puis « Au programme », la liste ouverte des quatre blocs, séparés par des filets.
-/// Dans la β (`AppVariant.learnsByLessons`), les leçons prennent la place de la séance.
+/// Les leçons ont pris la place de la séance (`AppVariant.learnsByLessons`).
 struct TodayView: View {
     /// L'accueil vient de se refermer : ouvrir le test de niveau.
     @Binding var openPlacement: Bool
@@ -323,9 +323,9 @@ struct TodayView: View {
 
     // MARK: - Leçons
 
-    /// Les leçons des unités, à l'essai : dans la β seulement, même avant le test de niveau.
+    /// Les leçons des unités, montrées même avant le test de niveau.
     private var lessonEntries: [UnitCatalog.Entry] {
-        AppVariant.learnsByLessons || AppEnvironment.fakeServer ? UnitCatalog.playable() : []
+        AppVariant.learnsByLessons ? UnitCatalog.playable() : []
     }
 
     private func progress(of entry: UnitCatalog.Entry) -> UnitLessonProgress? {

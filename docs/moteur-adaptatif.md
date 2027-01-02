@@ -693,7 +693,7 @@ seul test de niveau. L'app ne demande plus la reconnaissance vocale, seulement l
 - Les documents d'avant (`cadrage-app.md`, `module-vocabulaire.md`,
   `refonte-modele-donnees.md`) restent tels quels, pour l'historique.
 
-## Les leçons des unités (2026-12-30, dans la β)
+## Les leçons des unités (2026-12-30 dans la β, 2027-01-02 en prod)
 
 Une unité (`unites/<niveau>/<nom>.json`) est embarquée telle quelle, avec ses voix
 (`unites/audio/`). Rien dans l'app ni dans le serveur ne connaît une unité : les écrans et le
@@ -718,14 +718,15 @@ moteur lisent ses données. Une leçon se joue dès que ses données se tiennent
 - **Série et temps** (2027-01-01) : une étape finie inscrit un `StudyEvent` « lesson.done », qui fait
   compter le jour ; une étape quittée, « lesson », du temps seulement. `LessonClock` compte entre deux
   gestes, deux minutes au plus par silence. Les étapes d'avant comptent par `UnitLessonProgress`.
-- **L'accueil de la β** (`AppVariant.learnsByLessons`) : le bandeau propose la prochaine leçon ;
-  « Au programme » est caché et la séance n'est plus préparée. La prod garde la séance.
+- **L'accueil** (`AppVariant.learnsByLessons`, dans la β puis en prod le 2027-01-02) : le bandeau propose la prochaine leçon ;
+  « Au programme » est caché et la séance n'est plus préparée. Son code reste, et ses tests la
+  rouvrent par `ASSIMIL_OLD_SESSION` (Debug).
 - **La mission écrite** (`LessonWriteView(mission:)`) : un message à lire, trois choses à dire dans la
   réponse, puis la correction. Une par unité environ ; l'exemple et la traduction viennent des données.
 - **Le test final** : la dernière leçon porte `test`, un dialogue et un texte jamais montrés avant.
   « Passer le test », sur la page de l'unité, l'ouvre sans faire les leçons ; réussi, il marque
   l'unité sue (`LessonPath.knownKey`) et l'accueil passe à la suivante.
-- **Parcours** (`UnitPathView`) : dans la β, la liste des unités remplace celle des objectifs.
+- **Parcours** (`UnitPathView`) : la liste des unités remplace celle des objectifs.
   L'accueil ne montre que l'unité en cours (`LessonPath.next`).
 - **Les mots en révision** (`LessonWords`) : « Comprendre » finie, les mots de la leçon deviennent des
   cartes, avec leur phrase d'exemple. Un mot déjà connu garde sa carte.
